@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "law-20261128T014402Z",
-  "observed_at": "2026-11-28T01:44:02.224195+00:00",
+  "run_id": "law-20261129T000920Z",
+  "observed_at": "2026-11-29T00:09:20.004228+00:00",
   "service_id": "law",
   "source": "uk_legislation_feed",
   "stages": {
@@ -29,7 +29,7 @@
     "increment": 0
   },
   "artifacts": {
-    "raw": "86da8264418f7f2c6e391b7ddba52d9549ce02db66bf157642f4397c8e44cc69"
+    "raw": "9c1bf2c2214d415970a44c4f5e09f4ab85163396c74816891c0c1fcb8f62e7d7"
   },
   "note": "UK legislation public Atom feed snapshot."
 }
