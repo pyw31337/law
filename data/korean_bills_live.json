@@ -1,13 +1,13 @@
 {
   "schema": "letslaw.bills.v1",
-  "updated_at": "2026-12-03T14:00:22.787799+09:00",
+  "updated_at": "2026-12-04T05:01:59.839272+09:00",
   "source": "open.assembly.go.kr/nzmimeepazxkubdpn",
   "meta": {
-    "total_catalog_count": 21450,
-    "archive": "https://raw.githubusercontent.com/pyw31337/news/962180631cc54c1b00cc6aed036c4b7b4c1e66a3/bills_22.json",
-    "archive_sha": "962180631cc54c1b00cc6aed036c4b7b4c1e66a3",
-    "catalog_sha256": "019d3d678e6398c6673cf1400c5ac6f50b4bdd5779cb0dd32b901329af6f9da3",
-    "latest_propose_dt": "2026-12-01"
+    "total_catalog_count": 21484,
+    "archive": "https://raw.githubusercontent.com/pyw31337/news/be9fd3ab2fcae0589b50331552f59ea0c25b55d0/bills_22.json",
+    "archive_sha": "be9fd3ab2fcae0589b50331552f59ea0c25b55d0",
+    "catalog_sha256": "84e5669ae8823976bc2b5c62acd14933090fcdd432da2183c12e75325fbaa580",
+    "latest_propose_dt": "2026-12-02"
   },
   "count": 306,
   "bills": [
@@ -22,9 +22,10 @@
       "proposer": "박지혜의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4FFFA42527E34873AF2FC8A794EC27&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4FFFA42527E34873AF2FC8A794EC27&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223512",
@@ -37,9 +38,10 @@
       "proposer": "윤재옥의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8B4BD5332B124E95A9D0D939F7D2F8&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8B4BD5332B124E95A9D0D939F7D2F8&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223511",
@@ -52,9 +54,10 @@
       "proposer": "이훈기의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "노동·고용",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_63A056C061B94C0B91A281668F278F&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_63A056C061B94C0B91A281668F278F&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223510",
@@ -67,9 +70,10 @@
       "proposer": "이주영의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FEA1D039E99845859EFD20617E2101&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FEA1D039E99845859EFD20617E2101&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223509",
@@ -82,9 +86,10 @@
       "proposer": "김동아의원 등 12인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_EDFE29326586425B946145DC9A6ADC&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_EDFE29326586425B946145DC9A6ADC&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223508",
@@ -97,9 +102,10 @@
       "proposer": "부승찬의원 등 13인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_693D1D914EB54E62B1A4BBDA0532C9&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_693D1D914EB54E62B1A4BBDA0532C9&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223507",
@@ -112,9 +118,10 @@
       "proposer": "손솔의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_318D11F6E8954343A34281DC6C6462&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_318D11F6E8954343A34281DC6C6462&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223506",
@@ -127,9 +134,10 @@
       "proposer": "이광희의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C1DA4320B0934AF696E06AD8529C29&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C1DA4320B0934AF696E06AD8529C29&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223505",
@@ -142,9 +150,10 @@
       "proposer": "나경원의원 등 19인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "금융·조세·기업",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3ACE35D2E94E48B8BBF4BC7F0EEE39&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3ACE35D2E94E48B8BBF4BC7F0EEE39&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223504",
@@ -157,9 +166,10 @@
       "proposer": "주호영의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2G5F0G6N0O5M1N7L2M6K4G3G0F7F9&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2G5F0G6N0O5M1N7L2M6K4G3G0F7F9&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223503",
@@ -172,9 +182,10 @@
       "proposer": "이광희의원 등 13인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "복지·가족·육아",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C20802C5961048CB96754CCE759776&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C20802C5961048CB96754CCE759776&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223502",
@@ -187,9 +198,10 @@
       "proposer": "이광희의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_34CF8F717CEF4B899A470FF84F7879&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_34CF8F717CEF4B899A470FF84F7879&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223501",
@@ -202,9 +214,10 @@
       "proposer": "백승아의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "복지·가족·육아",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_77FB57BF6FAD4E22B3386953A280FB&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_77FB57BF6FAD4E22B3386953A280FB&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223500",
@@ -217,9 +230,10 @@
       "proposer": "주호영의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2C5B0B6J0K5I1I7H2F7G4O1O6M5N2&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2C5B0B6J0K5I1I7H2F7G4O1O6M5N2&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223499",
@@ -232,9 +246,10 @@
       "proposer": "복기왕의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "복지·가족·육아",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_813223B71C31413FBFD9453FD7C3DC&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_813223B71C31413FBFD9453FD7C3DC&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223498",
@@ -247,9 +262,10 @@
       "proposer": "천준호의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_73EE024AE89A48A79540586DCC717E&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_73EE024AE89A48A79540586DCC717E&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223497",
@@ -262,9 +278,10 @@
       "proposer": "이만희의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6220EF50B1014EEB81F7BE19F067B2&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6220EF50B1014EEB81F7BE19F067B2&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223496",
@@ -277,9 +294,10 @@
       "proposer": "손솔의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "복지·가족·육아",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7AFB5425E2B64D8DA7F5C0AE732B9E&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7AFB5425E2B64D8DA7F5C0AE732B9E&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223495",
@@ -292,9 +310,10 @@
       "proposer": "이건태의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9A0E962D17C64718BCFC4E52901D85&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9A0E962D17C64718BCFC4E52901D85&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223494",
@@ -307,9 +326,10 @@
       "proposer": "김의겸의원 등 12인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "금융·조세·기업",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_47A67D3886CF4549AE4D738D816D11&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_47A67D3886CF4549AE4D738D816D11&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223493",
@@ -322,9 +342,10 @@
       "proposer": "김동아의원 등 12인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A6144D3EC4E74D4E8965C8E2604D32&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A6144D3EC4E74D4E8965C8E2604D32&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223492",
@@ -337,9 +358,10 @@
       "proposer": "이만희의원 등 13인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "복지·가족·육아",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_681412024BE14580B91175F7B563AD&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_681412024BE14580B91175F7B563AD&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223491",
@@ -352,9 +374,10 @@
       "proposer": "이만희의원 등 12인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "보험·의료",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B629566F21434594B493DA0C9460CD&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B629566F21434594B493DA0C9460CD&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223490",
@@ -367,9 +390,10 @@
       "proposer": "김승원의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2D9ECC462A0E428C9CE76EF7F2B1CD&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2D9ECC462A0E428C9CE76EF7F2B1CD&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223489",
@@ -382,9 +406,10 @@
       "proposer": "김도읍의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2C6D0B9J2K1I1J0H4I1G3O5P5N7O8&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2C6D0B9J2K1I1J0H4I1G3O5P5N7O8&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223488",
@@ -397,9 +422,10 @@
       "proposer": "김도읍의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2G6N0M9N2L1L1J0L4G0H4F8D7E8C0&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2G6N0M9N2L1L1J0L4G0H4F8D7E8C0&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223487",
@@ -412,9 +438,10 @@
       "proposer": "서왕진의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_49CC24ADA0E04DBBBBC8EA779E0834&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_49CC24ADA0E04DBBBBC8EA779E0834&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223486",
@@ -427,9 +454,10 @@
       "proposer": "서왕진의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C0CDC63954AE4200AACF109D611ED5&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C0CDC63954AE4200AACF109D611ED5&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223485",
@@ -442,9 +470,10 @@
       "proposer": "서왕진의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "노동·고용",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AAE78AD243304EDF908E46D5806A85&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AAE78AD243304EDF908E46D5806A85&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223484",
@@ -457,9 +486,10 @@
       "proposer": "김재섭의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D29531D815DD480D8F320EEDC50956&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D29531D815DD480D8F320EEDC50956&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223483",
@@ -472,9 +502,10 @@
       "proposer": "이달희의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E024AE2DE0114E31941BD5FB6372D8&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E024AE2DE0114E31941BD5FB6372D8&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223482",
@@ -487,9 +518,10 @@
       "proposer": "김병주의원 등 13인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_601B978AB1824539BBDCD4AC2051AC&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_601B978AB1824539BBDCD4AC2051AC&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223481",
@@ -502,9 +534,10 @@
       "proposer": "김의겸의원 등 11인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7016FD9AC0314E66875DB24CC1C8BF&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7016FD9AC0314E66875DB24CC1C8BF&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223480",
@@ -517,9 +550,10 @@
       "proposer": "권영세의원 등 10인",
       "committee": "소관위 배정 대기",
       "propose_dt": "2026-12-02",
-      "proc_result": "심사중",
+      "proc_result": "계류",
+      "proc_date": null,
       "domain": "민사·형사·행정",
-      "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_DFB80E9D0691494589B76A0F967894&ageFrom=22&ageTo=22"
+      "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_DFB80E9D0691494589B76A0F967894&ageFrom=22&ageTo=22"
     },
     {
       "id": "bill:2223479",
@@ -530,7 +564,7 @@
       "bill_name": "형사소송법 일부개정법률안",
       "age": "22",
       "proposer": "안철수의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -546,7 +580,7 @@
       "bill_name": "도로법 일부개정법률안",
       "age": "22",
       "proposer": "유상범의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "국토교통위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -562,7 +596,7 @@
       "bill_name": "지방자치법 일부개정법률안",
       "age": "22",
       "proposer": "조계원의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -578,7 +612,7 @@
       "bill_name": "전남광주통합특별시 설치를 위한 특별법 일부개정법률안",
       "age": "22",
       "proposer": "조계원의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -594,7 +628,7 @@
       "bill_name": "형사소송법 일부개정법률안",
       "age": "22",
       "proposer": "권영세의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -610,11 +644,11 @@
       "bill_name": "국민연금법 일부개정법률안",
       "age": "22",
       "proposer": "김기웅의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "보건복지위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
-      "domain": "민사·형사·행정",
+      "domain": "복지·가족·육아",
       "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_98681CD50D9B484EB7617DEABB5DCB&ageFrom=22&ageTo=22"
     },
     {
@@ -626,7 +660,7 @@
       "bill_name": "형사소송법 일부개정법률안",
       "age": "22",
       "proposer": "서영교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -642,7 +676,7 @@
       "bill_name": "노인장기요양보험법 일부개정법률안",
       "age": "22",
       "proposer": "김기웅의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "보건복지위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -658,7 +692,7 @@
       "bill_name": "전자장치 부착 등에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "서영교의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -674,7 +708,7 @@
       "bill_name": "출입국관리법 일부개정법률안",
       "age": "22",
       "proposer": "김선교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -690,7 +724,7 @@
       "bill_name": "디자인보호법 일부개정법률안",
       "age": "22",
       "proposer": "이언주의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -706,7 +740,7 @@
       "bill_name": "형사소송법 일부개정법률안",
       "age": "22",
       "proposer": "김남희의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -722,7 +756,7 @@
       "bill_name": "지방공기업법 일부개정법률안",
       "age": "22",
       "proposer": "김위상의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -738,7 +772,7 @@
       "bill_name": "산업기술혁신 촉진법 일부개정법률안",
       "age": "22",
       "proposer": "박희승의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -754,7 +788,7 @@
       "bill_name": "농어촌정비법 일부개정법률안",
       "age": "22",
       "proposer": "김선교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "농림축산식품해양수산위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -770,7 +804,7 @@
       "bill_name": "재난 및 안전관리 기본법 일부개정법률안",
       "age": "22",
       "proposer": "김선교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -786,7 +820,7 @@
       "bill_name": "공공기관의 운영에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김위상의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "재정경제기획위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -802,7 +836,7 @@
       "bill_name": "종자산업법 일부개정법률안",
       "age": "22",
       "proposer": "김선교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "농림축산식품해양수산위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -818,7 +852,7 @@
       "bill_name": "소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법 일부개정법률안",
       "age": "22",
       "proposer": "김선교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -834,7 +868,7 @@
       "bill_name": "지방자치단체 출자·출연 기관의 운영에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김위상의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -850,7 +884,7 @@
       "bill_name": "형사소송법 일부개정법률안",
       "age": "22",
       "proposer": "양부남의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -866,7 +900,7 @@
       "bill_name": "주민등록법 일부개정법률안",
       "age": "22",
       "proposer": "양부남의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -882,11 +916,11 @@
       "bill_name": "결핵예방법 일부개정법률안",
       "age": "22",
       "proposer": "양부남의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "보건복지위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
-      "domain": "민사·형사·행정",
+      "domain": "복지·가족·육아",
       "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_55B551DA8F9B4079B68F2B2C07FF0A&ageFrom=22&ageTo=22"
     },
     {
@@ -898,7 +932,7 @@
       "bill_name": "반도체산업 경쟁력 강화 및 지원에 관한 특별법 일부개정법률안",
       "age": "22",
       "proposer": "김선교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -914,7 +948,7 @@
       "bill_name": "상법 일부개정법률안",
       "age": "22",
       "proposer": "서영교의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -930,7 +964,7 @@
       "bill_name": "건축법 일부개정법률안",
       "age": "22",
       "proposer": "김정재의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "국토교통위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -946,7 +980,7 @@
       "bill_name": "청년고용촉진 특별법 일부개정법률안",
       "age": "22",
       "proposer": "김위상의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "기후에너지환경노동위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -962,7 +996,7 @@
       "bill_name": "첨단산업 인재혁신 특별법 일부개정법률안",
       "age": "22",
       "proposer": "구자근의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -978,7 +1012,7 @@
       "bill_name": "산업기술의 유출방지 및 보호에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "박희승의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -994,7 +1028,7 @@
       "bill_name": "관광진흥법 일부개정법률안",
       "age": "22",
       "proposer": "구자근의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "문화체육관광위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1010,7 +1044,7 @@
       "bill_name": "지능형 로봇 개발 및 보급 촉진법 일부개정법률안",
       "age": "22",
       "proposer": "구자근의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1026,7 +1060,7 @@
       "bill_name": "제품안전기본법 일부개정법률안",
       "age": "22",
       "proposer": "구자근의원 등 14인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1042,7 +1076,7 @@
       "bill_name": "중견기업 성장촉진 및 경쟁력 강화에 관한 특별법 일부개정법률안",
       "age": "22",
       "proposer": "구자근의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1058,7 +1092,7 @@
       "bill_name": "산업안전보건법 일부개정법률안",
       "age": "22",
       "proposer": "이종배의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "기후에너지환경노동위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1074,7 +1108,7 @@
       "bill_name": "여객자동차 운수사업법 일부개정법률안",
       "age": "22",
       "proposer": "윤종군의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "국토교통위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1090,7 +1124,7 @@
       "bill_name": "가족관계의 등록 등에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김상훈의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1106,7 +1140,7 @@
       "bill_name": "관세법 일부개정법률안",
       "age": "22",
       "proposer": "박수영의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "재정경제기획위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1122,7 +1156,7 @@
       "bill_name": "공익신고자 보호법 일부개정법률안",
       "age": "22",
       "proposer": "김상훈의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "정무위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1138,7 +1172,7 @@
       "bill_name": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김상훈의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "정무위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1154,7 +1188,7 @@
       "bill_name": "농어업경영체 육성 및 지원에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "송옥주의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "농림축산식품해양수산위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1170,7 +1204,7 @@
       "bill_name": "사행행위 등 규제 및 처벌 특례법 일부개정법률안",
       "age": "22",
       "proposer": "박정현의원 등 13인",
-      "committee": "소관위 배정 대기",
+      "committee": "행정안전위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1186,7 +1220,7 @@
       "bill_name": "전기통신사업법 일부개정법률안",
       "age": "22",
       "proposer": "이훈기의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "과학기술정보방송통신위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1202,7 +1236,7 @@
       "bill_name": "사립학교교직원 연금법 일부개정법률안",
       "age": "22",
       "proposer": "김상훈의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "교육위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1218,7 +1252,7 @@
       "bill_name": "건축물관리법 일부개정법률안",
       "age": "22",
       "proposer": "부승찬의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "국토교통위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1234,7 +1268,7 @@
       "bill_name": "특정중대범죄 피의자 등 신상정보 공개에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "임호선의원 등 11인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1250,7 +1284,7 @@
       "bill_name": "산림보호법 일부개정법률안",
       "age": "22",
       "proposer": "이개호의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "농림축산식품해양수산위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1266,7 +1300,7 @@
       "bill_name": "근로기준법 일부개정법률안",
       "age": "22",
       "proposer": "서왕진의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "기후에너지환경노동위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1282,7 +1316,7 @@
       "bill_name": "남북관계 발전에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "이기헌의원 등 22인",
-      "committee": "소관위 배정 대기",
+      "committee": "외교통일위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1298,7 +1332,7 @@
       "bill_name": "통합방위법 일부개정법률안",
       "age": "22",
       "proposer": "이기헌의원 등 21인",
-      "committee": "소관위 배정 대기",
+      "committee": "국방위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1314,7 +1348,7 @@
       "bill_name": "선박소유자 등의 책임제한절차에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김태규의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1330,7 +1364,7 @@
       "bill_name": "물순환 촉진 및 지원에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "엄태영의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "기후에너지환경노동위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1346,11 +1380,11 @@
       "bill_name": "혈액관리법 일부개정법률안",
       "age": "22",
       "proposer": "백선희의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "보건복지위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
-      "domain": "민사·형사·행정",
+      "domain": "복지·가족·육아",
       "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5D89DAFF5320455DB18AEC41C212BE&ageFrom=22&ageTo=22"
     },
     {
@@ -1362,7 +1396,7 @@
       "bill_name": "중소기업진흥에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김상훈의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1378,7 +1412,7 @@
       "bill_name": "지속가능한 기반시설 관리 기본법 일부개정법률안",
       "age": "22",
       "proposer": "김상훈의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "국토교통위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1394,7 +1428,7 @@
       "bill_name": "통일교육 지원법 일부개정법률안",
       "age": "22",
       "proposer": "김태규의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "외교통일위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1426,7 +1460,7 @@
       "bill_name": "성폭력범죄의 처벌 등에 관한 특례법 일부개정법률안",
       "age": "22",
       "proposer": "김태규의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1442,7 +1476,7 @@
       "bill_name": "선박 및 해상구조물에 대한 위해행위의 처벌 등에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김태규의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1458,7 +1492,7 @@
       "bill_name": "성매매알선 등 행위의 처벌에 관한 법률 일부개정법률안",
       "age": "22",
       "proposer": "김태규의원 등 10인",
-      "committee": "소관위 배정 대기",
+      "committee": "법제사법위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -1474,7 +1508,7 @@
       "bill_name": "산업발전법 일부개정법률안",
       "age": "22",
       "proposer": "백선희의원 등 12인",
-      "committee": "소관위 배정 대기",
+      "committee": "산업통상자원중소벤처기업위원회",
       "propose_dt": "2026-12-01",
       "proc_result": "계류",
       "proc_date": null,
@@ -4875,9 +4909,9 @@
     }
   ],
   "last_attempt": {
-    "observed_at": "2026-12-03T14:00:22.787799+09:00",
+    "observed_at": "2026-12-04T05:01:59.839272+09:00",
     "status": "mirrored",
-    "received": 21450,
-    "changed": 272
+    "received": 21484,
+    "changed": 93
   }
 }
