@@ -63,7 +63,8 @@ def main():
 
     assembly_attempt = bills_data.get("last_attempt") or {}
     bills_received = int(assembly_attempt.get("received") or 0)
-    external_fetched = bills_received + lawgo_recent_total + len(uk_records)
+    assembly_ok = assembly_attempt.get("status") in {"mirrored", "unchanged"}
+    external_fetched = lawgo_recent_total + len(uk_records)
     published_total = len(prec_data.get("cases") or []) + bills_count + len(lawgo_data.get("interpretations_recent") or []) + len(lawgo_data.get("constitutional_recent") or [])
 
     out = DATA / "observability" / "latest.json"
@@ -81,10 +82,10 @@ def main():
         "run_id": f"law-{now.strftime('%Y%m%dT%H%M%SZ')}",
         "observed_at": now.isoformat(),
         "service_id": "law",
-        "source": "open.assembly.go.kr + law.go.kr(news:legal) + legislation.gov.uk",
+        "source": "open.assembly.go.kr(news:politicians) + law.go.kr(news:legal) + legislation.gov.uk",
         "stages": {
             "collect": {
-                "status": "success" if bills_received and lawgo_recent_total else "partial",
+                "status": "success" if assembly_ok and lawgo_recent_total else "partial",
                 "ok": external_fetched,
                 "external_fetched": external_fetched,
                 "ledger_verified": curated_count,
@@ -105,7 +106,10 @@ def main():
         "counts": {
             "records": external_fetched,
             "external_fetched": external_fetched,
-            "assembly_bills_live": bills_received,
+            "assembly_bills_live": 0,
+            "assembly_archive_verified": bills_received,
+            "assembly_bills_changed": int(assembly_attempt.get("changed") or 0),
+            "assembly_latest_propose_dt": (bills_data.get("meta") or {}).get("latest_propose_dt"),
             "assembly_bills_retained": bills_count,
             "assembly_attempt_status": assembly_attempt.get("status"),
             "lawgo_recent_synced": lawgo_recent_total,
@@ -120,7 +124,7 @@ def main():
             "bills_live": hashlib.sha256(bills_path.read_bytes()).hexdigest() if bills_path.exists() else "",
             "lawgo_live": hashlib.sha256(lawgo_path.read_bytes()).hexdigest() if lawgo_path.exists() else "",
         },
-        "note": "Korean National Assembly 22nd live bills & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference.",
+        "note": "Korean National Assembly 22nd bills mirrored from NewsBoard & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference.",
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
