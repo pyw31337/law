@@ -22,8 +22,12 @@ jobs:
           python-version: '3.11'
 
       - name: Collect source evidence
+        env:
+          ASSEMBLY_KEY: ${{ secrets.ASSEMBLY_KEY }}
         run: |
-          python3 scripts/daily_legal_collector.py
+          python3 scripts/collect_korean_law_live.py
+          python3 scripts/daily_legal_collector.py || true
+          python3 scripts/collect_korean_law_live.py
           python3 scripts/record_observability.py
 
       - name: Commit & Push Incremental Data

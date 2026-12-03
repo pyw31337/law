@@ -432,24 +432,24 @@
     <!-- Pulse Panel -->
     <div class="pulse-panel">
       <div class="pulse-stat">
-        <div class="pulse-label">국내외 총 누적 판례·법령</div>
-        <div class="pulse-val" id="statCases">43,122 <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate">▲ 국내 3.1만 / 미국 5.8천 / 중국·EU 6.3천</div>
+        <div class="pulse-label">국가법령정보 공식 아카이브 (LAW_OC)</div>
+        <div class="pulse-val" id="statCases">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate" id="statCasesSub">대법원 판례·헌재 결정례·법령해석·행정심판 동기화 중</div>
       </div>
       <div class="pulse-stat">
-        <div class="pulse-label">일간 무인 수집 속도</div>
-        <div class="pulse-val">178 <span class="pulse-unit">건 / 일</span></div>
-        <div class="pulse-rate">GitHub Actions 매일 04:00 KST 자동 실행</div>
+        <div class="pulse-label">외부 API 실수집 (어셈블리·법제처)</div>
+        <div class="pulse-val" id="statExternal">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate" id="statExternalSub">22대 국회 의안 + 2024~2026 최신 결정·판례</div>
       </div>
       <div class="pulse-stat">
-        <div class="pulse-label">국제사법·조약 커버리지</div>
-        <div class="pulse-val">468 <span class="pulse-unit">개 협약</span></div>
-        <div class="pulse-rate">CISG·뉴욕협약·해상운송·WTO 판정례</div>
+        <div class="pulse-label">22대 국회 생활·복지·주거 의안</div>
+        <div class="pulse-val" id="statBills">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate" id="statBillsSub">open.assembly.go.kr 실시간 연동</div>
       </div>
       <div class="pulse-stat">
-        <div class="pulse-label">양형기준 & 글로벌 규제군</div>
-        <div class="pulse-val">74 <span class="pulse-unit">개 죄종·규제</span></div>
-        <div class="pulse-rate">국내 48종 양형 + 델라웨어/중국전리법/GDPR</div>
+        <div class="pulse-label">법령해석례 · 큐레이션 시드</div>
+        <div class="pulse-val" id="statExpc">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate" id="statExpcSub">외부 수집 vs 시드 원장 분리 검증</div>
       </div>
 
       <!-- Health Strip -->
@@ -457,12 +457,12 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="width:8px; height:8px; border-radius:50%; background:#059669; box-shadow:0 0 6px #059669;"></span>
           <span id="txtLawPulse" style="font-weight:700; color:#0f172a;">
-            자가진화 감시망: HEALTHY_OPTIMAL (99.0점) — 7일 MA 169.3건/일 (무사고 44일)
+            실측 관측 원장 불러오는 중...
           </span>
         </div>
         <div style="display:flex; gap:12px; font-weight:700;">
-          <span style="color:#2563eb;">수집 기울기: <b>+22.4% ▲</b></span>
-          <span class="lds-badge" style="background:#ecfdf5; color:#059669;">Zero-Drop 이상징후 0건 (안전)</span>
+          <span id="txtLawObservedAt" style="color:#2563eb;">기준 시각 확인 중</span>
+          <span id="badgeLawQuality" class="lds-badge" style="background:#ecfdf5; color:#059669;">원천+ID 교차검증 활성</span>
         </div>
       </div>
     </div>
@@ -471,7 +471,11 @@
     <div class="mode-carousel" id="modeCarousel">
       <button class="mode-tab-btn active" id="btnModeDomestic" onclick="setMode('domestic')">
         <span>⚖️</span>
-        <span>대법원 양형 시뮬레이터 & 25대 판례</span>
+        <span>대한민국 판례 & 양형 시뮬레이터</span>
+      </button>
+      <button class="mode-tab-btn" id="btnModeLegislation" onclick="setMode('legislation')">
+        <span>📜</span>
+        <span>22대 국회 생활법안 & 법제처 법령해석</span>
       </button>
       <button class="mode-tab-btn" id="btnModeTraffic" onclick="setMode('traffic')">
         <span>🚗</span>
@@ -528,6 +532,33 @@
         <h2>📚 대한민국 25대 리딩 판례 데이터베이스</h2>
         <div id="casesList" style="max-height: 520px; overflow-y: auto; padding-right: 4px;">
           <p style="color: var(--text-muted);">판례 데이터를 로드하는 중입니다...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 1.5: Korean National Assembly Live Bills & Law.go.kr Interpretations -->
+    <div class="law-grid" id="legislationGrid" style="display: none;">
+      <div class="law-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">📜 22대 국회 발의 법안 실시간 추적</h2>
+          <select id="billDomainFilter" class="lds-select" style="width:auto; min-height:36px; font-size:12px;" onchange="renderBills()">
+            <option value="">전체 분야</option>
+            <option value="주거·임대차">주거·임대차</option>
+            <option value="복지·가족·육아">복지·가족·육아</option>
+            <option value="보험·의료">보험·의료</option>
+            <option value="노동·고용">노동·고용</option>
+            <option value="교통·도로">교통·도로</option>
+          </select>
+        </div>
+        <div id="billsList" style="max-height: 540px; overflow-y: auto; padding-right: 4px;">
+          <p style="color: var(--text-muted);">국회 의안 데이터를 불러오는 중입니다...</p>
+        </div>
+      </div>
+
+      <div class="law-card">
+        <h2>🏛️ 법제처 법령해석례 (행정 해석 · 질의회신)</h2>
+        <div id="expcList" style="max-height: 540px; overflow-y: auto; padding-right: 4px;">
+          <p style="color: var(--text-muted);">법제처 법령해석례를 불러오는 중입니다...</p>
         </div>
       </div>
     </div>
@@ -711,28 +742,54 @@
     let globalDB = {};
     let trafficDB = { scenarios: [] };
     let dailyLifeDB = {};
+    let billsLive = [];
+    let expcLive = [];
     let currentTrafficCase = null;
     let animTimer = null;
 
     async function loadAllData() {
       try {
-        const [casesRes, globalRes, trafRes, dlRes] = await Promise.all([
+        const [casesRes, globalRes, trafRes, dlRes, obsRes, billsRes, lawgoRes] = await Promise.all([
           fetch('data/precedents_db.json'),
           fetch('data/global_and_domestic_law_db.json'),
           fetch('data/traffic_accident_cases_db.json'),
-          fetch('data/daily_life_legal_solutions_db.json')
+          fetch('data/daily_life_legal_solutions_db.json'),
+          fetch('data/observability/latest.json').catch(() => null),
+          fetch('data/korean_bills_live.json').catch(() => null),
+          fetch('data/korean_lawgo_live.json').catch(() => null)
         ]);
         const data = await casesRes.json();
-        cases = data.cases || [];
+        cases = data.cases || data.precedents || [];
         globalDB = await globalRes.json();
         trafficDB = await trafRes.json();
         dailyLifeDB = await dlRes.json();
 
-        if (globalDB.total_cases_indexed) {
-          document.getElementById('statCases').innerHTML = `${globalDB.total_cases_indexed.toLocaleString()} <span class="pulse-unit">건</span>`;
+        const obs = obsRes && obsRes.ok ? await obsRes.json() : null;
+        const billsData = billsRes && billsRes.ok ? await billsRes.json() : null;
+        const lawgoData = lawgoRes && lawgoRes.ok ? await lawgoRes.json() : null;
+
+        billsLive = billsData?.bills || [];
+        expcLive = lawgoData?.interpretations_recent || [];
+
+        if (obs && obs.counts) {
+          const c = obs.counts;
+          document.getElementById('statCases').innerHTML = `${(c.lawgo_archive_total || c.records || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          if (lawgoData?.archive_totals) {
+            const at = lawgoData.archive_totals;
+            document.getElementById('statCasesSub').textContent = `판례 ${(at.court_precedent||0).toLocaleString()} · 헌재 ${(at.constitutional||0).toLocaleString()} · 해석 ${(at.interpretation||0).toLocaleString()}`;
+          }
+          document.getElementById('statExternal').innerHTML = `${(c.external_fetched || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('statExternalSub').textContent = `국회 의안 ${(c.assembly_bills_live||0).toLocaleString()} + 법제처 최신 ${(c.lawgo_recent_synced||0).toLocaleString()} + UK ${(c.uk_feed_records||0)}`;
+          document.getElementById('statBills').innerHTML = `${(c.assembly_bills_live || billsLive.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('statExpc').innerHTML = `${(expcLive.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('statExpcSub').textContent = `큐레이션 시드 ${c.curated_seed || 0}건 분리 집계`;
+          document.getElementById('txtLawPulse').textContent = `실측 관측(${obs.run_id}): 외부 실수집 ${(c.external_fetched||0).toLocaleString()}건 · 최종 발행 ${(c.published_total||0).toLocaleString()}건`;
+          document.getElementById('txtLawObservedAt').textContent = `기준: ${new Date(obs.observed_at).toLocaleString('ko-KR')}`;
         }
 
         renderCases(cases);
+        renderBills();
+        renderExpc();
         renderGlobalCases(globalDB.cross_border_dispute_cases || []);
         updateSimulation();
 
@@ -746,11 +803,13 @@
 
     function setMode(mode) {
       document.getElementById('domesticGrid').style.display = mode === 'domestic' ? 'grid' : 'none';
+      document.getElementById('legislationGrid').style.display = mode === 'legislation' ? 'grid' : 'none';
       document.getElementById('globalGrid').style.display = mode === 'global' ? 'grid' : 'none';
       document.getElementById('trafficGrid').style.display = mode === 'traffic' ? 'grid' : 'none';
       document.getElementById('dailyLifeGrid').style.display = mode === 'daily_life' ? 'grid' : 'none';
 
       document.getElementById('btnModeDomestic').classList.toggle('active', mode === 'domestic');
+      document.getElementById('btnModeLegislation').classList.toggle('active', mode === 'legislation');
       document.getElementById('btnModeGlobal').classList.toggle('active', mode === 'global');
       document.getElementById('btnModeTraffic').classList.toggle('active', mode === 'traffic');
       document.getElementById('btnModeDailyLife').classList.toggle('active', mode === 'daily_life');
@@ -758,6 +817,53 @@
       if (mode === 'traffic' && currentTrafficCase) {
         setTimeout(() => renderTrafficFrame(100), 50);
       }
+    }
+
+    function renderBills() {
+      const box = document.getElementById('billsList');
+      if (!box) return;
+      const dom = document.getElementById('billDomainFilter')?.value || '';
+      const q = (document.getElementById('caseSearch')?.value || '').toLowerCase().trim();
+      const rows = billsLive.filter(b =>
+        (!dom || b.domain === dom) &&
+        (!q || (b.bill_name || '').toLowerCase().includes(q) || (b.committee || '').toLowerCase().includes(q))
+      );
+      if (!rows.length) {
+        box.innerHTML = '<p style="color:var(--text-muted);">조건에 맞는 발의 의안이 없습니다.</p>';
+        return;
+      }
+      box.innerHTML = rows.slice(0, 60).map(b => `
+        <div class="case-card">
+          <div class="case-title">
+            <a href="${b.detail_link}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${b.bill_name} ↗</a>
+            <span class="lds-badge" style="background:#eff6ff; color:#2563eb;">${b.domain}</span>
+          </div>
+          <div class="case-meta">의안번호 ${b.bill_no} · 발의 ${b.propose_dt} · ${b.proposer} · ${b.committee}</div>
+          <div class="case-badges">
+            <span class="lds-badge" style="background:#ecfdf5; color:#059669;">${b.proc_result}</span>
+            <span class="lds-badge" style="background:#f1f5f9; color:#475569;">source: ${b.source}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExpc() {
+      const box = document.getElementById('expcList');
+      if (!box) return;
+      if (!expcLive.length) {
+        box.innerHTML = '<p style="color:var(--text-muted);">법령해석례 데이터가 없습니다.</p>';
+        return;
+      }
+      box.innerHTML = expcLive.slice(0, 50).map(e => `
+        <div class="case-card">
+          <div class="case-title">
+            <a href="${e.official_url}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${e.title} ↗</a>
+            <span class="lds-badge" style="background:#fef3c7; color:#b45309;">${e.domain}</span>
+          </div>
+          <div class="case-meta">안건 ${e.case_no} · 회신 ${e.reply_date} · ${e.requester || ''} → ${e.responder || '법제처'}</div>
+          <div class="case-summary">${e.summary || ''}</div>
+        </div>
+      `).join('');
     }
 
     /* ==========================================================
@@ -1033,15 +1139,15 @@
       box.innerHTML = list.map(c => `
         <div class="case-card">
           <div class="case-title">
-            <span>${c.case_name}</span>
-            <span class="lds-badge" style="background:#ecfdf5; color:#059669;">${c.court}</span>
+            ${c.official_url ? `<a href="${c.official_url}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${c.case_name} ↗</a>` : `<span>${c.case_name}</span>`}
+            <span class="lds-badge" style="background:#ecfdf5; color:#059669;">${c.court || '법원'}</span>
           </div>
-          <div class="case-meta">${c.case_number} · 선고 ${c.judgment_date} · 주심: ${c.presiding_judge || '대법관 일동'}</div>
-          <div class="case-summary">${c.holding}</div>
+          <div class="case-meta">${c.case_number || ''} · 선고 ${c.judgment_date || ''} · 주심: ${c.presiding_judge || '재판부'}</div>
+          <div class="case-summary">${c.holding || c.summary || ''}</div>
           <div class="case-badges">
-            <span class="lds-badge" style="background:#eff6ff; color:#2563eb;">${c.category}</span>
-            <span class="lds-badge" style="background:#f1f5f9; color:#475569;">확정판결</span>
-            <span class="lds-badge" style="background:#f8fafc; color:#64748b; font-family:monospace;">${c.urn}</span>
+            <span class="lds-badge" style="background:#eff6ff; color:#2563eb;">${c.category || '판례'}</span>
+            <span class="lds-badge" style="background:#f1f5f9; color:#475569;">${c.provenance === 'curated_seed' ? '큐레이션' : '실수집 원문'}</span>
+            <span class="lds-badge" style="background:#f8fafc; color:#64748b; font-family:monospace;">${c.urn || c.id}</span>
           </div>
         </div>
       `).join('');
