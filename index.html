@@ -439,12 +439,12 @@
       <div class="pulse-stat">
         <div class="pulse-label">외부 API 실수집 (어셈블리·법제처)</div>
         <div class="pulse-val" id="statExternal">- <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate" id="statExternalSub">22대 국회 의안 + 2024~2026 최신 결정·판례</div>
+        <div class="pulse-rate" id="statExternalSub">법제처 최신 결정·판례와 영국 법령</div>
       </div>
       <div class="pulse-stat">
         <div class="pulse-label">22대 국회 생활·복지·주거 의안</div>
         <div class="pulse-val" id="statBills">- <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate" id="statBillsSub">open.assembly.go.kr 실시간 연동</div>
+        <div class="pulse-rate" id="statBillsSub">뉴스보드의 열린국회정보 의안 원장</div>
       </div>
       <div class="pulse-stat">
         <div class="pulse-label">법령해석례 · 큐레이션 시드</div>
@@ -779,8 +779,13 @@
             document.getElementById('statCasesSub').textContent = `판례 ${(at.court_precedent||0).toLocaleString()} · 헌재 ${(at.constitutional||0).toLocaleString()} · 해석 ${(at.interpretation||0).toLocaleString()}`;
           }
           document.getElementById('statExternal').innerHTML = `${(c.external_fetched || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
-          document.getElementById('statExternalSub').textContent = `국회 의안 ${(c.assembly_bills_live||0).toLocaleString()} + 법제처 최신 ${(c.lawgo_recent_synced||0).toLocaleString()} + UK ${(c.uk_feed_records||0)}`;
-          document.getElementById('statBills').innerHTML = `${(c.assembly_bills_live || billsLive.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('statExternalSub').textContent = `법제처 최신 ${(c.lawgo_recent_synced||0).toLocaleString()} · 영국 법령 ${(c.uk_feed_records||0).toLocaleString()}`;
+          document.getElementById('statBills').innerHTML = `${(c.assembly_bills_retained ?? billsLive.length).toLocaleString()} <span class="pulse-unit">건</span>`;
+          const assemblyCatalog = billsData?.meta?.total_catalog_count;
+          const assemblyState = c.assembly_attempt_status === 'failed' ? ' · 직전 정상본 표시' : '';
+          if (billsData?.meta?.archive_sha && Number.isInteger(assemblyCatalog)) {
+            document.getElementById('statBillsSub').textContent = `뉴스보드 원장 ${assemblyCatalog.toLocaleString()}건${assemblyState}`;
+          }
           document.getElementById('statExpc').innerHTML = `${(expcLive.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
           document.getElementById('statExpcSub').textContent = `큐레이션 시드 ${c.curated_seed || 0}건 분리 집계`;
           document.getElementById('txtLawPulse').textContent = `실측 관측(${obs.run_id}): 외부 실수집 ${(c.external_fetched||0).toLocaleString()}건 · 최종 발행 ${(c.published_total||0).toLocaleString()}건`;
