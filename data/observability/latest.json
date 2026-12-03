@@ -1,20 +1,20 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "law-20261203T005737Z",
-  "observed_at": "2026-12-03T00:57:37.571323+00:00",
+  "run_id": "law-20261203T041355Z",
+  "observed_at": "2026-12-03T04:13:55.592336+00:00",
   "service_id": "law",
   "source": "open.assembly.go.kr + law.go.kr(news:legal) + legislation.gov.uk",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 2718,
-      "external_fetched": 2718,
+      "ok": 2445,
+      "external_fetched": 2445,
       "ledger_verified": 6,
       "artifact": true
     },
     "analyze": {
       "status": "success",
-      "ok": 2698,
+      "ok": 2425,
       "detail": "Domain classification & FTS5 SQLite index"
     },
     "quality": {
@@ -28,20 +28,20 @@
     }
   },
   "counts": {
-    "records": 2718,
-    "external_fetched": 2718,
-    "assembly_bills_live": 273,
+    "records": 2445,
+    "external_fetched": 2445,
+    "assembly_bills_live": 0,
     "lawgo_recent_synced": 2425,
-    "lawgo_archive_total": 59592,
+    "lawgo_archive_total": 60420,
     "uk_feed_records": 20,
     "curated_seed": 6,
-    "published_total": 479,
+    "published_total": 206,
     "increment": 0
   },
   "artifacts": {
-    "raw_uk": "071763541698a746901a287e273fcb4e969de538abb3021179e422eb94325ba4",
-    "bills_live": "e597a5966e2eaf6511f0396e2b7720c2dcf0c138e091bfacb64a3b73ffef35e8",
-    "lawgo_live": "79a09d9e88105b627ed691dc638eee710c6db8919eb60c2ff8f8fc5c5345fc25"
+    "raw_uk": "1f2338a4ea8ae3b7b4cd1e66d5018cb7a3ec7359420bfaf60dd66936af46f02d",
+    "bills_live": "7df28276569a27ca0630e8aa0d014c1d0c9f752b2b6039da27d1ab546bb014dd",
+    "lawgo_live": "8872660b11cbbf4c4b4d6c4ee9e81a4bee6196e9b66bc2d7d500e0cc6667165f"
   },
   "note": "Korean National Assembly 22nd live bills & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference."
 }
