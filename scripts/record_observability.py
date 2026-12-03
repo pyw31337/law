@@ -61,7 +61,9 @@ def main():
     lawgo_archive_total = int((lawgo_data.get("archive_totals") or {}).get("total") or 0)
     curated_count = int((prec_data.get("counts") or {}).get("curated_seed") or 0)
 
-    external_fetched = bills_count + lawgo_recent_total + len(uk_records)
+    assembly_attempt = bills_data.get("last_attempt") or {}
+    bills_received = int(assembly_attempt.get("received") or 0)
+    external_fetched = bills_received + lawgo_recent_total + len(uk_records)
     published_total = len(prec_data.get("cases") or []) + bills_count + len(lawgo_data.get("interpretations_recent") or []) + len(lawgo_data.get("constitutional_recent") or [])
 
     out = DATA / "observability" / "latest.json"
@@ -82,7 +84,7 @@ def main():
         "source": "open.assembly.go.kr + law.go.kr(news:legal) + legislation.gov.uk",
         "stages": {
             "collect": {
-                "status": "success" if (bills_count or lawgo_recent_total) else "partial",
+                "status": "success" if bills_received and lawgo_recent_total else "partial",
                 "ok": external_fetched,
                 "external_fetched": external_fetched,
                 "ledger_verified": curated_count,
@@ -103,7 +105,9 @@ def main():
         "counts": {
             "records": external_fetched,
             "external_fetched": external_fetched,
-            "assembly_bills_live": bills_count,
+            "assembly_bills_live": bills_received,
+            "assembly_bills_retained": bills_count,
+            "assembly_attempt_status": assembly_attempt.get("status"),
             "lawgo_recent_synced": lawgo_recent_total,
             "lawgo_archive_total": lawgo_archive_total,
             "uk_feed_records": len(uk_records),

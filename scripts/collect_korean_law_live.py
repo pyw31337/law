@@ -315,18 +315,28 @@ def main():
     detc_rows.sort(key=lambda x: x.get("judgment_date", ""), reverse=True)
     expc_rows.sort(key=lambda x: x.get("reply_date", ""), reverse=True)
 
-    # Save live Assembly bills
-    bills_payload = {
-        "schema": "letslaw.bills.v1",
-        "updated_at": now_kst,
-        "source": "open.assembly.go.kr/nzmimeepazxkubdpn",
-        "meta": bills_meta,
-        "count": len(bills),
-        "bills": bills,
-    }
-    (DATA / "korean_bills_live.json").write_text(
-        json.dumps(bills_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    # A missing credential or failed request must not clear the last valid snapshot.
+    bills_path = DATA / "korean_bills_live.json"
+    previous = {}
+    if bills_path.exists():
+        previous = json.loads(bills_path.read_text(encoding="utf-8"))
+    observed_count = len(bills)
+    attempt_status = "fetched" if observed_count else (bills_meta.get("status") if bills_meta.get("status") not in (None, "ok") else "empty")
+    attempt = {"observed_at": now_kst, "status": attempt_status, "received": observed_count}
+    if not bills and previous.get("bills"):
+        bills = previous["bills"]
+        bills_payload = {**previous, "last_attempt": attempt}
+    else:
+        bills_payload = {
+            "schema": "letslaw.bills.v1",
+            "updated_at": now_kst,
+            "source": "open.assembly.go.kr/nzmimeepazxkubdpn",
+            "meta": bills_meta,
+            "count": len(bills),
+            "bills": bills,
+            "last_attempt": attempt,
+        }
+    bills_path.write_text(json.dumps(bills_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Save live synced Law.go.kr Korean legal intelligence
     lawgo_cats = lawgo_meta["coverage"].get("categories", {})
@@ -386,7 +396,7 @@ def main():
     update_sqlite_fts(bills, prec_rows, expc_rows)
 
     print(
-        f"[OK] Assembly bills={len(bills)} (catalog={bills_meta.get('total_catalog_count')}), "
+        f"[OK] Assembly bills fetched={observed_count}, retained={len(bills)}, status={attempt_status}, "
         f"lawgo prec={len(prec_rows)}, detc={len(detc_rows)}, expc={len(expc_rows)}, "
         f"archive_total={total_archive_count:,}"
     )
