@@ -1,0 +1,414 @@
+{
+  "schema": "letslaw.integrated_analytics.v1",
+  "generated_at": "2026-12-03T10:02:05.118404+09:00",
+  "sources": {
+    "bills_count": 273,
+    "bills_catalog_total": 21484,
+    "lawgo_archive_total": 59592,
+    "recent_unique_precedents": 123,
+    "recent_constitutional": 60,
+    "recent_interpretations": 80,
+    "daily_solutions": 6
+  },
+  "bill_stage_breakdown": {
+    "심사중": 228,
+    "대안반영폐기": 41,
+    "철회": 4
+  },
+  "top_committees": {
+    "보건복지위원회": 58,
+    "법제사법위원회": 39,
+    "소관위 배정 대기": 35,
+    "국토교통위원회": 31,
+    "기후에너지환경노동위원회": 28,
+    "교육위원회": 27,
+    "정무위원회": 22,
+    "산업통상자원중소벤처기업위원회": 11,
+    "행정안전위원회": 8,
+    "농림축산식품해양수산위원회": 6
+  },
+  "domain_matrix": [
+    {
+      "domain_id": "housing_lease",
+      "label": "주거·전월세·부동산",
+      "target_services": [
+        "asset",
+        "limery"
+      ],
+      "counts": {
+        "assembly_bills": 0,
+        "court_precedents": 22,
+        "constitutional_rulings": 0,
+        "legal_interpretations": 19,
+        "daily_solutions": 2,
+        "total_linked": 43
+      },
+      "top_bills": [],
+      "top_precedents": [
+        {
+          "case_number": "2025다218240",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026다202155",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2025다217842",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2022두67357",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026두30758",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "domain_id": "insurance_liability",
+      "label": "보험·배상·의료",
+      "target_services": [
+        "insu",
+        "limery"
+      ],
+      "counts": {
+        "assembly_bills": 0,
+        "court_precedents": 12,
+        "constitutional_rulings": 0,
+        "legal_interpretations": 2,
+        "daily_solutions": 0,
+        "total_linked": 14
+      },
+      "top_bills": [],
+      "top_precedents": [
+        {
+          "case_number": "2026고합1",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2024다208865",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2023다282927",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026다200535",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2023도3217",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "domain_id": "family_welfare",
+      "label": "가족·보육·복지",
+      "target_services": [
+        "limery"
+      ],
+      "counts": {
+        "assembly_bills": 58,
+        "court_precedents": 25,
+        "constitutional_rulings": 0,
+        "legal_interpretations": 1,
+        "daily_solutions": 1,
+        "total_linked": 85
+      },
+      "top_bills": [
+        {
+          "bill_no": "2223474",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223472",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223457",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223428",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223318",
+          "title": null,
+          "propose_dt": "2026-11-27",
+          "url": null
+        }
+      ],
+      "top_precedents": [
+        {
+          "case_number": "2025고단6389",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026으552",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2024두61155",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026도2207",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2025두32147",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "domain_id": "labor_tax",
+      "label": "근로·고용·조세",
+      "target_services": [
+        "limery",
+        "asset"
+      ],
+      "counts": {
+        "assembly_bills": 0,
+        "court_precedents": 8,
+        "constitutional_rulings": 0,
+        "legal_interpretations": 3,
+        "daily_solutions": 1,
+        "total_linked": 12
+      },
+      "top_bills": [],
+      "top_precedents": [
+        {
+          "case_number": "2022두42020",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026마6750",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2025다215010",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2024도5902",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2024도17987",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "domain_id": "traffic_safety",
+      "label": "교통·운전·생활안전",
+      "target_services": [
+        "insu",
+        "cctv"
+      ],
+      "counts": {
+        "assembly_bills": 33,
+        "court_precedents": 4,
+        "constitutional_rulings": 0,
+        "legal_interpretations": 8,
+        "daily_solutions": 1,
+        "total_linked": 46
+      },
+      "top_bills": [
+        {
+          "bill_no": "2223478",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223454",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223445",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223436",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223432",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        }
+      ],
+      "top_precedents": [
+        {
+          "case_number": "2022도924",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2025도18361",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "대법원 2024도16482 상고심 선고",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "대법원 2022도15243",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "domain_id": "consumer_digital",
+      "label": "소비자·개인정보·상거래",
+      "target_services": [
+        "cart",
+        "buy",
+        "pick"
+      ],
+      "counts": {
+        "assembly_bills": 2,
+        "court_precedents": 0,
+        "constitutional_rulings": 0,
+        "legal_interpretations": 2,
+        "daily_solutions": 0,
+        "total_linked": 4
+      },
+      "top_bills": [
+        {
+          "bill_no": "2223438",
+          "title": null,
+          "propose_dt": "2026-12-01",
+          "url": null
+        },
+        {
+          "bill_no": "2223410",
+          "title": null,
+          "propose_dt": "2026-11-30",
+          "url": null
+        }
+      ],
+      "top_precedents": []
+    }
+  ],
+  "cross_service_signals": [
+    {
+      "domain": "주거·전월세·부동산",
+      "targets": [
+        "asset",
+        "limery"
+      ],
+      "signal": "22대 의안 0건 · 판례 22건 · 법령해석 19건 교차연결"
+    },
+    {
+      "domain": "보험·배상·의료",
+      "targets": [
+        "insu",
+        "limery"
+      ],
+      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 2건 교차연결"
+    },
+    {
+      "domain": "가족·보육·복지",
+      "targets": [
+        "limery"
+      ],
+      "signal": "22대 의안 58건 · 판례 25건 · 법령해석 1건 교차연결"
+    },
+    {
+      "domain": "근로·고용·조세",
+      "targets": [
+        "limery",
+        "asset"
+      ],
+      "signal": "22대 의안 0건 · 판례 8건 · 법령해석 3건 교차연결"
+    },
+    {
+      "domain": "교통·운전·생활안전",
+      "targets": [
+        "insu",
+        "cctv"
+      ],
+      "signal": "22대 의안 33건 · 판례 4건 · 법령해석 8건 교차연결"
+    },
+    {
+      "domain": "소비자·개인정보·상거래",
+      "targets": [
+        "cart",
+        "buy",
+        "pick"
+      ],
+      "signal": "22대 의안 2건 · 판례 0건 · 법령해석 2건 교차연결"
+    }
+  ]
+}
