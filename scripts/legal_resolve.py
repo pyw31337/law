@@ -1,7 +1,7 @@
 # 판결 후보 기사: 구글뉴스 링크 → 원문 주소, 본문 텍스트 저장 (admin 시안용)
 import json,sys,re,os,html,concurrent.futures as cf,urllib.request as ur
 sys.path.insert(0,os.path.dirname(__file__))
-from db import gdecode,UA
+from legal_gdecode import gdecode, UA
 src,dst=sys.argv[1],sys.argv[2]
 C=json.load(open(src)); cache=json.load(open(dst)) if os.path.exists(dst) else {}
 def body(u):
