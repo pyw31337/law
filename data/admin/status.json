@@ -3,10 +3,10 @@
  "service_id": "law",
  "service_name": "렛츠로",
  "repo": "pyw31337/law",
- "generated_at": "2026-12-04T05:55:44+00:00",
+ "generated_at": "2026-12-04T05:59:29+00:00",
  "build": {
-  "id": "66fc95c0f937",
-  "built_at": "2026-12-04T05:55:44+00:00"
+  "id": "93bd768dc8f7",
+  "built_at": "2026-12-04T05:59:29+00:00"
  },
  "overall": {
   "level": "attn",
@@ -59,11 +59,12 @@
    "files": 1,
    "bytes": 197988,
    "records": 306,
-   "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "last_at": "2026-12-04T05:01:59.839272+09:00",
+   "age_hours": 10.0,
    "cadence_hours": 36,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "lawgo",
@@ -72,11 +73,12 @@
    "files": 1,
    "bytes": 645572,
    "records": 120,
-   "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "last_at": "2026-12-04T05:01:59.839272+09:00",
+   "age_hours": 10.0,
    "cadence_hours": 36,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "precedents",
@@ -85,11 +87,12 @@
    "files": 1,
    "bytes": 328865,
    "records": 66,
-   "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "last_at": "2026-12-04T05:01:59.839272+09:00",
+   "age_hours": 10.0,
    "cadence_hours": 36,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "db-statutes",
@@ -99,10 +102,11 @@
    "bytes": 626688,
    "records": 16,
    "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "age_hours": 10.0,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "db-articles",
@@ -112,10 +116,11 @@
    "bytes": 626688,
    "records": 57,
    "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "age_hours": 10.0,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "db-precedents",
@@ -125,10 +130,11 @@
    "bytes": 626688,
    "records": 15,
    "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "age_hours": 10.0,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "statutes-catalog",
@@ -137,11 +143,12 @@
    "files": 1,
    "bytes": 6959,
    "records": 16,
-   "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "last_at": "2026-12-03T09:28:00.900001+09:00",
+   "age_hours": 29.5,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "traffic",
@@ -150,11 +157,12 @@
    "files": 1,
    "bytes": 21212,
    "records": 8,
-   "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "last_at": "2026-11-18T13:29:00+09:00",
+   "age_hours": 385.5,
    "cadence_hours": null,
    "stale": null,
    "error": null,
+   "group": null,
    "declared": 10000
   },
   {
@@ -164,11 +172,12 @@
    "files": 1,
    "bytes": 3541,
    "records": 6,
-   "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "last_at": "2026-12-03T00:22:33.161069+09:00",
+   "age_hours": 38.6,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "cartels",
@@ -178,10 +187,11 @@
    "bytes": 2784,
    "records": null,
    "last_at": "2026-12-03T20:02:05+00:00",
-   "age_hours": 9.9,
+   "age_hours": 10.0,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   }
  ],
  "checks": [
@@ -296,7 +306,7 @@
    }
   },
   "last_success_at": "2026-12-03T20:02:04.740832+00:00",
-  "age_hours": 9.9,
+  "age_hours": 10.0,
   "observed_at": "2026-12-03T20:02:04.740832+00:00",
   "run_id": "law-20261203T200204Z",
   "counts": {
@@ -328,13 +338,13 @@
   }
  ],
  "storage": {
-  "bytes": 2123299,
+  "bytes": 2134916,
   "limit_bytes": 1000000000,
   "breakdown": {
    "법령 원장 DB": 626688,
    "수집 자료(JSON)": 1219863,
    "관측·원본": 4830,
-   "기타": 271918
+   "기타": 283535
   }
  },
  "links": {

@@ -78,9 +78,13 @@ def count_records(path: Path, how: str):
             return sum(1 for line in fh if line.strip())
     data = json.loads(path.read_text(encoding="utf-8"))
     if how.startswith("path:"):
-        for key in how[5:].split("."):
-            data = data[int(key)] if isinstance(data, list) else data[key]
-        return data if isinstance(data, (int, float)) else len(data)
+        total = 0
+        for spec in how[5:].split("+"):                  # "path:insider+major_5pct" 는 두 목록 길이의 합
+            node = data
+            for key in spec.split("."):
+                node = node[int(key)] if isinstance(node, list) else node[key]
+            total += node if isinstance(node, (int, float)) else len(node)
+        return total
     return len(data)
 
 
@@ -93,11 +97,32 @@ def last_commit(paths):
         return None
 
 
+def in_file_time(files):
+    """자료가 스스로 적어 둔 갱신 시각(updated_at 등) 중 가장 최근 것. 캐시로 복원된 파일은 커밋 시각이 없어서 이 값을 쓴다."""
+    best = None
+    for f in files[:50]:
+        if f.suffix.lower() != ".json" or f.stat().st_size > 30_000_000:
+            continue
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict):
+            for key in ("updated_at", "generated_at", "last_updated", "observed_at"):
+                v = data.get(key)
+                if isinstance(v, str) and len(v) >= 10 and age_hours(v if "T" in v else v[:10] + "T00:00:00+09:00") is not None:
+                    iso = v if "T" in v else v[:10] + "T00:00:00+09:00"
+                    if best is None or age_hours(iso) < age_hours(best):
+                        best = iso
+                    break
+    return best
+
+
 def measure_dataset(spec: dict) -> dict:
     files = expand(spec["paths"])
     row = {"id": spec["id"], "label": spec["label"], "paths": ", ".join(spec["paths"]), "files": len(files),
            "bytes": sum(f.stat().st_size for f in files), "records": None, "last_at": None, "age_hours": None,
-           "cadence_hours": spec.get("cadence_hours"), "stale": None, "error": None}
+           "cadence_hours": spec.get("cadence_hours"), "stale": None, "error": None, "group": spec.get("group")}
     if not files:
         return row
     total, opened, failed = 0, 0, 0
@@ -120,7 +145,7 @@ def measure_dataset(spec: dict) -> dict:
                 row["declared"] = d if isinstance(d, (int, float)) else None
             except (OSError, ValueError, AttributeError):
                 pass
-    row["last_at"] = last_commit(files)
+    row["last_at"] = in_file_time(files) or last_commit(files)
     row["age_hours"] = age_hours(row["last_at"])
     cadence = spec.get("cadence_hours")
     if cadence and row["age_hours"] is not None:
@@ -165,7 +190,15 @@ def coverage_for(spec: dict):
 def build(cfg: dict):
     repo, site = cfg["repo"], cfg["site"].rstrip("/") + "/"
     hub_site = "https://pyw31337.github.io/lets/"
-    datasets = [measure_dataset(d) for d in cfg.get("datasets", [])]
+    specs = []
+    for d in cfg.get("datasets", []):
+        if d.get("per_file"):                          # 패턴에 걸린 파일마다 한 줄씩(비어 있는 파일을 하나하나 찾아내기 위함)
+            for f in expand(d["paths"]):
+                specs.append({**d, "per_file": False, "group": d["id"], "id": d["id"] + "-" + f.stem, "label": f"{d['label']} · {f.name}", "paths": [str(f.relative_to(ROOT))]})
+        else:
+            specs.append(d)
+    cfg = {**cfg, "datasets": specs}
+    datasets = [measure_dataset(d) for d in specs]
     obs = load(ROOT / cfg.get("obs", "data/observability/latest.json"), None)
     stages = (obs or {}).get("stages") or {}
     collect_stage = stages.get("collect") or {}
@@ -176,11 +209,14 @@ def build(cfg: dict):
     add = lambda sev, key, title, detail, count=None, url=None, label=None: issues.append(
         {"severity": sev, "key": key, "title": title, "detail": detail, "count": count,
          "action": {"label": label, "url": url} if url else None})
+    grouped_empty = {}
     for d in datasets:
         if d["error"] and not d["records"]:
             add("high", f"read-{d['id']}", f"{d['label']} 자료를 읽지 못했어요", d["error"])
         if d["files"] == 0:
             add("medium", f"missing-{d['id']}", f"{d['label']} 자료 파일이 없어요", f"경로: {d['paths']}")
+        elif d["records"] == 0 and d.get("group"):
+            grouped_empty.setdefault(d["group"], []).append(d["label"].split(" · ")[-1])
         elif d["records"] == 0:
             add("high", f"empty-{d['id']}", f"{d['label']} 자료가 비어 있어요", f"{d['files']}개 파일을 열었지만 건수가 0이에요.")
         if d.get("declared") and isinstance(d["records"], int) and d["declared"] > max(d["records"], 1) * 2:
@@ -194,6 +230,8 @@ def build(cfg: dict):
         if d["cadence_hours"]:
             checks.append({"id": d["id"] + "-fresh", "label": f"{d['label']} — 갱신 주기 {d['cadence_hours']}시간", "ok": not d["stale"] and d["age_hours"] is not None,
                            "detail": f"마지막 커밋 {d['age_hours']:.0f}시간 전" if d["age_hours"] is not None else "커밋 기록 없음(얕은 복제일 수 있어요)"})
+    for group, names in grouped_empty.items():
+        add("medium", f"empty-group-{group}", f"비어 있는 자료 파일이 {len(names)}개 있어요", ", ".join(names[:12]) + (" 외" if len(names) > 12 else "") + " — 의도한 빈 파일이 아니라면 수집·병합이 빠진 거예요.", len(names))
     if obs is not None:
         if collect_stage.get("status") not in (None, "success", "observed"):
             add("high", "collect-stage", "수집 단계가 정상이 아니에요", f"마지막 수집 상태: {collect_stage.get('status')}", None, actions, "실행 기록 보기")
@@ -250,6 +288,13 @@ def build(cfg: dict):
     }
     point = {"date": now_utc().strftime("%Y-%m-%d"), "built_at": moment, "bytes": total_bytes, "kpis": {k["key"]: k["value"] for k in kpis}}
     previous = (load(OUT / "history.json", {}) or {}).get("points", [])
+    if not previous and os.environ.get("ADMIN_HISTORY_FETCH", "1") == "1":     # 저장소에 기록이 없으면 직전에 배포된 같은 파일에서 이어 쌓는다
+        try:
+            from urllib.request import Request, urlopen
+            with urlopen(Request(site + "data/admin/history.json", headers={"User-Agent": "LetsAdminStatus/1.0"}), timeout=10) as resp:
+                previous = json.loads(resp.read()).get("points", [])
+        except Exception:
+            previous = []
     points = [p for p in previous if isinstance(p, dict) and p.get("date") and p["date"] != point["date"]] + [point]
     cutoff = (now_utc() - timedelta(days=HISTORY_DAYS)).strftime("%Y-%m-%d")
     history = {"schema": "lets_service_admin_history_v1", "points": [p for p in points if p["date"] >= cutoff]}

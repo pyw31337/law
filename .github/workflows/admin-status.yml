@@ -42,4 +42,5 @@ jobs:
             sleep $((attempt * 5))
             [ "$attempt" = 3 ] && exit 1
           done
-          gh workflow run "pages.yml" --ref main || echo "::warning::페이지 배포를 깨우지 못했어요(수동으로 실행해 주세요)"
+          # 배포 워크플로가 있는 서비스만 깨운다(저장소 브랜치를 그대로 서빙하는 서비스는 커밋만으로 반영된다)
+          if [ -n "pages.yml" ]; then gh workflow run "pages.yml" --ref main || echo "::warning::페이지 배포를 깨우지 못했어요(수동으로 실행해 주세요)"; fi
