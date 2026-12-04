@@ -1,0 +1,367 @@
+{
+ "schema": "lets_service_admin_status_v1",
+ "service_id": "law",
+ "service_name": "렛츠로",
+ "repo": "pyw31337/law",
+ "generated_at": "2026-12-04T05:59:29+00:00",
+ "build": {
+  "id": "93bd768dc8f7",
+  "built_at": "2026-12-04T05:59:29+00:00"
+ },
+ "overall": {
+  "level": "attn",
+  "high": 1,
+  "medium": 0,
+  "low": 0
+ },
+ "kpis": [
+  {
+   "key": "bills",
+   "label": "수집한 법안",
+   "value": 306,
+   "unit": "건",
+   "note": null
+  },
+  {
+   "key": "lawgo",
+   "label": "최근 동기화 판례",
+   "value": 120,
+   "unit": "건",
+   "note": null
+  },
+  {
+   "key": "precedents",
+   "label": "판례 모음",
+   "value": 66,
+   "unit": "건",
+   "note": null
+  },
+  {
+   "key": "db-statutes",
+   "label": "법령(원장 DB)",
+   "value": 16,
+   "unit": "건",
+   "note": null
+  },
+  {
+   "key": "db-articles",
+   "label": "조문(원장 DB)",
+   "value": 57,
+   "unit": "건",
+   "note": null
+  }
+ ],
+ "datasets": [
+  {
+   "id": "bills",
+   "label": "국회 법안(열린국회정보)",
+   "paths": "data/korean_bills_live.json",
+   "files": 1,
+   "bytes": 197988,
+   "records": 306,
+   "last_at": "2026-12-04T05:01:59.839272+09:00",
+   "age_hours": 10.0,
+   "cadence_hours": 36,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "lawgo",
+   "label": "법제처 최신 판례(동기화)",
+   "paths": "data/korean_lawgo_live.json",
+   "files": 1,
+   "bytes": 645572,
+   "records": 120,
+   "last_at": "2026-12-04T05:01:59.839272+09:00",
+   "age_hours": 10.0,
+   "cadence_hours": 36,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "precedents",
+   "label": "판례 모음(precedents_db)",
+   "paths": "data/precedents_db.json",
+   "files": 1,
+   "bytes": 328865,
+   "records": 66,
+   "last_at": "2026-12-04T05:01:59.839272+09:00",
+   "age_hours": 10.0,
+   "cadence_hours": 36,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "db-statutes",
+   "label": "법령 원장 — 법령",
+   "paths": "data/statutes_master.db",
+   "files": 1,
+   "bytes": 626688,
+   "records": 16,
+   "last_at": "2026-12-03T20:02:05+00:00",
+   "age_hours": 10.0,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "db-articles",
+   "label": "법령 원장 — 조문",
+   "paths": "data/statutes_master.db",
+   "files": 1,
+   "bytes": 626688,
+   "records": 57,
+   "last_at": "2026-12-03T20:02:05+00:00",
+   "age_hours": 10.0,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "db-precedents",
+   "label": "법령 원장 — 판례",
+   "paths": "data/statutes_master.db",
+   "files": 1,
+   "bytes": 626688,
+   "records": 15,
+   "last_at": "2026-12-03T20:02:05+00:00",
+   "age_hours": 10.0,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "statutes-catalog",
+   "label": "법령 목록",
+   "paths": "data/korean_statutes_catalog.json",
+   "files": 1,
+   "bytes": 6959,
+   "records": 16,
+   "last_at": "2026-12-03T09:28:00.900001+09:00",
+   "age_hours": 29.5,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "traffic",
+   "label": "교통사고 과실 사례",
+   "paths": "data/traffic_accident_cases_db.json",
+   "files": 1,
+   "bytes": 21212,
+   "records": 8,
+   "last_at": "2026-11-18T13:29:00+09:00",
+   "age_hours": 385.5,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null,
+   "declared": 10000
+  },
+  {
+   "id": "life",
+   "label": "생활 법률 해법",
+   "paths": "data/daily_life_legal_solutions_db.json",
+   "files": 1,
+   "bytes": 3541,
+   "records": 6,
+   "last_at": "2026-12-03T00:22:33.161069+09:00",
+   "age_hours": 38.6,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null
+  },
+  {
+   "id": "cartels",
+   "label": "전관 카르텔 분석",
+   "paths": "data/revolving_door_cartels.json",
+   "files": 1,
+   "bytes": 2784,
+   "records": null,
+   "last_at": "2026-12-03T20:02:05+00:00",
+   "age_hours": 10.0,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "group": null
+  }
+ ],
+ "checks": [
+  {
+   "id": "bills",
+   "label": "국회 법안(열린국회정보) — 열림·건수",
+   "ok": true,
+   "detail": "306건 · 1개 파일"
+  },
+  {
+   "id": "bills-fresh",
+   "label": "국회 법안(열린국회정보) — 갱신 주기 36시간",
+   "ok": true,
+   "detail": "마지막 커밋 10시간 전"
+  },
+  {
+   "id": "lawgo",
+   "label": "법제처 최신 판례(동기화) — 열림·건수",
+   "ok": true,
+   "detail": "120건 · 1개 파일"
+  },
+  {
+   "id": "lawgo-fresh",
+   "label": "법제처 최신 판례(동기화) — 갱신 주기 36시간",
+   "ok": true,
+   "detail": "마지막 커밋 10시간 전"
+  },
+  {
+   "id": "precedents",
+   "label": "판례 모음(precedents_db) — 열림·건수",
+   "ok": true,
+   "detail": "66건 · 1개 파일"
+  },
+  {
+   "id": "precedents-fresh",
+   "label": "판례 모음(precedents_db) — 갱신 주기 36시간",
+   "ok": true,
+   "detail": "마지막 커밋 10시간 전"
+  },
+  {
+   "id": "db-statutes",
+   "label": "법령 원장 — 법령 — 열림·건수",
+   "ok": true,
+   "detail": "16건 · 1개 파일"
+  },
+  {
+   "id": "db-articles",
+   "label": "법령 원장 — 조문 — 열림·건수",
+   "ok": true,
+   "detail": "57건 · 1개 파일"
+  },
+  {
+   "id": "db-precedents",
+   "label": "법령 원장 — 판례 — 열림·건수",
+   "ok": true,
+   "detail": "15건 · 1개 파일"
+  },
+  {
+   "id": "statutes-catalog",
+   "label": "법령 목록 — 열림·건수",
+   "ok": true,
+   "detail": "16건 · 1개 파일"
+  },
+  {
+   "id": "traffic",
+   "label": "교통사고 과실 사례 — 열림·건수",
+   "ok": true,
+   "detail": "8건 · 1개 파일"
+  },
+  {
+   "id": "life",
+   "label": "생활 법률 해법 — 열림·건수",
+   "ok": true,
+   "detail": "6건 · 1개 파일"
+  },
+  {
+   "id": "cartels",
+   "label": "전관 카르텔 분석 — 열림·건수",
+   "ok": true,
+   "detail": "건수 측정 안 함 · 1개 파일"
+  },
+  {
+   "id": "obs",
+   "label": "관측 원장(허브가 읽는 파일) 형식",
+   "ok": true,
+   "detail": "schema=lets_observability_v1 · run_id=law-20261203T200204Z"
+  }
+ ],
+ "coverage": [],
+ "pipeline": {
+  "stages": {
+   "collect": {
+    "status": "success",
+    "ok": 2445,
+    "external_fetched": 2445,
+    "ledger_verified": 6,
+    "artifact": true
+   },
+   "analyze": {
+    "status": "success",
+    "ok": 2731,
+    "detail": "Domain classification & FTS5 SQLite index"
+   },
+   "quality": {
+    "status": "success",
+    "quality_issue_count": 0,
+    "detail": "Official bill_id / law.go.kr seq provenance separated from curated_seed"
+   },
+   "publish": {
+    "status": "success",
+    "artifact": true
+   }
+  },
+  "last_success_at": "2026-12-03T20:02:04.740832+00:00",
+  "age_hours": 10.0,
+  "observed_at": "2026-12-03T20:02:04.740832+00:00",
+  "run_id": "law-20261203T200204Z",
+  "counts": {
+   "records": 2445,
+   "external_fetched": 2445,
+   "assembly_bills_live": 0,
+   "assembly_archive_verified": 21484,
+   "assembly_bills_changed": 93,
+   "assembly_latest_propose_dt": "2026-12-02",
+   "assembly_bills_retained": 306,
+   "assembly_attempt_status": "mirrored",
+   "lawgo_recent_synced": 2425,
+   "lawgo_archive_total": 60420,
+   "uk_feed_records": 20,
+   "curated_seed": 6,
+   "published_total": 512,
+   "increment": 0
+  }
+ },
+ "workflow_filter": "Ingestion|Deploy",
+ "issues": [
+  {
+   "severity": "high",
+   "key": "declared-traffic",
+   "title": "교통사고 과실 사례: 적어 둔 건수와 실제 건수가 크게 달라요",
+   "detail": "파일에는 10,000건이라고 적혀 있지만 실제로 열어 센 건수는 8건이에요. 실제 수집 건수만 표기해야 해요(RULE #75).",
+   "count": 8,
+   "action": null
+  }
+ ],
+ "storage": {
+  "bytes": 2134916,
+  "limit_bytes": 1000000000,
+  "breakdown": {
+   "법령 원장 DB": 626688,
+   "수집 자료(JSON)": 1219863,
+   "관측·원본": 4830,
+   "기타": 283535
+  }
+ },
+ "links": {
+  "site": "https://pyw31337.github.io/law/",
+  "repo": "https://github.com/pyw31337/law",
+  "actions": "https://github.com/pyw31337/law/actions",
+  "issues": "https://github.com/pyw31337/law/issues",
+  "pulls": "https://github.com/pyw31337/law/pulls",
+  "pages_settings": "https://github.com/pyw31337/law/settings/pages",
+  "docs": "https://github.com/pyw31337/law/blob/main/README.md",
+  "newsboard": "https://pyw31337.github.io/news/"
+ },
+ "feeds": [],
+ "hub": {
+  "observability_url": "https://pyw31337.github.io/law/data/observability/latest.json",
+  "status_url": "https://pyw31337.github.io/law/data/admin/status.json",
+  "admin_url": "https://pyw31337.github.io/law/admin/",
+  "hub_url": "https://pyw31337.github.io/lets/"
+ }
+}
