@@ -30,7 +30,7 @@ NEWS_POL_HEAD = "https://api.github.com/repos/pyw31337/news/commits/politicians"
 NEWS_RAW = "https://raw.githubusercontent.com/pyw31337/news"
 BILL_KEYWORDS = ("임대차", "아동수당", "영유아보육", "건강보험", "보험업법", "근로기준", "전세사기", "가족돌봄")
 
-NEWS_LEGAL_RAW = "https://raw.githubusercontent.com/pyw31337/news/legal/legal/v1"
+NEWS_LEGAL_RAW = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1"  # 렛츠로 자체 아카이브(원본 소유). 예전: pyw31337/news:legal
 
 DOMAIN_RULES = [
     ("주거·임대차", re.compile(r"임대차|전세|보증금|집합건물|공동주택|주택법|부동산|분양|재건축|전입신고")),
