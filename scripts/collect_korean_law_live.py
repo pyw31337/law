@@ -304,6 +304,49 @@ def update_sqlite_fts(bills: list[dict], prec_rows: list[dict], expc_rows: list[
         conn.commit()
 
 
+def collect_lawgo_archive(db_path: Path) -> dict:
+    """news:legal 아카이브 전 연도(판례 2017~, 헌재 1998~, 해석례 2005~)를 statutes_master.db 의 lawgo_decisions 로 옮긴다.
+    예전에는 최근 1~2년만 가져와 판례가 66건으로 보였다. 실제 건수는 이 함수가 DB 에 넣은 행 수다(고정 숫자 없음)."""
+    counts = {"prec": 0, "detc": 0, "expc": 0}
+    errors = []
+    if not db_path.exists():
+        return {"counts": counts, "errors": ["statutes_master.db 없음"]}
+    spec = {
+        "prec": (range(2026, 2009, -1), "판례일련번호", "사건번호", "사건명", "법원명", "선고일자", "판결요지", "precInfoP.do?precSeq="),
+        "detc": (range(2026, 1997, -1), "헌재결정례일련번호", "사건번호", "사건명", None, "종국일자", None, "detcInfoP.do?detcSeq="),
+        "expc": (range(2026, 2004, -1), "법령해석례일련번호", "안건번호", "안건명", "회신기관명", "회신일자", "회답", "expcInfoP.do?expcSeq="),
+    }
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS lawgo_decisions (
+            id TEXT PRIMARY KEY, kind TEXT, case_no TEXT, title TEXT, court TEXT,
+            decided TEXT, summary TEXT, official_url TEXT)""")
+        conn.execute("CREATE INDEX IF NOT EXISTS lawgo_decisions_kind_date ON lawgo_decisions(kind, decided)")
+        for kind, (years, k_id, k_no, k_title, k_court, k_date, k_sum, path) in spec.items():
+            for yr in years:
+                try:
+                    arr = fetch_json(f"{NEWS_LEGAL_RAW}/lawgo/{kind}/{yr}.json.gz", timeout=60)
+                except Exception as e:
+                    if "404" not in str(e):
+                        errors.append(f"{kind} {yr}: {str(e)[:80]}")
+                    continue
+                rows = []
+                for item in arr:
+                    m = item.get("meta") or {}
+                    sm = item.get("summary") or {}
+                    seq = str(m.get(k_id) or str(item.get("id", "")).split(":")[-1])
+                    if not seq:
+                        continue
+                    court = "헌법재판소" if kind == "detc" else (m.get(k_court) or ("법제처" if kind == "expc" else "법원"))
+                    summ = clean_html_text(sm.get(k_sum) or sm.get("판시사항") or sm.get("질의요지") or "")[:600] if k_sum else ""
+                    rows.append((f"{kind}:{seq}", kind, m.get(k_no, ""), clean_html_text(m.get(k_title, "")), court,
+                                 m.get(k_date, ""), summ, f"https://www.law.go.kr/LSW/{path}{seq}"))
+                conn.executemany("INSERT OR REPLACE INTO lawgo_decisions VALUES (?,?,?,?,?,?,?,?)", rows)
+                conn.commit()
+        for kind in counts:
+            counts[kind] = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (kind,)).fetchone()[0]
+    return {"counts": counts, "errors": errors[:10]}
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
     now_kst = datetime.now(KST).isoformat()
@@ -392,6 +435,9 @@ def main():
 
     # Update SQLite FTS DB
     update_sqlite_fts(bills, prec_rows, expc_rows)
+    archive = collect_lawgo_archive(DATA / "statutes_master.db")
+    (DATA / "lawgo_archive_sync.json").write_text(json.dumps({"schema": "letslaw.archive_sync.v1", "updated_at": now_kst, "decisions_in_db": archive["counts"], "errors": archive["errors"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("[archive]", archive)
 
     print(
         f"[OK] Assembly ledger={attempt['received']}, changed={attempt['changed']}, "

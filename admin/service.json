@@ -72,6 +72,14 @@
    "count": "sqlite:precedents"
   },
   {
+   "id": "db-decisions-all",
+   "label": "법령 원장 — 판례·헌재·해석례 전체(lawgo_decisions)",
+   "paths": [
+    "data/statutes_master.db"
+   ],
+   "count": "sqlite:lawgo_decisions"
+  },
+  {
    "id": "statutes-catalog",
    "label": "법령 목록",
    "paths": [
