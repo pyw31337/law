@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 C · 오픈 데이터 원장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#090D18; --panel:#10172A; --panel2:#151E36; --line:#1F2A44; --ink:#E6EBF5; --sub:#8A97B4; --cyan:#22D3EE; --lime:#A3E635; --amber:#FBBF24; --rose:#FB7185; --violet:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,sans-serif; -webkit-font-smoothing:antialiased; }
+  .mono { font-family:"JetBrains Mono",ui-monospace,monospace; }
+  .app { display:grid; grid-template-columns:232px 1fr; min-height:100vh; }
+  .side { border-right:1px solid var(--line); padding:22px 16px; background:#0B1121; }
+  .logo { display:flex; gap:10px; align-items:center; font-weight:800; font-size:17px; margin-bottom:28px; }
+  .logo i { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--cyan),var(--violet)); display:grid; place-items:center; font-style:normal; color:#091020; font-size:15px; }
+  .navg { font-size:11px; color:var(--sub); letter-spacing:.12em; margin:18px 8px 8px; }
+  .nav a { display:flex; justify-content:space-between; padding:9px 10px; border-radius:8px; font-size:14px; color:var(--sub); }
+  .nav a.on { background:var(--panel2); color:var(--ink); }
+  .nav a span:last-child { font-family:"JetBrains Mono",monospace; font-size:12px; }
+  main { padding:22px 28px 40px; }
+  .top { display:flex; gap:14px; align-items:center; }
+  .cmd { flex:1; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:flex; justify-content:space-between; color:var(--sub); font-size:14px; }
+  .cmd kbd { font-family:"JetBrains Mono",monospace; font-size:12px; border:1px solid var(--line); padding:2px 6px; border-radius:5px; }
+  .status { display:flex; gap:8px; align-items:center; font-size:13px; background:rgba(163,230,53,.08); border:1px solid rgba(163,230,53,.3); color:var(--lime); padding:10px 12px; border-radius:10px; }
+  .status b { width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px var(--lime); }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:26px 0 4px; }
+  .lead { color:var(--sub); font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:20px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .kpi .l { font-size:12px; color:var(--sub); }
+  .kpi .v { font-family:"JetBrains Mono",monospace; font-size:28px; font-weight:700; margin:8px 0 4px; }
+  .kpi .s { font-size:11px; color:var(--sub); }
+  .kpi.c .v { color:var(--cyan); } .kpi.l2 .v { color:var(--lime); } .kpi.a .v { color:var(--amber); } .kpi.v2 .v { color:var(--violet); }
+  .row2 { display:grid; grid-template-columns:1.5fr 1fr; gap:12px; margin-top:12px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .panel h3 { font-size:14px; display:flex; justify-content:space-between; margin-bottom:14px; }
+  .panel h3 span { color:var(--sub); font-weight:500; font-size:12px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; align-items:stretch; position:relative; }
+  .node { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; position:relative; }
+  .node:not(:last-child)::after { content:"→"; position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:var(--cyan); font-size:16px; }
+  .node .t { font-size:13px; font-weight:700; }
+  .node .d { font-size:11px; color:var(--sub); margin-top:4px; line-height:1.45; }
+  .node .h { font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--cyan); margin-top:8px; word-break:break-all; }
+  .node .ok { font-size:11px; color:var(--lime); margin-top:6px; }
+  .bars .b { display:grid; grid-template-columns:96px 1fr 40px; gap:10px; align-items:center; font-size:12px; margin-bottom:9px; }
+  .bars .track { height:8px; background:var(--panel2); border-radius:4px; overflow:hidden; }
+  .bars .track i { display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--cyan),var(--violet)); }
+  .bars .n { font-family:"JetBrains Mono",monospace; color:var(--sub); text-align:right; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--sub); font-weight:500; font-size:12px; padding:8px 10px; border-bottom:1px solid var(--line); }
+  td { padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td .u { font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--sub); }
+  .badge { font-size:11px; padding:3px 7px; border-radius:6px; font-weight:700; white-space:nowrap; }
+  .b-prec { background:rgba(34,211,238,.12); color:var(--cyan); }
+  .b-bill { background:rgba(167,139,250,.14); color:var(--violet); }
+  .b-expc { background:rgba(251,191,36,.12); color:var(--amber); }
+  .b-guide { background:rgba(251,113,133,.12); color:var(--rose); }
+  .ver { font-size:11px; }
+  .ver.ok { color:var(--lime); } .ver.no { color:var(--rose); }
+  .foot { margin-top:16px; color:var(--sub); font-size:12px; display:flex; justify-content:space-between; }
+  @media (max-width:600px) {
+    .app { grid-template-columns:1fr; }
+    .side { display:none; }
+    main { padding:16px; }
+    .top { flex-direction:column; align-items:stretch; }
+    h1 { font-size:21px; margin-top:18px; }
+    .kpis { grid-template-columns:1fr 1fr; }
+    .kpi:first-child { grid-column:1 / -1; }
+    .kpi .v { font-size:22px; }
+    .row2 { grid-template-columns:1fr; }
+    .flow { grid-template-columns:1fr; }
+    .node:not(:last-child)::after { content:"↓"; right:auto; left:50%; top:auto; bottom:-15px; transform:none; }
+    table th:nth-child(3), table td:nth-child(3), table th:nth-child(4), table td:nth-child(4) { display:none; }
+    .foot { flex-direction:column; gap:6px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><i>⚖</i>렛츠로 원장</div>
+    <div class="nav">
+      <div class="navg">탐색</div>
+      <a class="on"><span>대시보드</span><span></span></a>
+      <a><span>판례</span><span>120</span></a>
+      <a><span>헌재 결정</span><span>60</span></a>
+      <a><span>법령해석</span><span>80</span></a>
+      <a><span>국회 의안</span><span>273</span></a>
+      <a><span>편집 요약</span><span>6</span></a>
+      <div class="navg">도구</div>
+      <a><span>양형기준 계산기</span><span></span></a>
+      <a><span>과실비율 참고</span><span></span></a>
+      <a><span>계약서 점검</span><span></span></a>
+      <div class="navg">투명성</div>
+      <a><span>수집 기록</span><span>JSON</span></a>
+      <a><span>API · URN</span><span></span></a>
+    </div>
+  </aside>
+  <main>
+    <div class="top">
+      <div class="cmd"><span>판례·의안·법령해석·사건번호 검색 — 예: 2025다218240, 전세사기</span><kbd>⌘ K</kbd></div>
+      <div class="status"><b></b>최근 36시간 내 수집 · 단계 4/4 성공</div>
+    </div>
+    <h1>모든 숫자에 출처가 있습니다</h1>
+    <p class="lead">수집 실행 <span class="mono">law-20261205T011824Z</span> · 2026-12-05 10:18 KST · 원본 <span class="mono" style="color:var(--cyan)">data/observability/latest.json</span></p>
+
+    <div class="kpis">
+      <div class="kpi c"><div class="l">법제처 아카이브 색인</div><div class="v">59,592</div><div class="s">판례 13,745 · 헌재 31,624 · 해석 8,963 · 행정심판 5,260</div></div>
+      <div class="kpi l2"><div class="l">이번 수집 원천 레코드</div><div class="v">2,718</div><div class="s">증분 0 · 가짜 카운터 없음</div></div>
+      <div class="kpi v2"><div class="l">22대 국회 의안</div><div class="v">273</div><div class="s">심사중 228 · 대안반영폐기 41</div></div>
+      <div class="kpi"><div class="l">화면 내 검색 색인</div><div class="v">539</div><div class="s">search_index.json</div></div>
+      <div class="kpi a"><div class="l">편집 요약 (원문 대조 전)</div><div class="v">6</div><div class="s">공식 원문과 분리 집계</div></div>
+    </div>
+
+    <div class="row2">
+      <div class="panel">
+        <h3>데이터 계보 <span>매일 04:00 KST · GitHub Actions</span></h3>
+        <div class="flow">
+          <div class="node"><div class="t">① 원천</div><div class="d">열린국회정보 의안 API · 법제처(news:legal 동기화) · legislation.gov.uk</div><div class="ok">● 2,718건 수신</div></div>
+          <div class="node"><div class="t">② 정규화</div><div class="d">law_taxonomy 9개 분야 재분류 · 의안 API 장애 시 직전분 유지</div><div class="ok">● 분류 539건</div></div>
+          <div class="node"><div class="t">③ 무결성</div><div class="d">산출물 SHA-256 해시 기록</div><div class="h">bills f2c3bc…bdc3817<br>lawgo a27e0e…60ce7cf</div></div>
+          <div class="node"><div class="t">④ 발행</div><div class="d">search_index · precedents_db · 관측 기록</div><div class="ok">● GitHub Pages 배포</div></div>
+        </div>
+      </div>
+      <div class="panel bars">
+        <h3>분야별 색인 <span>RULE #77 분류</span></h3>
+        <div class="b"><span>행정·조세</span><div class="track"><i style="width:100%"></i></div><span class="n">184</span></div>
+        <div class="b"><span>복지·보건</span><div class="track"><i style="width:60%"></i></div><span class="n">111</span></div>
+        <div class="b"><span>민사·부동산</span><div class="track"><i style="width:53%"></i></div><span class="n">97</span></div>
+        <div class="b"><span>헌법·선거</span><div class="track"><i style="width:22%"></i></div><span class="n">40</span></div>
+        <div class="b"><span>형사·반부패</span><div class="track"><i style="width:20%"></i></div><span class="n">37</span></div>
+        <div class="b"><span>노동·산업안전</span><div class="track"><i style="width:19%"></i></div><span class="n">35</span></div>
+        <div class="b"><span>가사·상속</span><div class="track"><i style="width:7%"></i></div><span class="n">13</span></div>
+        <div class="b"><span>교통·손해배상</span><div class="track"><i style="width:6.5%"></i></div><span class="n">12</span></div>
+        <div class="b"><span>IT·지식재산</span><div class="track"><i style="width:5.4%"></i></div><span class="n">10</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px;">
+      <h3>최신 레코드 <span>출처 · URN · 검증 상태</span></h3>
+      <table>
+        <tr><th>유형</th><th>제목</th><th>번호 · 기관</th><th>URN</th><th>검증</th></tr>
+        <tr><td><span class="badge b-prec">판례</span></td><td>항소이유서 제출기간 연장과 소송구조 지연<div class="u">민사·부동산</div></td><td>2025마7481 · 대법원</td><td class="u">urn:law:prec:624879</td><td class="ver ok">● 법제처 원문</td></tr>
+        <tr><td><span class="badge b-bill">의안</span></td><td>파견근로자 보호 등에 관한 법률 일부개정법률안<div class="u">노동·산업안전</div></td><td>22대 · 소관위 배정 대기</td><td class="u">bill:2223485</td><td class="ver ok">● 국회 원문</td></tr>
+        <tr><td><span class="badge b-expc">해석</span></td><td>국가공무원 임용결격사유 (집행유예 경과)<div class="u">행정·조세</div></td><td>26-0791 · 법제처</td><td class="u">expc:344367</td><td class="ver ok">● 법제처 원문</td></tr>
+        <tr><td><span class="badge b-guide">편집</span></td><td>주택임대차 대항력 발생 시기와 근저당권 순위<div class="u">민사·부동산</div></td><td>대법원 2023다298314</td><td class="u">urn:law:curated:guide_lease_priority</td><td class="ver no">● 사건번호 대조 전</td></tr>
+      </table>
+    </div>
+    <div class="foot"><span>ⓘ 법률 자문이 아닙니다 · 원문은 각 기관 사이트에서 확인하세요</span><span class="mono">schema letslaw.search_index.v1</span></div>
+  </main>
+</div>
+</body>
+</html>

@@ -3,1236 +3,278 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>렛츠로 (Let's Law) v3.0.0 — 대한민국 법률·판례 & 3D 교통사고·글로벌 국제법 인텔리전스 (LDS v1.0.0)</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/lets-design-system.css">
-  <style>
-    html, body {
-      box-sizing: border-box;
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-    body {
-      background: var(--bg-page);
-      color: var(--text-primary);
-      overflow-x: hidden;
-      min-width: 0;
-      width: 100%;
-    }
-
-    .law-container {
-      max-width: 1440px;
-      margin: 0 auto;
-      width: 100%;
-      min-width: 0;
-      box-sizing: border-box;
-      overflow-x: hidden;
-    }
-
-    /* Top Header */
-    .law-header {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-20) var(--space-24);
-      margin-bottom: var(--space-24);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-16);
-      flex-wrap: wrap;
-    }
-    @media (max-width: 768px) {
-      .law-header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: var(--space-16);
-      }
-    }
-    .brand-area {
-      display: flex;
-      align-items: center;
-      gap: var(--space-16);
-    }
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      color: #ffffff;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-size: var(--fs-xl);
-      font-weight: var(--fw-extrabold);
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: var(--space-8);
-      flex-wrap: wrap;
-    }
-    .brand-subtitle {
-      font-size: var(--fs-sm);
-      color: var(--text-muted);
-      margin-top: var(--space-4);
-      line-height: var(--lh-snug);
-    }
-
-    /* Pulse Panel */
-    .pulse-panel {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: var(--space-24);
-      margin-bottom: var(--space-24);
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--space-16);
-    }
-    @media (max-width: 1024px) {
-      .pulse-panel { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 639px) {
-      .pulse-panel { grid-template-columns: 1fr; padding: var(--space-16); }
-    }
-    .pulse-stat {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-16);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      transition: all var(--transition-fast);
-    }
-    .pulse-stat:hover {
-      background: #ffffff;
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-    .pulse-label {
-      font-size: var(--fs-xs);
-      font-weight: var(--fw-bold);
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .pulse-val {
-      font-size: var(--fs-2xl);
-      font-weight: var(--fw-extrabold);
-      color: var(--text-primary);
-    }
-    .pulse-unit {
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-medium);
-      color: var(--text-muted);
-    }
-    .pulse-rate {
-      font-size: 11px;
-      font-weight: var(--fw-bold);
-      color: var(--color-law);
-      margin-top: auto;
-    }
-
-    .health-strip {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%);
-      border: 1px solid #bfdbfe;
-      padding: var(--space-12) var(--space-16);
-      border-radius: var(--radius-md);
-      font-size: var(--fs-xs);
-      flex-wrap: wrap;
-      gap: var(--space-8);
-    }
-    @media (max-width: 639px) {
-      .health-strip { flex-direction: column; align-items: flex-start; }
-    }
-
-    /* Mode Navigation Tabs (Swipeable Carousel) */
-    .mode-carousel {
-      display: flex;
-      gap: var(--space-8);
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none !important;
-      -ms-overflow-style: none !important;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: var(--space-24);
-      padding-bottom: 2px;
-      cursor: grab;
-      user-select: none;
-    }
-    .mode-carousel::-webkit-scrollbar { display: none !important; width: 0; height: 0; }
-    .mode-tab-btn {
-      padding: var(--space-12) var(--space-20);
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-bold);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      white-space: nowrap;
-      min-height: 44px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-8);
-    }
-    .mode-tab-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-    .mode-tab-btn.active {
-      background: var(--text-primary);
-      color: var(--text-inverse);
-      border-color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Main Grid Layouts */
-    .law-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-24);
-      margin-bottom: var(--space-32);
-    }
-    @media (max-width: 960px) {
-      .law-grid { grid-template-columns: 1fr; }
-    }
-
-    .law-card {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--space-24);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-    @media (max-width: 639px) {
-      .law-card { padding: var(--space-16); }
-    }
-    .law-card h2 {
-      font-size: var(--fs-lg);
-      font-weight: var(--fw-extrabold);
-      color: var(--text-primary);
-      margin-bottom: var(--space-16);
-      display: block;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      max-width: 100%;
-    }
-    @media (max-width: 639px) {
-      .law-card h2 {
-        font-size: var(--fs-md);
-      }
-      .law-grid {
-        grid-template-columns: 1fr !important;
-        gap: var(--space-16);
-      }
-      .law-card {
-        padding: var(--space-16) !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        box-sizing: border-box !important;
-      }
-    }
-
-    .form-group {
-      margin-bottom: var(--space-16);
-    }
-    .form-group label {
-      display: block;
-      font-size: var(--fs-xs);
-      font-weight: var(--fw-bold);
-      color: var(--text-secondary);
-      margin-bottom: var(--space-6);
-    }
-
-    .lds-select, .lds-textarea, .lds-input-field {
-      width: 100%;
-      padding: var(--space-12) var(--space-16);
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--text-primary);
-      font-size: var(--fs-sm);
-      font-family: inherit;
-      outline: none;
-      transition: all var(--transition-fast);
-      min-height: 44px;
-    }
-    .lds-select:focus, .lds-textarea:focus, .lds-input-field:focus {
-      border-color: var(--color-law);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    /* Checkbox Stack */
-    .checkbox-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-8);
-      margin-top: var(--space-6);
-    }
-    .checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-8);
-      font-size: var(--fs-xs);
-      color: var(--text-secondary);
-      cursor: pointer;
-      padding: var(--space-6) var(--space-10);
-      background: var(--bg-subtle);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-    }
-    .checkbox-item:hover {
-      background: #ffffff;
-      border-color: var(--border-strong);
-    }
-
-    /* Result Box */
-    .result-box {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: var(--radius-md);
-      padding: var(--space-16);
-      margin-top: var(--space-20);
-    }
-    .sentence-range {
-      font-size: var(--fs-xl);
-      font-weight: var(--fw-extrabold);
-      color: #1e3a8a;
-      margin: var(--space-8) 0;
-    }
-    .suspended-prob {
-      font-size: var(--fs-xs);
-      font-weight: var(--fw-bold);
-    }
-
-    /* Case Card */
-    .case-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-16);
-      margin-bottom: var(--space-12);
-      transition: all var(--transition-fast);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
-    }
-    .case-card:hover {
-      background: #ffffff;
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-    .case-title {
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-bold);
-      color: var(--text-primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-8);
-    }
-    .case-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .case-summary {
-      font-size: var(--fs-xs);
-      line-height: var(--lh-body);
-      color: var(--text-secondary);
-    }
-    .case-badges {
-      display: flex;
-      gap: var(--space-6);
-      flex-wrap: wrap;
-      margin-top: var(--space-4);
-    }
-
-    /* Canvas 3D Viewer Container */
-    .canvas-3d-wrap {
-      background: #0f172a;
-      border-radius: var(--radius-lg);
-      padding: var(--space-12);
-      border: 1.5px solid #334155;
-      margin-top: var(--space-12);
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
-      max-width: 100%;
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-    .canvas-3d-wrap canvas {
-      max-width: 100% !important;
-      height: auto !important;
-      display: block;
-      margin: 0 auto;
-    }
-    #trafficCanvas {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: var(--radius-md);
-      background: #1e293b;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: var(--space-48);
-      padding-top: var(--space-24);
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: var(--fs-sm);
-    }
-  </style>
+  <title>렛츠로 · 판례로 미리 보는 내 상황</title>
+  <meta name="description" content="전세사기·보증금·상가임대차·계약사기·부당해고 같은 상황별로 관련 법조문과 판례, 대응 순서를 한 화면에서 살펴봅니다. 오늘의 판례와 뉴스 속 법률 쟁점도 함께 제공합니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/law/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="렛츠로 (Let's Law)">
+  <meta property="og:title" content="렛츠로 · 판례로 미리 보는 내 상황">
+  <meta property="og:description" content="상황별 법조문·판례·대응 순서, 오늘의 판례, 뉴스 속 법률 쟁점을 공식 출처와 함께.">
+  <meta property="og:url" content="https://pyw31337.github.io/law/">
+  <meta property="og:image" content="https://pyw31337.github.io/law/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://newsboard-sync.pyw213.workers.dev">
+  <link rel="preconnect" href="https://commons.wikimedia.org">
+  <link rel="stylesheet" href="css/law.css">
 </head>
 <body>
-  <div class="law-container">
-    <!-- Header -->
-    <header class="law-header">
-      <div class="brand-area">
-        <div class="brand-icon">⚖️</div>
-        <div>
-          <div class="brand-title">
-            <span>렛츠로 (Let's Law)</span>
-            <span class="lds-badge" style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;">v3.0.0</span>
-            <span class="lds-badge" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">LDS v1.0.0</span>
-          </div>
-          <div class="brand-subtitle">대한민국 대법원·헌재 판례 & 3D 교통사고·글로벌 국제법(SCOTUS·중국·EU) 인텔리전스</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="lds-badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; padding:6px 12px;">
-          ⚡ 24/7 무인 크론 정상 가동
-        </span>
-        <input type="text" id="caseSearch" class="lds-input-field" style="width:260px; min-height:40px; font-size:13px;" placeholder="🔍 판례, 조약, 사건번호 검색...">
-      </div>
-    </header>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
-    <!-- Pulse Panel -->
-    <div class="pulse-panel">
-      <div class="pulse-stat">
-        <div class="pulse-label">국가법령정보 공식 아카이브 (LAW_OC)</div>
-        <div class="pulse-val" id="statCases">- <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate" id="statCasesSub">대법원 판례·헌재 결정례·법령해석·행정심판 동기화 중</div>
-      </div>
-      <div class="pulse-stat">
-        <div class="pulse-label">외부 API 실수집 (어셈블리·법제처)</div>
-        <div class="pulse-val" id="statExternal">- <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate" id="statExternalSub">22대 국회 의안 + 2024~2026 최신 결정·판례</div>
-      </div>
-      <div class="pulse-stat">
-        <div class="pulse-label">22대 국회 생활·복지·주거 의안</div>
-        <div class="pulse-val" id="statBills">- <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate" id="statBillsSub">open.assembly.go.kr 실시간 연동</div>
-      </div>
-      <div class="pulse-stat">
-        <div class="pulse-label">법령해석례 · 큐레이션 시드</div>
-        <div class="pulse-val" id="statExpc">- <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate" id="statExpcSub">외부 수집 vs 시드 원장 분리 검증</div>
-      </div>
-
-      <!-- Health Strip -->
-      <div class="health-strip">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="width:8px; height:8px; border-radius:50%; background:#059669; box-shadow:0 0 6px #059669;"></span>
-          <span id="txtLawPulse" style="font-weight:700; color:#0f172a;">
-            실측 관측 원장 불러오는 중...
-          </span>
-        </div>
-        <div style="display:flex; gap:12px; font-weight:700;">
-          <span id="txtLawObservedAt" style="color:#2563eb;">기준 시각 확인 중</span>
-          <span id="badgeLawQuality" class="lds-badge" style="background:#ecfdf5; color:#059669;">원천+ID 교차검증 활성</span>
-        </div>
-      </div>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="렛츠로 처음으로"><span class="mk"><svg class="ic"><use href="#i-scale"/></svg></span>렛츠로</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#explore">상황 탐색</a>
+      <a href="#lesson">오늘의 판례</a>
+      <a href="#news">뉴스 속 법</a>
+      <a href="#people">인물과 법</a>
+      <a href="#insu">보험과 판례</a>
+      <a href="#tools">계산기</a>
+    </nav>
+    <div class="act">
+      <button type="button" id="hdSearch" aria-label="검색"><svg class="ic"><use href="#i-search"/></svg><span class="lbl">검색</span></button>
+      <a href="https://www.klac.or.kr/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-phone"/></svg><span class="lbl">무료 상담 132</span></a>
     </div>
+  </div>
+</header>
 
-    <!-- Mode Navigation Tabs (Swipeable Carousel) -->
-    <div class="mode-carousel" id="modeCarousel">
-      <button class="mode-tab-btn active" id="btnModeDomestic" onclick="setMode('domestic')">
-        <span>⚖️</span>
-        <span>대한민국 판례 & 양형 시뮬레이터</span>
-      </button>
-      <button class="mode-tab-btn" id="btnModeLegislation" onclick="setMode('legislation')">
-        <span>📜</span>
-        <span>22대 국회 생활법안 & 법제처 법령해석</span>
-      </button>
-      <button class="mode-tab-btn" id="btnModeTraffic" onclick="setMode('traffic')">
-        <span>🚗</span>
-        <span>교통사고 3D 시뮬레이터 & 과실평가</span>
-      </button>
-      <button class="mode-tab-btn" id="btnModeDailyLife" onclick="setMode('daily_life')">
-        <span>📝</span>
-        <span>생활법률 자문 & 계약서 독소조항 AI 스캐너</span>
-      </button>
-      <button class="mode-tab-btn" id="btnModeGlobal" onclick="setMode('global')">
-        <span>🌐</span>
-        <span>글로벌 국제법·SCOTUS·EU 규제</span>
-      </button>
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="오늘의 법률 이슈">
+  <div id="heroBgs"></div>
+  <div class="wrap in">
+    <div id="heroText" aria-live="polite">
+      <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span id="heroDate"></span></div>
+      <h1>뉴스 속 법률 쟁점을 불러오는 중</h1>
     </div>
+    <div class="rail" id="heroRail" role="tablist" aria-label="이슈 고르기"></div>
+  </div>
+  <div class="meta">
+    <span class="src" id="heroCredit"></span>
+    <span class="ctl"><span><b id="heroIdx">01</b> / <span id="heroTotal">05</span></span><button type="button" id="heroToggle" aria-label="자동 넘김 멈춤"><svg class="ic"><use href="#i-pause"/></svg></button></span>
+  </div>
+</section>
 
-    <!-- Mode 1: Domestic Sentencing Simulator -->
-    <div class="law-grid" id="domesticGrid">
-      <div class="law-card">
-        <h2>⚖️ 대법원 양형기준 예상 형량 시뮬레이터</h2>
-        
-        <div class="form-group">
-          <label>1. 범죄 혐의 및 유형 선택</label>
-          <select id="crimeSelect" class="lds-select" onchange="updateSimulation()">
-            <option value="fraud">사기죄 (특정경제범죄가중처벌법 포함)</option>
-            <option value="embezzle">횡령·배임죄 (업무상 배임 포함)</option>
-            <option value="bribe">뇌물죄 (수뢰 및 뇌물공여)</option>
-            <option value="assault">특수상해 및 폭행치상</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>2. 피해 금액 / 수뢰액 (단위: 억원)</label>
-          <input type="number" id="crimeAmount" class="lds-input-field" value="7" min="0" step="0.5" oninput="updateSimulation()">
-        </div>
-
-        <div class="form-group">
-          <label>3. 특별 가중 / 감경 인자 선택</label>
-          <div class="checkbox-stack">
-            <label class="checkbox-item"><input type="checkbox" id="f_rep" onchange="updateSimulation()"> 피해액 상당 부분 회복 / 처벌불원 합의</label>
-            <label class="checkbox-item"><input type="checkbox" id="f_confess" onchange="updateSimulation()"> 자수 또는 내부고발 수사협조</label>
-            <label class="checkbox-item"><input type="checkbox" id="f_org" onchange="updateSimulation()"> 조직적·지능적 사기 범죄단 가담</label>
-            <label class="checkbox-item"><input type="checkbox" id="f_damage" onchange="updateSimulation()"> 다수 피해자 대상 막대한 경제적 타격</label>
-          </div>
-        </div>
-
-        <div class="result-box">
-          <div style="font-size:12px; color:#1e40af; font-weight:700;">대법원 양형위원회 기준 권고 선고형량</div>
-          <div class="sentence-range" id="sentenceText">징역 3년 ~ 5년 (실형 유력)</div>
-          <div class="suspended-prob" id="suspendedText" style="color:#b91c1c;">집행유예 참작 불가 (피해 회복 부족)</div>
-        </div>
-      </div>
-
-      <div class="law-card">
-        <h2>📚 대한민국 25대 리딩 판례 데이터베이스</h2>
-        <div id="casesList" style="max-height: 520px; overflow-y: auto; padding-right: 4px;">
-          <p style="color: var(--text-muted);">판례 데이터를 로드하는 중입니다...</p>
-        </div>
-      </div>
+<main id="main">
+  <div class="wrap dock">
+    <div class="box">
+      <form id="searchForm" role="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="전세사기, 보증금, 권리금, 해고처럼 내 상황을 입력하세요" aria-label="상황·판례·법조문 검색">
+        <button class="btn pri" type="submit">찾기</button>
+      </form>
+      <div class="quick" id="quick"><span>많이 찾는 상황</span></div>
+      <div class="results" id="results" aria-live="polite"></div>
     </div>
-
-    <!-- Mode 1.5: Korean National Assembly Live Bills & Law.go.kr Interpretations -->
-    <div class="law-grid" id="legislationGrid" style="display: none;">
-      <div class="law-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <h2 style="margin:0;">📜 22대 국회 발의 법안 실시간 추적</h2>
-          <select id="billDomainFilter" class="lds-select" style="width:auto; min-height:36px; font-size:12px;" onchange="renderBills()">
-            <option value="">전체 분야</option>
-            <option value="주거·임대차">주거·임대차</option>
-            <option value="복지·가족·육아">복지·가족·육아</option>
-            <option value="보험·의료">보험·의료</option>
-            <option value="노동·고용">노동·고용</option>
-            <option value="교통·도로">교통·도로</option>
-          </select>
-        </div>
-        <div id="billsList" style="max-height: 540px; overflow-y: auto; padding-right: 4px;">
-          <p style="color: var(--text-muted);">국회 의안 데이터를 불러오는 중입니다...</p>
-        </div>
-      </div>
-
-      <div class="law-card">
-        <h2>🏛️ 법제처 법령해석례 (행정 해석 · 질의회신)</h2>
-        <div id="expcList" style="max-height: 540px; overflow-y: auto; padding-right: 4px;">
-          <p style="color: var(--text-muted);">법제처 법령해석례를 불러오는 중입니다...</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mode 2: Traffic Accident 3D Simulation & Fault Ratio -->
-    <div class="law-grid" id="trafficGrid" style="display: none;">
-      <div class="law-card">
-        <h2>🚗 교통사고 상황 분석 & 인터랙티브 현장 모델링</h2>
-        
-        <div class="form-group">
-          <label>1. 사고 발생 상황 자유 입력 (AI 자동 분석)</label>
-          <textarea id="trafficInput" class="lds-textarea" rows="3" placeholder="예: 신호등 없는 교차로에서 우회전하다가 직진하던 배달 오토바이와 접촉사고 발생"></textarea>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-            <button class="lds-btn lds-btn-primary" style="font-size:12px; min-height:36px; padding:6px 14px;" onclick="analyzeTrafficInput()">
-              🔍 AI 사고 분석 & 현장 렌더링
-            </button>
-            <span style="font-size:11px; color:var(--text-muted);">손보협회 250개 인정기준 연동</span>
-          </div>
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <label style="font-size:12px; font-weight:700; color:var(--text-secondary);">대표 다빈도 사고 프리셋 선택</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
-            <button class="lds-chip" onclick="loadTrafficPreset('case_unprotected_left_turn')">🚗 비보호 좌회전 (80:20)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_right_turn_pedestrian_crosswalk')">🚶 우회전 횡단보도 (100:0 🚨)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_sudden_lane_change')">⚡ 급차선변경(칼치기)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_door_opening_collision')">🚪 개문사고 (문열림)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_rear_end_collision')">💥 안전거리 미확보 후미추돌 (100:0)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_signal_violation')">🚨 신호위반 교차로 충돌 (100:0)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_center_line_invasion')">⛔ 중앙선 침범 역주행 (100:0)</button>
-            <button class="lds-chip" onclick="loadTrafficPreset('case_parking_lot_collision')">🅿️ 지하주차장 출차 접촉 (70:30)</button>
-          </div>
-        </div>
-
-        <!-- 3D/탑뷰 캔버스 뷰어 -->
-        <div class="canvas-3d-wrap">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:12px; font-weight:700; color:#38bdf8;">🎬 사고 현장 3D/탑뷰 재현 시뮬레이터</span>
-            <div style="display:flex; gap:6px;">
-              <button class="lds-chip" onclick="playTrafficAnimation()" style="background:#2563eb; color:#ffffff; border-color:#2563eb; padding:3px 10px; font-size:11px;">▶️ 충돌 재현</button>
-              <button class="lds-chip" onclick="resetTrafficAnimation()" style="padding:3px 10px; font-size:11px;">🔄 초기화</button>
-            </div>
-          </div>
-          <canvas id="trafficCanvas" width="500" height="300"></canvas>
-          <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
-            <span style="font-size:11px; color:#94a3b8;">진행:</span>
-            <input type="range" id="simSlider" min="0" max="100" value="100" style="flex:1;" oninput="renderTrafficFrame(parseInt(this.value))">
-            <span id="txtSimProgress" style="font-size:11px; color:#34d399; font-weight:700;">충돌 완료 (100%)</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="law-card">
-        <h2>⚖️ 한문철식 과실비율 평가 & 법률 판정</h2>
-
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:var(--radius-md); padding:var(--space-16); margin-bottom:var(--space-16);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-weight:800; color:var(--text-primary); font-size:15px;" id="faultTitle">비보호 좌회전 사고 과실비율</span>
-            <span id="badge12Gross" class="lds-badge" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; display:none;">🚨 12대 중과실 해당</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:22px; font-weight:800; margin:8px 0;">
-            <span style="color:#2563eb;" id="txtFaultA">내 과실 A: 80%</span>
-            <span style="color:#dc2626;" id="txtFaultB">상대 과실 B: 20%</span>
-          </div>
-          <div style="height:12px; background:#ef4444; border-radius:6px; overflow:hidden; display:flex;">
-            <div id="barFaultA" style="width:80%; background:#2563eb; transition:width 0.3s;"></div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>과실비율 수정 요소 (실시간 가감산)</label>
-          <div class="checkbox-stack" id="factorGroup">
-            <!-- 동적 삽입 -->
-          </div>
-        </div>
-
-        <div style="background:#eff6ff; border-left:4px solid #2563eb; padding:12px; border-radius:6px; font-size:12px; margin-bottom:12px;">
-          <div style="font-weight:700; color:#1e40af; margin-bottom:4px;">📜 적용 도로교통법 및 법리 근거</div>
-          <div id="txtGoverningLaw" style="color:#334155; line-height:1.5;"></div>
-        </div>
-
-        <div style="background:#ecfdf5; border-left:4px solid #059669; padding:12px; border-radius:6px; font-size:12px; margin-bottom:16px;">
-          <div style="font-weight:700; color:#065f46; margin-bottom:4px;">🏛️ 대법원 유사 확정판례</div>
-          <div id="txtPrecedent" style="color:#334155; line-height:1.5;"></div>
-        </div>
-
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:var(--radius-md); padding:var(--space-16);">
-          <div style="font-size:13px; font-weight:800; color:#b45309; margin-bottom:6px;">🛡️ 보상 처리 전략 & 자차/대인 안내</div>
-          <div id="txtInsuranceGuide" style="font-size:12px; color:#475569; line-height:1.5; margin-bottom:12px;"></div>
-          <a href="https://pyw31337.github.io/insu/" target="_blank" class="lds-btn lds-btn-secondary" style="width:100%; font-size:13px; color:#059669; border-color:#a7f3d0; background:#ecfdf5;">
-            🩺 렛츠인슈(Let's Insu) 자동차보험 합의금·대인배상 계산기로 바로가기
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mode 3: Daily Life Legal Scanner -->
-    <div class="law-grid" id="dailyLifeGrid" style="display: none;">
-      <div class="law-card">
-        <h2>📝 계약서 독소조항 AI 스캐너 (Contract Scanner)</h2>
-        <div class="form-group">
-          <label>계약서 원문 붙여넣기 또는 샘플 선택</label>
-          <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-            <button class="lds-chip" onclick="loadContractSample('freelance')">IT 외주 용역계약서</button>
-            <button class="lds-chip" onclick="loadContractSample('jeonse')">부동산 전세계약서</button>
-            <button class="lds-chip" onclick="loadContractSample('employment')">근로계약서</button>
-          </div>
-          <textarea id="contractInput" class="lds-textarea" rows="7"></textarea>
-          <button class="lds-btn lds-btn-primary" style="width:100%; margin-top:10px; background:#dc2626; border-color:#dc2626;" onclick="scanContract()">
-            🔍 AI 독소조항 정밀 스캔 시작
-          </button>
-        </div>
-
-        <div id="contractResultArea" style="margin-top:14px; display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#fee2e2; border:1px solid #f87171; padding:10px 14px; border-radius:8px; margin-bottom:12px;">
-            <span style="font-weight:800; color:#b91c1c;">⚠️ 위험 독소조항 발견</span>
-            <span style="font-size:12px; font-weight:700; color:#7f1d1d;" id="txtClauseCount">2건 위험 감지</span>
-          </div>
-          <div id="toxicClausesList"></div>
-        </div>
-      </div>
-
-      <div class="law-card">
-        <h2>🏠 일상 생활법률 5대 분쟁 원스톱 가이드</h2>
-        
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div class="case-card" style="border-left:4px solid #2563eb;">
-            <div class="case-title">
-              <span>🏠 주택임대차·전세보증금 미반환 대응 로드맵</span>
-              <span class="lds-badge" style="background:#eff6ff; color:#2563eb;">대항력·우선변제권</span>
-            </div>
-            <div class="case-summary">
-              <b>1단계:</b> 만기 2개월 전 계약해지 통고 내용증명 발송<br>
-              <b>2단계:</b> 이사 전 필수 <b>'임차권등기명령'</b> 신청 (등기부 기재 확인 필수)<br>
-              <b>3단계:</b> 지급명령 신청 및 연 12% 지연이자 청구, 부동산 강제경매
-            </div>
-          </div>
-
-          <div class="case-card" style="border-left:4px solid #d97706;">
-            <div class="case-title">
-              <span>🔊 층간소음 & 이웃 갈등 합법 대응 매뉴얼</span>
-              <span class="lds-badge" style="background:#fef3c7; color:#b45309;">기준: 주간 39dB / 야간 34dB</span>
-            </div>
-            <div class="case-summary">
-              <b>합법 절차:</b> 관리사무소 중재 ➔ 층간소음 이웃사이센터(1661-2642) ➔ 중앙환경분쟁조정위원회 재정 신청<br>
-              <b style="color:#dc2626;">⚠️ 주의:</b> 윗집 현관문을 두드리거나 도어락을 누르면 주거침입·협박죄로 형사처벌될 수 있습니다.
-            </div>
-          </div>
-
-          <div class="case-card" style="border-left:4px solid #059669;">
-            <div class="case-title">
-              <span>💼 주휴수당 미지급 & 부당해고 구제신청</span>
-              <span class="lds-badge" style="background:#ecfdf5; color:#059669;">근로기준법 제23조</span>
-            </div>
-            <div class="case-summary">
-              상시근로자 5인 이상 사업장은 정당한 이유 없는 해고 금지. 부당해고 시 3개월 이내 노동위원회 구제신청 및 해고예고수당(30일분 통상임금) 청구 가능.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mode 4: Global Cases -->
-    <div class="law-grid" id="globalGrid" style="display: none;">
-      <div class="law-card" style="grid-column: 1 / -1;">
-        <h2>🌐 크로스-보더 국제법·SCOTUS·중국·EU 분쟁 데이터베이스</h2>
-        <div id="globalCasesList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px;">
-          <p style="color: var(--text-muted);">국제법 데이터를 로드하는 중입니다...</p>
-        </div>
-      </div>
-    </div>
-
-    <footer>
-      <p>© 2026 렛츠로 (Let's Law) — pyw31337 Autonomous LegalTech Ecosystem</p>
-      <p style="margin-top:6px; font-size:12px;">LDS v1.0.0 Light Theme System · 8-Point Grid Spacing · 100% Zero Cost Cloud-Free Guarantee</p>
-    </footer>
   </div>
 
-  <script>
-    let cases = [];
-    let globalDB = {};
-    let trafficDB = { scenarios: [] };
-    let dailyLifeDB = {};
-    let billsLive = [];
-    let expcLive = [];
-    let currentTrafficCase = null;
-    let animTimer = null;
+  <!-- 상황 탐색 -->
+  <section class="sec wrap" id="explore">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-compass"/></svg>상황 탐색</div>
+        <h2>내 상황을 고르면 법조문·판례·대응 순서가 한 번에</h2>
+      </div>
+      <span class="more" id="exStamp"></span>
+    </div>
+    <div class="tiles" id="tiles" role="group" aria-label="상황 선택"></div>
+    <div class="explorer" id="explorer" aria-live="polite"></div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="topicNotice"></span></p>
+  </section>
 
-    async function loadAllData() {
-      try {
-        const [casesRes, globalRes, trafRes, dlRes, obsRes, billsRes, lawgoRes] = await Promise.all([
-          fetch('data/precedents_db.json'),
-          fetch('data/global_and_domestic_law_db.json'),
-          fetch('data/traffic_accident_cases_db.json'),
-          fetch('data/daily_life_legal_solutions_db.json'),
-          fetch('data/observability/latest.json').catch(() => null),
-          fetch('data/korean_bills_live.json').catch(() => null),
-          fetch('data/korean_lawgo_live.json').catch(() => null)
-        ]);
-        const data = await casesRes.json();
-        cases = data.cases || data.precedents || [];
-        globalDB = await globalRes.json();
-        trafficDB = await trafRes.json();
-        dailyLifeDB = await dlRes.json();
+  <!-- 오늘의 판례 -->
+  <section class="sec wrap" id="lesson">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-book"/></svg>오늘의 판례</div>
+        <h2>하루 한 건, 실제 판결로 배우는 법</h2>
+      </div>
+      <a class="more" href="https://www.law.go.kr/LSW/precSc.do" target="_blank" rel="noopener">국가법령정보센터 판례 <svg class="ic sm"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="lesson" id="lessonBox"></div>
+  </section>
 
-        const obs = obsRes && obsRes.ok ? await obsRes.json() : null;
-        const billsData = billsRes && billsRes.ok ? await billsRes.json() : null;
-        const lawgoData = lawgoRes && lawgoRes.ok ? await lawgoRes.json() : null;
+  <!-- 뉴스 속 법 -->
+  <section class="sec wrap" id="news">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-news"/></svg>뉴스 속 법</div>
+        <h2>오늘 기사에 나온 법률 쟁점, 조문으로 읽기</h2>
+      </div>
+      <a class="more" href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드 <svg class="ic sm"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+    <div class="nstrip" id="newsStrip"></div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="newsNotice"></span></p>
+  </section>
 
-        billsLive = billsData?.bills || [];
-        expcLive = lawgoData?.interpretations_recent || [];
+  <!-- 인물과 법 -->
+  <section class="sec wrap" id="people">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-users"/></svg>인물과 법</div>
+        <h2>뉴스 속 인물이 마주한 법적 쟁점</h2>
+      </div>
+      <a class="more" href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플 <svg class="ic sm"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="people" id="peopleGrid"></div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg>기사에 함께 등장한 인물을 렛츠피플 인물 원장과 연결했습니다. 수사·재판 중인 사안은 확정 전까지 무죄로 추정됩니다.</p>
+  </section>
 
-        if (obs && obs.counts) {
-          const c = obs.counts;
-          document.getElementById('statCases').innerHTML = `${(c.lawgo_archive_total || c.records || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
-          if (lawgoData?.archive_totals) {
-            const at = lawgoData.archive_totals;
-            document.getElementById('statCasesSub').textContent = `판례 ${(at.court_precedent||0).toLocaleString()} · 헌재 ${(at.constitutional||0).toLocaleString()} · 해석 ${(at.interpretation||0).toLocaleString()}`;
-          }
-          document.getElementById('statExternal').innerHTML = `${(c.external_fetched || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
-          document.getElementById('statExternalSub').textContent = `국회 의안 ${(c.assembly_bills_live||0).toLocaleString()} + 법제처 최신 ${(c.lawgo_recent_synced||0).toLocaleString()} + UK ${(c.uk_feed_records||0)}`;
-          document.getElementById('statBills').innerHTML = `${(c.assembly_bills_live || billsLive.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
-          document.getElementById('statExpc').innerHTML = `${(expcLive.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
-          document.getElementById('statExpcSub').textContent = `큐레이션 시드 ${c.curated_seed || 0}건 분리 집계`;
-          document.getElementById('txtLawPulse').textContent = `실측 관측(${obs.run_id}): 외부 실수집 ${(c.external_fetched||0).toLocaleString()}건 · 최종 발행 ${(c.published_total||0).toLocaleString()}건`;
-          document.getElementById('txtLawObservedAt').textContent = `기준: ${new Date(obs.observed_at).toLocaleString('ko-KR')}`;
-        }
+  <!-- 보험과 판례 -->
+  <section class="sec wrap" id="insu">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-shield"/></svg>보험과 판례</div>
+        <h2>보험금 분쟁, 대법원은 어떻게 판단했나</h2>
+      </div>
+      <a class="more" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 <svg class="ic sm"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="insu" id="insuBox"></div>
+  </section>
 
-        renderCases(cases);
-        renderBills();
-        renderExpc();
-        renderGlobalCases(globalDB.cross_border_dispute_cases || []);
-        updateSimulation();
+  <!-- 숫자로 보는 법 -->
+  <section class="sec wrap" id="stats">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-chart"/></svg>숫자로 보는 법</div>
+        <h2>렛츠로가 매일 모으는 공식 법률 데이터</h2>
+      </div>
+      <span class="more" id="statStamp"></span>
+    </div>
+    <div class="stats-top" id="statsTop"></div>
+    <div class="charts">
+      <div class="chart"><h4>분야별 최신 자료</h4><p class="cs">판례·헌재 결정·법령해석·국회 의안 최근 수집분</p><div id="chartCat"></div></div>
+      <div class="chart"><h4>22대 국회 생활법안 처리 단계</h4><p class="cs" id="billCs">열린국회정보 최근 발의 의안</p><div class="donut-wrap" id="chartBill"></div></div>
+    </div>
+    <div class="charts">
+      <div class="chart"><h4>월별 판례 선고 건수</h4><p class="cs">법제처 최근 동기화 판례 기준</p><div id="chartMonth"></div></div>
+      <div class="chart"><h4>최근 법령해석 회신 기관</h4><p class="cs">법제처 법령해석례 질의 기관</p><div id="chartExpc"></div></div>
+    </div>
+  </section>
 
-        if (trafficDB.scenarios && trafficDB.scenarios.length > 0) {
-          loadTrafficPreset('case_unprotected_left_turn');
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
+  <!-- 계산기 -->
+  <section class="sec wrap" id="tools">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-calc"/></svg>계산기</div>
+        <h2>공식 기준으로 직접 따져 보기</h2>
+      </div>
+    </div>
+    <div class="tools-tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tool="sentencing"><svg class="ic"><use href="#i-gavel"/></svg>양형기준</button>
+      <button role="tab" aria-selected="false" data-tool="traffic"><svg class="ic"><use href="#i-car"/></svg>과실비율</button>
+      <button role="tab" aria-selected="false" data-tool="contract"><svg class="ic"><use href="#i-file"/></svg>계약서 점검</button>
+    </div>
 
-    function setMode(mode) {
-      document.getElementById('domesticGrid').style.display = mode === 'domestic' ? 'grid' : 'none';
-      document.getElementById('legislationGrid').style.display = mode === 'legislation' ? 'grid' : 'none';
-      document.getElementById('globalGrid').style.display = mode === 'global' ? 'grid' : 'none';
-      document.getElementById('trafficGrid').style.display = mode === 'traffic' ? 'grid' : 'none';
-      document.getElementById('dailyLifeGrid').style.display = mode === 'daily_life' ? 'grid' : 'none';
-
-      document.getElementById('btnModeDomestic').classList.toggle('active', mode === 'domestic');
-      document.getElementById('btnModeLegislation').classList.toggle('active', mode === 'legislation');
-      document.getElementById('btnModeGlobal').classList.toggle('active', mode === 'global');
-      document.getElementById('btnModeTraffic').classList.toggle('active', mode === 'traffic');
-      document.getElementById('btnModeDailyLife').classList.toggle('active', mode === 'daily_life');
-
-      if (mode === 'traffic' && currentTrafficCase) {
-        setTimeout(() => renderTrafficFrame(100), 50);
-      }
-    }
-
-    function renderBills() {
-      const box = document.getElementById('billsList');
-      if (!box) return;
-      const dom = document.getElementById('billDomainFilter')?.value || '';
-      const q = (document.getElementById('caseSearch')?.value || '').toLowerCase().trim();
-      const rows = billsLive.filter(b =>
-        (!dom || b.domain === dom) &&
-        (!q || (b.bill_name || '').toLowerCase().includes(q) || (b.committee || '').toLowerCase().includes(q))
-      );
-      if (!rows.length) {
-        box.innerHTML = '<p style="color:var(--text-muted);">조건에 맞는 발의 의안이 없습니다.</p>';
-        return;
-      }
-      box.innerHTML = rows.slice(0, 60).map(b => `
-        <div class="case-card">
-          <div class="case-title">
-            <a href="${b.detail_link}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${b.bill_name} ↗</a>
-            <span class="lds-badge" style="background:#eff6ff; color:#2563eb;">${b.domain}</span>
-          </div>
-          <div class="case-meta">의안번호 ${b.bill_no} · 발의 ${b.propose_dt} · ${b.proposer} · ${b.committee}</div>
-          <div class="case-badges">
-            <span class="lds-badge" style="background:#ecfdf5; color:#059669;">${b.proc_result}</span>
-            <span class="lds-badge" style="background:#f1f5f9; color:#475569;">source: ${b.source}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderExpc() {
-      const box = document.getElementById('expcList');
-      if (!box) return;
-      if (!expcLive.length) {
-        box.innerHTML = '<p style="color:var(--text-muted);">법령해석례 데이터가 없습니다.</p>';
-        return;
-      }
-      box.innerHTML = expcLive.slice(0, 50).map(e => `
-        <div class="case-card">
-          <div class="case-title">
-            <a href="${e.official_url}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${e.title} ↗</a>
-            <span class="lds-badge" style="background:#fef3c7; color:#b45309;">${e.domain}</span>
-          </div>
-          <div class="case-meta">안건 ${e.case_no} · 회신 ${e.reply_date} · ${e.requester || ''} → ${e.responder || '법제처'}</div>
-          <div class="case-summary">${e.summary || ''}</div>
-        </div>
-      `).join('');
-    }
-
-    /* ==========================================================
-       교통사고 3D/탑뷰 시뮬레이터 & 한문철식 과실비율 평가기
-       ========================================================== */
-    function loadTrafficPreset(caseId) {
-      const c = (trafficDB.scenarios || []).find(s => s.id === caseId) || trafficDB.scenarios[0];
-      if (!c) return;
-      currentTrafficCase = c;
-
-      document.getElementById('faultTitle').textContent = c.title || '교통사고 과실평가';
-      const laws = Array.isArray(c.governing_laws) ? c.governing_laws.join(' · ') : (c.governing_laws || '도로교통법');
-      const note = c.statutory_note || '';
-      document.getElementById('txtGoverningLaw').innerHTML = `<b>관련 법조:</b> ${laws}<br><span style="color:#64748b">${note}</span>`;
-
-      const precCase = c.precedent?.case_number || '대법원 판례 확정';
-      const precSumm = c.precedent?.summary || (typeof c.precedent === 'string' ? c.precedent : '유사 판례 확정');
-      document.getElementById('txtPrecedent').innerHTML = `<b>[${precCase}]</b><br>${precSumm}`;
-
-      const injuryStrategy = c.insurance_guide?.bodily_injury_strategy || c.insurance_action || '대인 배상 및 치료비 과실상계 적용';
-      const propDamage = c.insurance_guide?.property_damage || c.insurance_guide?.settlement_formula || c.insurance_action || '대물 배상 및 자차 처리';
-      document.getElementById('txtInsuranceGuide').innerHTML = `
-        • <b>대인/치료비:</b> ${injuryStrategy}<br>
-        • <b>대물/자차:</b> ${propDamage}
-      `;
-
-      const grossBadge = document.getElementById('badge12Gross');
-      grossBadge.style.display = c.twelve_gross_negligence ? 'inline-block' : 'none';
-
-      const factorGroup = document.getElementById('factorGroup');
-      factorGroup.innerHTML = (c.modification_factors || []).map((f, idx) => `
-        <label class="checkbox-item">
-          <input type="checkbox" id="mod_factor_${idx}" onchange="recalcFaultRatio()">
-          <span>${f.factor} (${f.fault_delta_a ? `내 과실 +${f.fault_delta_a}%` : `상대 과실 +${f.fault_delta_b}%`})</span>
-        </label>
-      `).join('');
-
-      recalcFaultRatio();
-      renderTrafficFrame(100);
-    }
-
-    function recalcFaultRatio() {
-      if (!currentTrafficCase) return;
-      let faultA = 80;
-      if (currentTrafficCase.base_fault && typeof currentTrafficCase.base_fault === 'object') {
-        const vals = Object.values(currentTrafficCase.base_fault);
-        if (vals.length > 0 && typeof vals[0] === 'number') {
-          faultA = vals[0];
-        }
-      }
-
-      (currentTrafficCase.modification_factors || []).forEach((f, idx) => {
-        const chk = document.getElementById(`mod_factor_${idx}`);
-        if (chk && chk.checked) {
-          if (f.fault_delta_a) faultA += f.fault_delta_a;
-          if (f.fault_delta_b) faultA -= f.fault_delta_b;
-        }
-      });
-
-      faultA = Math.max(0, Math.min(100, faultA));
-      let faultB = 100 - faultA;
-
-      document.getElementById('txtFaultA').textContent = `내 과실 A: ${faultA}%`;
-      document.getElementById('txtFaultB').textContent = `상대 과실 B: ${faultB}%`;
-      document.getElementById('barFaultA').style.width = `${faultA}%`;
-    }
-
-    function analyzeTrafficInput() {
-      const text = document.getElementById('trafficInput').value.trim();
-      if (!text) {
-        alert('사고 발생 상황을 입력해주세요.');
-        return;
-      }
-      let matched = trafficDB.scenarios.find(s => s.keywords.some(k => text.includes(k))) || trafficDB.scenarios[0];
-      loadTrafficPreset(matched.id);
-      playTrafficAnimation();
-    }
-
-    function renderTrafficFrame(progress) {
-      const canvas = document.getElementById('trafficCanvas');
-      if (!canvas || !currentTrafficCase) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // 도로 아스팔트 배경
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(0, 0, w, h);
-
-      // 교차로 도로면
-      ctx.fillStyle = '#334155';
-      ctx.fillRect(160, 0, 180, h);
-      ctx.fillRect(0, 80, w, 140);
-
-      // 중앙선 (노란색 복선 및 점선)
-      ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 3;
-      ctx.setLineDash([12, 10]);
-      ctx.beginPath();
-      ctx.moveTo(250, 0); ctx.lineTo(250, h);
-      ctx.moveTo(0, 150); ctx.lineTo(w, 150);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // 횡단보도 (흰색 스트라이프)
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      for (let x = 170; x < 330; x += 18) {
-        ctx.fillRect(x, 60, 10, 18);
-        ctx.fillRect(x, 222, 10, 18);
-      }
-
-      // 시뮬레이션 데이터
-      const sim = currentTrafficCase.simulation_3d || {
-        road: 'straight',
-        car_a: { start_x: 80, start_y: 150, target_x: 210, target_y: 150, angle: 0, label: '내 차량 A' },
-        car_b: { start_x: 250, start_y: 150, target_x: 250, target_y: 150, angle: 0, label: '상대 차량 B' }
-      };
-      if (!sim.car_a) sim.car_a = { start_x: 80, start_y: 150, target_x: 210, target_y: 150, angle: 0, label: '내 차량 A' };
-      if (!sim.car_b) sim.car_b = { start_x: 250, start_y: 150, target_x: 250, target_y: 150, angle: 0, label: '상대 차량 B' };
-      const ratio = progress / 100;
-
-      const curAx = (sim.car_a.start_x || 80) + ((sim.car_a.target_x || 210) - (sim.car_a.start_x || 80)) * ratio;
-      const curAy = (sim.car_a.start_y || 150) + ((sim.car_a.target_y || 150) - (sim.car_a.start_y || 150)) * ratio;
-
-      const curBx = (sim.car_b.start_x || 250) + ((sim.car_b.target_x || 250) - (sim.car_b.start_x || 250)) * ratio;
-      const curBy = (sim.car_b.start_y || 150) + ((sim.car_b.target_y || 150) - (sim.car_b.start_y || 150)) * ratio;
-
-      // 차량 A (Blue)
-      ctx.save();
-      ctx.translate(curAx, curAy);
-      ctx.rotate((sim.car_a.angle * Math.PI) / 180);
-      ctx.fillStyle = '#2563eb';
-      ctx.fillRect(-20, -11, 40, 22);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(-20, -11, 40, 22);
-      ctx.restore();
-
-      ctx.fillStyle = '#93c5fd';
-      ctx.font = 'bold 12px Pretendard, sans-serif';
-      ctx.fillText(sim.car_a.label, curAx - 38, curAy - 18);
-
-      // 차량 B (Red)
-      ctx.save();
-      ctx.translate(curBx, curBy);
-      ctx.rotate((sim.car_b.angle * Math.PI) / 180);
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(-20, -11, 40, 22);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(-20, -11, 40, 22);
-      ctx.restore();
-
-      ctx.fillStyle = '#fca5a5';
-      ctx.font = 'bold 12px Pretendard, sans-serif';
-      ctx.fillText(sim.car_b?.label || '차량 B', curBx - 38, curBy + 28);
-
-      // 충돌 발생 시 이펙트
-      if (progress >= 90) {
-        const impactX = sim.impact_point?.x ?? ((curAx + curBx) / 2);
-        const impactY = sim.impact_point?.y ?? ((curAy + curBy) / 2);
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(impactX, impactY, 26, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(239, 68, 68, 0.4)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(impactX, impactY, 14, 0, Math.PI * 2);
-        ctx.fillStyle = '#facc15';
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 14px Pretendard, sans-serif';
-        ctx.fillText('💥 IMPACT', impactX - 32, impactY - 12);
-        ctx.restore();
-      }
-
-      document.getElementById('simSlider').value = progress;
-      document.getElementById('txtSimProgress').textContent = progress >= 95 ? '충돌 완료 (100%)' : `재현 진행 중 (${progress}%)`;
-    }
-
-    function playTrafficAnimation() {
-      let cur = 0;
-      if (animTimer) clearInterval(animTimer);
-      animTimer = setInterval(() => {
-        cur += 3;
-        if (cur >= 100) {
-          cur = 100;
-          clearInterval(animTimer);
-        }
-        renderTrafficFrame(cur);
-      }, 30);
-    }
-
-    function resetTrafficAnimation() {
-      if (animTimer) clearInterval(animTimer);
-      renderTrafficFrame(0);
-    }
-
-    /* ==========================================================
-       생활법률 자문 & 계약서 독소조항 AI 스캐너
-       ========================================================== */
-    const contractSamples = {
-      freelance: `제7조 (손해배상 및 위약벌)
-수급인의 귀책사유로 인하여 계약 일정이 1일이라도 지연될 경우, 수급인은 도급인에게 계약금액의 2배를 위약벌로서 즉시 배상하여야 하며, 이에 대하여 어떠한 이의도 제기하지 못한다.
-
-제12조 (지식재산권의 귀속)
-본 계약에 따라 개발된 모든 결과물, 기획안, 소스코드 및 관련 모든 지식재산권은 도급인인 갑에게 확정적으로 영구 귀속되며, 수급인은 일체의 저작인격권을 포기한다. 2차적 저작물 작성권 역시 도급인에게 전적으로 귀속된다.
-
-제15조 (계약의 즉시 해제)
-도급인은 업무의 성과물이 불만족스럽다고 자체 판단할 경우, 사전 최고 없이 언제든지 본 계약을 즉시 해제할 수 있다.`,
-      jeonse: `제5조 (임대인의 권리)
-임차인은 전입신고 및 확정일자를 잔금일에 부여받기로 하며, 임대인은 잔금 지급 당일 목적물에 추가 근저당을 설정할 수 있다.
-
-제8조 (원상복구 의무)
-임차인은 통상적인 생활 마모를 포함한 도배, 장판, 못자국 등 일체에 대하여 퇴거 시 신품 수준으로 전액 원상복구하거나 그에 상응하는 수리비를 보증금에서 일괄 공제한다.`,
-      employment: `제4조 (포괄임금 및 연장근로)
-월 급여 250만원에는 주휴수당, 연장근로수당(월 50시간), 야간 및 휴일근로수당이 일체 포함된 것으로 간주하며, 근로자는 일체의 추가 수당을 청구하지 아니한다.
-
-제9조 (퇴직금 포기)
-근로자는 1년 이상 근무 후 퇴사 시에도 퇴직금을 지급받지 않기로 합의하며, 이를 위반하여 노동청에 진정 시 위약금 500만원을 배상한다.`
-    };
-
-    function loadContractSample(type) {
-      document.getElementById('contractInput').value = contractSamples[type] || '';
-    }
-
-    function scanContract() {
-      const text = document.getElementById('contractInput').value.trim();
-      if (!text) {
-        alert('계약서 내용을 입력해주세요.');
-        return;
-      }
-
-      const rules = dailyLifeDB.categories?.contract_review?.scanned_clause_rules || [];
-      const detected = [];
-
-      rules.forEach(r => {
-        const hit = r.detect_keywords.some(k => text.includes(k));
-        if (hit) detected.push(r);
-      });
-
-      const resArea = document.getElementById('contractResultArea');
-      const listDiv = document.getElementById('toxicClausesList');
-      resArea.style.display = 'block';
-
-      if (detected.length === 0) {
-        listDiv.innerHTML = '<div style="color:#059669; padding:10px; font-weight:700;">✅ 심각한 법적 불공정 독소조항이 탐지되지 않았습니다.</div>';
-        document.getElementById('txtClauseCount').textContent = '독소조항 0건 (안전)';
-        return;
-      }
-
-      document.getElementById('txtClauseCount').textContent = `${detected.length}건 위험 감지`;
-      listDiv.innerHTML = detected.map(d => `
-        <div style="background:#fff1f2; border-left:4px solid #e11d48; padding:12px; border-radius:6px; margin-bottom:12px;">
-          <div style="font-weight:800; color:#be123c; font-size:14px; margin-bottom:4px;">🚨 ${d.clause_name}</div>
-          <div style="font-size:12px; color:#9f1239; margin-bottom:6px;"><b>법적 위험:</b> ${d.legal_risk}</div>
-          <div style="background:#ffffff; border:1px solid #a7f3d0; padding:8px 10px; border-radius:6px; font-size:12px; color:#065f46;">
-            <b>💡 안심 표준 수정안 (Redline 권고 문구):</b><br>
-            ${d.redline_recommendation}
+    <div class="tool on" id="tool-sentencing" role="tabpanel">
+      <div>
+        <div class="field"><label for="crimeSelect">범죄 유형</label><select id="crimeSelect" class="sel"></select><div class="hint" id="crimeLaw"></div></div>
+        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" value="70000" min="0" step="100"><div class="hint" id="amountHuman"></div></div>
+        <div class="field"><span class="lb">특별양형인자</span>
+          <div class="fcols">
+            <div><div class="fh"><i style="background:var(--green)"></i>감경요소</div><div class="checks" id="factorsMit"></div></div>
+            <div><div class="fh"><i style="background:var(--red)"></i>가중요소</div><div class="checks" id="factorsAgg"></div></div>
           </div>
         </div>
-      `).join('');
-    }
+      </div>
+      <div class="out">
+        <div class="k" id="sentenceType">권고 형량범위</div>
+        <div class="big" id="sentenceText">-</div>
+        <div class="why" id="suspendedText"></div>
+        <table class="rtable" id="rangeTable" aria-label="감경·기본·가중 형량범위"></table>
+        <p class="note"><svg class="ic"><use href="#i-info"/></svg><span id="sentenceSource"></span></p>
+        <p class="note"><svg class="ic"><use href="#i-info"/></svg>법률 자문이 아닙니다. 집행유예 여부, 다른 죄와의 경합, 일반양형인자는 반영하지 않았습니다.</p>
+      </div>
+    </div>
 
-    function renderCases(list) {
-      const box = document.getElementById('casesList');
-      if (!list.length) {
-        box.innerHTML = '<p style="color: var(--text-muted);">검색된 판례가 없습니다.</p>';
-        return;
-      }
-      box.innerHTML = list.map(c => `
-        <div class="case-card">
-          <div class="case-title">
-            ${c.official_url ? `<a href="${c.official_url}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${c.case_name} ↗</a>` : `<span>${c.case_name}</span>`}
-            <span class="lds-badge" style="background:#ecfdf5; color:#059669;">${c.court || '법원'}</span>
-          </div>
-          <div class="case-meta">${c.case_number || ''} · 선고 ${c.judgment_date || ''} · 주심: ${c.presiding_judge || '재판부'}</div>
-          <div class="case-summary">${c.holding || c.summary || ''}</div>
-          <div class="case-badges">
-            <span class="lds-badge" style="background:#eff6ff; color:#2563eb;">${c.category || '판례'}</span>
-            <span class="lds-badge" style="background:#f1f5f9; color:#475569;">${c.provenance === 'curated_seed' ? '큐레이션' : '실수집 원문'}</span>
-            <span class="lds-badge" style="background:#f8fafc; color:#64748b; font-family:monospace;">${c.urn || c.id}</span>
-          </div>
+    <div class="tool" id="tool-traffic" role="tabpanel">
+      <div>
+        <div class="field"><label for="trafficInput">사고 상황</label>
+          <div style="display:flex; gap:8px;"><input id="trafficInput" class="inp" placeholder="예: 비보호 좌회전 중 맞은편 직진 차량과 충돌"><button class="btn pri" type="button" id="trafficFind">찾기</button></div>
+          <div class="hint" id="trafficMatchHint">대표 유형 중에서 비슷한 사고를 찾습니다</div>
         </div>
-      `).join('');
-    }
+        <div class="field"><span class="lb">대표 사고 유형</span><div class="preset-row" id="trafficPresets"></div></div>
+        <div class="canvas-wrap"><canvas id="trafficCanvas" width="560" height="320" role="img" aria-label="사고 상황 위에서 본 그림"></canvas></div>
+        <div class="canvas-ctl"><button class="btn line sm" type="button" id="trafficPlay"><svg class="ic sm"><use href="#i-play"/></svg>재현</button><input type="range" id="simSlider" min="0" max="100" value="100" aria-label="재현 진행률"><span id="txtSimProgress" class="num">100%</span></div>
+      </div>
+      <div class="out">
+        <div class="k" id="faultTitle">과실비율</div>
+        <div class="fault"><div class="lr"><span id="txtFaultA">-</span><span id="txtFaultB">-</span></div><div class="lbl"><span id="lblA">차량 A</span><span id="lblB">차량 B</span></div><div class="bar"><i id="barFaultA" style="width:50%"></i></div></div>
+        <div style="margin-top:12px;" id="badge12Gross" hidden><span class="flag"><i></i>12대 중과실 해당</span></div>
+        <div class="field" style="margin-top:24px;"><span class="lb">수정요소</span><div class="checks" id="factorGroup"></div></div>
+        <div class="kv"><div><b>관련 법조</b><span id="txtGoverningLaw"></span></div><div><b>참고 판례</b><span id="txtPrecedent"></span></div><div><b>보험 처리</b><span id="txtInsuranceGuide"></span></div></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;"><a class="btn line sm" href="https://accident.knia.or.kr/" target="_blank" rel="noopener">과실비율정보포털 공식 기준 <svg class="ic sm"><use href="#i-ext"/></svg></a><a class="btn line sm" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 자동차보험 <svg class="ic sm"><use href="#i-ext"/></svg></a></div>
+        <p class="note"><svg class="ic"><use href="#i-info"/></svg>대표 유형을 단순화한 참고값입니다. 공식 과실비율은 「자동차사고 과실비율 인정기준」과 법원 판단에 따릅니다.</p>
+      </div>
+    </div>
 
-    function renderGlobalCases(list) {
-      const box = document.getElementById('globalCasesList');
-      box.innerHTML = list.map(c => {
-        const isChina = c.jurisdiction.includes('중국');
-        return `
-          <div class="case-card" style="border-left: 4px solid ${isChina ? '#dc2626' : '#4f46e5'};">
-            <div class="case-title">
-              <span>${c.title}</span>
-              <span class="lds-badge" style="background:${isChina ? '#fee2e2' : '#eef2ff'}; color:${isChina ? '#dc2626' : '#4f46e5'};">${c.jurisdiction.split('/')[0]}</span>
-            </div>
-            <div class="case-meta" style="color: #4f46e5; font-weight:700;">사할: ${c.jurisdiction}</div>
-            <div class="case-summary" style="margin-bottom: 8px;"><b>쟁점:</b> ${c.legal_issue}</div>
-            <div style="font-size: 12px; color: #334155; margin-bottom: 8px; background: #ffffff; border: 1px solid #e2e8f0; padding: 8px; border-radius: 6px;">
-              <b>주요 판정:</b> ${c.leading_ruling}
-            </div>
-            <div style="font-size: 12px; color: #059669; font-weight:600; white-space: pre-line;">
-              ${c.action_guide}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+    <div class="tool" id="tool-contract" role="tabpanel">
+      <div>
+        <div class="field"><label for="contractInput">계약서 문구</label>
+          <div class="preset-row" style="margin-bottom:8px;"><button type="button" data-sample="freelance">IT 외주 용역</button><button type="button" data-sample="jeonse">주택 전세</button><button type="button" data-sample="employment">근로계약</button></div>
+          <textarea id="contractInput" class="ta" rows="10" placeholder="계약서 문장을 붙여 넣으세요"></textarea>
+          <div class="hint">입력한 내용은 이 브라우저 밖으로 전송되지 않습니다 · 규칙 <b id="ruleCount">-</b>개</div>
+        </div>
+        <button class="btn pri" type="button" id="contractScan" style="width:100%;">위험 문구 점검</button>
+      </div>
+      <div id="contractResultArea"><p class="empty">예시를 고르거나 계약서 문장을 붙여 넣고 점검을 누르세요.</p></div>
+    </div>
+  </section>
+</main>
 
-    function updateSimulation() {
-      const amt = parseFloat(document.getElementById('crimeAmount').value) || 0;
-      const fRep = document.getElementById('f_rep').checked;
-      const fConfess = document.getElementById('f_confess').checked;
-      const fOrg = document.getElementById('f_org').checked;
-      const fDam = document.getElementById('f_damage').checked;
+<footer class="ft">
+  <div class="wrap">
+    <div><b>렛츠로는 법률 자문을 제공하지 않습니다</b><p>판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단(☎ 132)</a>이나 변호사와 상담하세요.</p></div>
+    <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">대법원 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">손해보험협회 과실비율정보포털</a></li></ul></div>
+    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li id="ftStamp"></li></ul></div>
+  </div>
+</footer>
 
-      let score = 0;
-      if (amt < 1) score += 1;
-      else if (amt < 5) score += 2;
-      else if (amt < 50) score += 4;
-      else score += 6;
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mcard" id="mcard"></div>
+</div>
 
-      if (fOrg) score += 2;
-      if (fDam) score += 2;
-      if (fRep) score -= 2;
-      if (fConfess) score -= 1;
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M12 3l-1 4h2z"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="m3 3 18 18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V4H8v16a2 2 0 0 1-4 0V9h4"/><path d="M12 8h4M12 12h4M12 16h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M11 10v8M15 12v6M19 6v12"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></symbol>
+    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2M3 12h18M9.5 17h5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-file-warning" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 10v4M12 17v.01"/></symbol>
+    <symbol id="i-home-alert" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9M12 11v4M12 17.5v.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M19 4l2 2"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 4h16l1 5H3zM5 9v11h14V9M10 20v-6h4v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 14h.01"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-message-alert" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14v.01"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 21h11a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-4 0V5a2 2 0 0 0-2-2 2 2 0 0 0-2 2v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4M10 8h6M10 12h6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+  </defs>
+</svg>
 
-      let sentence = "";
-      let susp = "";
-      let suspColor = "#dc2626";
-
-      if (score <= 1) {
-        sentence = "징역 6월 ~ 1년 6월 (집행유예 2년)";
-        susp = "집행유예 권고 (피해 변제 및 참작사유 충족)";
-        suspColor = "#059669";
-      } else if (score <= 3) {
-        sentence = "징역 1년 6월 ~ 3년 (집행유예 경계선)";
-        susp = "합의 성사 시 집행유예 가능 (단기 실형 또는 유예)";
-        suspColor = "#d97706";
-      } else if (score <= 5) {
-        sentence = "징역 3년 ~ 5년 (실형 권고)";
-        susp = "집행유예 배제 (특가법 적용 및 중대 피해)";
-        suspColor = "#dc2626";
-      } else {
-        sentence = "징역 5년 ~ 9년 (장기 실형 선고)";
-        susp = "집행유예 엄격 배제 (조직적 대형 경제범죄)";
-        suspColor = "#dc2626";
-      }
-
-      document.getElementById('sentenceText').textContent = sentence;
-      const sElem = document.getElementById('suspendedText');
-      sElem.textContent = susp;
-      sElem.style.color = suspColor;
-    }
-
-    document.getElementById('caseSearch').addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      const filtered = cases.filter(c => 
-        (c.case_name && c.case_name.toLowerCase().includes(q)) ||
-        (c.case_number && c.case_number.toLowerCase().includes(q)) ||
-        (c.holding && c.holding.toLowerCase().includes(q))
-      );
-      renderCases(filtered);
-    });
-
-    loadAllData();
-  </script>
+<script src="js/law.js"></script>
 </body>
 </html>

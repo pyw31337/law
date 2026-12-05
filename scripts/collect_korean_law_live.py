@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sqlite3
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
@@ -29,14 +30,8 @@ DEV_DIR = ROOT.parent
 
 NEWS_LEGAL_RAW = "https://raw.githubusercontent.com/pyw31337/news/legal/legal/v1"
 
-DOMAIN_RULES = [
-    ("주거·임대차", re.compile(r"임대차|전세|보증금|집합건물|공동주택|주택법|부동산|분양|재건축|전입신고")),
-    ("복지·가족·육아", re.compile(r"아동|영유아|보육|가족|양육|출산|육아휴직|기초생활|복지|노인|장애인|교육|학교|돌봄|유류분|상속")),
-    ("보험·의료", re.compile(r"보험|실손|건강보험|장기요양|의료|약관|배상책임|상해보험|생명보험|자동차보험")),
-    ("노동·고용", re.compile(r"근로|임금|퇴직|고용보험|해고|산업안전|중대재해|산재|노동조합|주휴")),
-    ("교통·도로", re.compile(r"교통사고|도로교통|자동차|음주운전|스쿨존|어린이보호구역|보행자")),
-    ("금융·조세·기업", re.compile(r"자본시장|주주|상법|세법|소득세|법인세|지방세|상속세|증여세|취득세|부당이득")),
-]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from law_taxonomy import classify  # noqa: E402  (RULE #77 분류 체계)
 
 
 def clean_html_text(val: str) -> str:
@@ -49,11 +44,10 @@ def clean_html_text(val: str) -> str:
 
 
 def classify_domain(*parts: str) -> str:
-    blob = " ".join(p for p in parts if p)
-    for label, pat in DOMAIN_RULES:
-        if pat.search(blob):
-            return label
-    return "민사·형사·행정"
+    """하위 호환용: 첫 인자를 제목, 나머지를 본문으로 보고 law_taxonomy 로 분류."""
+    title = parts[0] if parts else ""
+    body = " ".join(p for p in parts[1:] if p)
+    return classify(title, body=body)
 
 
 def load_assembly_key() -> str:
@@ -122,7 +116,7 @@ def collect_assembly_bills(api_key: str) -> tuple[list[dict], dict]:
                     "committee": comm or "소관위 배정 대기",
                     "propose_dt": r.get("PROPOSE_DT", ""),
                     "proc_result": r.get("PROC_RESULT") or "심사중",
-                    "domain": classify_domain(bname, comm),
+                    "domain": classify(bname, committee=comm, default="행정·조세"),
                     "detail_link": r.get("DETAIL_LINK") or f"https://likms.assembly.go.kr/bill/billDetail.do?billId={bid}",
                 }
             meta["queries_ok"] += 1
@@ -165,7 +159,7 @@ def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
                     "presiding_judge": ", ".join((item.get("justices") or [])[:3]) or "재판부",
                     "holding": holding or f"{case_name} ({m.get('사건번호', '')})",
                     "key_statutes": [x.strip() for x in re.split(r"[,·]", statutes) if x.strip()][:5],
-                    "category": classify_domain(case_name, holding, statutes),
+                    "category": classify(case_name, statutes, holding, m.get("사건종류명") or ""),
                     "official_url": f"https://www.law.go.kr/LSW/precInfoP.do?precSeq={seq}",
                     "provenance": "external_lawgo_sync",
                 })
@@ -190,7 +184,7 @@ def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
                 "case_number": m.get("사건번호", ""),
                 "court": "헌법재판소",
                 "judgment_date": m.get("종국일자", ""),
-                "category": classify_domain(cname),
+                "category": classify(cname, default="헌법·선거"),
                 "official_url": f"https://www.law.go.kr/LSW/detcInfoP.do?detcSeq={seq}",
                 "provenance": "external_lawgo_sync",
             })
@@ -219,7 +213,7 @@ def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
                     "responder": m.get("회신기관명", "법제처"),
                     "reply_date": m.get("회신일자", ""),
                     "summary": summary[:400],
-                    "domain": classify_domain(title, summary),
+                    "domain": classify(title, body=summary, default="행정·조세"),
                     "official_url": f"https://www.law.go.kr/LSW/expcInfoP.do?expcSeq={seq}",
                     "provenance": "external_lawgo_sync",
                 })
@@ -294,6 +288,13 @@ def main():
 
     assembly_key = load_assembly_key()
     bills, bills_meta = collect_assembly_bills(assembly_key)
+    if not bills:
+        # 키가 없거나 API 장애로 0건이면 직전 수집분을 덮어쓰지 않는다 (빈 화면 방지)
+        prev_path = DATA / "korean_bills_live.json"
+        if prev_path.exists():
+            prev = json.loads(prev_path.read_text(encoding="utf-8"))
+            bills = prev.get("bills") or []
+            bills_meta = {**bills_meta, "carried_over_from": prev.get("updated_at"), "carried_over_count": len(bills)}
     lawgo_meta, prec_rows, detc_rows, expc_rows = collect_lawgo_sync()
 
     # Load existing curated precedents so we preserve them cleanly with explicit provenance

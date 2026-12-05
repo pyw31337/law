@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 3 · 나에게 맞춘 법 소식</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="soft.css">
+<style>
+  :root { --accent:#E8455F; --accent-hi:#FF6F86; --accent-shadow:rgba(232,69,95,.3); }
+  header { display:flex; align-items:center; gap:16px; padding:20px 0 18px; }
+  .logo { display:flex; align-items:center; gap:9px; font-weight:900; font-size:20px; letter-spacing:-.03em; }
+  .logo i { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-style:normal; color:#fff; background:linear-gradient(145deg,var(--accent-hi),var(--accent)); box-shadow:3px 3px 8px var(--accent-shadow),-3px -3px 8px #fff; }
+  .search { flex:1; max-width:460px; padding:12px 16px; color:var(--muted); }
+  .hr { margin-left:auto; display:flex; gap:10px; }
+  .grid { display:grid; grid-template-columns:270px 1fr 320px; gap:20px; align-items:start; }
+  .me h3, .side h3 { font-size:14px; display:flex; justify-content:space-between; margin-bottom:12px; }
+  .me h3 { flex-direction:column; gap:3px; }
+  .me h3 span, .side h3 span { font-size:12px; color:var(--muted); font-weight:600; }
+  .who { display:flex; justify-content:space-between; align-items:center; padding:10px 2px; border-bottom:1px solid var(--line); }
+  .who:last-of-type { border-bottom:0; }
+  .who b { font-size:14px; display:block; }
+  .who span { font-size:11.5px; color:var(--muted); }
+  .greet { padding:20px 22px; display:flex; justify-content:space-between; align-items:center; }
+  .greet h1 { font-size:24px; letter-spacing:-.03em; line-height:1.35; }
+  .greet h1 em { font-style:normal; color:var(--accent); }
+  .counts { display:flex; gap:10px; }
+  .counts div { text-align:center; padding:10px 14px; border-radius:16px; min-width:74px; }
+  .counts b { display:block; font-size:24px; font-weight:900; letter-spacing:-.03em; }
+  .counts span { font-size:11px; color:var(--muted); font-weight:700; }
+  .feed { display:flex; flex-direction:column; gap:14px; margin-top:16px; }
+  .post { padding:18px 20px; }
+  .ph { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .ph .chip { font-size:11.5px; }
+  .post h4 { font-size:17px; letter-spacing:-.02em; line-height:1.4; }
+  .mean { margin-top:10px; padding:12px 14px; font-size:13.5px; line-height:1.6; color:var(--ink-2); }
+  .mean b { color:var(--accent); }
+  .pf { display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:12px; }
+  .pf .stage { width:180px; }
+  .pf .acts { display:flex; gap:8px; }
+  .pf .acts .btn { padding:8px 12px; font-size:12.5px; border-radius:12px; }
+  .pf .lbl { font-size:11.5px; color:var(--muted); margin-top:5px; }
+  .dl { display:grid; grid-template-columns:62px 1fr; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); }
+  .dl:last-child { border-bottom:0; }
+  .dday { text-align:center; padding:8px 0; border-radius:14px; }
+  .dday b { display:block; font-size:18px; font-weight:900; letter-spacing:-.03em; }
+  .dday span { font-size:10.5px; color:var(--muted); font-weight:700; }
+  .dday.hot b { color:var(--accent); }
+  .dl .t { font-size:13.5px; font-weight:700; line-height:1.35; }
+  .dl .s { font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .side { display:flex; flex-direction:column; gap:18px; }
+  .add { width:100%; margin-top:12px; }
+  .quick { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .quick .btn { flex-direction:column; padding:14px 8px; font-size:12.5px; gap:4px; }
+  .quick .btn span { font-size:20px; }
+  @media (max-width:600px) {
+    header { flex-wrap:wrap; }
+    .hr { display:none; }
+    .search { flex-basis:100%; max-width:none; order:3; }
+    .grid { grid-template-columns:1fr; }
+    .greet { flex-direction:column; align-items:flex-start; gap:14px; }
+    .greet h1 { font-size:21px; }
+    .pf { flex-direction:column; align-items:flex-start; }
+    .side { order:-1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>⚖</i>렛츠로</div>
+    <div class="search inset">🔍 판결·법안·생활법률 검색</div>
+    <div class="hr"><span class="btn">⏰ 내 기한 3</span><span class="btn">🔔 새 소식 7</span></div>
+  </header>
+
+  <div class="grid">
+    <aside class="card me">
+      <h3>나는 이런 사람이에요 <span>로그인 없이 이 기기에 저장</span></h3>
+      <div class="who"><div><b>🏠 세입자</b><span>전세·월세 계약 중</span></div><span class="toggle on"></span></div>
+      <div class="who"><div><b>💼 직장인</b><span>근로계약 · 월급</span></div><span class="toggle on"></span></div>
+      <div class="who"><div><b>🚗 운전자</b><span>자동차·사고·보험</span></div><span class="toggle on"></span></div>
+      <div class="who"><div><b>👶 부모</b><span>육아·보육·교육</span></div><span class="toggle"></span></div>
+      <div class="who"><div><b>🏪 자영업자</b><span>상가 임대차·세금</span></div><span class="toggle"></span></div>
+      <div class="who"><div><b>👴 부모님 돌봄</b><span>요양·상속</span></div><span class="toggle"></span></div>
+    </aside>
+
+    <main>
+      <section class="card greet">
+        <h1>이번 주 <em>나와 관련된</em><br>법 소식이 7건 있어요</h1>
+        <div class="counts"><div class="inset"><b>3</b><span>새 법안</span></div><div class="inset"><b>3</b><span>새 판결</span></div><div class="inset"><b>1</b><span>법령해석</span></div></div>
+      </section>
+
+      <div class="feed">
+        <article class="card post">
+          <div class="ph"><span class="chip on">🏠 세입자 · 국회 법안</span><span class="src">심사중</span></div>
+          <h4>전세사기피해자 지원 및 주거안정에 관한 특별법 일부개정법률안</h4>
+          <div class="mean inset"><b>나에게 무슨 의미?</b> 전세사기 피해자 지원 범위와 절차를 바꾸는 개정안입니다. 통과되면 피해 인정·지원 신청 방법이 달라질 수 있어요. (개정 내용은 원문 확인)</div>
+          <div class="pf"><div><div class="stage"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="lbl">발의 → <b>위원회</b> → 본회의 → 공포</div></div><div class="acts"><span class="btn">의안 원문 ↗</span><span class="btn">🗳 의견 내기 ↗</span><span class="btn pressed">🔔 팔로우 중</span></div></div>
+        </article>
+        <article class="card post">
+          <div class="ph"><span class="chip on">🚗 운전자 · 대법원 판결</span><span class="src">2026.08.13</span></div>
+          <h4>수입차 사고 렌트비, 국산차 최저요금 기준이 당연히 정당하진 않다</h4>
+          <div class="mean inset"><b>나에게 무슨 의미?</b> 사고로 차를 수리하는 동안 보험사가 주는 대차료가 내 차 종류에 비해 너무 적다면 다툴 여지가 있다는 판결이에요.</div>
+          <div class="pf"><div class="lbl">대법원 2024다208865 · 원심 파기</div><div class="acts"><span class="btn">판결 원문 ↗</span><span class="btn">공유</span></div></div>
+        </article>
+        <article class="card post">
+          <div class="ph"><span class="chip on">💼 직장인 · 국회 법안</span><span class="src">12.02 발의</span></div>
+          <h4>파견근로자 보호 등에 관한 법률 일부개정법률안</h4>
+          <div class="mean inset"><b>나에게 무슨 의미?</b> 파견으로 일하고 있다면 보호 규정이 바뀔 수 있어요. 아직 소관위원회 배정 전 단계입니다.</div>
+          <div class="pf"><div><div class="stage"><i class="on"></i><i></i><i></i><i></i></div><div class="lbl"><b>발의</b> → 위원회 → 본회의 → 공포</div></div><div class="acts"><span class="btn">의안 원문 ↗</span><span class="btn">🔔 팔로우</span></div></div>
+        </article>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="card">
+        <h3>⏰ 놓치면 안 되는 내 기한 <span>알림 켜짐</span></h3>
+        <div class="dl"><div class="dday hot inset"><b>D-58</b><span>02.01</span></div><div><div class="t">전세 갱신 거절 통지 마감</div><div class="s">만기 2개월 전까지 · 주택임대차보호법 제6조</div></div></div>
+        <div class="dl"><div class="dday inset"><b>D-74</b><span>02.17</span></div><div><div class="t">부당해고 구제신청 기한</div><div class="s">해고일부터 3개월 · 근로기준법 제28조</div></div></div>
+        <div class="dl"><div class="dday inset"><b>D-201</b><span>06.24</span></div><div><div class="t">행정심판 청구 기한</div><div class="s">처분이 있었던 날부터 180일 · 행정심판법 제27조</div></div></div>
+        <span class="btn primary add">＋ 기한 추가 (계약 만기·처분일 입력)</span>
+      </section>
+      <section class="card">
+        <h3>바로 계산하기 <span>공식 계산식</span></h3>
+        <div class="quick"><span class="btn"><span>🏦</span>퇴직금</span><span class="btn"><span>🏠</span>최우선변제금</span><span class="btn"><span>⚖️</span>양형기준</span><span class="btn"><span>🚗</span>과실비율</span></div>
+      </section>
+    </aside>
+  </div>
+</div>
+<div class="toast"><i>⏰</i><div><b>전세 갱신 거절 통지 D-58</b><span class="muted">문자·내용증명으로 남겨 두면 안전해요</span></div></div>
+</body>
+</html>

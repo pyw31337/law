@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 A · 생활법 내비게이터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#FFF9F2; --ink:#1F1B2E; --sub:#5B5670; --line:#EFE6DA; --brand:#4338CA; --brand-soft:#EEF0FF; --coral:#F26B4F; --coral-soft:#FFE9E3; --mint:#0F9D7A; --mint-soft:#E2F6EF; --sun:#E9A21B; --sun-soft:#FFF3D6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 32px; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; letter-spacing:-.02em; }
+  .logo i { width:36px; height:36px; border-radius:11px; background:var(--brand); display:grid; place-items:center; color:#fff; font-style:normal; font-size:18px; }
+  .menu { display:flex; gap:28px; font-size:15px; font-weight:600; color:var(--sub); }
+  .menu b { color:var(--ink); }
+  .pill { padding:9px 16px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:14px; font-weight:600; }
+  .hero { text-align:center; padding:56px 0 40px; }
+  .eyebrow { display:inline-flex; gap:8px; align-items:center; font-size:13px; font-weight:700; color:var(--mint); background:var(--mint-soft); padding:6px 12px; border-radius:999px; }
+  h1 { font-size:52px; line-height:1.15; letter-spacing:-.035em; margin:18px 0 14px; font-weight:800; }
+  h1 em { font-style:normal; color:var(--brand); }
+  .lead { font-size:18px; color:var(--sub); }
+  .ask { margin:30px auto 0; max-width:720px; background:#fff; border-radius:22px; padding:10px 10px 10px 24px; display:flex; align-items:center; gap:12px; box-shadow:0 18px 40px -18px rgba(67,56,202,.35); border:1.5px solid #E1DDFB; }
+  .ask span { flex:1; text-align:left; font-size:17px; color:#9A94AE; }
+  .ask button { border:0; background:var(--brand); color:#fff; font-weight:700; font-size:16px; padding:15px 24px; border-radius:15px; }
+  .chips { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .chips span { background:#fff; border:1px solid var(--line); padding:9px 14px; border-radius:999px; font-size:14px; color:var(--sub); font-weight:500; }
+  h2 { font-size:24px; letter-spacing:-.02em; margin:46px 0 18px; display:flex; justify-content:space-between; align-items:baseline; }
+  h2 small { font-size:14px; color:var(--sub); font-weight:600; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .tile { background:#fff; border-radius:22px; padding:22px; border:1px solid var(--line); position:relative; }
+  .tile.on { border:2px solid var(--brand); box-shadow:0 14px 30px -18px rgba(67,56,202,.5); }
+  .tile .ic { width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:26px; margin-bottom:14px; }
+  .tile h3 { font-size:19px; letter-spacing:-.02em; margin-bottom:6px; }
+  .tile p { font-size:14px; color:var(--sub); line-height:1.5; }
+  .tile .meta { display:flex; gap:6px; margin-top:14px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:700; padding:5px 9px; border-radius:8px; background:#F6F2EC; color:var(--sub); }
+  .detail { margin-top:26px; background:#fff; border-radius:28px; border:1px solid var(--line); padding:30px; display:grid; grid-template-columns:1.25fr 1fr; gap:28px; }
+  .detail h3 { font-size:26px; letter-spacing:-.03em; }
+  .detail .sub { color:var(--sub); font-size:15px; margin:6px 0 22px; }
+  .steps { list-style:none; position:relative; }
+  .steps li { display:grid; grid-template-columns:40px 1fr; gap:14px; padding-bottom:20px; position:relative; }
+  .steps li:not(:last-child)::after { content:""; position:absolute; left:19px; top:40px; bottom:4px; width:2px; background:#E4E0F7; }
+  .num { width:40px; height:40px; border-radius:50%; background:var(--brand-soft); color:var(--brand); font-weight:800; display:grid; place-items:center; }
+  .steps b { font-size:16px; display:block; margin:8px 0 4px; }
+  .steps p { font-size:14px; color:var(--sub); line-height:1.55; }
+  .steps .when { font-size:12px; font-weight:700; color:var(--coral); }
+  .side { display:flex; flex-direction:column; gap:14px; }
+  .box { border-radius:18px; padding:18px; }
+  .box h4 { font-size:13px; font-weight:800; letter-spacing:.02em; margin-bottom:10px; display:flex; justify-content:space-between; }
+  .box h4 a { font-weight:600; color:var(--sub); }
+  .calc { background:var(--brand); color:#fff; }
+  .calc .big { font-size:30px; font-weight:800; letter-spacing:-.02em; margin:4px 0; }
+  .calc p { font-size:13px; opacity:.85; }
+  .bill { background:var(--sun-soft); }
+  .bill .t { font-weight:700; font-size:15px; line-height:1.4; }
+  .bill .s { font-size:12px; color:#8A6A1A; margin-top:6px; }
+  .stage { display:flex; gap:4px; margin-top:10px; }
+  .stage i { flex:1; height:6px; border-radius:4px; background:#F1DDA8; }
+  .stage i.on { background:var(--sun); }
+  .prec { background:var(--mint-soft); }
+  .prec .t { font-weight:700; font-size:15px; }
+  .prec p { font-size:13px; color:#2E5D50; margin-top:4px; line-height:1.5; }
+  .help { background:#F6F2EC; display:flex; justify-content:space-between; align-items:center; }
+  .help b { font-size:15px; }
+  .help span { font-size:12px; color:var(--sub); display:block; }
+  .call { background:var(--coral); color:#fff; font-weight:800; padding:10px 14px; border-radius:12px; font-size:14px; }
+  .trust { display:flex; gap:22px; justify-content:center; color:var(--sub); font-size:13px; padding:40px 0 50px; flex-wrap:wrap; }
+  .trust b { color:var(--ink); }
+  .src { font-size:11px; color:#A49E90; margin-top:6px; }
+  @media (max-width:600px) {
+    .wrap { padding:0 18px; }
+    .menu, nav .pill { display:none; }
+    nav { padding:16px 0; }
+    .hero { padding:22px 0 10px; text-align:left; }
+    h1 { font-size:32px; }
+    .lead { font-size:15px; }
+    .ask { padding:8px 8px 8px 16px; border-radius:18px; }
+    .ask span { font-size:15px; }
+    .ask button { padding:12px 14px; font-size:14px; }
+    .chips { justify-content:flex-start; flex-wrap:nowrap; overflow:hidden; }
+    .chips span { white-space:nowrap; }
+    h2 { font-size:20px; margin-top:30px; }
+    .tiles { grid-template-columns:1fr 1fr; gap:10px; }
+    .tile { padding:16px; border-radius:18px; }
+    .tile p, .tile .meta { display:none; }
+    .tile h3 { font-size:15px; }
+    .tile .ic { width:42px; height:42px; font-size:21px; margin-bottom:10px; }
+    .detail { grid-template-columns:1fr; padding:20px; border-radius:22px; }
+    .detail h3 { font-size:21px; }
+    .trust { justify-content:flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><i>⚖</i>렛츠로</div>
+    <div class="menu"><b>상황 찾기</b><span>생활법안</span><span>계산기</span><span>계약서 체크</span></div>
+    <div class="pill">🔍 판례·법안 검색</div>
+  </nav>
+
+  <section class="hero">
+    <span class="eyebrow">● 오늘 04:00 법제처·국회 데이터 갱신</span>
+    <h1>어떤 일이 생겼나요?<br><em>할 일부터</em> 순서대로 알려 드릴게요</h1>
+    <p class="lead">상황을 고르면 대응 순서, 계산기, 최신 판례, 진행 중인 법안을 한 번에 보여 줍니다.</p>
+    <div class="ask"><span>예) 집주인이 전세금을 안 돌려줘요</span><button>찾아보기</button></div>
+    <div class="chips"><span>💼 갑자기 해고됐어요</span><span>🚗 교통사고 과실이 궁금해요</span><span>📝 계약서가 불안해요</span><span>👪 상속 문제가 생겼어요</span></div>
+  </section>
+
+  <h2>자주 찾는 상황 <small>6개 상황 · 공식 기관 연결</small></h2>
+  <div class="tiles">
+    <div class="tile on"><div class="ic" style="background:var(--brand-soft)">🏠</div><h3>전세보증금을 못 받아요</h3><p>임차권등기명령부터 보증보험 청구까지</p><div class="meta"><span class="tag">대응 3단계</span><span class="tag">계산기 1</span><span class="tag">관련 법안 55</span></div></div>
+    <div class="tile"><div class="ic" style="background:var(--coral-soft)">💼</div><h3>해고·임금체불</h3><p>3개월 안에 노동위원회 구제신청</p><div class="meta"><span class="tag">대응 3단계</span><span class="tag">관련 법안 30</span></div></div>
+    <div class="tile"><div class="ic" style="background:var(--sun-soft)">🚗</div><h3>교통사고가 났어요</h3><p>과실비율 참고값과 12대 중과실 확인</p><div class="meta"><span class="tag">계산기 1</span><span class="tag">유형 8</span></div></div>
+    <div class="tile"><div class="ic" style="background:var(--mint-soft)">🔊</div><h3>층간소음 분쟁</h3><p>이웃사이센터 → 환경분쟁조정</p><div class="meta"><span class="tag">대응 3단계</span></div></div>
+    <div class="tile"><div class="ic" style="background:#F3E8FF">👪</div><h3>상속·유류분</h3><p>개정 민법의 상속권 상실 제도</p><div class="meta"><span class="tag">판례 13</span></div></div>
+    <div class="tile"><div class="ic" style="background:#FFE4EC">🕵️</div><h3>사기 피해를 당했어요</h3><p>양형기준으로 보는 형량범위</p><div class="meta"><span class="tag">계산기 1</span></div></div>
+  </div>
+
+  <section class="detail">
+    <div>
+      <h3>🏠 전세보증금을 못 받고 있어요</h3>
+      <p class="sub">계약 만료가 다가오거나 이미 지났다면 아래 순서대로 진행하세요.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><div><span class="when">만기 2개월 전까지</span><b>갱신하지 않겠다는 뜻을 기록으로 남기기</b><p>문자나 내용증명으로 보내 두면 나중에 다툼이 생겼을 때 증거가 됩니다.</p></div></li>
+        <li><span class="num">2</span><div><span class="when">이사 가기 전</span><b>임차권등기명령 신청</b><p>이사를 가도 대항력과 우선변제권이 유지됩니다. 등기부에 기재됐는지 꼭 확인하세요.</p></div></li>
+        <li><span class="num">3</span><div><span class="when">돌려받지 못하면</span><b>지급명령 · 보증금반환소송 · 보증보험 청구</b><p>전세보증보험에 가입했다면 보증기관에 이행을 청구할 수 있습니다.</p></div></li>
+      </ol>
+      <p class="src">ⓘ 출처: 찾기쉬운 생활법령정보 · 주택임대차보호법 제3조의3</p>
+    </div>
+    <div class="side">
+      <div class="box calc"><h4>최우선변제금 계산기 <span>→</span></h4><div class="big">서울 · 5,500만 원</div><p>보증금 1억 6,500만 원 이하 소액임차인 기준 (예시)</p></div>
+      <div class="box bill"><h4>진행 중인 법안 <a>55건 보기</a></h4><div class="t">전세사기피해자 지원 및 주거안정에 관한 특별법 일부개정법률안</div><div class="s">22대 국회 · 심사중 · 위원회 단계</div><div class="stage"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="box prec"><h4>관련 판례 <a>법제처 원문 ↗</a></h4><div class="t">대항력은 전입신고 다음 날 0시부터</div><p>전입신고 당일 설정된 근저당권이 있으면 보증금이 후순위로 밀릴 수 있습니다.</p></div>
+      <div class="box help"><div><b>혼자 하기 어렵다면</b><span>대한법률구조공단 무료 상담</span></div><span class="call">☎ 132</span></div>
+    </div>
+  </section>
+
+  <div class="trust"><span>📚 법제처 아카이브 <b>59,592건</b></span><span>🏛 22대 국회 의안 <b>273건</b></span><span>⚖ 양형위원회 공식 기준</span><span>🔒 로그인 없이 무료</span></div>
+</div>
+</body>
+</html>

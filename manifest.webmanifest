@@ -1,1 +1,1 @@
-{"name":"렛츠로","short_name":"렛츠로","start_url":"./","display":"standalone","background_color":"#0b0f19","theme_color":"#0b0f19","icons":[{"src":"https://pyw31337.github.io/news/favicon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"렛츠로 (Let's Law)","short_name":"렛츠로","description":"국회 생활법안·최신 판례·양형기준 계산기","start_url":"./","scope":"./","display":"standalone","background_color":"#f8fafc","theme_color": "#ffffff","lang":"ko","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

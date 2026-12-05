@@ -1,0 +1,1867 @@
+{
+ "schema": "letslaw.linked_feeds.v1",
+ "generated_at": "2026-12-05T16:50:47+09:00",
+ "news": {
+  "label": "뉴스보드",
+  "site": "https://pyw31337.github.io/news/",
+  "updated_at": "2026-12-05T16:12:53.031239+09:00",
+  "source_files": 21,
+  "pool_size": 372,
+  "count": 37,
+  "items": [
+   {
+    "id": "news:i23b2ccb6",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "‘원광보건대 학력 누락’ 한준호 행안부 장관 후보자, 중수청에 고발당해",
+    "summary": "국회 인사청문요청안에 원광보건대 졸업 이력을 누락한 한준호 행정안전부 장관 후보자를 수사해달라는 고발장이 중대범죄수사청에 접수됐다.",
+    "url": "https://n.news.naver.com/article/009/0005773709",
+    "press": "매일경제",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/ca/487ae1df74306305.webp",
+    "section": "issue",
+    "score": 482.7,
+    "mentions": 28,
+    "entities": [
+     "한준호",
+     "중수청",
+     "원광",
+     "원광보건대"
+    ],
+    "concepts": [
+     "accusation"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:원광보건대학력누락한준호공무집행방해",
+    "date": "2026-12-05",
+    "time": "2026-12-05T10:57:00+09:00",
+    "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HVUFiTTh5aFV1aU85OGJMMjlYMkJTQWllc29jWXlTajlPakdsenlYcDRKNHd2bzU1N1ZzdHVDMHRfSC0xN2pDdXEzNFNoZlMyNVgzMVlMWUpCdFBRWUs3VmY1V1l4UUlHUXphUEV5ZUlFa0tx?oc=5",
+    "press": "한겨레",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/58/51559932647c2320.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "accusation",
+     "obstruction"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624755",
+     "prec:623841"
+    ]
+   },
+   {
+    "id": "news:전국법원장회의재판독립침해하는부당한",
+    "date": "2026-12-05",
+    "time": "2026-12-04T21:56:14+09:00",
+    "title": "전국법원장회의 \"재판 독립 침해하는 부당한 탄핵에 단호히 반대\"",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSVNNR0lqWWxKZTViNHFCOGQ3NlVHTDR5Mk1icTdYTi1fbjVCSS1SbFV1YUcxTk11ZDM4NFZlQl9QRUNQR0ZxemtDSWtoMlFMNHFQSGxpNlpfYVpfZUZodmdXNC1GTlcxZUJpSElhUGhDM2daVHVlb3BNV2hRVFc5bF9SNVkwbjQ?oc=5",
+    "press": "조선일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/c3/04381ea622fb589a.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:평양무인기투입윤석열2심징역23년1",
+    "date": "2026-12-05",
+    "time": "2026-12-04T15:54:00+09:00",
+    "title": "[속보] ‘평양 무인기 투입’ 윤석열 2심 징역 23년…1심보다 7년 줄어",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ubG5wRzBBVW5icTk5SEE4a1JLdDQ0SWR0Ri1TSXZ5amZKcGxXUXZ0YVlRX3pHWmpSMnlOSjkwOUlvVFphN2ZPTjlCVHRlSUJVWjlXMXJRU3ZMd9IBX0FVX3lxTE5uNk95R1h6cmNoRmxVUHRUclluUEphdGxsVWZidUhSeUh6NVpGUE1VcHFENWxhU0ZwcWo4V21FcnMzT1RNNE5Zd1ROMGZIMzhCcFJCX2d0aVBUWGdsb1dF?oc=5",
+    "press": "경향신문",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/51/26779e999f8e9ac3.webp",
+    "section": "IT·과학",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "appeal",
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:624315"
+    ]
+   },
+   {
+    "id": "news:제자성폭행남경주징역1년6개월판결에",
+    "date": "2026-12-05",
+    "time": "2026-12-05T10:33:44+09:00",
+    "title": "‘제자 성폭행’ 남경주 징역 1년 6개월 판결에 공소청 항소…유준상·송승환 탄원 철회",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9EUl80ajFJTFJyaGZsLWlMWEtoTmloVTlPbjZxRGUyWFR4eXBBLUt4Y0RnektDSW40TlV1aHBoVlZYS0I3Z2ptVzdxLVpSOHJzOVRnTDhkcGU3enc?oc=5",
+    "press": "강원일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/b4/4341e6078caeeb58.webp",
+    "section": "연예",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "indictment",
+     "appeal",
+     "sentence",
+     "sexual"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623017",
+     "prec:623839"
+    ]
+   },
+   {
+    "id": "news:i7f6b7be3",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "장동혁 “대법원장 탄핵, 개가 주인 무는 짓”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/021/0002837855",
+    "press": "문화일보",
+    "image": "",
+    "section": "more",
+    "score": 188.9,
+    "mentions": 16,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i18e5861f",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "국힘 “민주당, 曺 탄핵 인용에 자신 있다면 기각시 전원 의원직 사퇴·당 해산 약속하라”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/011/0004689711",
+    "press": "서울경제",
+    "image": "",
+    "section": "more",
+    "score": 116.7,
+    "mentions": 12,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i89ed72d7",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "‘세종시 중학교 흉기살인’ 피의자는 35세 김건학…신상공개",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/029/0003062836",
+    "press": "디지털타임스",
+    "image": "",
+    "section": "more",
+    "score": 94.1,
+    "mentions": 11,
+    "entities": [],
+    "concepts": [
+     "disclosure",
+     "homicide"
+    ],
+    "topics": [],
+    "related": [
+     "bill:2223435"
+    ]
+   },
+   {
+    "id": "news:평양무인기윤석열2심서징역23년1심",
+    "date": "2026-12-05",
+    "time": "2026-12-04T15:54:00+09:00",
+    "title": "[속보] ’평양 무인기’ 윤석열, 2심서 징역 23년…1심보다 7년 줄어",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0tTFQ0OUtmLWMzVVBhQnJBa1VoQ0NRT05jNzZ2SkZ4SmNoNU1lczkwUlFMM2MwcHl0UDc3VmVuTEVINUZVUnRrUlh3MmVZYkVfbkVEOU41djJGOWtNN0pPOVQ3QmpvZHM?oc=5",
+    "press": "연합뉴스TV",
+    "image": "",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "appeal",
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:624315"
+    ]
+   },
+   {
+    "id": "news:id596bf6b",
+    "date": "2026-12-04",
+    "time": "",
+    "title": "전국 법원장 \"부당한 탄핵 등 정치적 시도 단호히 반대\"",
+    "summary": "전국의 법원장들이 더불어민주당 주도로 진행되는 조희대 대법원장 탄핵소추 추진에 반대하고 사법부 독립을 수호해야 한다는 내용의 공동 입장을 내놨다.",
+    "url": "https://n.news.naver.com/article/008/0005451042",
+    "press": "머니투데이",
+    "image": "https://imgnews.pstatic.net/image/008/2026/12/04/0005451042_001_20261204203622435.jpg?type=w800",
+    "section": "issue",
+    "score": 1034.2,
+    "mentions": 41,
+    "entities": [
+     "조희대"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656"
+    ]
+   },
+   {
+    "id": "news:i783cc77f",
+    "date": "2026-12-04",
+    "time": "",
+    "title": "세종 중학교 흉기난동 피의자 신상공개…35세 김건학",
+    "summary": "세종시의 한 중학교에서 흉기난동을 벌여 2명의 사상자를 낸 김건학(35)의 신상정보가 공개됐다.",
+    "url": "https://n.news.naver.com/article/005/0001889349",
+    "press": "국민일보",
+    "image": "https://imgnews.pstatic.net/image/005/2026/12/04/0001889349_001_20261204181408505.jpg?type=w800",
+    "section": "issue",
+    "score": 928.5,
+    "mentions": 41,
+    "entities": [
+     "세종",
+     "김건학",
+     "머그샷",
+     "뉴스퀘어"
+    ],
+    "concepts": [
+     "disclosure"
+    ],
+    "topics": [],
+    "related": [
+     "bill:2223435"
+    ]
+   },
+   {
+    "id": "news:i07a7355e",
+    "date": "2026-12-04",
+    "time": "",
+    "title": "윤석열, ‘북한 무인기 작전’ 혐의 2심 징역 23년…7년 감형",
+    "summary": "12·3 비상계엄의 선포 여건을 만들기 위해 북한 평양에 무인기를 보낸 혐의로 1심에서 징역 30년을 선고받은 윤석열 전 대통령이 항소심에서 징역 23년으로 감형받았다.",
+    "url": "https://n.news.naver.com/article/022/0004180568",
+    "press": "세계일보",
+    "image": "https://imgnews.pstatic.net/image/022/2026/12/04/20261204513446_20261204184510110.jpg?type=w800",
+    "section": "issue",
+    "score": 426.7,
+    "mentions": 28,
+    "entities": [
+     "윤석열",
+     "평양",
+     "김용",
+     "김용현"
+    ],
+    "concepts": [
+     "appeal",
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:624315"
+    ],
+    "people": [
+     "wd-Q16090635",
+     "wd-Q113490128"
+    ]
+   },
+   {
+    "id": "news:iff45e02a",
+    "date": "2026-12-03",
+    "time": "",
+    "title": "[속보] 세무사 수석 구속영장 기각…\"증거인멸 염려 적어\"",
+    "summary": "인공지능(AI)을 활용해 세무사 시험에서 부정행위를 저질렀다고 자수한 수석 합격자 한모(34) 씨에 대한 구속영장이 기각됐다.",
+    "url": "https://n.news.naver.com/article/082/0001410352",
+    "press": "부산일보",
+    "image": "https://imgnews.pstatic.net/image/082/2026/12/03/0001410352_001_20261203203410073.jpg?type=w800",
+    "section": "issue",
+    "score": 213.8,
+    "mentions": 21,
+    "entities": [
+     "AI",
+     "AI커닝",
+     "세무냥이"
+    ],
+    "concepts": [
+     "arrest"
+    ],
+    "topics": [],
+    "related": [
+     "prec:622977",
+     "prec:623029"
+    ]
+   },
+   {
+    "id": "news:i150d5f4c",
+    "date": "2026-11-30",
+    "time": "",
+    "title": "김어준 만난 최민희 “정치적 사형 선고…재심 기각시 법적 대응”",
+    "summary": "더불어민주당 윤리심판원으로부터 지역구 비공개 간담회에서 한 발언 등을 이유로 당원권 정지 2년의 중징계를 받은 최민희 최고위원은 30일 “민주당에서 정치적 사형선고를 받은 상태”라고 말했다.",
+    "url": "https://n.news.naver.com/article/025/0003568847",
+    "press": "중앙일보",
+    "image": "https://imgnews.pstatic.net/image/025/2026/11/30/0003568847_001_20261130110416135.jpg?type=w800",
+    "section": "issue",
+    "score": 345.1,
+    "mentions": 22,
+    "entities": [
+     "최민희",
+     "민주당서",
+     "김어준",
+     "당원권"
+    ],
+    "concepts": [
+     "sentence"
+    ],
+    "topics": [
+     "dismissal"
+    ],
+    "related": [
+     "prec:624315",
+     "prec:623069",
+     "expc:344367",
+     "expc:344347"
+    ],
+    "people": [
+     "wd-Q16092129"
+    ]
+   },
+   {
+    "id": "news:ieafa6a2c",
+    "date": "2026-11-28",
+    "time": "",
+    "title": "‘제자 성폭행 혐의’ 남경주, 사건 열흘 뒤 편지…“세상에 알리지 말아달라”",
+    "summary": "제자를 성폭행한 혐의로 재판에 넘겨진 뮤지컬 배우 남경주씨가 사건 발생 열흘 뒤 피해자에게 자신의 행동을 사과하는 취지의 편지를 보내고 사건을 외부에 알리지 말아달라고 요청한 것으로 검찰의 증거 제시 과정에서 드러났…",
+    "url": "https://n.news.naver.com/article/087/0001233958",
+    "press": "강원일보",
+    "image": "https://imgnews.pstatic.net/image/087/2026/11/28/0001233958_001_20261128080811104.jpg?type=w800",
+    "section": "issue",
+    "score": 150.9,
+    "mentions": 15,
+    "entities": [
+     "남경주",
+     "TF사진관"
+    ],
+    "concepts": [
+     "sexual"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623713",
+     "prec:622245"
+    ]
+   },
+   {
+    "id": "news:i20e35e19",
+    "date": "2026-11-27",
+    "time": "",
+    "title": "'내란선동 혐의' 황교안에 징역 10년 구형…내년 1월 28일 선고(종합)",
+    "summary": "내란특검, 법무부 장관 시절 '이석기 내란 선동 사건' 수사 지휘 이력 지적 계엄 당시 우원식·한동훈 체포 촉구…황 전 총리 측은 무죄 주장 12·3 비상계엄 당시 사회관계망서비스(SNS)에 계엄을 지지하고 주요 정…",
+    "url": "https://v.daum.net/v/20261127224804389",
+    "press": "뉴스1",
+    "image": "https://t1.daumcdn.net/news/202611/27/NEWS1/20261127224804842jyea.jpg",
+    "section": "issue",
+    "score": 390.3,
+    "mentions": 25,
+    "entities": [
+     "황교안",
+     "SNS",
+     "윤석열",
+     "한동훈"
+    ],
+    "concepts": [
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624315",
+     "prec:623069",
+     "expc:344367",
+     "expc:344347"
+    ],
+    "people": [
+     "wd-Q12625765",
+     "wd-Q16090635",
+     "wd-Q97199071"
+    ]
+   },
+   {
+    "id": "news:ic11bd0fa",
+    "date": "2026-11-27",
+    "time": "",
+    "title": "카카오 SM엔터 인수부터 김범수 무죄 확정까지 '격랑의 3년 9개월'",
+    "summary": "SM엔터테인먼트 인수 당시 시세조종 혐의로 기소된 김범수 카카오 창업자의 무죄가 확정됐다.",
+    "url": "https://v.daum.net/v/20261127204031080",
+    "press": "아이뉴스24",
+    "image": "https://t1.daumcdn.net/news/202611/27/inews24/20261127204032686pptp.jpg",
+    "section": "issue",
+    "score": 41.9,
+    "mentions": 10,
+    "entities": [
+     "카카오",
+     "김범수",
+     "SM엔터",
+     "공소청"
+    ],
+    "concepts": [
+     "indictment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623017",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ]
+   },
+   {
+    "id": "news:i9b58a3eb",
+    "date": "2026-11-26",
+    "time": "",
+    "title": "경찰 ‘AI 커닝 자수’ 세무 수석 구속영장 신청…“도주 우려”",
+    "summary": "경찰이 세무사 시험에서 인공지능(AI)을 활용한 부정행위로 수석 합격한 뒤 자수한 이른바 ‘세무냥이’에 대해 구속영장을 신청했다.",
+    "url": "https://n.news.naver.com/article/005/0001887713",
+    "press": "국민일보",
+    "image": "https://imgnews.pstatic.net/image/005/2026/11/26/0001887713_001_20261126195016892.jpg?type=w800",
+    "section": "issue",
+    "score": 190.2,
+    "mentions": 19,
+    "entities": [
+     "AI",
+     "AI커닝",
+     "세무냥이"
+    ],
+    "concepts": [
+     "arrest"
+    ],
+    "topics": [],
+    "related": [
+     "prec:622977",
+     "prec:623029"
+    ]
+   },
+   {
+    "id": "news:i2a2a305c",
+    "date": "2026-11-25",
+    "time": "",
+    "title": "창원지법 전체판사회의 \"법관 탄핵 추진, 사법권 독립·헌법 가치 훼손\"",
+    "summary": "더불어민주당이 조희대 대법원장 탄핵을 추진하는 가운데, 일선 법원 판사들이 집단으로 반대 목소리를 냈습니다.",
+    "url": "https://n.news.naver.com/article/052/0002438015",
+    "press": "YTN",
+    "image": "https://imgnews.pstatic.net/image/052/2026/11/25/202611251905244067_t_20261125190816593.jpg?type=w800",
+    "section": "issue",
+    "score": 153.0,
+    "mentions": 14,
+    "entities": [
+     "창원지법",
+     "조희대"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656"
+    ]
+   },
+   {
+    "id": "news:i01d40a48",
+    "date": "2026-11-25",
+    "time": "",
+    "title": "공소청, 전광훈 구속영장 청구…102억대 불법 기부 혐의",
+    "summary": "교회 자금 약 100억 원을 자유통일당에 불법 기부한 혐의를 받는 사랑제일교회 원로목사 전광훈씨가 구속 기로에 놓였다.",
+    "url": "https://n.news.naver.com/article/079/0004213925",
+    "press": "노컷뉴스",
+    "image": "https://imgnews.pstatic.net/image/079/2026/11/25/0004213925_001_20261125203116392.jpg?type=w800",
+    "section": "issue",
+    "score": 83.8,
+    "mentions": 11,
+    "entities": [
+     "공소청",
+     "전광훈"
+    ],
+    "concepts": [
+     "indictment",
+     "arrest"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623017",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ],
+    "people": [
+     "wd-Q12614976"
+    ]
+   },
+   {
+    "id": "news:i06c710c5",
+    "date": "2026-11-24",
+    "time": "",
+    "title": "초등 여학생 숙박업소 불러내 술 먹이고 성폭행한 30대 강남 유명 학원장 구속",
+    "summary": "채팅 앱으로 대화를 주고 받으면서 초등학생을 숙박업소로 유인, 성폭행한 혐의를 받는 강남 소재 유명 학원장이 구속됐다.",
+    "url": "https://n.news.naver.com/article/087/0001233067",
+    "press": "강원일보",
+    "image": "https://imgnews.pstatic.net/image/087/2026/11/24/0001233067_001_20261124173107520.jpg?type=w800",
+    "section": "issue",
+    "score": 52.3,
+    "mentions": 8,
+    "entities": [
+     "강남"
+    ],
+    "concepts": [
+     "arrest",
+     "sexual"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623713",
+     "prec:622977",
+     "prec:623029",
+     "prec:622245"
+    ]
+   },
+   {
+    "id": "news:ia50bd266",
+    "date": "2026-11-23",
+    "time": "",
+    "title": "조희대 탄핵 추진에 판사들 ‘부글부글’… 30일 법관회의 촉각",
+    "summary": "범여권이 조희대 대법원장 탄핵 추진을 공식화하면서 사법부 내 일선 법관들의 반발 기류도 거세지는 분위기다.",
+    "url": "https://n.news.naver.com/article/005/0001886935",
+    "press": "국민일보",
+    "image": "https://imgnews.pstatic.net/image/005/2026/11/23/0001886935_001_20261123190214422.jpg?type=w800",
+    "section": "issue",
+    "score": 300.1,
+    "mentions": 20,
+    "entities": [
+     "조희대",
+     "박지원",
+     "민주당",
+     "와글"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q41103379"
+    ]
+   },
+   {
+    "id": "news:icfe147e1",
+    "date": "2026-11-20",
+    "time": "",
+    "title": "한덕수 '파기환송' 후폭풍...'탄핵 추진'에 조희대 묵묵부답",
+    "summary": "한덕수 전 총리에게 징역 15년을 선고한 항소심 판결이 대법원에서 일부 무죄 취지로 파기환송되며 후폭풍이 거셉니다.",
+    "url": "https://n.news.naver.com/article/052/0002435857",
+    "press": "YTN",
+    "image": "https://imgnews.pstatic.net/image/052/2026/11/20/202611201844407557_t_20261120184813279.jpg?type=w800",
+    "section": "issue",
+    "score": 786.6,
+    "mentions": 38,
+    "entities": [
+     "조희대",
+     "민주당",
+     "한동훈",
+     "장동혁"
+    ],
+    "concepts": [
+     "appeal",
+     "sentence",
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:624315"
+    ],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q97199071",
+     "wd-Q112063662"
+    ]
+   },
+   {
+    "id": "news:ifb5b3124",
+    "date": "2026-11-20",
+    "time": "",
+    "title": "박지윤 ‘이혼 악플러’ 잡고 보니 전남편 최동석…명예훼손 혐의 송치",
+    "summary": "한국방송(KBS) 아나운서 출신 방송인 박지윤씨에 대해 악성 댓글을 쓴 혐의를 받는 전남편 최동석씨가 공소청에 넘겨졌다.",
+    "url": "https://n.news.naver.com/article/028/0002833244",
+    "press": "한겨레",
+    "image": "https://imgnews.pstatic.net/image/028/2026/11/20/0002833244_001_20261120223026234.png?type=w800",
+    "section": "issue",
+    "score": 432.6,
+    "mentions": 28,
+    "entities": [
+     "최동석",
+     "박지윤",
+     "박지윤이지",
+     "악플러"
+    ],
+    "concepts": [
+     "indictment",
+     "defamation"
+    ],
+    "topics": [
+     "defamation"
+    ],
+    "related": [
+     "prec:622251",
+     "prec:623017",
+     "prec:624315",
+     "detc:209433"
+    ]
+   },
+   {
+    "id": "news:ie24a6ac2",
+    "date": "2026-11-19",
+    "time": "",
+    "title": "[속보] 김민석 \"조희대 탄핵해야겠다 판단\"… 한덕수 파기환송에 \"역사적 반역\"",
+    "summary": "더불어민주당이 조희대 대법원장 탄핵을 추진하기로 했다.",
+    "url": "https://n.news.naver.com/article/469/0000966668",
+    "press": "한국일보",
+    "image": "https://imgnews.pstatic.net/image/469/2026/11/19/0000966668_001_20261119200012768.jpg?type=w800",
+    "section": "issue",
+    "score": 2129.7,
+    "mentions": 63,
+    "entities": [
+     "조희대",
+     "한덕수",
+     "민주당",
+     "김민석"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q356666"
+    ]
+   },
+   {
+    "id": "news:i776f048d",
+    "date": "2026-11-19",
+    "time": "",
+    "title": "與, 조희대 대법원장 탄핵 추진키로…\"절차·내용 지도부 위임\"",
+    "summary": "비공개 의총 결정…김민석 \"내란 정당화 역사 왜곡 묵과할 수 없어\" 박경준 최주성 정연솔 기자 = 더불어민주당이 19일 내란 중요임무 종사 혐의로 기소된 한덕수 전 국무총리에게 징역 15년을 선고한 2심 판결이 대법…",
+    "url": "https://n.news.naver.com/article/001/0016453259",
+    "press": "연합뉴스",
+    "image": "https://imgnews.pstatic.net/image/001/2026/11/19/PYH2026111923850001300_P4_20261119200614674.jpg?type=w800",
+    "section": "issue",
+    "score": 386.1,
+    "mentions": 25,
+    "entities": [
+     "조희대",
+     "김민석",
+     "민주"
+    ],
+    "concepts": [
+     "indictment",
+     "appeal",
+     "sentence",
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623017",
+     "prec:623839"
+    ],
+    "people": [
+     "wd-Q18733656"
+    ]
+   },
+   {
+    "id": "news:icc07c9bf",
+    "date": "2026-11-19",
+    "time": "",
+    "title": "대법원, ‘내란 중요 임무 종사’ 혐의 한덕수 사건 일부 파기환송",
+    "summary": "대법원이 12·3 비상계엄에 가담한 혐의 등으로 기소돼 원심에서 징역 15년을 선고받은 한덕수 전 국무총리 사건을 일부 무죄 취지로 파기환송했다.",
+    "url": "https://n.news.naver.com/article/028/0002833047",
+    "press": "한겨레",
+    "image": "https://imgnews.pstatic.net/image/028/2026/11/19/0002833047_001_20261119224421216.jpg?type=w800",
+    "section": "issue",
+    "score": 133.2,
+    "mentions": 15,
+    "entities": [
+     "한덕수"
+    ],
+    "concepts": [
+     "indictment",
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623017",
+     "prec:624315",
+     "detc:209433",
+     "detc:209435"
+    ],
+    "people": [
+     "wd-Q356666"
+    ]
+   },
+   {
+    "id": "news:if00e8c45",
+    "date": "2026-11-17",
+    "time": "",
+    "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
+    "summary": "\"실효적 방지 체계 확보된 뒤 시험 실시해야\" 헌법소원 인공지능(AI) 기술을 이용한 부정행위 우려에도 2027학년도 대학수학능력시험(수능)을 예정대로 치르는 것은 위헌이라며 \"오는 19일 수능 시험일 지정의 효력을…",
+    "url": "https://n.news.naver.com/article/001/0016447425",
+    "press": "연합뉴스",
+    "image": "https://imgnews.pstatic.net/image/001/2026/11/17/PYH2026111710510001300_P4_20261117200911413.jpg?type=w800",
+    "section": "issue",
+    "score": 197.8,
+    "mentions": 16,
+    "entities": [
+     "AI"
+    ],
+    "concepts": [
+     "constitutional"
+    ],
+    "topics": [],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:i4ba93d20",
+    "date": "2026-11-16",
+    "time": "",
+    "title": "[속보] 20대 성범죄 피의자 뒤쫓은 형사들, 7km 추격전 끝 실탄 쏴 검거",
+    "summary": "성범죄 혐의를 받는 20대 남성을 차량으로 7km 가량 추격전을 펼치며 뒤쫓던 형사들이 결국 실탄을 쏴서 긴급 체포했다.",
+    "url": "https://n.news.naver.com/article/029/0003059484",
+    "press": "디지털타임스",
+    "image": "https://imgnews.pstatic.net/image/029/2026/11/16/0003059484_001_20261116212312648.jpg?type=w800",
+    "section": "issue",
+    "score": 218.4,
+    "mentions": 19,
+    "entities": [
+     "km",
+     "양주"
+    ],
+    "concepts": [
+     "sexual"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623713",
+     "prec:622245"
+    ]
+   },
+   {
+    "id": "news:i1283156d",
+    "date": "2026-11-16",
+    "time": "",
+    "title": "최동석, ‘박지윤 상간자’ 위자료 소송 항소심서 일부 승소",
+    "summary": "아나운서 출신 방송인 최동석(48)이 이혼 소송 중인 전처 박지윤(47)의 남성 지인을 상대로 제기한 상간자 위자료 손해배상 청구 소송 항소심에서 일부 승소하며 1심의 기각 판결을 뒤집었다.",
+    "url": "https://n.news.naver.com/article/020/0003762840",
+    "press": "동아일보",
+    "image": "https://imgnews.pstatic.net/image/020/2026/11/16/0003762840_001_20261116201810453.jpg?type=w800",
+    "section": "issue",
+    "score": 74.2,
+    "mentions": 10,
+    "entities": [
+     "최동석",
+     "박지윤"
+    ],
+    "concepts": [
+     "appeal",
+     "damages"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:624317"
+    ]
+   },
+   {
+    "id": "news:i01822b0f",
+    "date": "2026-11-14",
+    "time": "",
+    "title": "한동훈·최민희, 李·尹 재판 놓고 설전…韓 “막 우기면 추해”",
+    "summary": "한동훈 무소속 의원과 최민희 더불어민주당 최고위원이 이재명 대통령과 윤석열 전 대통령의 공직선거법 재판을 놓고 설전을 벌였다.",
+    "url": "https://n.news.naver.com/article/023/0004009635",
+    "press": "조선일보",
+    "image": "https://imgnews.pstatic.net/image/023/2026/11/14/0004009635_001_20261114172209196.jpg?type=w800",
+    "section": "issue",
+    "score": 355.4,
+    "mentions": 23,
+    "entities": [
+     "한동훈",
+     "최민희",
+     "SNS",
+     "이재명"
+    ],
+    "concepts": [
+     "election"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624311",
+     "expc:344353",
+     "expc:344393",
+     "expc:344377"
+    ],
+    "people": [
+     "wd-Q97199071",
+     "wd-Q16092129",
+     "wd-Q12612463"
+    ]
+   },
+   {
+    "id": "news:i1cebfdba",
+    "date": "2026-11-14",
+    "time": "",
+    "title": "이준석 “내가 노무현 대통령 추천서 어떻게 받나”…전한길 추가 고소 예고",
+    "summary": "이준석 개혁신당 의원이 자신의 학력과 관련한 의혹을 제기하고 있는 한국사 강사 출신 극우 유튜버 전한길씨를 추가 형사조치 하겠다고 예고했다.",
+    "url": "https://n.news.naver.com/article/028/0002832205",
+    "press": "한겨레",
+    "image": "https://imgnews.pstatic.net/image/028/2026/11/14/0002832205_001_20261114192011853.jpg?type=w800",
+    "section": "issue",
+    "score": 140.5,
+    "mentions": 18,
+    "entities": [
+     "이준석",
+     "하버드",
+     "전한길",
+     "노무현"
+    ],
+    "concepts": [
+     "complaint"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q6314326",
+     "wd-Q14345"
+    ]
+   },
+   {
+    "id": "news:ibf0703f6",
+    "date": "2026-11-13",
+    "time": "",
+    "title": "박수홍, 친형 부부 상대로 낸 98억원대 소송 1심 패소",
+    "summary": "방송인 박수홍(56)이 친형 부부를 상대로 낸 98억원 상당 손해배상청구 소송에서 패소했다.",
+    "url": "https://n.news.naver.com/article/052/0002432442",
+    "press": "YTN",
+    "image": "https://imgnews.pstatic.net/image/052/2026/11/13/202611131522176867_d_20261113152426171.jpg?type=w800",
+    "section": "issue",
+    "score": 670.8,
+    "mentions": 33,
+    "entities": [
+     "박수홍"
+    ],
+    "concepts": [
+     "damages"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624317",
+     "prec:624907",
+     "prec:624943",
+     "prec:623955"
+    ]
+   },
+   {
+    "id": "news:i60d12c19",
+    "date": "2026-11-13",
+    "time": "",
+    "title": "[속보] 경찰, '아파트 부정청약 의혹' 이혜훈 사기 혐의 송치",
+    "summary": "기획예산처 장관 후보자로 지명됐던 이혜훈 전 의원이 아파트 부정 청약 사건으로 공소청에 넘겨졌습니다.",
+    "url": "https://n.news.naver.com/article/052/0002432358",
+    "press": "YTN",
+    "image": "https://imgnews.pstatic.net/image/052/2026/11/13/202611131301149185_t_20261113130419510.jpg?type=w800",
+    "section": "issue",
+    "score": 539.3,
+    "mentions": 31,
+    "entities": [
+     "이혜훈",
+     "반포",
+     "원펜타스",
+     "부정청약"
+    ],
+    "concepts": [
+     "indictment",
+     "fraud"
+    ],
+    "topics": [
+     "contract-fraud"
+    ],
+    "related": [
+     "prec:623017",
+     "prec:623961",
+     "prec:622921",
+     "detc:209433"
+    ],
+    "people": [
+     "wd-Q16091294"
+    ]
+   },
+   {
+    "id": "news:i0930c0c1",
+    "date": "2026-11-13",
+    "time": "",
+    "title": "배우 이재룡, 첫 재판서 '뺑소니' 인정…'술타기'는 부인",
+    "summary": "서울 강남에서 음주운전을 하다 사고를 낸 뒤 도주한 혐의로 기소된 배우 이재룡이 이른바 '술타기' 의혹을 부인했다.",
+    "url": "https://n.news.naver.com/article/079/0004209530",
+    "press": "노컷뉴스",
+    "image": "https://imgnews.pstatic.net/image/079/2026/11/13/0004209530_001_20261113121110135.jpg?type=w800",
+    "section": "issue",
+    "score": 63.4,
+    "mentions": 9,
+    "entities": [
+     "이재룡"
+    ],
+    "concepts": [
+     "indictment",
+     "dui"
+    ],
+    "topics": [
+     "traffic"
+    ],
+    "related": [
+     "prec:623017",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ],
+    "people": [
+     "wd-Q483892"
+    ]
+   },
+   {
+    "id": "news:i72cbcaaf",
+    "date": "2026-11-13",
+    "time": "",
+    "title": "“청담동 유흥주점서 2200만원 가져가”···배우 김승우, 절도 혐의 고소당해",
+    "summary": "서울 강남경찰서는 지난 7월 배우 김승우씨에 대한 절도 혐의 고소장을 접수해 수사하고 있다고 12일 밝혔다.",
+    "url": "https://n.news.naver.com/article/032/0003482404",
+    "press": "경향신문",
+    "image": "https://imgnews.pstatic.net/image/032/2026/11/12/0003482404_001_20261112204611075.jpg?type=w800",
+    "section": "issue",
+    "score": 56.6,
+    "mentions": 10,
+    "entities": [
+     "김승우",
+     "청담동",
+     "강남경찰서"
+    ],
+    "concepts": [
+     "complaint"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:id6e95056",
+    "date": "2026-11-12",
+    "time": "",
+    "title": "최민희 “李대통령이 尹 탄핵 반대”... 김민석, 崔 감찰조사 지시",
+    "summary": "靑 ”사실무근, 강한 유감” 청와대는 12일 이재명 대통령이 윤석열 전 대통령 탄핵에 반대했다는 최민희 더불어민주당 최고위원의 발언에 대해 “사실무근이며, 강한 유감을 표한다”고 밝혔다.",
+    "url": "https://n.news.naver.com/article/023/0004009306",
+    "press": "조선일보",
+    "image": "https://imgnews.pstatic.net/image/023/2026/11/12/0004009306_001_20261112221420930.JPG?type=w800",
+    "section": "issue",
+    "score": 1307.1,
+    "mentions": 51,
+    "entities": [
+     "최민희",
+     "김민석",
+     "민주당",
+     "청와대"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q16092129"
+    ]
+   }
+  ]
+ },
+ "people": {
+  "label": "렛츠피플",
+  "site": "https://pyw31337.github.io/people/",
+  "source": "local:people/data/qid_labels.json",
+  "count": 15,
+  "items": [
+   {
+    "id": "wd-Q18733656",
+    "name": "조희대",
+    "role": "판사",
+    "org": "대한민국 대법원",
+    "category": "법조·사법",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
+    "news": [
+     "news:id596bf6b",
+     "news:i2a2a305c",
+     "news:ia50bd266",
+     "news:icfe147e1",
+     "news:ie24a6ac2",
+     "news:i776f048d"
+    ],
+    "concepts": [
+     "impeachment",
+     "appeal",
+     "sentence",
+     "indictment"
+    ]
+   },
+   {
+    "id": "wd-Q16092129",
+    "name": "최민희",
+    "role": "언론인, 정치인",
+    "org": "더불어민주당",
+    "category": "정계·관료",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Choi_Min-hee%27s_Portrait_%282026.8%29.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16092129",
+    "news": [
+     "news:i150d5f4c",
+     "news:i01822b0f",
+     "news:id6e95056"
+    ],
+    "concepts": [
+     "sentence",
+     "election",
+     "impeachment"
+    ]
+   },
+   {
+    "id": "wd-Q97199071",
+    "name": "한동훈",
+    "role": "검사, 공무원",
+    "org": "국민의힘",
+    "category": "법조·사법",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Dong-hoon_2022.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q97199071",
+    "news": [
+     "news:i20e35e19",
+     "news:icfe147e1",
+     "news:i01822b0f"
+    ],
+    "concepts": [
+     "sentence",
+     "appeal",
+     "impeachment",
+     "election"
+    ]
+   },
+   {
+    "id": "wd-Q16090635",
+    "name": "윤석열",
+    "role": "검사, 변호사",
+    "org": "국민의힘",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Korea_President_Yoon_Suk_Yeol_portrait.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16090635",
+    "news": [
+     "news:i07a7355e",
+     "news:i20e35e19"
+    ],
+    "concepts": [
+     "appeal",
+     "sentence"
+    ]
+   },
+   {
+    "id": "wd-Q356666",
+    "name": "한덕수",
+    "role": "외교관, 행정부 수반",
+    "org": "",
+    "category": "글로벌 인물",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Prime_Minister_of_South_Korea_HAN_Duck-soo_20240516.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q356666",
+    "news": [
+     "news:ie24a6ac2",
+     "news:icc07c9bf"
+    ],
+    "concepts": [
+     "impeachment",
+     "indictment",
+     "sentence"
+    ]
+   },
+   {
+    "id": "wd-Q113490128",
+    "name": "김용현",
+    "role": "군인, 정치인",
+    "org": "",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Yong-hyun_%28_%EA%B9%80%EC%9A%A9%ED%98%84_%29_%282024%29_%28cropped%29.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q113490128",
+    "news": [
+     "news:i07a7355e"
+    ],
+    "concepts": [
+     "appeal",
+     "sentence"
+    ]
+   },
+   {
+    "id": "wd-Q12625765",
+    "name": "황교안",
+    "role": "정치인, 변호사",
+    "org": "",
+    "category": "정계·관료",
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Prime_Minister_Banquet_for_Palestinian_President_02_-_24825453290_%28cropped%29.jpg/500px-Prime_Minister_Banquet_for_Palestinian_President_02_-_24825453290_%28cropped%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12625765",
+    "news": [
+     "news:i20e35e19"
+    ],
+    "concepts": [
+     "sentence"
+    ]
+   },
+   {
+    "id": "wd-Q12614976",
+    "name": "전광훈",
+    "role": "정치인, 신학자",
+    "org": "",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%82%AC%EB%9E%91%EC%A0%9C%EC%9D%BC%EA%B5%90%ED%9A%8C_%EC%A0%84%EA%B4%91%ED%9B%88.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12614976",
+    "news": [
+     "news:i01d40a48"
+    ],
+    "concepts": [
+     "indictment",
+     "arrest"
+    ]
+   },
+   {
+    "id": "wd-Q112063662",
+    "name": "장동혁",
+    "role": "정치인, 변호사",
+    "org": "국민의힘",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
+    "news": [
+     "news:icfe147e1"
+    ],
+    "concepts": [
+     "appeal",
+     "sentence",
+     "impeachment"
+    ]
+   },
+   {
+    "id": "wd-Q12612463",
+    "name": "이재명",
+    "role": "변호사",
+    "org": "청와대",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12612463",
+    "news": [
+     "news:i01822b0f"
+    ],
+    "concepts": [
+     "election"
+    ]
+   },
+   {
+    "id": "wd-Q6314326",
+    "name": "이준석",
+    "role": "정치인, 사업가",
+    "org": "개혁신당",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jun-seok%2C_Leader_of_the_People%27s_Power%2C_attended_a_campaign_hosted_by_chungnam_Province_Chapter_at_the_Sinbu_Cultural_Park_in_Cheonan%2C_Chungcheongnam-do_on_July_2%2C_2021_%283%29.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q6314326",
+    "news": [
+     "news:i1cebfdba"
+    ],
+    "concepts": [
+     "complaint"
+    ]
+   },
+   {
+    "id": "wd-Q14345",
+    "name": "노무현",
+    "role": "판사, 변호사",
+    "org": "새정치국민회의",
+    "category": "글로벌 인물",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Roh_Moo-hyun_presidential_portrait.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q14345",
+    "news": [
+     "news:i1cebfdba"
+    ],
+    "concepts": [
+     "complaint"
+    ]
+   },
+   {
+    "id": "wd-Q16091294",
+    "name": "이혜훈",
+    "role": "정치인",
+    "org": "연세대학교",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%ED%98%9C%ED%9B%88%EC%9D%98%EC%9B%90_%ED%94%84%EB%A1%9C%ED%95%84_%EC%82%AC%EC%A7%84.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16091294",
+    "news": [
+     "news:i60d12c19"
+    ],
+    "concepts": [
+     "indictment",
+     "fraud"
+    ]
+   },
+   {
+    "id": "wd-Q41103379",
+    "name": "박지원",
+    "role": "정치인",
+    "org": "더불어민주당",
+    "category": "정계·관료",
+    "photo": "",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q41103379",
+    "news": [
+     "news:ia50bd266"
+    ],
+    "concepts": [
+     "impeachment"
+    ]
+   },
+   {
+    "id": "wd-Q483892",
+    "name": "이재룡",
+    "role": "영화 배우, 배우",
+    "org": "명지대학교",
+    "category": "문화·예술",
+    "photo": "",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q483892",
+    "news": [
+     "news:i0930c0c1"
+    ],
+    "concepts": [
+     "indictment",
+     "dui"
+    ]
+   }
+  ]
+ },
+ "insu": {
+  "source": [
+   "local:insu/data/claim_examination_matrix.json",
+   "local:insu/data/insu_live_intel.json"
+  ],
+  "scenario_count": 16,
+  "scenarios": [
+   {
+    "id": "indemnity_cataract_multifocal",
+    "category": "실손의료비",
+    "issue": "백내장 다초점 인공수정체 삽입술 입원의료비 부지급 분쟁",
+    "years": "2009년 10월 ~ 2017년 3월 (2세대 실손)",
+    "denial": "대법원 2022다216749 판결을 근거로 6시간 이상 낮병동 입원 실질이 없거나 시력교정 목적이라며 통원 한도(25만원)만 지급 통보",
+    "clause": "질병입원의료비 약관 제3조: 피보험자가 질병으로 인하여 병원에 입원하여 치료를 받은 경우 본인부담금 80~90% 보상",
+    "docs": [
+     "세극등현미경 검사 결과지 원본 (LOCS III 혼탁도 3단계 이상 명시)",
+     "수술 전/후 안축장 길이 측정 검사지 (IOL Master)",
+     "6시간 이상 낮병동 재원 및 바이탈 사인(혈압/맥박), 수술 후 안정 치료 간호기록지"
+    ],
+    "cases": [
+     {
+      "no": "2022다216749",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2022다216749",
+      "in_index": false
+     }
+    ]
+   },
+   {
+    "id": "indemnity_chiro_10th_audit",
+    "category": "실손의료비",
+    "issue": "비급여 도수치료·체외충격파 10회 주기 심사 및 지급 거절",
+    "years": "2017년 4월 ~ 현재 (3세대·4세대 실손)",
+    "denial": "통증 완화 목적의 단순 피로회복·체형교정 시술로 보아 치료 목적성 결여 및 과잉진료 면책 주장",
+    "clause": "비급여 특약: 도수치료는 연간 350만원/50회 한도로 보상하되, 매 10회마다 증상 호전 여부를 평가하여 보상 여부 결정",
+    "docs": [
+     "도수치료 시행 전/후 영상의학 검사지 (X-ray, MRI, CT)",
+     "도수치료 차트(치료 부위, 관절가동범위 ROM 측정 수치, 도수치료 평가 기록)",
+     "주치의의 VAS 통증 척도 개선 및 일상생활 복귀 소견서"
+    ],
+    "cases": []
+   },
+   {
+    "id": "indemnity_mammotome_breast",
+    "category": "실손의료비·수술비",
+    "issue": "유방 양성종양 맘모톰(진공보조 유방절제술) 입원의료비 및 질병수술비 부지급",
+    "years": "전 연도 가입자 공통",
+    "denial": "단순 조직검사용 검사 기기이며 절제 수술이 아니거나 외래로 충분히 가능한 시술이므로 입원의료비 부지급 주장",
+    "clause": "질병수술비 약관: 생체에 절단, 절제 등의 조작을 가하는 치료. 신의료기술평가 인정 시술.",
+    "docs": [
+     "유방 초음파 검사지 (BIRADS Category 4a 이상 또는 크기 증가 양상)",
+     "병리조직검사 결과지 (섬유선종 Fibroadenoma 등 양성신생물 확진)",
+     "당일 입원 수술 기록지 (출혈 관찰 및 압박 붕대 처치 기록)"
+    ],
+    "cases": []
+   },
+   {
+    "id": "indemnity_rhinitis_septoplasty",
+    "category": "실손의료비·수술비",
+    "issue": "비염·비중격만곡증 비밸브재건술 성형수술 면책 주장 분쟁",
+    "years": "전 연도 가입자 공통",
+    "denial": "약관상 '외모개선 목적의 코성형수술(융비술)'에 해당한다며 비급여 비밸브재건술 비용 전액 부지급 통보",
+    "clause": "실손의료보험 약관: 일상생활에 지장이 없는 비모 성형술은 면책이나, 신체기능 개선 목적의 치료는 보상함",
+    "docs": [
+     "비강 통기도 검사 또는 음향비강통기도 검사 결과지 (비밸브 협착 입증)",
+     "CT 검사 판독지 (비중격 만곡 및 내·외비밸브 협착 기재)",
+     "이비인후과 전문의의 '코막힘으로 인한 수면무호흡·기능 개선 목적' 소견서"
+    ],
+    "cases": []
+   },
+   {
+    "id": "cancer_c77_metastasis_primary",
+    "category": "암진단비",
+    "issue": "갑상선암 림프절 전이(C77) 발생 시 유사암(20%)만 지급하고 일반암(100%) 부지급 분쟁",
+    "years": "2010년 ~ 현재 (전 생·손보사)",
+    "denial": "한국표준질병사인분류(KCD) 원발부위 기준 분류 조항에 따라 전이암(C77)이 아닌 원발암인 갑상선암(C73, 소액암) 기준으로만 지급 주장",
+    "clause": "암 진단비 특별약관: 이차암 또는 전이암은 원발부위(최초 발생 부위)를 기준으로 분류하여 보상함",
+    "docs": [
+     "보험 청약서 사본 및 자필서명 확인서 (계약 체결 당시 서류)",
+     "상품설명서 및 약관 교부·설명 확인 영수증",
+     "조직검사 결과지 (Pathology Report) 상 림프절 전이(Metastatic Carcinoma) 명시본"
+    ],
+    "cases": [
+     {
+      "no": "2015다1039",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2015다1039",
+      "in_index": false
+     }
+    ]
+   },
+   {
+    "id": "cancer_d37_neuroendocrine",
+    "category": "암진단비",
+    "issue": "직장/위 신경내분비종양(유암종 D37.5) 경계성종양 분류 및 일반암 삭감 분쟁",
+    "years": "2000년대 초반 ~ 현재",
+    "denial": "WHO 분류상 L-cell 타입이거나 점막하층에 국한된 1cm 미만 크기이므로 경계성종양(D37.5)에 해당하여 10~20%만 지급 통보",
+    "clause": "악성신생물(C코드) vs 행동양식 불명 또는 미상의 신생물(D코드) 분류 규정",
+    "docs": [
+     "내시경하 절제술(EMR/ESD) 의무기록지",
+     "병리조직검사 결과지 (Synaptophysin, Chromogranin 양성 반응, Ki-67 지수 명시)",
+     "KCD 한국표준질병사인분류 제7차/제8차 병리학회 진단 가이드라인"
+    ],
+    "cases": [
+     {
+      "no": "2018다254203",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2018다254203",
+      "in_index": false
+     }
+    ]
+   },
+   {
+    "id": "brain_i63_lacunar_infarction",
+    "category": "뇌혈관질환진단비",
+    "issue": "열공성 뇌경색(I63) 무증상·진구성 병변을 이유로 뇌졸중 진단비 부지급 분쟁",
+    "years": "전 연도 가입자 공통",
+    "denial": "급성 신경학적 결손 증상이 없는 뇌 MRI상 과거 흔적(진구성 열공)이므로 질병 분류코드 G45(일과성 허혈) 또는 단순 노화 현상으로 재분류하여 부지급 주장",
+    "clause": "뇌졸중/뇌혈관질환 진단비: 한국표준질병사인분류 I60~I63 또는 I60~I69로 확정 진단된 경우",
+    "docs": [
+     "뇌 MRI 및 MRA 영상 CD 및 판독 결과지 (Diffusion high signal 또는 Lacunar Infarction 명시)",
+     "신경과 전문의 진단서 (I63.8 또는 I63.9 코드 확정)",
+     "초진기록지 (어지럼증, 두통, 손발 저림 등 경미한 초기 증상 기재본)"
+    ],
+    "cases": []
+   },
+   {
+    "id": "heart_i21_unspecified_infarction",
+    "category": "허혈심장질환진단비",
+    "issue": "급성심근경색증(I21) 돌연사 또는 효소 수치 미충족 시 진단비 분쟁",
+    "years": "전 연도 가입자 공통",
+    "denial": "병원 도착 전 사망(DOA)하거나 혈액 검사상 심근 효소(Troponin-I/T)의 뚜렷한 상승이 기록되지 않아 급성심근경색 임상적 진단 불인정",
+    "clause": "급성심근경색증 진단비 약관: 전형적인 흉통, 심전도 변화(ST 분절 상승), 심근효소 상승의 3대 요건",
+    "docs": [
+     "119 구급활동일지 (출동 당시 흉통 호소 및 심정지 기록)",
+     "응급실 의무기록지 및 사망진단서(시체검안서)",
+     "부검감정서 (시행한 경우) 또는 과거 협심증 진료 내역서"
+    ],
+    "cases": [
+     {
+      "no": "2017다278144",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2017다278144",
+      "in_index": false
+     }
+    ]
+   },
+   {
+    "id": "surgery_hifu_uterine_fibroid",
+    "category": "수술비특약",
+    "issue": "자궁근종 하이푸(HIFU, 고강도 초음파 집속술) 수술비 부지급 분쟁",
+    "years": "전 연도 가입자 공통",
+    "denial": "절개 및 봉합 과정이 없는 비침습 초음파 열치료이므로 약관상 '수술(기구를 사용하여 생체에 절단, 절제 등의 조작을 가하는 것)'에 해당하지 않는다고 면책 주장",
+    "clause": "질병수술비 특별약관: 의사가 피보험자에게 치료를 직접적인 목적으로 기구를 사용하여 생체에 절단, 절제 등의 조작을 가하는 행위",
+    "docs": [
+     "수술기록지 (초음파 에너지 조사량, 시술 부위 크기, 시술 시간 명시)",
+     "골반 MRI 사전/사후 검사 판독지 (근종 크기 및 괴사율 명시)",
+     "진단서상 질병코드(D25, 자궁의 평활근종) 및 수술명(HIFU)"
+    ],
+    "cases": []
+   },
+   {
+    "id": "liability_water_leak_preservation",
+    "category": "일상생활배상책임",
+    "issue": "아파트 누수로 인한 우리 집 바닥 철거 및 배관 방수 공사비 부지급",
+    "years": "전 연도 가입자 공통",
+    "denial": "일상생활배상책임은 '타인의 재물 손해'만 보상하며, 피보험자 자택 내부 공사비는 '본인 손해'이므로 지급 불가 통보",
+    "clause": "상법 제680조(손해방지의무) 및 일배책 약관: 손해의 방지와 경감을 위하여 지출한 필요·유익한 비용은 보험금 한도를 초과하여도 보험자가 부담함",
+    "docs": [
+     "아래층 피해 현장 사진 (천장 벽지 젖음, 가구 손상 등)",
+     "누수 탐지 소견서 및 탐지 검사 사진 (배관 파손 위치 명시)",
+     "공사 견적서 및 영수증 (반드시 '아래층 피해 확산 방지 방수공사' 명시)"
+    ],
+    "cases": [
+     {
+      "no": "2019다282218",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2019다282218",
+      "in_index": false
+     }
+    ]
+   },
+   {
+    "id": "dental_implant_bone_graft",
+    "category": "치아보험·수술비",
+    "issue": "임플란트 식립 시 치조골 이식술 골이식 수술비 동시 청구 부지급",
+    "years": "전 연도 가입자 공통",
+    "denial": "치조골 이식술은 임플란트 식립의 부수적 행위일 뿐 독립된 외과적 수술이 아니며 1회만 지급하거나 종수술비 면책 주장",
+    "clause": "생명보험/손해보험 질병수술비 약관: 골이식술, 골이식 동반 수술 분류표",
+    "docs": [
+     "치과 진료기록부 (임플란트 식립 부위, 치조골 결손 상태, 자가골/동종골/이종골 이식재 명시)",
+     "파노라마 엑스레이(Panoramic X-ray) 전/후 사진",
+     "수술확인서 (치조골 이식술 코드가 명시된 진단서)"
+    ],
+    "cases": []
+   },
+   {
+    "id": "dementia_caregiver_cdr2",
+    "category": "간병·치매보험",
+    "issue": "경도/중등도 치매(CDR 1~2점) 간병인 사용일당 및 생활자금 부지급",
+    "years": "2018년 ~ 현재",
+    "denial": "뇌 영상의학 검사(CT/MRI)상 뚜렷한 뇌위축 소견이 부족하거나 간이정신상태검사(MMSE) 수치 불일치를 이유로 자문의 소견 요구하며 지급 보류",
+    "clause": "치매진단비 약관: 임상치매척도(CDR) 척도 및 전문의 진단 확정 후 90일 이상 상태 지속 시",
+    "docs": [
+     "CDR 평가 척도 검사지 (정신건강의학과 또는 신경과 전문의 발행)",
+     "MMSE-DS 치매 선별검사지 및 SNSB 종합신경심리검사 결과지",
+     "간병인 유급 영수증 및 간병일지 (간병인 보험 청구 시)"
+    ],
+    "cases": []
+   },
+   {
+    "id": "indemnity_knee_cartistem",
+    "category": "실손의료비·수술비",
+    "issue": "퇴행성 무릎관절염 줄기세포 카티스템 및 골수흡인농축물(BMAC) 주사 실손 부지급",
+    "years": "전 연도 가입자 공통",
+    "denial": "초기 골관절염 환자에게 과잉 적용되었거나 신의료기술 유예 기간 중 시행된 고가 비급여 치료라는 이유로 지급 거절",
+    "clause": "실손의료보험 약관: 신의료기술평가위원회의 안전성 및 유효성 평가를 통과한 치료 행위 보상",
+    "docs": [
+     "무릎 관절경 수술 기록지 또는 주사 시술 확인서",
+     "무릎 MRI 판독지 (Kellgren-Lawrence Grade II~III 및 ICRS Grade IV 연골 결손 명시)",
+     "보건복지부 신의료기술 고시 부합 소견서"
+    ],
+    "cases": []
+   },
+   {
+    "id": "cancer_targeted_drug_offlabel",
+    "category": "표적항암치료비",
+    "issue": "표적항암제(타그리소, 키트루다 등) 허가초과(오프라벨) 사용 시 치료비 부지급",
+    "years": "2019년 ~ 현재",
+    "denial": "식약처 허가사항 외 비급여 투여이거나 건강보험심사평가원의 사전 승인을 득하지 않은 오프라벨 투여라며 면책 통보",
+    "clause": "표적항암약물허가치료비 특약: 식약처 허가 효능효과 범위 내 투여 또는 다학제위원회 승인을 받은 요양급여 승인 투여",
+    "docs": [
+     "병원 암질환심의위원회 또는 다학제 다학제진료 승인서",
+     "유전자 변이 검사지 (NGS 차세대염기서열분석 EGFR/ALK/ROS1 변이 명시)",
+     "항암제 투여 기록지 및 약제비 영수증"
+    ],
+    "cases": []
+   },
+   {
+    "id": "surgery_colon_polypectomy_grade",
+    "category": "질병수술비",
+    "issue": "대장·위 내시경하 용종절제술(Polypectomy) 1종 vs 2종 수술비 축소 지급 분쟁",
+    "years": "전 연도 가입자 공통",
+    "denial": "단순 생검(Biopsy)이나 겸자절제술은 1종 수술에 불과하다며 2종/3종 수술비 부지급 통보",
+    "clause": "생·손보 질병수술분류표: 내시경에 의한 용종절제술(Snare polypectomy, EMR)은 2종 수술 인정",
+    "docs": [
+     "소화기내시경 시술기록지 (고주파 올가미 Snare 또는 EMR 점막절제술 명시)",
+     "병리조직검사 결과지 (관상선종 Tubular Adenoma 등 명시)",
+     "진료비 세부내역서 (시술 코드 Q7701, Q7702, Q7703 기재 확인)"
+    ],
+    "cases": []
+   },
+   {
+    "id": "traffic_victim_fault_ratio_680",
+    "category": "자동차보험·운전자보험",
+    "issue": "교통사고 12대 중과실 사고 형사합의금 및 변호사선임비용 경찰조사단계 청구",
+    "years": "전 연도 가입자 공통",
+    "denial": "기소 전(검찰 송치 전) 단순 경찰 조사 단계에서는 변호사 선임비용을 지급할 수 없다고 거절하거나 합의금 선지급 불가 주장",
+    "clause": "운전자보험 특별약관: 2022년 이후 개정 약관의 경우 경찰조사단계(불송치, 불기소 포함) 변호사선임비용 보상",
+    "docs": [
+     "경찰청 교통사고 사실확인원 (피의자 입건 사실 명시)",
+     "변호사 선임 계약서 및 세금계산서 (경찰 출석 동석 기록)",
+     "형사합의서 및 피해자 통장 사본 (교통사고처리지원금 청구 시)"
+    ],
+    "cases": []
+   }
+  ],
+  "precedents": [
+   {
+    "id": "prec:624755",
+    "case_name": "업무상과실치사",
+    "case_number": "2026고합1",
+    "judgment_date": "2026.09.01",
+    "court": "창원지방법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624755"
+   },
+   {
+    "id": "prec:624961",
+    "case_name": "자동차불법사용",
+    "case_number": "2022도924",
+    "judgment_date": "2026.08.13",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624961"
+   },
+   {
+    "id": "prec:624945",
+    "case_name": "손해배상(기)",
+    "case_number": "2025다217842",
+    "judgment_date": "2026.08.13",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624945"
+   },
+   {
+    "id": "prec:624907",
+    "case_name": "임대료청구의소",
+    "case_number": "2024다208865",
+    "judgment_date": "2026.08.13",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624907"
+   },
+   {
+    "id": "prec:624943",
+    "case_name": "손해배상(기)",
+    "case_number": "2026다202771",
+    "judgment_date": "2026.08.13",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624943"
+   },
+   {
+    "id": "prec:624525",
+    "case_name": "종합소득세부과처분취소",
+    "case_number": "2026두30419",
+    "judgment_date": "2026.08.12",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624525"
+   },
+   {
+    "id": "prec:624503",
+    "case_name": "보험금",
+    "case_number": "2023다282927",
+    "judgment_date": "2026.08.12",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624503"
+   },
+   {
+    "id": "prec:624567",
+    "case_name": "채권압류및추심명령",
+    "case_number": "2026마6750",
+    "judgment_date": "2026.08.12",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624567"
+   },
+   {
+    "id": "prec:624553",
+    "case_name": "손해배상(기)",
+    "case_number": "2026다202857",
+    "judgment_date": "2026.08.12",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624553"
+   },
+   {
+    "id": "prec:624501",
+    "case_name": "보험금",
+    "case_number": "2026다200535",
+    "judgment_date": "2026.08.12",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624501"
+   },
+   {
+    "id": "prec:624321",
+    "case_name": "업무상과실치상",
+    "case_number": "2023도3217",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624321"
+   },
+   {
+    "id": "prec:624319",
+    "case_name": "손해배상(기)",
+    "case_number": "2026다202526",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624319"
+   },
+   {
+    "id": "prec:624317",
+    "case_name": "손해배상(기)",
+    "case_number": "2024므12628",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624317"
+   },
+   {
+    "id": "prec:624309",
+    "case_name": "법인세부과처분등취소",
+    "case_number": "2026두30111",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624309"
+   },
+   {
+    "id": "prec:624307",
+    "case_name": "건물인도·손해배상(기)",
+    "case_number": "2026다201337",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624307"
+   },
+   {
+    "id": "prec:624233",
+    "case_name": "보험금",
+    "case_number": "2026다201325",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624233"
+   },
+   {
+    "id": "prec:623717",
+    "case_name": "추징보전청구인용결정에대한재항고",
+    "case_number": "2026모683",
+    "judgment_date": "2026.07.09",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623717"
+   },
+   {
+    "id": "prec:623839",
+    "case_name": "채무부존재확인·부정경쟁행위금지및손해배상",
+    "case_number": "2023다290355",
+    "judgment_date": "2026.07.09",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623839"
+   },
+   {
+    "id": "prec:622919",
+    "case_name": "계약금반환등·손해배상(기)",
+    "case_number": "2026다201948",
+    "judgment_date": "2026.06.25",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622919"
+   },
+   {
+    "id": "prec:622961",
+    "case_name": "손해배상(기)",
+    "case_number": "2025다220404",
+    "judgment_date": "2026.06.25",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622961"
+   },
+   {
+    "id": "prec:622945",
+    "case_name": "구상금",
+    "case_number": "2026다200335",
+    "judgment_date": "2026.06.25",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622945"
+   },
+   {
+    "id": "prec:622971",
+    "case_name": "보증금반환",
+    "case_number": "2026다201978",
+    "judgment_date": "2026.06.24",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622971"
+   },
+   {
+    "id": "prec:623069",
+    "case_name": "범인도피방조·도로교통법위반(음주운전)",
+    "case_number": "2025도11170",
+    "judgment_date": "2026.06.18",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623069"
+   },
+   {
+    "id": "prec:623955",
+    "case_name": "부당이득반환청구의소",
+    "case_number": "2026가합3511",
+    "judgment_date": "2026.06.18",
+    "court": "서울중앙지방법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623955"
+   },
+   {
+    "id": "prec:622897",
+    "case_name": "약정금",
+    "case_number": "2025가단51631",
+    "judgment_date": "2026.06.11",
+    "court": "전주지방법원군산지원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622897"
+   },
+   {
+    "id": "prec:622875",
+    "case_name": "배당이의",
+    "case_number": "2025나204080",
+    "judgment_date": "2026.06.11",
+    "court": "의정부지방법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622875"
+   },
+   {
+    "id": "prec:624003",
+    "case_name": "손해배상(기)",
+    "case_number": "2025나10110",
+    "judgment_date": "2026.06.05",
+    "court": "서울중앙지방법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624003"
+   },
+   {
+    "id": "prec:622259",
+    "case_name": "손해배상(기)[지방자치단체가 다함께돌봄센터를 설치하여 민간단체에 운영을 위탁한 경우, 민간단체에 고용된 돌봄교사의 불법행위에 대하여 지방자치단체의 사용자책임이 인정되는지 여부가 문제 된 사건]",
+    "case_number": "2025다219520",
+    "judgment_date": "2026.05.29",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622259"
+   }
+  ],
+  "notice": "렛츠인슈 보험금 분쟁 사례와 렛츠로 판례 원장을 연결했습니다. 사건번호는 국가법령정보센터 검색으로 확인하세요."
+ },
+ "topic_counts": {
+  "jeonse-fraud": {
+   "prec": 4,
+   "detc": 0,
+   "expc": 0,
+   "bill": 25,
+   "news": 0
+  },
+  "deposit": {
+   "prec": 6,
+   "detc": 0,
+   "expc": 0,
+   "bill": 25,
+   "news": 0
+  },
+  "commercial-lease": {
+   "prec": 5,
+   "detc": 0,
+   "expc": 0,
+   "bill": 7,
+   "news": 0
+  },
+  "contract-fraud": {
+   "prec": 20,
+   "detc": 1,
+   "expc": 2,
+   "bill": 27,
+   "news": 1
+  },
+  "phishing": {
+   "prec": 1,
+   "detc": 0,
+   "expc": 0,
+   "bill": 0,
+   "news": 0
+  },
+  "dismissal": {
+   "prec": 4,
+   "detc": 1,
+   "expc": 0,
+   "bill": 1,
+   "news": 1
+  },
+  "wages": {
+   "prec": 3,
+   "detc": 0,
+   "expc": 0,
+   "bill": 25,
+   "news": 0
+  },
+  "traffic": {
+   "prec": 21,
+   "detc": 1,
+   "expc": 4,
+   "bill": 47,
+   "news": 1
+  },
+  "noise": {
+   "prec": 0,
+   "detc": 0,
+   "expc": 6,
+   "bill": 0,
+   "news": 0
+  },
+  "inheritance": {
+   "prec": 9,
+   "detc": 2,
+   "expc": 3,
+   "bill": 0,
+   "news": 0
+  },
+  "defamation": {
+   "prec": 3,
+   "detc": 0,
+   "expc": 0,
+   "bill": 0,
+   "news": 1
+  },
+  "insurance": {
+   "prec": 7,
+   "detc": 1,
+   "expc": 1,
+   "bill": 46,
+   "news": 0
+  }
+ }
+}

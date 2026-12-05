@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#E7EAF0;}
+.frame{width:390px;margin:30px auto;border-radius:36px;overflow:hidden;border:10px solid #111;box-shadow:0 20px 50px rgba(0,0,0,.25);background:#fff}
+iframe{display:block;width:390px;border:0}
+</style></head><body><div class="frame"><iframe id="f"></iframe></div>
+<script>const p=new URLSearchParams(location.search);const f=document.getElementById('f');f.style.height=p.get('h')+'px';f.src=p.get('src');</script>
+</body></html>

@@ -21,13 +21,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Collect source evidence
+      # 실패는 숨기지 않는다: 수집이 깨지면 워크플로가 빨간불로 남아야 한다.
+      - name: Collect source evidence (Assembly + law.go.kr)
         env:
           ASSEMBLY_KEY: ${{ secrets.ASSEMBLY_KEY }}
+        run: python3 scripts/collect_korean_law_live.py
+
+      - name: Normalize categories & build search index
+        run: python3 scripts/build_search_index.py
+
+      - name: Link NewsBoard · People · Insu feeds
+        run: python3 scripts/build_linked_feeds.py
+
+      - name: Build analytics & observability
         run: |
-          python3 scripts/collect_korean_law_live.py
-          python3 scripts/daily_legal_collector.py || true
-          python3 scripts/collect_korean_law_live.py
           python3 scripts/build_integrated_legal_analytics.py
           python3 scripts/record_observability.py
 

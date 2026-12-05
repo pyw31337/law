@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 2 · 받을 돈 찾기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="soft.css">
+<style>
+  :root { --accent:#0E9F6E; --accent-hi:#2FC48D; --accent-shadow:rgba(14,159,110,.32); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .logo { display:flex; align-items:center; gap:9px; font-weight:900; font-size:20px; letter-spacing:-.03em; }
+  .logo i { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-style:normal; color:#fff; background:linear-gradient(145deg,var(--accent-hi),var(--accent)); box-shadow:3px 3px 8px var(--accent-shadow),-3px -3px 8px #fff; }
+  nav { display:flex; gap:8px; }
+  nav .chip { font-size:13px; padding:8px 13px; }
+  .intro { display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0 18px; }
+  .intro h1 { font-size:34px; letter-spacing:-.04em; line-height:1.25; font-weight:900; }
+  .intro h1 em { font-style:normal; color:var(--accent); }
+  .steps { display:flex; gap:8px; align-items:center; font-size:13px; font-weight:700; color:var(--muted); }
+  .steps span { display:flex; align-items:center; gap:6px; }
+  .steps b { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; box-shadow:var(--raise-sm); background:var(--surface-hi); font-size:12px; }
+  .steps .done b { box-shadow:var(--press); color:var(--accent); }
+  .steps .now { color:var(--ink); }
+  .steps .now b { background:linear-gradient(145deg,var(--accent-hi),var(--accent)); color:#fff; box-shadow:2px 2px 6px var(--accent-shadow); }
+  .steps i { width:22px; height:2px; background:var(--line); }
+  .grid { display:grid; grid-template-columns:1fr 1.05fr; gap:20px; }
+  .q { padding:22px; }
+  .q h2 { font-size:19px; letter-spacing:-.02em; margin-bottom:4px; }
+  .q .sub { font-size:13px; color:var(--muted); margin-bottom:16px; }
+  .opts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .opt { padding:14px 10px; border-radius:16px; flex-direction:column; text-align:center; font-size:13px; }
+  .opt span { font-size:22px; }
+  .field { margin-top:20px; }
+  .field .top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+  .field .top b { font-size:14px; }
+  .field .top .v { font-size:22px; font-weight:900; letter-spacing:-.03em; }
+  .field .top .v small { font-size:13px; color:var(--muted); font-weight:700; }
+  .ticks { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:8px; }
+  .tg { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; margin-top:12px; border-radius:14px; }
+  .tg div b { font-size:14px; display:block; }
+  .tg div span { font-size:12px; color:var(--muted); }
+  .result { padding:24px; }
+  .result .label { font-size:14px; font-weight:700; color:var(--ink-2); }
+  .total { font-size:64px; font-weight:900; letter-spacing:-.05em; margin:4px 0 0; color:var(--accent); line-height:1.1; }
+  .total small { font-size:24px; color:var(--ink); margin-left:4px; }
+  .note { font-size:12px; color:var(--muted); margin-top:6px; }
+  .rows { margin-top:18px; padding:6px 16px; }
+  .r { display:grid; grid-template-columns:36px 1fr auto; gap:12px; align-items:center; padding:13px 0; border-bottom:1px dashed var(--line); }
+  .r:last-child { border-bottom:0; }
+  .r .ic { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:var(--surface-hi); box-shadow:var(--raise-sm); font-size:17px; }
+  .r b { font-size:14px; display:block; }
+  .r span { font-size:12px; color:var(--muted); }
+  .r .amt { font-size:20px; font-weight:900; letter-spacing:-.03em; text-align:right; }
+  .r .amt em { display:block; font-style:normal; font-size:11px; color:var(--muted); font-weight:600; }
+  .next { margin-top:20px; }
+  .next h3 { font-size:15px; margin-bottom:10px; }
+  .todo { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .todo div { padding:14px; border-radius:16px; }
+  .todo .n { font-size:12px; font-weight:800; color:var(--accent); }
+  .todo b { display:block; font-size:14px; margin:4px 0; }
+  .todo span { font-size:12px; color:var(--muted); line-height:1.45; display:block; }
+  .others { margin-top:24px; }
+  .others h2 { font-size:18px; margin:0 4px 12px; display:flex; justify-content:space-between; }
+  .others h2 span { font-size:12px; color:var(--muted); font-weight:600; }
+  .ocards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .oc { padding:18px; }
+  .oc .t { font-size:13px; font-weight:700; color:var(--ink-2); }
+  .oc .n { font-size:28px; font-weight:900; letter-spacing:-.04em; margin:8px 0 4px; }
+  .oc .s { font-size:12px; color:var(--muted); line-height:1.45; }
+  @media (max-width:600px) {
+    nav { display:none; }
+    .intro { flex-direction:column; align-items:flex-start; gap:14px; }
+    .intro h1 { font-size:26px; }
+    .steps i { width:10px; }
+    .steps span { font-size:12px; }
+    .grid { grid-template-columns:1fr; }
+    .total { font-size:48px; }
+    .todo { grid-template-columns:1fr; }
+    .ocards { grid-template-columns:1fr 1fr; gap:12px; }
+    .oc .n { font-size:22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>⚖</i>렛츠로</div>
+    <nav><span class="chip on">💰 받을 돈 찾기</span><span class="chip">⏰ 내 기한</span><span class="chip">📰 판결·법안</span><span class="chip">📝 계약서 체크</span></nav>
+  </header>
+
+  <div class="intro">
+    <h1>회사를 그만뒀다면,<br><em>받아야 할 돈</em>부터 확인하세요</h1>
+    <div class="steps"><span class="done"><b>✓</b>상황</span><i></i><span class="now"><b>2</b>근무 정보</span><i></i><span><b>3</b>결과</span><i></i><span><b>4</b>할 일</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="card q">
+      <h2>어떻게 그만두셨나요?</h2>
+      <p class="sub">상황에 따라 받을 수 있는 돈이 달라집니다.</p>
+      <div class="opts">
+        <div class="btn opt pressed"><span>📄</span>해고 통보를 받았다</div>
+        <div class="btn opt"><span>🚪</span>스스로 그만뒀다</div>
+        <div class="btn opt"><span>🏭</span>회사가 문을 닫았다</div>
+      </div>
+      <div class="field">
+        <div class="top"><b>월급 (세전)</b><span class="v mono-num">300<small>만 원</small></span></div>
+        <div class="slider"><div class="fill" style="width:40%"></div><div class="knob" style="left:40%"></div></div>
+        <div class="ticks"><span>200</span><span>400</span><span>600</span><span>800만</span></div>
+      </div>
+      <div class="field">
+        <div class="top"><b>일한 기간</b><span class="v mono-num">3<small>년</small> 0<small>개월</small></span></div>
+        <div class="slider"><div class="fill" style="width:30%"></div><div class="knob" style="left:30%"></div></div>
+        <div class="ticks"><span>1년</span><span>5년</span><span>10년+</span></div>
+      </div>
+      <div class="tg inset"><div><b>30일 전에 해고를 미리 알려 줬나요?</b><span>알려 주지 않았다면 해고예고수당 대상</span></div><span class="toggle"></span></div>
+      <div class="tg inset"><div><b>쓰지 못한 연차가 있나요?</b><span>남은 연차 5일</span></div><span class="toggle on"></span></div>
+    </section>
+
+    <section class="card result">
+      <div class="label">받을 수 있는 돈 (예시 · 세전 · 대략)</div>
+      <div class="total mono-num">1,257<small>만 원</small></div>
+      <div class="note">근로기준법·근로자퇴직급여 보장법 계산식 · 실제 금액은 평균임금·통상임금에 따라 달라집니다</div>
+      <div class="rows inset">
+        <div class="r"><span class="ic">🏦</span><div><b>퇴직금</b><span>1년 이상 근무 · 30일분 평균임금 × 근속연수</span></div><div class="amt mono-num">900만<em>퇴직급여법 제8조</em></div></div>
+        <div class="r"><span class="ic">📮</span><div><b>해고예고수당</b><span>30일 전 예고 없이 해고 · 30일분 통상임금</span></div><div class="amt mono-num">300만<em>근로기준법 제26조</em></div></div>
+        <div class="r"><span class="ic">🌴</span><div><b>미사용 연차수당</b><span>남은 연차 5일 × 1일 통상임금</span></div><div class="amt mono-num">57만<em>근로기준법 제60조</em></div></div>
+      </div>
+      <div class="next">
+        <h3>받지 못했다면, 이렇게 하세요</h3>
+        <div class="todo">
+          <div class="inset"><span class="n">STEP 1</span><b>퇴직 후 14일 기다리기</b><span>회사는 14일 안에 정산해야 합니다</span></div>
+          <div class="inset"><span class="n">STEP 2</span><b>고용노동부 진정</b><span>노동포털에서 온라인 신청</span></div>
+          <div class="inset"><span class="n">STEP 3</span><b>대지급금 · 무료 상담</b><span>대한법률구조공단 ☎ 132</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="others">
+    <h2>다른 상황의 받을 돈 <span>모두 공식 계산식 · 출처 표시</span></h2>
+    <div class="ocards">
+      <div class="card oc"><div class="t">🏠 전세 · 최우선변제금</div><div class="n mono-num">5,500만</div><div class="s">서울 · 보증금 1억 6,500만 원 이하 소액임차인</div></div>
+      <div class="card oc"><div class="t">🚗 교통사고 · 과실비율</div><div class="n mono-num">80 : 20</div><div class="s">비보호 좌회전 vs 직진 · 참고값</div></div>
+      <div class="card oc"><div class="t">💸 빌려준 돈 · 지연이자</div><div class="n mono-num">연 12%</div><div class="s">소송 제기 후 소송촉진법 법정이율</div></div>
+      <div class="card oc"><div class="t">👪 상속 · 법정상속분</div><div class="n mono-num">1.5 : 1</div><div class="s">배우자 : 자녀 1인 비율</div></div>
+    </div>
+  </section>
+</div>
+<div class="toast"><i>✅</i><div><b>계산을 저장했어요</b><span class="muted">퇴직 후 14일이 지나면 알려 드릴게요</span></div></div>
+</body>
+</html>

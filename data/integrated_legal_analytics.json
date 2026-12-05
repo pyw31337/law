@@ -1,6 +1,6 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-03T10:02:05.118404+09:00",
+  "generated_at": "2026-12-05T10:18:24.003137+09:00",
   "sources": {
     "bills_count": 273,
     "bills_catalog_total": 21484,
@@ -37,14 +37,26 @@
       ],
       "counts": {
         "assembly_bills": 0,
-        "court_precedents": 22,
+        "court_precedents": 36,
         "constitutional_rulings": 0,
         "legal_interpretations": 19,
         "daily_solutions": 2,
-        "total_linked": 43
+        "total_linked": 57
       },
       "top_bills": [],
       "top_precedents": [
+        {
+          "case_number": "2025마7481",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026다200569",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
         {
           "case_number": "2025다218240",
           "title": null,
@@ -62,18 +74,6 @@
           "title": null,
           "decision_date": null,
           "url": null
-        },
-        {
-          "case_number": "2022두67357",
-          "title": null,
-          "decision_date": null,
-          "url": null
-        },
-        {
-          "case_number": "2026두30758",
-          "title": null,
-          "decision_date": null,
-          "url": null
         }
       ]
     },
@@ -86,40 +86,34 @@
       ],
       "counts": {
         "assembly_bills": 0,
-        "court_precedents": 12,
+        "court_precedents": 4,
         "constitutional_rulings": 0,
         "legal_interpretations": 2,
         "daily_solutions": 0,
-        "total_linked": 14
+        "total_linked": 6
       },
       "top_bills": [],
       "top_precedents": [
         {
-          "case_number": "2026고합1",
+          "case_number": "2025도18361",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024다208865",
+          "case_number": "2026다200335",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2023다282927",
+          "case_number": "대법원 2021다276802",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2026다200535",
-          "title": null,
-          "decision_date": null,
-          "url": null
-        },
-        {
-          "case_number": "2023도3217",
+          "case_number": "대법원 2022도15243",
           "title": null,
           "decision_date": null,
           "url": null
@@ -134,11 +128,11 @@
       ],
       "counts": {
         "assembly_bills": 58,
-        "court_precedents": 25,
+        "court_precedents": 7,
         "constitutional_rulings": 0,
         "legal_interpretations": 1,
         "daily_solutions": 1,
-        "total_linked": 85
+        "total_linked": 67
       },
       "top_bills": [
         {
@@ -174,31 +168,31 @@
       ],
       "top_precedents": [
         {
-          "case_number": "2025고단6389",
+          "case_number": "2025도22186",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2026으552",
+          "case_number": "2026도1036",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024두61155",
+          "case_number": "2024도6945",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2026도2207",
+          "case_number": "2024노3084",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2025두32147",
+          "case_number": "2025구합56255",
           "title": null,
           "decision_date": null,
           "url": null
@@ -214,40 +208,40 @@
       ],
       "counts": {
         "assembly_bills": 0,
-        "court_precedents": 8,
+        "court_precedents": 12,
         "constitutional_rulings": 0,
         "legal_interpretations": 3,
         "daily_solutions": 1,
-        "total_linked": 12
+        "total_linked": 16
       },
       "top_bills": [],
       "top_precedents": [
         {
-          "case_number": "2022두42020",
+          "case_number": "2026으552",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2026마6750",
+          "case_number": "2024므12628",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2025다215010",
+          "case_number": "2024므15467",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024도5902",
+          "case_number": "2024스786",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024도17987",
+          "case_number": "2025다219693",
           "title": null,
           "decision_date": null,
           "url": null
@@ -303,19 +297,19 @@
       ],
       "top_precedents": [
         {
-          "case_number": "2022도924",
-          "title": null,
-          "decision_date": null,
-          "url": null
-        },
-        {
           "case_number": "2025도18361",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "대법원 2024도16482 상고심 선고",
+          "case_number": "2026다200335",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "대법원 2024도16482",
           "title": null,
           "decision_date": null,
           "url": null
@@ -368,7 +362,7 @@
         "asset",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 22건 · 법령해석 19건 교차연결"
+      "signal": "22대 의안 0건 · 판례 36건 · 법령해석 19건 교차연결"
     },
     {
       "domain": "보험·배상·의료",
@@ -376,14 +370,14 @@
         "insu",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 2건 교차연결"
+      "signal": "22대 의안 0건 · 판례 4건 · 법령해석 2건 교차연결"
     },
     {
       "domain": "가족·보육·복지",
       "targets": [
         "limery"
       ],
-      "signal": "22대 의안 58건 · 판례 25건 · 법령해석 1건 교차연결"
+      "signal": "22대 의안 58건 · 판례 7건 · 법령해석 1건 교차연결"
     },
     {
       "domain": "근로·고용·조세",
@@ -391,7 +385,7 @@
         "limery",
         "asset"
       ],
-      "signal": "22대 의안 0건 · 판례 8건 · 법령해석 3건 교차연결"
+      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 3건 교차연결"
     },
     {
       "domain": "교통·운전·생활안전",
