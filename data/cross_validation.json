@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-05T19:26:01+09:00",
+ "generated_at": "2026-12-05T20:08:59+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,422건 (2017~2026)",
@@ -8,8 +8,8 @@
  },
  "summary": {
   "checks": 11,
-  "records": 3452,
-  "passed": 884,
+  "records": 3454,
+  "passed": 886,
   "flagged": 0,
   "unverified": 2568
  },
@@ -1248,8 +1248,8 @@
     },
     {
      "type": "bill",
-     "index": 273,
-     "source": 273,
+     "index": 391,
+     "source": 391,
      "status": "ok"
     },
     {
@@ -1294,6 +1294,12 @@
      "role": "검사, 공무원"
     },
     {
+     "id": "wd-Q112063662",
+     "name": "장동혁",
+     "status": "ok",
+     "role": "정치인, 변호사"
+    },
+    {
      "id": "wd-Q16090635",
      "name": "윤석열",
      "status": "ok",
@@ -1324,16 +1330,10 @@
      "role": "정치인, 신학자"
     },
     {
-     "id": "wd-Q112063662",
-     "name": "장동혁",
-     "status": "ok",
-     "role": "정치인, 변호사"
-    },
-    {
      "id": "wd-Q12612463",
      "name": "이재명",
      "status": "ok",
-     "role": "변호사"
+     "role": "변호사, 정치인"
     },
     {
      "id": "wd-Q6314326",
@@ -1375,23 +1375,23 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 37,
-   "passed": 37,
+   "total": 39,
+   "passed": 39,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:i23b2ccb6",
-     "title": "‘원광보건대 학력 누락’ 한준호 행안부 장관 후보자, 중수청에 고발당해",
-     "press": "매일경제",
+     "id": "news:ide94e692",
+     "title": "장동혁 이 악물고 “대법원장 탄핵? 개가 주인 무는 것···조작기소 특검은 조폭특검”",
+     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:원광보건대학력누락한준호공무집행방해",
-     "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
-     "press": "한겨레",
+     "id": "news:i6d67006b",
+     "title": "결혼 앞둔 남자친구 살해 혐의… 30대 여성, 도주했다가 검거",
+     "press": "한국일보",
      "status": "ok",
      "note": ""
     },
@@ -1403,8 +1403,8 @@
      "note": ""
     },
     {
-     "id": "news:평양무인기투입윤석열2심징역23년1",
-     "title": "[속보] ‘평양 무인기 투입’ 윤석열 2심 징역 23년…1심보다 7년 줄어",
+     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
      "press": "경향신문",
      "status": "ok",
      "note": ""
@@ -1417,16 +1417,23 @@
      "note": ""
     },
     {
-     "id": "news:i7f6b7be3",
-     "title": "장동혁 “대법원장 탄핵, 개가 주인 무는 짓”",
-     "press": "문화일보",
+     "id": "news:ic702ca87",
+     "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
+     "press": "한겨레",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i18e5861f",
-     "title": "국힘 “민주당, 曺 탄핵 인용에 자신 있다면 기각시 전원 의원직 사퇴·당 해산 약속하라”",
-     "press": "서울경제",
+     "id": "news:i2a02ff4e",
+     "title": "민주당 “내란 땐 침묵한 법원장들, 탄핵엔 단호히 반대···정치를 그만두라”",
+     "press": "경향신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ic7cb663a",
+     "title": "민주당, 윤석열 평양 무인기 투입 사건 항소심 '감형 납득 어렵다'",
+     "press": "대전일보",
      "status": "ok",
      "note": ""
     },
@@ -1438,9 +1445,16 @@
      "note": ""
     },
     {
-     "id": "news:평양무인기윤석열2심서징역23년1심",
-     "title": "[속보] ’평양 무인기’ 윤석열, 2심서 징역 23년…1심보다 7년 줄어",
-     "press": "연합뉴스TV",
+     "id": "news:i1a0a51f8",
+     "title": "야 \"한준호 학력세탁 고발\"…'연대 출신' 여당의원 \"동문 자랑스럽다\"",
+     "press": "한국경제TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:윤석열평양무인기항소심징역23년북한",
+     "title": "윤석열 ‘평양 무인기’ 항소심 징역 23년…“북한 도발 유도하려 한 것”",
+     "press": "한겨레",
      "status": "ok",
      "note": ""
     },
@@ -1574,20 +1588,6 @@
      "id": "news:if00e8c45",
      "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
      "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i4ba93d20",
-     "title": "[속보] 20대 성범죄 피의자 뒤쫓은 형사들, 7km 추격전 끝 실탄 쏴 검거",
-     "press": "디지털타임스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i1283156d",
-     "title": "최동석, ‘박지윤 상간자’ 위자료 소송 항소심서 일부 승소",
-     "press": "동아일보",
      "status": "ok",
      "note": ""
     }
@@ -1894,8 +1894,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i23b2ccb6",
-     "value": "28건",
+     "id": "news:ide94e692",
+     "value": "21건",
      "status": "ok",
      "note": ""
     },
@@ -1903,8 +1903,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:원광보건대학력누락한준호공무집행방해",
-     "value": "5건",
+     "id": "news:i6d67006b",
+     "value": "22건",
      "status": "ok",
      "note": ""
     },
@@ -1921,8 +1921,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:평양무인기투입윤석열2심징역23년1",
-     "value": "1건",
+     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -1939,8 +1939,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i7f6b7be3",
-     "value": "16건",
+     "id": "news:ic702ca87",
+     "value": "20건",
      "status": "ok",
      "note": ""
     },
@@ -1948,16 +1948,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i18e5861f",
-     "value": "12건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i89ed72d7",
+     "id": "news:i2a02ff4e",
      "value": "11건",
      "status": "ok",
      "note": ""
@@ -1966,8 +1957,35 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:평양무인기윤석열2심서징역23년1심",
-     "value": "5건",
+     "id": "news:ic7cb663a",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i89ed72d7",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i1a0a51f8",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:윤석열평양무인기항소심징역23년북한",
+     "value": "1건",
      "status": "ok",
      "note": ""
     },
@@ -2112,24 +2130,6 @@
      "field": "mentions",
      "id": "news:ie24a6ac2",
      "value": "63건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i776f048d",
-     "value": "25건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:icc07c9bf",
-     "value": "15건",
      "status": "ok",
      "note": ""
     }

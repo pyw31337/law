@@ -2,7 +2,7 @@
 """
 scripts/collect_korean_law_live.py
 렛츠로(Let's Law) 대한민국 실데이터 수집·동기화 엔진
-1. 열린국회정보 22대 국회 의안 API (open.assembly.go.kr) 실시간 조회
+1. 뉴스보드가 수집한 열린국회정보 22대 국회 의안 원장 동기화
    - 최신 발의 의안 + 주거·복지·육아·보험·노동 핵심 생활법안
 2. 국가법령정보센터(law.go.kr) 정규 아카이브 동기화 (pyw31337/news:legal 단일 진실 소스)
    - 대법원/각급법원 판례(prec), 헌법재판소 결정례(detc), 법령해석례(expc) 2024~2026
@@ -14,21 +14,24 @@ import gzip
 import hashlib
 import html
 import json
-import os
 import re
 import sqlite3
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-DEV_DIR = ROOT.parent
 
-NEWS_LEGAL_RAW = "https://raw.githubusercontent.com/pyw31337/news/legal/legal/v1"
+ASSEMBLY_SOURCE = "open.assembly.go.kr/nzmimeepazxkubdpn"
+NEWS_POL_HEAD = "https://api.github.com/repos/pyw31337/news/commits/politicians"
+NEWS_RAW = "https://raw.githubusercontent.com/pyw31337/news"
+BILL_KEYWORDS = ("임대차", "아동수당", "영유아보육", "건강보험", "보험업법", "근로기준", "전세사기", "가족돌봄")
+
+NEWS_LEGAL_RAW = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1"  # 렛츠로 자체 아카이브(원본 소유). 예전: pyw31337/news:legal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from law_taxonomy import classify  # noqa: E402  (RULE #77 분류 체계)
@@ -50,18 +53,6 @@ def classify_domain(*parts: str) -> str:
     return classify(title, body=body)
 
 
-def load_assembly_key() -> str:
-    key = os.environ.get("ASSEMBLY_KEY", "").strip()
-    if key:
-        return key
-    for env_path in [DEV_DIR / "newsboard-local" / "pol" / ".env", ROOT / ".env"]:
-        if env_path.exists():
-            for line in env_path.read_text(errors="ignore").splitlines():
-                if line.startswith("ASSEMBLY_KEY="):
-                    return line.split("=", 1)[1].strip().strip('"').strip("'")
-    return ""
-
-
 def fetch_json(url: str, timeout: int = 20):
     req = Request(url, headers={"User-Agent": "LetsLaw/3.5 (+https://pyw31337.github.io/law/)"})
     with urlopen(req, timeout=timeout) as resp:
@@ -71,61 +62,86 @@ def fetch_json(url: str, timeout: int = 20):
         return json.loads(raw.decode("utf-8"))
 
 
-def collect_assembly_bills(api_key: str) -> tuple[list[dict], dict]:
-    """열린국회정보 22대 국회 의안 실시간 수집."""
-    if not api_key:
-        return [], {"status": "skipped", "reason": "ASSEMBLY_KEY not set"}
+def select_assembly_bills(rows: list[dict], previous: list[dict]) -> list[dict]:
+    by_number = {}
+    bill_ids = set()
+    for row in rows:
+        number, identifier = row.get("no"), row.get("id")
+        name = clean_html_text(row.get("name"))
+        date = row.get("date")
+        if (str(row.get("age")) != "22" or not re.fullmatch(r"22[0-9]+", str(number))
+                or not isinstance(identifier, str) or not re.fullmatch(r"PRC_[A-Za-z0-9_]+", identifier)
+                or not name
+                or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", str(date))):
+            raise ValueError("invalid National Assembly record")
+        if number in by_number or identifier in bill_ids:
+            raise ValueError("duplicate National Assembly bill identity")
+        bill_ids.add(identifier)
+        committee = clean_html_text(row.get("committee"))
+        detail = urlsplit(row.get("url") or "")
+        host = detail.hostname or ""
+        if (detail.scheme in {"http", "https"} and (host == "assembly.go.kr" or host.endswith(".assembly.go.kr"))
+                and not detail.username and not detail.password):
+            link = urlunsplit(("https", detail.netloc, detail.path, detail.query, ""))
+        else:
+            link = f"https://likms.assembly.go.kr/bill/billDetail.do?billId={identifier}"
+        by_number[number] = {
+            "id": f"bill:{number}", "source": "open.assembly.go.kr", "source_id": number,
+            "bill_id": identifier, "bill_no": number, "bill_name": name, "age": "22",
+            "proposer": clean_html_text(row.get("proposer")), "committee": committee or "소관위 배정 대기",
+            "propose_dt": date, "proc_result": row.get("result") or "심사중",
+            "proc_date": row.get("proc_date"), "domain": classify_domain(name, committee), "detail_link": link,
+        }
+    ordered = sorted(by_number.values(), key=bill_sort_key, reverse=True)
+    selected = {}
+    for old in previous:
+        # Keep published IDs and refresh only matching official records.
+        selected[old["id"]] = by_number.get(old.get("bill_no"), old)
+    selected.update((bill["id"], bill) for bill in ordered[:100])
+    for keyword in BILL_KEYWORDS:
+        matches = [bill for bill in ordered if keyword in bill["bill_name"]]
+        selected.update((bill["id"], bill) for bill in matches[:25])
+    return sorted(selected.values(), key=bill_sort_key, reverse=True)
 
-    bills_by_id: dict[str, dict] = {}
-    meta = {"status": "ok", "total_catalog_count": 0, "queries_ok": 0, "queries_failed": 0}
 
-    # 1) 최신 의안 100건
-    queries = [
-        {"AGE": "22", "pIndex": 1, "pSize": 100},
-    ]
-    # 2) 생활·가족·주거·보험 핵심 키워드 의안
-    for kw in ["임대차", "아동수당", "영유아보육", "건강보험", "보험업법", "근로기준", "전세사기", "가족돌봄"]:
-        queries.append({"AGE": "22", "BILL_NAME": kw, "pIndex": 1, "pSize": 25})
+def bill_sort_key(bill: dict) -> tuple[str, str]:
+    return bill.get("propose_dt") or "", bill.get("bill_no") or ""
 
-    for q in queries:
-        try:
-            params = {"KEY": api_key, "Type": "json", **q}
-            url = f"https://open.assembly.go.kr/portal/openapi/nzmimeepazxkubdpn?{urlencode(params)}"
-            res = fetch_json(url, timeout=15)
-            root_arr = res.get("nzmimeepazxkubdpn") or []
-            if len(root_arr) >= 1 and "head" in root_arr[0]:
-                head = root_arr[0]["head"]
-                if isinstance(head, list) and head and "list_total_count" in head[0]:
-                    meta["total_catalog_count"] = max(meta["total_catalog_count"], int(head[0]["list_total_count"]))
-            rows = root_arr[1].get("row", []) if len(root_arr) >= 2 and isinstance(root_arr[1], dict) else []
-            for r in rows:
-                bid = r.get("BILL_ID") or r.get("BILL_NO")
-                if not bid:
-                    continue
-                bname = clean_html_text(r.get("BILL_NAME", ""))
-                comm = clean_html_text(r.get("COMMITTEE", ""))
-                bills_by_id[bid] = {
-                    "id": f"bill:{r.get('BILL_NO') or bid}",
-                    "source": "open.assembly.go.kr",
-                    "source_id": str(r.get("BILL_NO") or bid),
-                    "bill_id": bid,
-                    "bill_no": r.get("BILL_NO", ""),
-                    "bill_name": bname,
-                    "age": r.get("AGE", "22"),
-                    "proposer": clean_html_text(r.get("PROPOSER", "")),
-                    "committee": comm or "소관위 배정 대기",
-                    "propose_dt": r.get("PROPOSE_DT", ""),
-                    "proc_result": r.get("PROC_RESULT") or "심사중",
-                    "domain": classify(bname, committee=comm, default="행정·조세"),
-                    "detail_link": r.get("DETAIL_LINK") or f"https://likms.assembly.go.kr/bill/billDetail.do?billId={bid}",
-                }
-            meta["queries_ok"] += 1
-        except Exception as e:
-            meta["queries_failed"] += 1
-            meta["last_error"] = str(e)[:120]
 
-    bills = sorted(bills_by_id.values(), key=lambda x: (x.get("propose_dt", ""), x.get("bill_no", "")), reverse=True)
-    return bills, meta
+def sync_assembly_bills(previous: dict, now: str) -> dict:
+    old_meta = previous.get("meta") or {}
+    try:
+        sha = fetch_json(NEWS_POL_HEAD).get("sha", "")
+        if not re.fullmatch(r"[a-f0-9]{40}", sha):
+            raise ValueError("invalid NewsBoard revision")
+        archive = f"{NEWS_RAW}/{sha}/bills_22.json"
+        rows = fetch_json(archive)
+        last_archive_count = old_meta.get("total_catalog_count", 0) if old_meta.get("archive_sha") else 0
+        if not isinstance(rows, list) or len(rows) < max(100, last_archive_count * 0.99):
+            raise ValueError("incomplete National Assembly ledger")
+        bills = select_assembly_bills(rows, previous.get("bills") or [])
+        catalog_hash = hashlib.sha256(json.dumps(
+            sorted(rows, key=lambda row: row["no"]), ensure_ascii=False, sort_keys=True
+        ).encode()).hexdigest()
+        count = len(rows)
+        previous_rows = {bill["id"]: bill for bill in previous.get("bills") or []}
+        changed = sum(previous_rows.get(bill["id"]) != bill for bill in bills)
+        attempt = {"observed_at": now, "status": "mirrored" if changed else "unchanged",
+                   "received": count, "changed": changed}
+        return {
+            "schema": "letslaw.bills.v1",
+            "updated_at": now if changed else previous.get("updated_at", now),
+            "source": ASSEMBLY_SOURCE,
+            "meta": {"total_catalog_count": count, "archive": archive, "archive_sha": sha,
+                     "catalog_sha256": catalog_hash,
+                     "latest_propose_dt": max(row["date"] for row in rows)},
+            "count": len(bills), "bills": bills, "last_attempt": attempt,
+        }
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        print(f"[warn] NewsBoard National Assembly ledger: {type(exc).__name__}: {exc}")
+        if not previous.get("bills"):
+            raise
+        return {**previous, "last_attempt": {"observed_at": now, "status": "failed", "received": 0, "changed": 0}}
 
 
 def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
@@ -282,19 +298,53 @@ def update_sqlite_fts(bills: list[dict], prec_rows: list[dict], expc_rows: list[
         conn.commit()
 
 
+def collect_lawgo_archive(db_path: Path) -> dict:
+    """news:legal 아카이브 전 연도(판례 2017~, 헌재 1998~, 해석례 2005~)를 statutes_master.db 의 lawgo_decisions 로 옮긴다.
+    예전에는 최근 1~2년만 가져와 판례가 66건으로 보였다. 실제 건수는 이 함수가 DB 에 넣은 행 수다(고정 숫자 없음)."""
+    counts = {"prec": 0, "detc": 0, "expc": 0}
+    errors = []
+    if not db_path.exists():
+        return {"counts": counts, "errors": ["statutes_master.db 없음"]}
+    spec = {
+        "prec": (range(2026, 2009, -1), "판례일련번호", "사건번호", "사건명", "법원명", "선고일자", "판결요지", "precInfoP.do?precSeq="),
+        "detc": (range(2026, 1997, -1), "헌재결정례일련번호", "사건번호", "사건명", None, "종국일자", None, "detcInfoP.do?detcSeq="),
+        "expc": (range(2026, 2004, -1), "법령해석례일련번호", "안건번호", "안건명", "회신기관명", "회신일자", "회답", "expcInfoP.do?expcSeq="),
+    }
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS lawgo_decisions (
+            id TEXT PRIMARY KEY, kind TEXT, case_no TEXT, title TEXT, court TEXT,
+            decided TEXT, summary TEXT, official_url TEXT)""")
+        conn.execute("CREATE INDEX IF NOT EXISTS lawgo_decisions_kind_date ON lawgo_decisions(kind, decided)")
+        for kind, (years, k_id, k_no, k_title, k_court, k_date, k_sum, path) in spec.items():
+            for yr in years:
+                try:
+                    arr = fetch_json(f"{NEWS_LEGAL_RAW}/lawgo/{kind}/{yr}.json.gz", timeout=60)
+                except Exception as e:
+                    if "404" not in str(e):
+                        errors.append(f"{kind} {yr}: {str(e)[:80]}")
+                    continue
+                rows = []
+                for item in arr:
+                    m = item.get("meta") or {}
+                    sm = item.get("summary") or {}
+                    seq = str(m.get(k_id) or str(item.get("id", "")).split(":")[-1])
+                    if not seq:
+                        continue
+                    court = "헌법재판소" if kind == "detc" else (m.get(k_court) or ("법제처" if kind == "expc" else "법원"))
+                    summ = clean_html_text(sm.get(k_sum) or sm.get("판시사항") or sm.get("질의요지") or "")[:600] if k_sum else ""
+                    rows.append((f"{kind}:{seq}", kind, m.get(k_no, ""), clean_html_text(m.get(k_title, "")), court,
+                                 m.get(k_date, ""), summ, f"https://www.law.go.kr/LSW/{path}{seq}"))
+                conn.executemany("INSERT OR REPLACE INTO lawgo_decisions VALUES (?,?,?,?,?,?,?,?)", rows)
+                conn.commit()
+        for kind in counts:
+            counts[kind] = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (kind,)).fetchone()[0]
+    return {"counts": counts, "errors": errors[:10]}
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
     now_kst = datetime.now(KST).isoformat()
 
-    assembly_key = load_assembly_key()
-    bills, bills_meta = collect_assembly_bills(assembly_key)
-    if not bills:
-        # 키가 없거나 API 장애로 0건이면 직전 수집분을 덮어쓰지 않는다 (빈 화면 방지)
-        prev_path = DATA / "korean_bills_live.json"
-        if prev_path.exists():
-            prev = json.loads(prev_path.read_text(encoding="utf-8"))
-            bills = prev.get("bills") or []
-            bills_meta = {**bills_meta, "carried_over_from": prev.get("updated_at"), "carried_over_count": len(bills)}
     lawgo_meta, prec_rows, detc_rows, expc_rows = collect_lawgo_sync()
 
     # Load existing curated precedents so we preserve them cleanly with explicit provenance
@@ -316,18 +366,12 @@ def main():
     detc_rows.sort(key=lambda x: x.get("judgment_date", ""), reverse=True)
     expc_rows.sort(key=lambda x: x.get("reply_date", ""), reverse=True)
 
-    # Save live Assembly bills
-    bills_payload = {
-        "schema": "letslaw.bills.v1",
-        "updated_at": now_kst,
-        "source": "open.assembly.go.kr/nzmimeepazxkubdpn",
-        "meta": bills_meta,
-        "count": len(bills),
-        "bills": bills,
-    }
-    (DATA / "korean_bills_live.json").write_text(
-        json.dumps(bills_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    bills_path = DATA / "korean_bills_live.json"
+    previous = json.loads(bills_path.read_text(encoding="utf-8")) if bills_path.exists() else {}
+    bills_payload = sync_assembly_bills(previous, now_kst)
+    bills = bills_payload["bills"]
+    attempt = bills_payload["last_attempt"]
+    bills_path.write_text(json.dumps(bills_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Save live synced Law.go.kr Korean legal intelligence
     lawgo_cats = lawgo_meta["coverage"].get("categories", {})
@@ -365,14 +409,14 @@ def main():
     combined_cases = existing_curated + prec_rows[:60]
     prec_db_payload = {
         "status": "GENUINE_LIVE_AND_CURATED",
-        "crawling_mode": "KOREAN_LAWGO_PLUS_ASSEMBLY_LIVE",
+        "crawling_mode": "KOREAN_LAWGO_PLUS_ASSEMBLY_MIRROR",
         "updated_at": now_kst,
         "counts": {
             "curated_seed": len(existing_curated),
             "external_precedents_synced": len(prec_rows),
             "external_constitutional_synced": len(detc_rows),
             "external_interpretations_synced": len(expc_rows),
-            "assembly_bills_live": len(bills),
+            "assembly_bills_retained": len(bills),
             "lawgo_archive_total": total_archive_count,
         },
         "total_cases": len(combined_cases),
@@ -385,9 +429,13 @@ def main():
 
     # Update SQLite FTS DB
     update_sqlite_fts(bills, prec_rows, expc_rows)
+    archive = collect_lawgo_archive(DATA / "statutes_master.db")
+    (DATA / "lawgo_archive_sync.json").write_text(json.dumps({"schema": "letslaw.archive_sync.v1", "updated_at": now_kst, "decisions_in_db": archive["counts"], "errors": archive["errors"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("[archive]", archive)
 
     print(
-        f"[OK] Assembly bills={len(bills)} (catalog={bills_meta.get('total_catalog_count')}), "
+        f"[OK] Assembly ledger={attempt['received']}, changed={attempt['changed']}, "
+        f"retained={len(bills)}, status={attempt['status']}, "
         f"lawgo prec={len(prec_rows)}, detc={len(detc_rows)}, expc={len(expc_rows)}, "
         f"archive_total={total_archive_count:,}"
     )

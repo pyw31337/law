@@ -1,31 +1,31 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-05T10:18:24.003137+09:00",
+  "generated_at": "2026-12-05T10:28:15.535492+09:00",
   "sources": {
-    "bills_count": 273,
-    "bills_catalog_total": 21484,
-    "lawgo_archive_total": 59592,
+    "bills_count": 391,
+    "bills_catalog_total": 21569,
+    "lawgo_archive_total": 61970,
     "recent_unique_precedents": 123,
     "recent_constitutional": 60,
     "recent_interpretations": 80,
     "daily_solutions": 6
   },
   "bill_stage_breakdown": {
-    "심사중": 228,
+    "계류": 346,
     "대안반영폐기": 41,
     "철회": 4
   },
   "top_committees": {
-    "보건복지위원회": 58,
-    "법제사법위원회": 39,
-    "소관위 배정 대기": 35,
-    "국토교통위원회": 31,
-    "기후에너지환경노동위원회": 28,
-    "교육위원회": 27,
-    "정무위원회": 22,
-    "산업통상자원중소벤처기업위원회": 11,
-    "행정안전위원회": 8,
-    "농림축산식품해양수산위원회": 6
+    "보건복지위원회": 68,
+    "소관위 배정 대기": 55,
+    "법제사법위원회": 51,
+    "국토교통위원회": 41,
+    "기후에너지환경노동위원회": 39,
+    "정무위원회": 30,
+    "교육위원회": 29,
+    "산업통상자원중소벤처기업위원회": 19,
+    "행정안전위원회": 16,
+    "농림축산식품해양수산위원회": 14
   },
   "domain_matrix": [
     {
@@ -37,26 +37,14 @@
       ],
       "counts": {
         "assembly_bills": 0,
-        "court_precedents": 36,
+        "court_precedents": 22,
         "constitutional_rulings": 0,
         "legal_interpretations": 19,
         "daily_solutions": 2,
-        "total_linked": 57
+        "total_linked": 43
       },
       "top_bills": [],
       "top_precedents": [
-        {
-          "case_number": "2025마7481",
-          "title": null,
-          "decision_date": null,
-          "url": null
-        },
-        {
-          "case_number": "2026다200569",
-          "title": null,
-          "decision_date": null,
-          "url": null
-        },
         {
           "case_number": "2025다218240",
           "title": null,
@@ -74,6 +62,18 @@
           "title": null,
           "decision_date": null,
           "url": null
+        },
+        {
+          "case_number": "2022두67357",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2026두30758",
+          "title": null,
+          "decision_date": null,
+          "url": null
         }
       ]
     },
@@ -86,34 +86,40 @@
       ],
       "counts": {
         "assembly_bills": 0,
-        "court_precedents": 4,
+        "court_precedents": 12,
         "constitutional_rulings": 0,
         "legal_interpretations": 2,
         "daily_solutions": 0,
-        "total_linked": 6
+        "total_linked": 14
       },
       "top_bills": [],
       "top_precedents": [
         {
-          "case_number": "2025도18361",
+          "case_number": "2026고합1",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2026다200335",
+          "case_number": "2024다208865",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "대법원 2021다276802",
+          "case_number": "2023다282927",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "대법원 2022도15243",
+          "case_number": "2026다200535",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
+        {
+          "case_number": "2023도3217",
           "title": null,
           "decision_date": null,
           "url": null
@@ -127,72 +133,72 @@
         "limery"
       ],
       "counts": {
-        "assembly_bills": 58,
-        "court_precedents": 7,
+        "assembly_bills": 77,
+        "court_precedents": 25,
         "constitutional_rulings": 0,
         "legal_interpretations": 1,
         "daily_solutions": 1,
-        "total_linked": 67
+        "total_linked": 104
       },
       "top_bills": [
         {
-          "bill_no": "2223474",
+          "bill_no": "2223543",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223472",
+          "bill_no": "2223542",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223457",
+          "bill_no": "2223537",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223428",
+          "bill_no": "2223528",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223318",
+          "bill_no": "2223526",
           "title": null,
-          "propose_dt": "2026-11-27",
+          "propose_dt": "2026-12-03",
           "url": null
         }
       ],
       "top_precedents": [
         {
-          "case_number": "2025도22186",
+          "case_number": "2025고단6389",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2026도1036",
+          "case_number": "2026으552",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024도6945",
+          "case_number": "2024두61155",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024노3084",
+          "case_number": "2026도2207",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2025구합56255",
+          "case_number": "2025두32147",
           "title": null,
           "decision_date": null,
           "url": null
@@ -208,40 +214,40 @@
       ],
       "counts": {
         "assembly_bills": 0,
-        "court_precedents": 12,
+        "court_precedents": 8,
         "constitutional_rulings": 0,
         "legal_interpretations": 3,
         "daily_solutions": 1,
-        "total_linked": 16
+        "total_linked": 12
       },
       "top_bills": [],
       "top_precedents": [
         {
-          "case_number": "2026으552",
+          "case_number": "2022두42020",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024므12628",
+          "case_number": "2026마6750",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024므15467",
+          "case_number": "2025다215010",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2024스786",
+          "case_number": "2024도5902",
           "title": null,
           "decision_date": null,
           "url": null
         },
         {
-          "case_number": "2025다219693",
+          "case_number": "2024도17987",
           "title": null,
           "decision_date": null,
           "url": null
@@ -256,46 +262,52 @@
         "cctv"
       ],
       "counts": {
-        "assembly_bills": 33,
+        "assembly_bills": 43,
         "court_precedents": 4,
         "constitutional_rulings": 0,
         "legal_interpretations": 8,
         "daily_solutions": 1,
-        "total_linked": 46
+        "total_linked": 56
       },
       "top_bills": [
         {
-          "bill_no": "2223478",
+          "bill_no": "2223539",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223454",
+          "bill_no": "2223527",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223445",
+          "bill_no": "2223525",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223436",
+          "bill_no": "2223524",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-03",
           "url": null
         },
         {
-          "bill_no": "2223432",
+          "bill_no": "2223508",
           "title": null,
-          "propose_dt": "2026-12-01",
+          "propose_dt": "2026-12-02",
           "url": null
         }
       ],
       "top_precedents": [
+        {
+          "case_number": "2022도924",
+          "title": null,
+          "decision_date": null,
+          "url": null
+        },
         {
           "case_number": "2025도18361",
           "title": null,
@@ -303,13 +315,7 @@
           "url": null
         },
         {
-          "case_number": "2026다200335",
-          "title": null,
-          "decision_date": null,
-          "url": null
-        },
-        {
-          "case_number": "대법원 2024도16482",
+          "case_number": "대법원 2024도16482 상고심 선고",
           "title": null,
           "decision_date": null,
           "url": null
@@ -331,14 +337,32 @@
         "pick"
       ],
       "counts": {
-        "assembly_bills": 2,
+        "assembly_bills": 5,
         "court_precedents": 0,
         "constitutional_rulings": 0,
         "legal_interpretations": 2,
         "daily_solutions": 0,
-        "total_linked": 4
+        "total_linked": 7
       },
       "top_bills": [
+        {
+          "bill_no": "2223529",
+          "title": null,
+          "propose_dt": "2026-12-03",
+          "url": null
+        },
+        {
+          "bill_no": "2223489",
+          "title": null,
+          "propose_dt": "2026-12-02",
+          "url": null
+        },
+        {
+          "bill_no": "2223488",
+          "title": null,
+          "propose_dt": "2026-12-02",
+          "url": null
+        },
         {
           "bill_no": "2223438",
           "title": null,
@@ -362,7 +386,7 @@
         "asset",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 36건 · 법령해석 19건 교차연결"
+      "signal": "22대 의안 0건 · 판례 22건 · 법령해석 19건 교차연결"
     },
     {
       "domain": "보험·배상·의료",
@@ -370,14 +394,14 @@
         "insu",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 4건 · 법령해석 2건 교차연결"
+      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 2건 교차연결"
     },
     {
       "domain": "가족·보육·복지",
       "targets": [
         "limery"
       ],
-      "signal": "22대 의안 58건 · 판례 7건 · 법령해석 1건 교차연결"
+      "signal": "22대 의안 77건 · 판례 25건 · 법령해석 1건 교차연결"
     },
     {
       "domain": "근로·고용·조세",
@@ -385,7 +409,7 @@
         "limery",
         "asset"
       ],
-      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 3건 교차연결"
+      "signal": "22대 의안 0건 · 판례 8건 · 법령해석 3건 교차연결"
     },
     {
       "domain": "교통·운전·생활안전",
@@ -393,7 +417,7 @@
         "insu",
         "cctv"
       ],
-      "signal": "22대 의안 33건 · 판례 4건 · 법령해석 8건 교차연결"
+      "signal": "22대 의안 43건 · 판례 4건 · 법령해석 8건 교차연결"
     },
     {
       "domain": "소비자·개인정보·상거래",
@@ -402,7 +426,7 @@
         "buy",
         "pick"
       ],
-      "signal": "22대 의안 2건 · 판례 0건 · 법령해석 2건 교차연결"
+      "signal": "22대 의안 5건 · 판례 0건 · 법령해석 2건 교차연결"
     }
   ]
 }

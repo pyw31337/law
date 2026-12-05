@@ -1,0 +1,145 @@
+{
+ "id": "law",
+ "name": "렛츠로",
+ "repo": "pyw31337/law",
+ "site": "https://pyw31337.github.io/law/",
+ "workflow_filter": "Ingestion|Deploy",
+ "datasets": [
+  {
+   "id": "bills",
+   "label": "국회 법안(열린국회정보)",
+   "paths": [
+    "data/korean_bills_live.json"
+   ],
+   "count": "path:bills",
+   "cadence_hours": 36,
+   "kpi": true,
+   "kpi_label": "수집한 법안",
+   "unit": "건"
+  },
+  {
+   "id": "lawgo",
+   "label": "법제처 최신 판례(동기화)",
+   "paths": [
+    "data/korean_lawgo_live.json"
+   ],
+   "count": "path:precedents_recent",
+   "cadence_hours": 36,
+   "kpi": true,
+   "kpi_label": "최근 동기화 판례",
+   "unit": "건"
+  },
+  {
+   "id": "precedents",
+   "label": "판례 모음(precedents_db)",
+   "paths": [
+    "data/precedents_db.json"
+   ],
+   "count": "path:cases",
+   "cadence_hours": 36,
+   "kpi": true,
+   "kpi_label": "판례 모음",
+   "unit": "건"
+  },
+  {
+   "id": "db-statutes",
+   "label": "법령 원장 — 법령",
+   "paths": [
+    "data/statutes_master.db"
+   ],
+   "count": "sqlite:statutes",
+   "kpi": true,
+   "kpi_label": "법령(원장 DB)",
+   "unit": "건"
+  },
+  {
+   "id": "db-articles",
+   "label": "법령 원장 — 조문",
+   "paths": [
+    "data/statutes_master.db"
+   ],
+   "count": "sqlite:articles",
+   "kpi": true,
+   "kpi_label": "조문(원장 DB)",
+   "unit": "건"
+  },
+  {
+   "id": "db-precedents",
+   "label": "법령 원장 — 판례",
+   "paths": [
+    "data/statutes_master.db"
+   ],
+   "count": "sqlite:precedents"
+  },
+  {
+   "id": "db-decisions-all",
+   "label": "법령 원장 — 판례·헌재·해석례 전체(lawgo_decisions)",
+   "paths": [
+    "data/statutes_master.db"
+   ],
+   "count": "sqlite:lawgo_decisions"
+  },
+  {
+   "id": "statutes-catalog",
+   "label": "법령 목록",
+   "paths": [
+    "data/korean_statutes_catalog.json"
+   ],
+   "count": "path:statutes"
+  },
+  {
+   "id": "traffic",
+   "label": "교통사고 과실 사례",
+   "paths": [
+    "data/traffic_accident_cases_db.json"
+   ],
+   "count": "path:scenarios",
+   "declared": "total_cases_indexed"
+  },
+  {
+   "id": "life",
+   "label": "생활 법률 해법",
+   "paths": [
+    "data/daily_life_legal_solutions_db.json"
+   ],
+   "count": "path:solutions"
+  },
+  {
+   "id": "cartels",
+   "label": "전관 카르텔 분석",
+   "paths": [
+    "data/revolving_door_cartels.json"
+   ],
+   "count": "none"
+  }
+ ],
+ "storage": {
+  "limit_bytes": 1000000000,
+  "groups": [
+   {
+    "label": "법령 원장 DB",
+    "paths": [
+     "data/*.db"
+    ]
+   },
+   {
+    "label": "수집 자료(JSON)",
+    "paths": [
+     "data/*.json"
+    ]
+   },
+   {
+    "label": "관측·원본",
+    "paths": [
+     "data/observability/**",
+     "data/raw/**"
+    ]
+   }
+  ]
+ },
+ "links": {
+  "docs": "https://github.com/pyw31337/law/blob/main/README.md",
+  "newsboard": "https://pyw31337.github.io/news/"
+ },
+ "feeds": []
+}

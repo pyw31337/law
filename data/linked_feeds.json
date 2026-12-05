@@ -1,60 +1,69 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-05T16:50:47+09:00",
+ "generated_at": "2026-12-05T20:08:57+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-05T16:12:53.031239+09:00",
+  "updated_at": "2026-12-05T19:42:54.717275+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 37,
+  "count": 39,
   "items": [
    {
-    "id": "news:i23b2ccb6",
+    "id": "news:ide94e692",
     "date": "2026-12-05",
     "time": "",
-    "title": "‘원광보건대 학력 누락’ 한준호 행안부 장관 후보자, 중수청에 고발당해",
-    "summary": "국회 인사청문요청안에 원광보건대 졸업 이력을 누락한 한준호 행정안전부 장관 후보자를 수사해달라는 고발장이 중대범죄수사청에 접수됐다.",
-    "url": "https://n.news.naver.com/article/009/0005773709",
-    "press": "매일경제",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/ca/487ae1df74306305.webp",
+    "title": "장동혁 이 악물고 “대법원장 탄핵? 개가 주인 무는 것···조작기소 특검은 조폭특검”",
+    "summary": "장동혁 국민의힘 대표가 더불어민주당의 조희대 대법원장 탄핵 추진을 두고 “이재명과 더불어탄핵당이 드디어 완전히 미쳤다”며 “개가 주인을 무는 것”이라고 했다.",
+    "url": "https://n.news.naver.com/article/032/0003487165",
+    "press": "경향신문",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/30/a0299ba8f0846841.webp",
     "section": "issue",
-    "score": 482.7,
-    "mentions": 28,
+    "score": 323.9,
+    "mentions": 21,
     "entities": [
-     "한준호",
-     "중수청",
-     "원광",
-     "원광보건대"
+     "장동혁",
+     "조희대",
+     "국힘",
+     "경북"
     ],
     "concepts": [
-     "accusation"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:원광보건대학력누락한준호공무집행방해",
-    "date": "2026-12-05",
-    "time": "2026-12-05T10:57:00+09:00",
-    "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HVUFiTTh5aFV1aU85OGJMMjlYMkJTQWllc29jWXlTajlPakdsenlYcDRKNHd2bzU1N1ZzdHVDMHRfSC0xN2pDdXEzNFNoZlMyNVgzMVlMWUpCdFBRWUs3VmY1V1l4UUlHUXphUEV5ZUlFa0tx?oc=5",
-    "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/58/51559932647c2320.webp",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "accusation",
-     "obstruction"
+     "indictment",
+     "impeachment"
     ],
     "topics": [],
     "related": [
-     "prec:624755",
-     "prec:623841"
+     "prec:623017",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ],
+    "people": [
+     "wd-Q112063662",
+     "wd-Q18733656"
     ]
+   },
+   {
+    "id": "news:i6d67006b",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "결혼 앞둔 남자친구 살해 혐의… 30대 여성, 도주했다가 검거",
+    "summary": "결혼을 약속하고 함께 살던 남자 친구를 흉기로 살해한 혐의를 받는 30대 여성이 경찰에 붙잡혔다.",
+    "url": "https://n.news.naver.com/article/469/0000969682",
+    "press": "한국일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/f1/14edd63d61e3c4b0.webp",
+    "section": "issue",
+    "score": 227.0,
+    "mentions": 22,
+    "entities": [
+     "서울",
+     "자막뉴스"
+    ],
+    "concepts": [
+     "homicide"
+    ],
+    "topics": [],
+    "related": []
    },
    {
     "id": "news:전국법원장회의재판독립침해하는부당한",
@@ -65,7 +74,7 @@
     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSVNNR0lqWWxKZTViNHFCOGQ3NlVHTDR5Mk1icTdYTi1fbjVCSS1SbFV1YUcxTk11ZDM4NFZlQl9QRUNQR0ZxemtDSWtoMlFMNHFQSGxpNlpfYVpfZUZodmdXNC1GTlcxZUJpSElhUGhDM2daVHVlb3BNV2hRVFc5bF9SNVkwbjQ?oc=5",
     "press": "조선일보",
     "image": "https://newsboard-sync.pyw213.workers.dev/m/img/c3/04381ea622fb589a.webp",
-    "section": "정치",
+    "section": "주요",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
@@ -76,29 +85,23 @@
     "related": []
    },
    {
-    "id": "news:평양무인기투입윤석열2심징역23년1",
+    "id": "news:민주당저격프로고발러원광보건대학력누",
     "date": "2026-12-05",
-    "time": "2026-12-04T15:54:00+09:00",
-    "title": "[속보] ‘평양 무인기 투입’ 윤석열 2심 징역 23년…1심보다 7년 줄어",
+    "time": "2026-12-05T13:33:00+09:00",
+    "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ubG5wRzBBVW5icTk5SEE4a1JLdDQ0SWR0Ri1TSXZ5amZKcGxXUXZ0YVlRX3pHWmpSMnlOSjkwOUlvVFphN2ZPTjlCVHRlSUJVWjlXMXJRU3ZMd9IBX0FVX3lxTE5uNk95R1h6cmNoRmxVUHRUclluUEphdGxsVWZidUhSeUh6NVpGUE1VcHFENWxhU0ZwcWo4V21FcnMzT1RNNE5Zd1ROMGZIMzhCcFJCX2d0aVBUWGdsb1dF?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rNTJJYmNzSXM1VlNQZzhGVGFtZy11U1A3eEhXZ2J3MkRxcHhKWE05QVlEcWhvZEZVQ1lnRkE1OEJiRUQ3Z21yOTN4eF9ORjVQc2V0NU9pMHYtd9IBX0FVX3lxTE9FdkhXV09XdS1OR1NEQXFndlpsNi1yWmlXNHBGeXd4SHpadTdBanJfNHE0V2VIOHFmZXNuaHdmTlhDSmxobFdVeXNhWXNNUU91SjJ6NlZaMVhKdGc4aFhz?oc=5",
     "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/51/26779e999f8e9ac3.webp",
-    "section": "IT·과학",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8e/d19eec2aec7648ec.webp",
+    "section": "정치",
     "score": 0.0,
-    "mentions": 1,
+    "mentions": 5,
     "entities": [],
     "concepts": [
-     "appeal",
-     "sentence"
+     "accusation"
     ],
     "topics": [],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623839",
-     "prec:624315"
-    ]
+    "related": []
    },
    {
     "id": "news:제자성폭행남경주징역1년6개월판결에",
@@ -128,17 +131,40 @@
     ]
    },
    {
-    "id": "news:i7f6b7be3",
+    "id": "news:ic702ca87",
     "date": "2026-12-05",
     "time": "",
-    "title": "장동혁 “대법원장 탄핵, 개가 주인 무는 짓”",
+    "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
     "summary": "",
-    "url": "https://n.news.naver.com/article/021/0002837855",
-    "press": "문화일보",
+    "url": "https://n.news.naver.com/article/028/0002835507",
+    "press": "한겨레",
     "image": "",
     "section": "more",
-    "score": 188.9,
-    "mentions": 16,
+    "score": 292.5,
+    "mentions": 20,
+    "entities": [],
+    "concepts": [
+     "accusation",
+     "obstruction"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624755",
+     "prec:623841"
+    ]
+   },
+   {
+    "id": "news:i2a02ff4e",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "민주당 “내란 땐 침묵한 법원장들, 탄핵엔 단호히 반대···정치를 그만두라”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/032/0003487166",
+    "press": "경향신문",
+    "image": "",
+    "section": "more",
+    "score": 124.4,
+    "mentions": 11,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -147,23 +173,28 @@
     "related": []
    },
    {
-    "id": "news:i18e5861f",
+    "id": "news:ic7cb663a",
     "date": "2026-12-05",
     "time": "",
-    "title": "국힘 “민주당, 曺 탄핵 인용에 자신 있다면 기각시 전원 의원직 사퇴·당 해산 약속하라”",
+    "title": "민주당, 윤석열 평양 무인기 투입 사건 항소심 '감형 납득 어렵다'",
     "summary": "",
-    "url": "https://n.news.naver.com/article/011/0004689711",
-    "press": "서울경제",
+    "url": "https://n.news.naver.com/article/656/0000194579",
+    "press": "대전일보",
     "image": "",
     "section": "more",
-    "score": 116.7,
-    "mentions": 12,
+    "score": 64.9,
+    "mentions": 7,
     "entities": [],
     "concepts": [
-     "impeachment"
+     "appeal"
     ],
     "topics": [],
-    "related": []
+    "related": [
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:622245"
+    ]
    },
    {
     "id": "news:i89ed72d7",
@@ -175,8 +206,8 @@
     "press": "디지털타임스",
     "image": "",
     "section": "more",
-    "score": 94.1,
-    "mentions": 11,
+    "score": 50.7,
+    "mentions": 7,
     "entities": [],
     "concepts": [
      "disclosure",
@@ -188,17 +219,36 @@
     ]
    },
    {
-    "id": "news:평양무인기윤석열2심서징역23년1심",
+    "id": "news:i1a0a51f8",
     "date": "2026-12-05",
-    "time": "2026-12-04T15:54:00+09:00",
-    "title": "[속보] ’평양 무인기’ 윤석열, 2심서 징역 23년…1심보다 7년 줄어",
+    "time": "",
+    "title": "야 \"한준호 학력세탁 고발\"…'연대 출신' 여당의원 \"동문 자랑스럽다\"",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0tTFQ0OUtmLWMzVVBhQnJBa1VoQ0NRT05jNzZ2SkZ4SmNoNU1lczkwUlFMM2MwcHl0UDc3VmVuTEVINUZVUnRrUlh3MmVZYkVfbkVEOU41djJGOWtNN0pPOVQ3QmpvZHM?oc=5",
-    "press": "연합뉴스TV",
+    "url": "https://n.news.naver.com/article/215/0001275122",
+    "press": "한국경제TV",
     "image": "",
-    "section": "주요",
+    "section": "more",
+    "score": 31.4,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "accusation"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:윤석열평양무인기항소심징역23년북한",
+    "date": "2026-12-05",
+    "time": "2026-12-05T01:21:00+09:00",
+    "title": "윤석열 ‘평양 무인기’ 항소심 징역 23년…“북한 도발 유도하려 한 것”",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBXZG9GZVFfaWpaT3RlM2wxaFFWZHNLREtxTTdtVEpDVk1JTkhKS0hScDN6b2xNSUF2Q0ZfUkhXX2RhZ1FsaHhGTFV1NjJEbGZXbHhrOTJ0NGtlT1p5cHYxNmw5bXM4OEJBVXAtY1ViT1VGUQ?oc=5",
+    "press": "한겨레",
+    "image": "",
+    "section": "IT·과학",
     "score": 0.0,
-    "mentions": 5,
+    "mentions": 1,
     "entities": [],
     "concepts": [
      "appeal",
@@ -1042,6 +1092,7 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
+     "news:ide94e692",
      "news:id596bf6b",
      "news:i2a2a305c",
      "news:ia50bd266",
@@ -1050,10 +1101,10 @@
      "news:i776f048d"
     ],
     "concepts": [
+     "indictment",
      "impeachment",
      "appeal",
-     "sentence",
-     "indictment"
+     "sentence"
     ]
    },
    {
@@ -1093,6 +1144,25 @@
      "appeal",
      "impeachment",
      "election"
+    ]
+   },
+   {
+    "id": "wd-Q112063662",
+    "name": "장동혁",
+    "role": "정치인, 변호사",
+    "org": "국민의힘",
+    "category": "정계·관료",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
+    "news": [
+     "news:ide94e692",
+     "news:icfe147e1"
+    ],
+    "concepts": [
+     "indictment",
+     "impeachment",
+     "appeal",
+     "sentence"
     ]
    },
    {
@@ -1178,26 +1248,9 @@
     ]
    },
    {
-    "id": "wd-Q112063662",
-    "name": "장동혁",
-    "role": "정치인, 변호사",
-    "org": "국민의힘",
-    "category": "정계·관료",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
-    "news": [
-     "news:icfe147e1"
-    ],
-    "concepts": [
-     "appeal",
-     "sentence",
-     "impeachment"
-    ]
-   },
-   {
     "id": "wd-Q12612463",
     "name": "이재명",
-    "role": "변호사",
+    "role": "변호사, 정치인",
     "org": "청와대",
     "category": "정계·관료",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320",
@@ -1300,7 +1353,7 @@
     "category": "실손의료비",
     "issue": "백내장 다초점 인공수정체 삽입술 입원의료비 부지급 분쟁",
     "years": "2009년 10월 ~ 2017년 3월 (2세대 실손)",
-    "denial": "대법원 2022다216749 판결을 근거로 6시간 이상 낮병동 입원 실질이 없거나 시력교정 목적이라며 통원 한도(25만원)만 지급 통보",
+    "denial": "입원 필요성이 없고 6시간 이상 관찰·치료의 실질이 없다거나 시력교정 목적이라며 통원 한도(25만원)만 지급 통보 (하급심 예: 서울서부지법 2024나44829 — 입원 필요성 부정, 청구 기각)",
     "clause": "질병입원의료비 약관 제3조: 피보험자가 질병으로 인하여 병원에 입원하여 치료를 받은 경우 본인부담금 80~90% 보상",
     "docs": [
      "세극등현미경 검사 결과지 원본 (LOCS III 혼탁도 3단계 이상 명시)",
@@ -1309,8 +1362,8 @@
     ],
     "cases": [
      {
-      "no": "2022다216749",
-      "url": "https://www.law.go.kr/LSW/precSc.do?query=2022다216749",
+      "no": "2022다216688",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2022다216688",
       "in_index": false
      }
     ]
@@ -1371,8 +1424,8 @@
     ],
     "cases": [
      {
-      "no": "2015다1039",
-      "url": "https://www.law.go.kr/LSW/precSc.do?query=2015다1039",
+      "no": "2023다250746",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2023다250746",
       "in_index": false
      }
     ]
@@ -1391,8 +1444,13 @@
     ],
     "cases": [
      {
-      "no": "2018다254203",
-      "url": "https://www.law.go.kr/LSW/precSc.do?query=2018다254203",
+      "no": "2017다285109",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2017다285109",
+      "in_index": false
+     },
+     {
+      "no": "2017다256828",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2017다256828",
       "in_index": false
      }
     ]
@@ -1423,13 +1481,7 @@
      "응급실 의무기록지 및 사망진단서(시체검안서)",
      "부검감정서 (시행한 경우) 또는 과거 협심증 진료 내역서"
     ],
-    "cases": [
-     {
-      "no": "2017다278144",
-      "url": "https://www.law.go.kr/LSW/precSc.do?query=2017다278144",
-      "in_index": false
-     }
-    ]
+    "cases": []
    },
    {
     "id": "surgery_hifu_uterine_fibroid",
@@ -1459,8 +1511,8 @@
     ],
     "cases": [
      {
-      "no": "2019다282218",
-      "url": "https://www.law.go.kr/LSW/precSc.do?query=2019다282218",
+      "no": "2021다201085",
+      "url": "https://www.law.go.kr/LSW/precSc.do?query=2021다201085",
       "in_index": false
      }
     ]
@@ -1818,7 +1870,7 @@
    "prec": 4,
    "detc": 1,
    "expc": 0,
-   "bill": 1,
+   "bill": 2,
    "news": 1
   },
   "wages": {
@@ -1832,7 +1884,7 @@
    "prec": 21,
    "detc": 1,
    "expc": 4,
-   "bill": 47,
+   "bill": 49,
    "news": 1
   },
   "noise": {
@@ -1860,7 +1912,7 @@
    "prec": 7,
    "detc": 1,
    "expc": 1,
-   "bill": 46,
+   "bill": 47,
    "news": 0
   }
  }
