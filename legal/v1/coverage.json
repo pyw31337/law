@@ -1,39 +1,39 @@
 {
   "schema": 1,
-  "updated": "2026-12-05T11:08+09:00",
+  "updated": "2026-12-05T21:38+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "court_precedent": {
       "label": "법원 판례",
-      "current": 14462,
+      "current": 14525,
       "official_catalog": 90000,
       "status": "collecting",
-      "coverage_pct": 16.07,
-      "remaining": 75538
+      "coverage_pct": 16.14,
+      "remaining": 75475
     },
     "constitutional": {
       "label": "헌재 결정례",
-      "current": 33312,
+      "current": 33520,
       "official_catalog": 34000,
       "status": "collecting",
-      "coverage_pct": 97.98,
-      "remaining": 688
+      "coverage_pct": 98.59,
+      "remaining": 480
     },
     "interpretation": {
       "label": "법령해석례",
-      "current": 8963,
+      "current": 8980,
       "official_catalog": 8300,
       "status": "collecting",
-      "coverage_pct": 107.99,
+      "coverage_pct": 108.19,
       "remaining": 0
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 5761,
+      "current": 5764,
       "official_catalog": 550000,
       "status": "new_target",
       "coverage_pct": 1.05,
-      "remaining": 544239
+      "remaining": 544236
     },
     "news_cases": {
       "label": "판결 보도 구조화",
@@ -91,7 +91,7 @@
     }
   ],
   "local_counts": {
-    "lawgo_files": 62498,
+    "lawgo_files": 62789,
     "news_case_files": 3496,
     "press_items": 68
   },
