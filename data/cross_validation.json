@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-05T17:26:33+09:00",
+ "generated_at": "2026-12-05T19:26:01+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,422건 (2017~2026)",
@@ -8,10 +8,10 @@
  },
  "summary": {
   "checks": 11,
-  "records": 3473,
-  "passed": 879,
+  "records": 3452,
+  "passed": 884,
   "flagged": 0,
-  "unverified": 2594
+  "unverified": 2568
  },
  "corrections": [
   {
@@ -714,39 +714,66 @@
     "렛츠로"
    ],
    "method": "보험금 분쟁 사례 본문의 대법원 사건번호를 뉴스보드가 동기화한 법제처 판례 아카이브에서 찾아 존재·사건명·선고일 확인",
-   "total": 4,
-   "passed": 0,
+   "total": 5,
+   "passed": 5,
    "flagged": 0,
-   "unverified": 4,
-   "skipped": 1,
+   "unverified": 0,
+   "skipped": 0,
    "items": [
     {
-     "case_no": "2022다216749",
+     "case_no": "2022다216688",
      "scenario": "백내장 다초점 인공수정체 삽입술 입원의료비 부지급 분쟁",
      "scenario_id": "indemnity_cataract_multifocal",
-     "status": "not_in_archive",
-     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+     "status": "ok",
+     "court": "대법원",
+     "case_name": "손해배상(기)",
+     "date": "2024.12.24",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=609435",
+     "issue": "피보험자가 요양기관의 진료행위에 대하여 진료비를 지급한 다음 실손의료보험계약상의 보험자에게 청구하여 진료행위에 관한 보험금을 지급받았는데, 보험자가 요양기관의 진료행위가 위법한 임의 비급여 진료행위로서 무효인 동시에 보험금 지급사유에 해당하지 않는다는 이유로 피보험자를 대위하여 요양기관을 상대로 진료비 상당의 부당이득반환채권을 행사하는 형태의 채권자대위소송"
     },
     {
-     "case_no": "2018다254203",
+     "case_no": "2023다250746",
+     "scenario": "갑상선암 림프절 전이(C77) 발생 시 유사암(20%)만 지급하고 일반암(100%) 부지급 분쟁",
+     "scenario_id": "cancer_c77_metastasis_primary",
+     "status": "ok",
+     "court": "대법원",
+     "case_name": "보험금[암보험 약관상 원발부위 기준 분류조항에 대한 설명의무 인정 여부가 문제된 사건]",
+     "date": "2025.03.13",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=605061",
+     "issue": "[1] 소액사건에 관하여 상고이유로 할 수 있는 ‘대법원의 판례에 상반되는 판단을 한 때’의 요건을 갖추지 않았더라도 대법원이 실체법 해석·적용의 잘못에 관하여 판단할 수 있는 경우\n [2] 보험약관의 명시·설명의무 대상이 되는 ‘중요한 내용’의 의미 및 판단 기준 / 보험약관의 명시·설명의무가 면제되는 경우 / 보험약관의 명시·설명의무를 위반한 경우, 그"
+    },
+    {
+     "case_no": "2017다285109",
      "scenario": "직장/위 신경내분비종양(유암종 D37.5) 경계성종양 분류 및 일반암 삭감 분쟁",
      "scenario_id": "cancer_d37_neuroendocrine",
-     "status": "not_in_archive",
-     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+     "status": "ok",
+     "court": "대법원",
+     "case_name": "보험금",
+     "date": "2018.07.24",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=204878",
+     "issue": "[1] 보험약관의 해석에 있어 작성자 불이익의 원칙\n[2] 甲이 직장에서 발견된 크기가 1㎝ 미만인 용종을 제거하기 위하여 병원에서 대장내시경하 용종절제술을 받은 다음 ‘병명: 직장불구결장이행부의 행동양식 불명 또는 미상의 신생물, 한국질병분류번호 D37.5’라고 기재된 진단서를 발급받았고, 그 후 다시 진료를 받은 대학병원에서 ‘병명: 직장의 암양 종양,"
     },
     {
-     "case_no": "2017다278144",
-     "scenario": "급성심근경색증(I21) 돌연사 또는 효소 수치 미충족 시 진단비 분쟁",
-     "scenario_id": "heart_i21_unspecified_infarction",
-     "status": "not_in_archive",
-     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+     "case_no": "2017다256828",
+     "scenario": "직장/위 신경내분비종양(유암종 D37.5) 경계성종양 분류 및 일반암 삭감 분쟁",
+     "scenario_id": "cancer_d37_neuroendocrine",
+     "status": "ok",
+     "court": "대법원",
+     "case_name": "보험금",
+     "date": "2018.07.24",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=199737",
+     "issue": "[1] 보험약관의 해석에 있어 작성자 불이익의 원칙\n [2] 甲이 대장 내시경 검사를 받던 중 직장에서 크기가 1㎝ 미만인 용종이 발견되어 용종절제술을 받았고, 병리 전문의사가 실시한 조직검사 결과를 토대로 甲의 주치의인 임상의사가 위 용종에 관하여 ‘직장의 악성 신생물’이라는 진단서를 발급하였는데, 위 용종이 甲 및 그 배우자인 乙이 丙 보험회사 등과 체"
     },
     {
-     "case_no": "2019다282218",
+     "case_no": "2021다201085",
      "scenario": "아파트 누수로 인한 우리 집 바닥 철거 및 배관 방수 공사비 부지급",
      "scenario_id": "liability_water_leak_preservation",
-     "status": "not_in_archive",
-     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+     "status": "ok",
+     "court": "대법원",
+     "case_name": "채무부존재확인·보험금",
+     "date": "2022.03.31",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=227257",
+     "issue": "상법 제680조 제1항에서 정한 ‘손해방지비용’의 의미 및 책임보험에서 건축물 등에 발생한 누수와 관련하여 실시된 방수공사의 비용이 손해방지비용에 해당하는지 판단하는 방법"
     }
    ]
   },
@@ -1830,192 +1857,12 @@
     "뉴스보드"
    ],
    "method": "수치 필드에 측정 시각·출처·근거 링크가 함께 있는지 점검 (RULE #75 실측 원칙)",
-   "total": 55,
+   "total": 33,
    "passed": 33,
    "flagged": 0,
-   "unverified": 22,
+   "unverified": 0,
    "skipped": 0,
    "items": [
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "indemnity_cataract_multifocal",
-     "value": "적정 검사지 및 6시간 입원 차트 구비 시 85% 이상 수령 가능",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "indemnity_chiro_10th_audit",
-     "value": "치료 호전 평가 기록지 구비 시 90% 이상 지급",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "indemnity_mammotome_breast",
-     "value": "초음파 차트 및 병리결과지 첨부 시 95% 이상 승소",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "indemnity_rhinitis_septoplasty",
-     "value": "비강통기도 검사지 구비 시 90% 이상 지급",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "cancer_c77_metastasis_primary",
-     "value": "설명의무 위반 입증 시 95% 승소",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "cancer_d37_neuroendocrine",
-     "value": "병리검사지 기재 항목 충족 시 90% 일반암 전액 수령",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "brain_i63_lacunar_infarction",
-     "value": "급성 병변 확인 시 90% 이상 지급",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "heart_i21_unspecified_infarction",
-     "value": "구급일지상 흉통 정황 확인 시 80% 이상 수령",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "surgery_hifu_uterine_fibroid",
-     "value": "괴사율 입증 시 95% 전액 지급",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "liability_water_leak_preservation",
-     "value": "손해방지비용 청구서와 판례 제출 시 90% 이상 전액 수령",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "dental_implant_bone_graft",
-     "value": "자가골/인공골 이식 확인서 구비 시 90% 이상 수령",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "dementia_caregiver_cdr2",
-     "value": "종합인지평가 결과지 구비 시 92% 승인",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "indemnity_knee_cartistem",
-     "value": "KL 등급 충족 시 90% 이상 지급",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "cancer_targeted_drug_offlabel",
-     "value": "다학제 승인 서류 구비 시 88% 수령",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "surgery_colon_polypectomy_grade",
-     "value": "내시경 수술기록지 첨부 시 98% 승소",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠인슈",
-     "file": "claim_examination_matrix.json",
-     "field": "success_rate_eval",
-     "id": "traffic_victim_fault_ratio_680",
-     "value": "특약 약관 확인 시 95% 즉시 지급",
-     "status": "unsourced_metric",
-     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
-    },
-    {
-     "service": "렛츠피플",
-     "file": "trending_people.json",
-     "field": "trend_score·sparkline·change_rate",
-     "id": "wd-Q495980",
-     "value": "봉준호 98 +38.4%",
-     "status": "unsourced_metric",
-     "note": "화제도·추이 수치에 측정 시각·출처 없음"
-    },
-    {
-     "service": "렛츠피플",
-     "file": "trending_people.json",
-     "field": "trend_score·sparkline·change_rate",
-     "id": "wd-Q439722",
-     "value": "손흥민 96 +27.6%",
-     "status": "unsourced_metric",
-     "note": "화제도·추이 수치에 측정 시각·출처 없음"
-    },
-    {
-     "service": "렛츠피플",
-     "file": "trending_people.json",
-     "field": "trend_score·sparkline·change_rate",
-     "id": "wd-Q305177",
-     "value": "젠슨 황 94 +45.2%",
-     "status": "unsourced_metric",
-     "note": "화제도·추이 수치에 측정 시각·출처 없음"
-    },
-    {
-     "service": "렛츠피플",
-     "file": "trending_people.json",
-     "field": "trend_score·sparkline·change_rate",
-     "id": "wd-Q12612463",
-     "value": "이재명 93 +18.5%",
-     "status": "unsourced_metric",
-     "note": "화제도·추이 수치에 측정 시각·출처 없음"
-    },
     {
      "service": "렛츠피플",
      "file": "spotlight.json",
@@ -2103,6 +1950,186 @@
      "field": "mentions",
      "id": "news:i18e5861f",
      "value": "12건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i89ed72d7",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:평양무인기윤석열2심서징역23년1심",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:id596bf6b",
+     "value": "41건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i783cc77f",
+     "value": "41건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i07a7355e",
+     "value": "28건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:iff45e02a",
+     "value": "21건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i150d5f4c",
+     "value": "22건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ieafa6a2c",
+     "value": "15건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i20e35e19",
+     "value": "25건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ic11bd0fa",
+     "value": "10건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i9b58a3eb",
+     "value": "19건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i2a2a305c",
+     "value": "14건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i01d40a48",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i06c710c5",
+     "value": "8건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ia50bd266",
+     "value": "20건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:icfe147e1",
+     "value": "38건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ifb5b3124",
+     "value": "28건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ie24a6ac2",
+     "value": "63건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i776f048d",
+     "value": "25건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:icc07c9bf",
+     "value": "15건",
      "status": "ok",
      "note": ""
     }
@@ -2646,40 +2673,40 @@
    "insurance|2": "n/a"
   },
   "insu_cases": {
-   "2022다216749": {
-    "s": "not_in_archive",
-    "name": "",
-    "date": "",
-    "court": "",
-    "url": ""
+   "2022다216688": {
+    "s": "ok",
+    "name": "손해배상(기)",
+    "date": "2024.12.24",
+    "court": "대법원",
+    "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=609435"
    },
-   "2015다1039": {
-    "s": "n/a",
-    "name": "",
-    "date": "",
-    "court": "",
-    "url": ""
+   "2023다250746": {
+    "s": "ok",
+    "name": "보험금[암보험 약관상 원발부위 기준 분류조항에 대한 설명의무 인정 여부가 문제된 사건]",
+    "date": "2025.03.13",
+    "court": "대법원",
+    "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=605061"
    },
-   "2018다254203": {
-    "s": "not_in_archive",
-    "name": "",
-    "date": "",
-    "court": "",
-    "url": ""
+   "2017다285109": {
+    "s": "ok",
+    "name": "보험금",
+    "date": "2018.07.24",
+    "court": "대법원",
+    "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=204878"
    },
-   "2017다278144": {
-    "s": "not_in_archive",
-    "name": "",
-    "date": "",
-    "court": "",
-    "url": ""
+   "2017다256828": {
+    "s": "ok",
+    "name": "보험금",
+    "date": "2018.07.24",
+    "court": "대법원",
+    "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=199737"
    },
-   "2019다282218": {
-    "s": "not_in_archive",
-    "name": "",
-    "date": "",
-    "court": "",
-    "url": ""
+   "2021다201085": {
+    "s": "ok",
+    "name": "채무부존재확인·보험금",
+    "date": "2022.03.31",
+    "court": "대법원",
+    "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=227257"
    }
   }
  }
