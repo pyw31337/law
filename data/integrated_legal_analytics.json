@@ -1,10 +1,10 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-05T20:14:20.914256+09:00",
+  "generated_at": "2026-12-05T21:47:58.878349+09:00",
   "sources": {
     "bills_count": 391,
     "bills_catalog_total": 21569,
-    "lawgo_archive_total": 62498,
+    "lawgo_archive_total": 62789,
     "recent_unique_precedents": 123,
     "recent_constitutional": 60,
     "recent_interpretations": 80,
@@ -39,9 +39,9 @@
         "assembly_bills": 0,
         "court_precedents": 36,
         "constitutional_rulings": 0,
-        "legal_interpretations": 19,
+        "legal_interpretations": 18,
         "daily_solutions": 2,
-        "total_linked": 57
+        "total_linked": 56
       },
       "top_bills": [],
       "top_precedents": [
@@ -88,9 +88,9 @@
         "assembly_bills": 0,
         "court_precedents": 4,
         "constitutional_rulings": 0,
-        "legal_interpretations": 2,
+        "legal_interpretations": 4,
         "daily_solutions": 0,
-        "total_linked": 6
+        "total_linked": 8
       },
       "top_bills": [],
       "top_precedents": [
@@ -210,9 +210,9 @@
         "assembly_bills": 0,
         "court_precedents": 12,
         "constitutional_rulings": 0,
-        "legal_interpretations": 3,
+        "legal_interpretations": 6,
         "daily_solutions": 1,
-        "total_linked": 16
+        "total_linked": 19
       },
       "top_bills": [],
       "top_precedents": [
@@ -259,9 +259,9 @@
         "assembly_bills": 43,
         "court_precedents": 4,
         "constitutional_rulings": 0,
-        "legal_interpretations": 8,
+        "legal_interpretations": 7,
         "daily_solutions": 1,
-        "total_linked": 56
+        "total_linked": 55
       },
       "top_bills": [
         {
@@ -380,7 +380,7 @@
         "asset",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 36건 · 법령해석 19건 교차연결"
+      "signal": "22대 의안 0건 · 판례 36건 · 법령해석 18건 교차연결"
     },
     {
       "domain": "보험·배상·의료",
@@ -388,7 +388,7 @@
         "insu",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 4건 · 법령해석 2건 교차연결"
+      "signal": "22대 의안 0건 · 판례 4건 · 법령해석 4건 교차연결"
     },
     {
       "domain": "가족·보육·복지",
@@ -403,7 +403,7 @@
         "limery",
         "asset"
       ],
-      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 3건 교차연결"
+      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 6건 교차연결"
     },
     {
       "domain": "교통·운전·생활안전",
@@ -411,7 +411,7 @@
         "insu",
         "cctv"
       ],
-      "signal": "22대 의안 43건 · 판례 4건 · 법령해석 8건 교차연결"
+      "signal": "22대 의안 43건 · 판례 4건 · 법령해석 7건 교차연결"
     },
     {
       "domain": "소비자·개인정보·상거래",

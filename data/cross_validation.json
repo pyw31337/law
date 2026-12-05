@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-05T20:56:16+09:00",
+ "generated_at": "2026-12-05T21:47:57+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
-  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,422건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 3076건"
+  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,525건 (2017~2026)",
+  "news_cases": "뉴스보드 언론 보도 판결 3102건"
  },
  "summary": {
   "checks": 12,
-  "records": 4936,
-  "passed": 2353,
-  "flagged": 15,
-  "unverified": 2568
+  "records": 4978,
+  "passed": 2378,
+  "flagged": 17,
+  "unverified": 2583
  },
  "corrections": [
   {
@@ -1269,8 +1269,8 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 15,
-   "passed": 15,
+   "total": 16,
+   "passed": 16,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1294,16 +1294,10 @@
      "role": "검사, 공무원"
     },
     {
-     "id": "wd-Q112063662",
-     "name": "장동혁",
-     "status": "ok",
-     "role": "정치인, 변호사"
-    },
-    {
      "id": "wd-Q16090635",
      "name": "윤석열",
      "status": "ok",
-     "role": "검사, 변호사"
+     "role": ""
     },
     {
      "id": "wd-Q356666",
@@ -1318,6 +1312,12 @@
      "role": "군인, 정치인"
     },
     {
+     "id": "wd-Q12587958",
+     "name": "김어준",
+     "status": "ok",
+     "role": "언론인"
+    },
+    {
      "id": "wd-Q12625765",
      "name": "황교안",
      "status": "ok",
@@ -1330,10 +1330,16 @@
      "role": "정치인, 신학자"
     },
     {
+     "id": "wd-Q112063662",
+     "name": "장동혁",
+     "status": "ok",
+     "role": "정치인, 변호사"
+    },
+    {
      "id": "wd-Q12612463",
      "name": "이재명",
      "status": "ok",
-     "role": "변호사, 정치인"
+     "role": ""
     },
     {
      "id": "wd-Q6314326",
@@ -1375,23 +1381,16 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 39,
-   "passed": 39,
+   "total": 40,
+   "passed": 40,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:ide94e692",
-     "title": "장동혁 이 악물고 “대법원장 탄핵? 개가 주인 무는 것···조작기소 특검은 조폭특검”",
+     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
      "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i6d67006b",
-     "title": "결혼 앞둔 남자친구 살해 혐의… 30대 여성, 도주했다가 검거",
-     "press": "한국일보",
      "status": "ok",
      "note": ""
     },
@@ -1403,9 +1402,9 @@
      "note": ""
     },
     {
-     "id": "news:민주당저격프로고발러원광보건대학력누",
-     "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
-     "press": "경향신문",
+     "id": "news:젠슨황감싸다역풍공화당서도트럼프탄핵",
+     "title": "젠슨 황 감싸다 역풍…공화당서도 ‘트럼프 탄핵’ 가능성",
+     "press": "JTBC",
      "status": "ok",
      "note": ""
     },
@@ -1417,9 +1416,16 @@
      "note": ""
     },
     {
-     "id": "news:ic702ca87",
-     "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
-     "press": "한겨레",
+     "id": "news:i350dc68d",
+     "title": "[속보] ‘학력 누락’ 한준호 행안장관 후보자, 중수청 고발당해",
+     "press": "디지털타임스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ia19c9ab4",
+     "title": "장동혁 \"조희대 탄핵은 삼권분립 탄핵\"…한동훈 \"보수 합쳐야 이겨\"(종합)",
+     "press": "뉴스1",
      "status": "ok",
      "note": ""
     },
@@ -1431,16 +1437,16 @@
      "note": ""
     },
     {
-     "id": "news:ic7cb663a",
-     "title": "민주당, 윤석열 평양 무인기 투입 사건 항소심 '감형 납득 어렵다'",
-     "press": "대전일보",
+     "id": "news:i2a1b57bb",
+     "title": "장동혁, 曺 탄핵에 “개가 주인을 무는 짓”…국힘, 경북서 규탄대회",
+     "press": "디지털타임스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i89ed72d7",
-     "title": "‘세종시 중학교 흉기살인’ 피의자는 35세 김건학…신상공개",
-     "press": "디지털타임스",
+     "id": "news:if9780f8f",
+     "title": "국힘, 경북 영주서 장외집회... “조희대 탄핵, 국민을 탄핵하는 것”",
+     "press": "조선일보",
      "status": "ok",
      "note": ""
     },
@@ -1448,6 +1454,13 @@
      "id": "news:i1a0a51f8",
      "title": "야 \"한준호 학력세탁 고발\"…'연대 출신' 여당의원 \"동문 자랑스럽다\"",
      "press": "한국경제TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i0d6cb69b",
+     "title": "검찰총장은 불명예직?…인재 사라지는 공소청 [서초동 야단법석]",
+     "press": "서울경제",
      "status": "ok",
      "note": ""
     },
@@ -1583,13 +1596,6 @@
      "press": "한겨레",
      "status": "ok",
      "note": ""
-    },
-    {
-     "id": "news:if00e8c45",
-     "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
     }
    ]
   },
@@ -1600,10 +1606,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 3076,
-   "passed": 508,
+   "total": 3102,
+   "passed": 519,
    "flagged": 0,
-   "unverified": 2568,
+   "unverified": 2583,
    "skipped": 0,
    "items": [
     {
@@ -1856,9 +1862,9 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 1482,
-   "passed": 1467,
-   "flagged": 15,
+   "total": 1496,
+   "passed": 1479,
+   "flagged": 17,
    "unverified": 0,
    "skipped": 0,
    "items": [
@@ -1889,6 +1895,26 @@
      "cap": 135,
      "date": "2026-12-04",
      "url": "https://www.donga.com/news/NewsStand/article/all/20261204/135147028/2?utm_source=newsstand&utm_medium=referral&utm_campaign=sub4",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n128a1d9cac04",
+     "charge": "공무집행방해",
+     "months": 276,
+     "cap": 135,
+     "date": "2026-12-05",
+     "url": "https://www.christiandaily.co.kr/amp/news/168626",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "na5651af99ebf",
+     "charge": "공무집행방해",
+     "months": 276,
+     "cap": 135,
+     "date": "2026-12-04",
+     "url": "https://www.donga.com/news/Society/article/all/20261204/135147028/2",
      "status": "exceeds_statutory_max",
      "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
     },
@@ -2128,24 +2154,6 @@
      "date": "2026-12-01",
      "url": "https://www.hankookilbo.com/news/article/A2026120112510004370",
      "status": "ok"
-    },
-    {
-     "id": "n96097e6ebec4",
-     "charge": "상해",
-     "months": 18,
-     "cap": 600,
-     "date": "2026-12-01",
-     "url": "https://www.fnnews.com/news/202612011350364474",
-     "status": "ok"
-    },
-    {
-     "id": "ndd031a158fae",
-     "charge": "내란",
-     "months": 60,
-     "cap": 600,
-     "date": "2026-12-01",
-     "url": "https://newtamsa.org/news/Iomipq",
-     "status": "ok"
     }
    ]
   },
@@ -2168,8 +2176,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q56226",
-     "value": "김정은 142건",
+     "id": "wd-Q22686",
+     "value": "도널드 트럼프 161건",
      "status": "ok",
      "note": ""
     },
@@ -2177,8 +2185,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": null,
-     "value": "남경주 125건",
+     "id": "wd-Q97199071",
+     "value": "한동훈 99건",
      "status": "ok",
      "note": ""
     },
@@ -2186,8 +2194,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q18733656",
-     "value": "조희대 113건",
+     "id": "wd-Q488339",
+     "value": "유시민 37건",
      "status": "ok",
      "note": ""
     },
@@ -2195,17 +2203,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ide94e692",
-     "value": "21건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i6d67006b",
-     "value": "22건",
+     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2222,7 +2221,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "id": "news:젠슨황감싸다역풍공화당서도트럼프탄핵",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2240,8 +2239,17 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ic702ca87",
-     "value": "20건",
+     "id": "news:i350dc68d",
+     "value": "22건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ia19c9ab4",
+     "value": "14건",
      "status": "ok",
      "note": ""
     },
@@ -2250,7 +2258,7 @@
      "file": "today/archive",
      "field": "mentions",
      "id": "news:i2a02ff4e",
-     "value": "11건",
+     "value": "10건",
      "status": "ok",
      "note": ""
     },
@@ -2258,8 +2266,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ic7cb663a",
-     "value": "7건",
+     "id": "news:i2a1b57bb",
+     "value": "8건",
      "status": "ok",
      "note": ""
     },
@@ -2267,8 +2275,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i89ed72d7",
-     "value": "7건",
+     "id": "news:if9780f8f",
+     "value": "8건",
      "status": "ok",
      "note": ""
     },
@@ -2277,7 +2285,16 @@
      "file": "today/archive",
      "field": "mentions",
      "id": "news:i1a0a51f8",
-     "value": "6건",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i0d6cb69b",
+     "value": "9건",
      "status": "ok",
      "note": ""
     },
@@ -2422,15 +2439,6 @@
      "field": "mentions",
      "id": "news:ifb5b3124",
      "value": "28건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ie24a6ac2",
-     "value": "63건",
      "status": "ok",
      "note": ""
     }

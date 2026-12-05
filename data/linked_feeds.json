@@ -1,66 +1,29 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-05T20:14:18+09:00",
+ "generated_at": "2026-12-05T21:47:45+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-05T19:42:54.717275+09:00",
+  "updated_at": "2026-12-05T21:12:49.734942+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 39,
+  "count": 40,
   "items": [
    {
-    "id": "news:ide94e692",
+    "id": "news:민주당저격프로고발러원광보건대학력누",
     "date": "2026-12-05",
-    "time": "",
-    "title": "장동혁 이 악물고 “대법원장 탄핵? 개가 주인 무는 것···조작기소 특검은 조폭특검”",
-    "summary": "장동혁 국민의힘 대표가 더불어민주당의 조희대 대법원장 탄핵 추진을 두고 “이재명과 더불어탄핵당이 드디어 완전히 미쳤다”며 “개가 주인을 무는 것”이라고 했다.",
-    "url": "https://n.news.naver.com/article/032/0003487165",
+    "time": "2026-12-05T13:33:00+09:00",
+    "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rNTJJYmNzSXM1VlNQZzhGVGFtZy11U1A3eEhXZ2J3MkRxcHhKWE05QVlEcWhvZEZVQ1lnRkE1OEJiRUQ3Z21yOTN4eF9ORjVQc2V0NU9pMHYtd9IBX0FVX3lxTE9FdkhXV09XdS1OR1NEQXFndlpsNi1yWmlXNHBGeXd4SHpadTdBanJfNHE0V2VIOHFmZXNuaHdmTlhDSmxobFdVeXNhWXNNUU91SjJ6NlZaMVhKdGc4aFhz?oc=5",
     "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/30/a0299ba8f0846841.webp",
-    "section": "issue",
-    "score": 323.9,
-    "mentions": 21,
-    "entities": [
-     "장동혁",
-     "조희대",
-     "국힘",
-     "경북"
-    ],
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8e/d19eec2aec7648ec.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
     "concepts": [
-     "indictment",
-     "impeachment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
-    ],
-    "people": [
-     "wd-Q112063662",
-     "wd-Q18733656"
-    ]
-   },
-   {
-    "id": "news:i6d67006b",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "결혼 앞둔 남자친구 살해 혐의… 30대 여성, 도주했다가 검거",
-    "summary": "결혼을 약속하고 함께 살던 남자 친구를 흉기로 살해한 혐의를 받는 30대 여성이 경찰에 붙잡혔다.",
-    "url": "https://n.news.naver.com/article/469/0000969682",
-    "press": "한국일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/f1/14edd63d61e3c4b0.webp",
-    "section": "issue",
-    "score": 227.0,
-    "mentions": 22,
-    "entities": [
-     "서울",
-     "자막뉴스"
-    ],
-    "concepts": [
-     "homicide"
+     "accusation"
     ],
     "topics": [],
     "related": []
@@ -85,20 +48,20 @@
     "related": []
    },
    {
-    "id": "news:민주당저격프로고발러원광보건대학력누",
+    "id": "news:젠슨황감싸다역풍공화당서도트럼프탄핵",
     "date": "2026-12-05",
-    "time": "2026-12-05T13:33:00+09:00",
-    "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
+    "time": "2026-12-05T18:44:00+09:00",
+    "title": "젠슨 황 감싸다 역풍…공화당서도 ‘트럼프 탄핵’ 가능성",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rNTJJYmNzSXM1VlNQZzhGVGFtZy11U1A3eEhXZ2J3MkRxcHhKWE05QVlEcWhvZEZVQ1lnRkE1OEJiRUQ3Z21yOTN4eF9ORjVQc2V0NU9pMHYtd9IBX0FVX3lxTE9FdkhXV09XdS1OR1NEQXFndlpsNi1yWmlXNHBGeXd4SHpadTdBanJfNHE0V2VIOHFmZXNuaHdmTlhDSmxobFdVeXNhWXNNUU91SjJ6NlZaMVhKdGc4aFhz?oc=5",
-    "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8e/d19eec2aec7648ec.webp",
-    "section": "정치",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA2VWNMSkhpVFprdmxLbUh3aXhnRlNEd3V3XzUzSlZudG5KNnJfM1FxMTh2enVhdU5PTzJRV0ZNdUtrUll0bVk4aGRqVHg1SHd0MTVXaQ?oc=5",
+    "press": "JTBC",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/da/425fdff40adf2ef2.webp",
+    "section": "경제",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
     "concepts": [
-     "accusation"
+     "impeachment"
     ],
     "topics": [],
     "related": []
@@ -131,27 +94,42 @@
     ]
    },
    {
-    "id": "news:ic702ca87",
+    "id": "news:i350dc68d",
     "date": "2026-12-05",
     "time": "",
-    "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
+    "title": "[속보] ‘학력 누락’ 한준호 행안장관 후보자, 중수청 고발당해",
     "summary": "",
-    "url": "https://n.news.naver.com/article/028/0002835507",
-    "press": "한겨레",
+    "url": "https://n.news.naver.com/article/029/0003062854",
+    "press": "디지털타임스",
     "image": "",
     "section": "more",
-    "score": 292.5,
-    "mentions": 20,
+    "score": 291.8,
+    "mentions": 22,
     "entities": [],
     "concepts": [
-     "accusation",
-     "obstruction"
+     "accusation"
     ],
     "topics": [],
-    "related": [
-     "prec:624755",
-     "prec:623841"
-    ]
+    "related": []
+   },
+   {
+    "id": "news:ia19c9ab4",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "장동혁 \"조희대 탄핵은 삼권분립 탄핵\"…한동훈 \"보수 합쳐야 이겨\"(종합)",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/421/0009328570",
+    "press": "뉴스1",
+    "image": "",
+    "section": "more",
+    "score": 143.9,
+    "mentions": 14,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
    },
    {
     "id": "news:i2a02ff4e",
@@ -163,8 +141,8 @@
     "press": "경향신문",
     "image": "",
     "section": "more",
-    "score": 124.4,
-    "mentions": 11,
+    "score": 76.2,
+    "mentions": 10,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -173,50 +151,42 @@
     "related": []
    },
    {
-    "id": "news:ic7cb663a",
+    "id": "news:i2a1b57bb",
     "date": "2026-12-05",
     "time": "",
-    "title": "민주당, 윤석열 평양 무인기 투입 사건 항소심 '감형 납득 어렵다'",
+    "title": "장동혁, 曺 탄핵에 “개가 주인을 무는 짓”…국힘, 경북서 규탄대회",
     "summary": "",
-    "url": "https://n.news.naver.com/article/656/0000194579",
-    "press": "대전일보",
-    "image": "",
-    "section": "more",
-    "score": 64.9,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "appeal"
-    ],
-    "topics": [],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623839",
-     "prec:622245"
-    ]
-   },
-   {
-    "id": "news:i89ed72d7",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "‘세종시 중학교 흉기살인’ 피의자는 35세 김건학…신상공개",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/029/0003062836",
+    "url": "https://n.news.naver.com/article/029/0003062863",
     "press": "디지털타임스",
     "image": "",
     "section": "more",
-    "score": 50.7,
-    "mentions": 7,
+    "score": 57.9,
+    "mentions": 8,
     "entities": [],
     "concepts": [
-     "disclosure",
-     "homicide"
+     "impeachment"
     ],
     "topics": [],
-    "related": [
-     "bill:2223435"
-    ]
+    "related": []
+   },
+   {
+    "id": "news:if9780f8f",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "국힘, 경북 영주서 장외집회... “조희대 탄핵, 국민을 탄핵하는 것”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/023/0004013653",
+    "press": "조선일보",
+    "image": "",
+    "section": "more",
+    "score": 52.1,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
    },
    {
     "id": "news:i1a0a51f8",
@@ -228,14 +198,38 @@
     "press": "한국경제TV",
     "image": "",
     "section": "more",
-    "score": 31.4,
-    "mentions": 6,
+    "score": 41.4,
+    "mentions": 7,
     "entities": [],
     "concepts": [
      "accusation"
     ],
     "topics": [],
     "related": []
+   },
+   {
+    "id": "news:i0d6cb69b",
+    "date": "2026-12-05",
+    "time": "",
+    "title": "검찰총장은 불명예직?…인재 사라지는 공소청 [서초동 야단법석]",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/011/0004689752",
+    "press": "서울경제",
+    "image": "",
+    "section": "more",
+    "score": 30.7,
+    "mentions": 9,
+    "entities": [],
+    "concepts": [
+     "indictment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623017",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ]
    },
    {
     "id": "news:윤석열평양무인기항소심징역23년북한",
@@ -403,7 +397,8 @@
      "expc:344347"
     ],
     "people": [
-     "wd-Q16092129"
+     "wd-Q16092129",
+     "wd-Q12587958"
     ]
    },
    {
@@ -1080,8 +1075,8 @@
  "people": {
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
-  "source": "local:people/data/qid_labels.json",
-  "count": 15,
+  "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
+  "count": 16,
   "items": [
    {
     "id": "wd-Q18733656",
@@ -1092,7 +1087,6 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
-     "news:ide94e692",
      "news:id596bf6b",
      "news:i2a2a305c",
      "news:ia50bd266",
@@ -1101,10 +1095,10 @@
      "news:i776f048d"
     ],
     "concepts": [
-     "indictment",
      "impeachment",
      "appeal",
-     "sentence"
+     "sentence",
+     "indictment"
     ]
    },
    {
@@ -1112,7 +1106,7 @@
     "name": "최민희",
     "role": "언론인, 정치인",
     "org": "더불어민주당",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Choi_Min-hee%27s_Portrait_%282026.8%29.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16092129",
     "news": [
@@ -1147,30 +1141,11 @@
     ]
    },
    {
-    "id": "wd-Q112063662",
-    "name": "장동혁",
-    "role": "정치인, 변호사",
-    "org": "국민의힘",
-    "category": "정계·관료",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
-    "news": [
-     "news:ide94e692",
-     "news:icfe147e1"
-    ],
-    "concepts": [
-     "indictment",
-     "impeachment",
-     "appeal",
-     "sentence"
-    ]
-   },
-   {
     "id": "wd-Q16090635",
     "name": "윤석열",
-    "role": "검사, 변호사",
-    "org": "국민의힘",
-    "category": "정계·관료",
+    "role": "대한민국의 제20대 대통령",
+    "org": "",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Korea_President_Yoon_Suk_Yeol_portrait.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16090635",
     "news": [
@@ -1187,7 +1162,7 @@
     "name": "한덕수",
     "role": "외교관, 행정부 수반",
     "org": "",
-    "category": "글로벌 인물",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Prime_Minister_of_South_Korea_HAN_Duck-soo_20240516.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q356666",
     "news": [
@@ -1205,7 +1180,7 @@
     "name": "김용현",
     "role": "군인, 정치인",
     "org": "",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Yong-hyun_%28_%EA%B9%80%EC%9A%A9%ED%98%84_%29_%282024%29_%28cropped%29.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q113490128",
     "news": [
@@ -1217,11 +1192,26 @@
     ]
    },
    {
+    "id": "wd-Q12587958",
+    "name": "김어준",
+    "role": "언론인",
+    "org": "",
+    "category": "문화·예술",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%96%B4%EC%A4%80_%EB%B2%99%EC%BB%A41.png?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12587958",
+    "news": [
+     "news:i150d5f4c"
+    ],
+    "concepts": [
+     "sentence"
+    ]
+   },
+   {
     "id": "wd-Q12625765",
     "name": "황교안",
     "role": "정치인, 변호사",
     "org": "",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Prime_Minister_Banquet_for_Palestinian_President_02_-_24825453290_%28cropped%29.jpg/500px-Prime_Minister_Banquet_for_Palestinian_President_02_-_24825453290_%28cropped%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12625765",
     "news": [
@@ -1236,7 +1226,7 @@
     "name": "전광훈",
     "role": "정치인, 신학자",
     "org": "",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%82%AC%EB%9E%91%EC%A0%9C%EC%9D%BC%EA%B5%90%ED%9A%8C_%EC%A0%84%EA%B4%91%ED%9B%88.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12614976",
     "news": [
@@ -1248,11 +1238,28 @@
     ]
    },
    {
+    "id": "wd-Q112063662",
+    "name": "장동혁",
+    "role": "정치인, 변호사",
+    "org": "국민의힘",
+    "category": "정치·행정",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
+    "news": [
+     "news:icfe147e1"
+    ],
+    "concepts": [
+     "appeal",
+     "sentence",
+     "impeachment"
+    ]
+   },
+   {
     "id": "wd-Q12612463",
     "name": "이재명",
-    "role": "변호사, 정치인",
-    "org": "청와대",
-    "category": "정계·관료",
+    "role": "대한민국의 제21대 대통령",
+    "org": "",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12612463",
     "news": [
@@ -1267,7 +1274,7 @@
     "name": "이준석",
     "role": "정치인, 사업가",
     "org": "개혁신당",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jun-seok%2C_Leader_of_the_People%27s_Power%2C_attended_a_campaign_hosted_by_chungnam_Province_Chapter_at_the_Sinbu_Cultural_Park_in_Cheonan%2C_Chungcheongnam-do_on_July_2%2C_2021_%283%29.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q6314326",
     "news": [
@@ -1282,7 +1289,7 @@
     "name": "노무현",
     "role": "판사, 변호사",
     "org": "새정치국민회의",
-    "category": "글로벌 인물",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Roh_Moo-hyun_presidential_portrait.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q14345",
     "news": [
@@ -1297,7 +1304,7 @@
     "name": "이혜훈",
     "role": "정치인",
     "org": "연세대학교",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%ED%98%9C%ED%9B%88%EC%9D%98%EC%9B%90_%ED%94%84%EB%A1%9C%ED%95%84_%EC%82%AC%EC%A7%84.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16091294",
     "news": [
@@ -1313,7 +1320,7 @@
     "name": "박지원",
     "role": "정치인",
     "org": "더불어민주당",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q41103379",
     "news": [
@@ -1343,8 +1350,8 @@
  },
  "insu": {
   "source": [
-   "local:insu/data/claim_examination_matrix.json",
-   "local:insu/data/insu_live_intel.json"
+   "https://pyw31337.github.io/insu/data/claim_examination_matrix.json",
+   "https://pyw31337.github.io/insu/data/insu_live_intel.json"
   ],
   "scenario_count": 16,
   "scenarios": [
@@ -1855,7 +1862,7 @@
   "contract-fraud": {
    "prec": 20,
    "detc": 1,
-   "expc": 2,
+   "expc": 4,
    "bill": 27,
    "news": 1
   },
@@ -1869,21 +1876,21 @@
   "dismissal": {
    "prec": 4,
    "detc": 1,
-   "expc": 0,
+   "expc": 2,
    "bill": 2,
    "news": 1
   },
   "wages": {
    "prec": 3,
    "detc": 0,
-   "expc": 0,
+   "expc": 2,
    "bill": 25,
    "news": 0
   },
   "traffic": {
    "prec": 21,
    "detc": 1,
-   "expc": 4,
+   "expc": 6,
    "bill": 49,
    "news": 1
   },
@@ -1897,7 +1904,7 @@
   "inheritance": {
    "prec": 9,
    "detc": 2,
-   "expc": 3,
+   "expc": 4,
    "bill": 0,
    "news": 0
   },
@@ -1911,7 +1918,7 @@
   "insurance": {
    "prec": 7,
    "detc": 1,
-   "expc": 1,
+   "expc": 3,
    "bill": 47,
    "news": 0
   }
