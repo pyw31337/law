@@ -1,16 +1,16 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-05T20:14:19+09:00",
+ "generated_at": "2026-12-05T20:56:16+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,422건 (2017~2026)",
   "news_cases": "뉴스보드 언론 보도 판결 3076건"
  },
  "summary": {
-  "checks": 11,
-  "records": 3454,
-  "passed": 886,
-  "flagged": 0,
+  "checks": 12,
+  "records": 4936,
+  "passed": 2353,
+  "flagged": 15,
   "unverified": 2568
  },
  "corrections": [
@@ -1845,6 +1845,307 @@
      "date": "2026-11-30",
      "status": "ok",
      "note": ""
+    }
+   ]
+  },
+  {
+   "id": "news_case_bounds",
+   "title": "보도 판결 형량 ↔ 죄명별 법정형 상한",
+   "services": [
+    "뉴스보드",
+    "렛츠로"
+   ],
+   "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
+   "total": 1482,
+   "passed": 1467,
+   "flagged": 15,
+   "unverified": 0,
+   "skipped": 0,
+   "items": [
+    {
+     "id": "ned4e853ab13c",
+     "charge": "공무집행방해",
+     "months": 360,
+     "cap": 135,
+     "date": "2026-12-03",
+     "url": "http://www.00news.co.kr/news/articleViewAmp.html?idxno=108575",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 보도 형량 360개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "ndfd195eb34fd",
+     "charge": "공무집행방해",
+     "months": 360,
+     "cap": 135,
+     "date": "2026-12-04",
+     "url": "https://www.newsis.com/view/NISX20261204_0003896043",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 보도 형량 360개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "nba2d5518b869",
+     "charge": "공무집행방해",
+     "months": 276,
+     "cap": 135,
+     "date": "2026-12-04",
+     "url": "https://www.donga.com/news/NewsStand/article/all/20261204/135147028/2?utm_source=newsstand&utm_medium=referral&utm_campaign=sub4",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n66897f69554f",
+     "charge": "명예훼손",
+     "months": 456,
+     "cap": 126,
+     "date": "2026-11-01",
+     "url": "http://www.bubb.co.kr/news/articleViewAmp.html?idxno=6015",
+     "status": "exceeds_statutory_max",
+     "note": "명예훼손 보도 형량 456개월 > 법정형 기준 상한 126개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n0eb381615e9b",
+     "charge": "선거·정치자금",
+     "months": 240,
+     "cap": 180,
+     "date": null,
+     "url": "https://n.news.naver.com/article/417/0001163294",
+     "status": "exceeds_statutory_max",
+     "note": "선거·정치자금 보도 형량 240개월 > 법정형 기준 상한 180개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n7b75a49bce1f",
+     "charge": "선거·정치자금",
+     "months": 204,
+     "cap": 180,
+     "date": "2026-11-05",
+     "url": "https://www.munhwa.com/article/11629118",
+     "status": "exceeds_statutory_max",
+     "note": "선거·정치자금 보도 형량 204개월 > 법정형 기준 상한 180개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "nbd6a8841ba80",
+     "charge": "선거·정치자금",
+     "months": 240,
+     "cap": 180,
+     "date": "2026-11-04",
+     "url": "https://www.sidae.com/article/2026110414341163775",
+     "status": "exceeds_statutory_max",
+     "note": "선거·정치자금 보도 형량 240개월 > 법정형 기준 상한 180개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n18eaa559f0fe",
+     "charge": "명예훼손",
+     "months": 276,
+     "cap": 126,
+     "date": "2026-11-06",
+     "url": "https://www.yna.co.kr/amp/view/AKR20261106140200004",
+     "status": "exceeds_statutory_max",
+     "note": "명예훼손 보도 형량 276개월 > 법정형 기준 상한 126개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "ne8ffb5870bd3",
+     "charge": "공무집행방해",
+     "months": 2400,
+     "cap": 135,
+     "date": null,
+     "url": "https://n.news.naver.com/article/088/0001038899",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 무기징역 보도 — 이 죄명 법정형에 무기형 없음 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n1b63ac4c19b7",
+     "charge": "공무집행방해",
+     "months": 2400,
+     "cap": 135,
+     "date": null,
+     "url": "https://n.news.naver.com/article/658/0000160602",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 무기징역 보도 — 이 죄명 법정형에 무기형 없음 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n22708a29873e",
+     "charge": "공무집행방해",
+     "months": 2400,
+     "cap": 135,
+     "date": null,
+     "url": "https://n.news.naver.com/article/023/0004008323",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 무기징역 보도 — 이 죄명 법정형에 무기형 없음 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n9999ff35a418",
+     "charge": "공무집행방해",
+     "months": 2400,
+     "cap": 135,
+     "date": "2026-11-06",
+     "url": "https://www.ytn.co.kr/_ln/0104_202611070635430539",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 무기징역 보도 — 이 죄명 법정형에 무기형 없음 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n0c71b39da3a6",
+     "charge": "공무집행방해",
+     "months": 2400,
+     "cap": 135,
+     "date": "2026-11-09",
+     "url": "https://www.logosian.com/news/articleView.html?idxno=14134",
+     "status": "exceeds_statutory_max",
+     "note": "공무집행방해 무기징역 보도 — 이 죄명 법정형에 무기형 없음 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "ncbf0872b3a70",
+     "charge": "선거·정치자금",
+     "months": 276,
+     "cap": 180,
+     "date": "2026-11-16",
+     "url": "https://www.gokorea.kr/news/articleView.html?idxno=885856",
+     "status": "exceeds_statutory_max",
+     "note": "선거·정치자금 보도 형량 276개월 > 법정형 기준 상한 180개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n92c4b5c4bfcf",
+     "charge": "선거·정치자금",
+     "months": 276,
+     "cap": 180,
+     "date": null,
+     "url": "https://n.news.naver.com/article/016/0002723938",
+     "status": "exceeds_statutory_max",
+     "note": "선거·정치자금 보도 형량 276개월 > 법정형 기준 상한 180개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "nf0918a43d9b7",
+     "charge": "아동학대",
+     "months": 360,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.hankyung.com/article/2026120119507",
+     "status": "ok"
+    },
+    {
+     "id": "ne9ffa3fbcd02",
+     "charge": "상해",
+     "months": 18,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.yna.co.kr/amp/view/MYH20261201011100704",
+     "status": "ok"
+    },
+    {
+     "id": "ne07b5ed89b5f",
+     "charge": "뇌물",
+     "months": 60,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.khan.co.kr/article/202612010725001",
+     "status": "ok"
+    },
+    {
+     "id": "n3e3645925cf2",
+     "charge": "상해",
+     "months": 18,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.newdaily.co.kr/site/data/html/2026/12/01/2026120150067.html",
+     "status": "ok"
+    },
+    {
+     "id": "ne558171943b7",
+     "charge": "사기",
+     "months": 12,
+     "cap": 600,
+     "date": "2026-11-30",
+     "url": "https://news.kbs.co.kr/news/view.do?ncd=8726261",
+     "status": "ok"
+    },
+    {
+     "id": "nf624068e6414",
+     "charge": "내란",
+     "months": 36,
+     "cap": 600,
+     "date": "2026-11-30",
+     "url": "https://imnews.imbc.com/replay/2026/nw2500/article/6869828_36989.html",
+     "status": "ok"
+    },
+    {
+     "id": "n6f88962077e7",
+     "charge": "상해",
+     "months": 240,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261201_0003890456",
+     "status": "ok"
+    },
+    {
+     "id": "nd08269b854a2",
+     "charge": "내란",
+     "months": 60,
+     "cap": 600,
+     "date": "2026-11-30",
+     "url": "http://www.sisafile.co.kr/news/articleViewAmp.html?idxno=1631736",
+     "status": "ok"
+    },
+    {
+     "id": "n5a0ba0adb97d",
+     "charge": "내란",
+     "months": 108,
+     "cap": 600,
+     "date": "2026-11-30",
+     "url": "https://www.mediaus.co.kr/news/articleView.html?idxno=319252",
+     "status": "ok"
+    },
+    {
+     "id": "n462916969b57",
+     "charge": "내란",
+     "months": 120,
+     "cap": 600,
+     "date": "2026-11-30",
+     "url": "https://m.ajuabc.co.kr/news_view.php?news_id=20261130163801710",
+     "status": "ok"
+    },
+    {
+     "id": "n2591087f54e7",
+     "charge": "내란",
+     "months": 360,
+     "cap": 600,
+     "date": "2026-11-30",
+     "url": "https://news.jkn.co.kr/post/1135817",
+     "status": "ok"
+    },
+    {
+     "id": "nfa38b64fd7d7",
+     "charge": "상해",
+     "months": 108,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://twaslnews1.twaslnews.com/8585859/",
+     "status": "ok"
+    },
+    {
+     "id": "nc99391d23552",
+     "charge": "횡령·배임",
+     "months": 28,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.hankookilbo.com/news/article/A2026120112510004370",
+     "status": "ok"
+    },
+    {
+     "id": "n96097e6ebec4",
+     "charge": "상해",
+     "months": 18,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.fnnews.com/news/202612011350364474",
+     "status": "ok"
+    },
+    {
+     "id": "ndd031a158fae",
+     "charge": "내란",
+     "months": 60,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://newtamsa.org/news/Iomipq",
+     "status": "ok"
     }
    ]
   },

@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from legal_sources import KST, ROOT, law_key, log, news_cases, parse_refs, prec_archive  # noqa: E402
+from legal_sources import KST, ROOT, law_key, log, news_cases, parse_refs, prec_archive, sentence_status  # noqa: E402
 
 DATA = ROOT / "data"
 PER_TOPIC = 8
@@ -188,7 +188,7 @@ def sentencing_news(cases):
         doms = {urlparse(u).netloc.replace("www.", "") for u in c.get("sources") or [] if u}
         return len(doms) >= 2  # cross_validate.py news_cases 와 같은 기준
 
-    rows = defaultdict(lambda: {"n": 0, "corroborated": 0, "prison": [], "suspended": 0, "acquitted": 0, "fine": 0})
+    rows = defaultdict(lambda: {"n": 0, "corroborated": 0, "prison": [], "suspended": 0, "acquitted": 0, "fine": 0, "out_of_bounds": 0, "life": 0})
     for c in cases:
         ch = c.get("charge") or "기타"
         if ch == "기타":
@@ -205,23 +205,34 @@ def sentencing_news(cases):
         elif c.get("fine"):
             r["fine"] += 1
         elif c.get("sentenceMonths"):
-            r["prison"].append(c["sentenceMonths"])
+            st = sentence_status(ch, c["sentenceMonths"])
+            if st == "life":
+                r["life"] += 1
+            elif st == "exceeds":
+                # 법정형 상한을 넘는 형량 = 죄명 분류·숫자 판독 오류 → 집계에서 뺀다 (cross_validate news_case_bounds)
+                r["out_of_bounds"] += 1
+                r["corroborated"] -= 1
+            else:
+                r["prison"].append(c["sentenceMonths"])
     out = []
     for ch, r in rows.items():
         k = r["corroborated"]
-        if k < 5:
+        decided = len(r["prison"]) + r["life"] + r["suspended"] + r["acquitted"] + r["fine"]
+        if k < 5 or decided < 5:  # 형량을 읽지 못한 보도만 있으면 그래프에서 뺀다
             continue
         pr = sorted(r["prison"])
         out.append({
             "charge": ch, "reported": r["n"], "corroborated": k,
-            "prison": len(pr), "suspended": r["suspended"], "acquitted": r["acquitted"], "fine": r["fine"],
+            "prison": len(pr) + r["life"], "suspended": r["suspended"], "acquitted": r["acquitted"], "fine": r["fine"],
             "median_months": pr[len(pr) // 2] if pr else None,
+            "life": r["life"], "excluded": r["out_of_bounds"],
         })
     out.sort(key=lambda x: x["corroborated"], reverse=True)
     months = sorted({c["_month"] for c in cases})
     total = sum(1 for c in cases if (c.get("charge") or "기타") != "기타")
     return {"months": months, "total_reported": total, "total_corroborated": sum(x["corroborated"] for x in out),
-            "rule": "서로 다른 언론사 2곳 이상이 보도한 판결만 집계 (단독 보도 제외)", "rows": out[:10]}
+            "excluded_out_of_bounds": sum(r["out_of_bounds"] for r in rows.values()),
+            "rule": "서로 다른 언론사 2곳 이상이 보도한 판결만 집계, 법정형 상한을 넘는 형량(분류 오류)은 제외", "rows": out[:10]}
 
 
 def main():

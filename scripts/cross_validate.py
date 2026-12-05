@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from legal_sources import (KST, ROOT, mirror_index, cached, law_key, log, news_cases,  # noqa: E402
-                           norm_title, parse_refs, prec_archive, statute)
+                           norm_title, parse_refs, prec_archive, sentence_cap, sentence_status, statute)
 
 DATA = ROOT / "data"
 DEV = ROOT.parent
@@ -332,6 +332,19 @@ def main():
                  "note": "" if (c.get("reports") or 0) >= 2 else "한 언론사 보도만 있음"} for c in cases]
     checks.append(check("news_cases", "언론 보도 판결 ↔ 복수 언론사 교차 확인", ["뉴스보드"],
                         "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검", nc_items))
+
+    b_items = []
+    for c in cases:
+        m_ = c.get("sentenceMonths")
+        if not m_ or c.get("suspended") or c.get("acquitted") or c.get("fine") or (c.get("charge") or "기타") == "기타":
+            continue
+        cap = sentence_cap(c.get("charge"))
+        ok_ = sentence_status(c.get("charge"), m_) != "exceeds"
+        b_items.append({"id": c.get("id"), "charge": c.get("charge"), "months": m_, "cap": cap, "date": c.get("date"),
+                        "url": c.get("url"), "status": "ok" if ok_ else "exceeds_statutory_max",
+                        **({} if ok_ else {"note": (f"{c.get('charge')} 무기징역 보도 — 이 죄명 법정형에 무기형 없음" if m_ >= 1200 else f"{c.get('charge')} 보도 형량 {m_}개월 > 법정형 기준 상한 {cap}개월") + f" — 죄명 분류·숫자 판독 오류 (통계에서 제외)"})})
+    checks.append(check("news_case_bounds", "보도 판결 형량 ↔ 죄명별 법정형 상한", ["뉴스보드", "렛츠로"],
+                        "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조", b_items))
 
     # 9. 출처 없는 지표 점검
     a_items = []

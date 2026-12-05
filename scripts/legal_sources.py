@@ -243,3 +243,31 @@ def parse_refs(text: str) -> list[tuple[str, str]]:
             if a and last:
                 out.append((last, a.group(1)))
     return out
+
+
+# ----------------------------------------------------------------------------- 보도 판결 형량 상한
+# 언론 보도에서 읽은 형량(개월)이 그 죄명으로 가능한 최대치를 넘으면 죄명 분류나 숫자 판독이 틀린 것이다.
+# 유기징역은 경합범 가중을 해도 50년(600개월)을 넘지 못한다 (형법 제42조).
+# 죄명별 상한 = 법정형 상한 × 1.5(특수·경합 가중) — 보수적으로 잡아 정상 판결을 걸러내지 않도록 한다.
+SENTENCE_CAP_MONTHS = {
+    "공무집행방해": 135,     # 형법 제136조 5년 → 특수(제144조) 1.5배 7.5년 → 경합 가중 11.25년
+    "선거·정치자금": 180,    # 공직선거법·정치자금법 상한 7~10년대 → 경합 가중 여유
+    "명예훼손": 126,        # 정보통신망법 제70조② 7년 × 1.5
+}
+GENERIC_CAP_MONTHS = 600  # 형법 제42조 유기징역 가중 상한 50년
+
+
+def sentence_cap(charge: str) -> int:
+    return SENTENCE_CAP_MONTHS.get(charge or "", GENERIC_CAP_MONTHS)
+
+
+# 뉴스보드는 무기징역을 2400개월로 적는다. 무기형이 법정형에 있는 죄명에서만 정상으로 본다.
+LIFE_MONTHS = 1200
+LIFE_OK = {"살인", "내란", "교통(위험운전·사망)", "성범죄", "마약", "뇌물", "횡령·배임", "사기", "아동학대", "강도", "방화"}
+
+
+def sentence_status(charge: str, months: int) -> str:
+    """'ok' | 'life' | 'exceeds' — 보도 형량이 죄명의 법정형 안에 있는지."""
+    if months >= LIFE_MONTHS:
+        return "life" if (charge or "") in LIFE_OK else "exceeds"
+    return "ok" if months <= sentence_cap(charge) else "exceeds"

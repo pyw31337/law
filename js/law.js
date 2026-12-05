@@ -421,11 +421,11 @@
     const cols = { prison: BLUES[1], suspended: BLUES[4], fine: BLUES[6], acquitted: '#cbd5e1' };
     return `<svg viewBox="0 0 ${w} ${rows.length * rowH + 4}" role="img" aria-label="${esc(rows.map(r => `${r.charge} 실형 ${r.prison} 집행유예 ${r.suspended} 벌금 ${r.fine} 무죄 ${r.acquitted}`).join(', '))}">
       ${rows.map((r, i) => { const y = i * rowH; const tot = Math.max(1, r.prison + r.suspended + r.fine + r.acquitted); let x = label; return `
-        <text x="0" y="${y + rowH / 2 + 5}" font-size="14" fill="#334155">${esc(r.charge)}<tspan fill="#94a3b8" font-size="12"> ${r.corroborated}건</tspan></text>
+        <text x="0" y="${y + rowH / 2 + 5}" font-size="14" fill="#334155">${esc(r.charge)}<tspan fill="#94a3b8" font-size="12"> ${r.corroborated}건${r.life ? ` · 무기 ${r.life}` : ''}</tspan></text>
         ${['prison', 'suspended', 'fine', 'acquitted'].map(k => { const ww = (r[k] / tot) * bw; const el = ww > 0 ? `<rect x="${x}" y="${y + 10}" width="${Math.max(0, ww - 1)}" height="${rowH - 20}" fill="${cols[k]}"/>` : ''; x += ww; return el; }).join('')}
         <text x="${label + bw + 10}" y="${y + rowH / 2 + 5}" font-size="13" font-weight="700" fill="#0f172a">${r.median_months ? `${r.median_months >= 12 ? Math.round(r.median_months / 12 * 10) / 10 + '년' : r.median_months + '개월'}` : '-'}</text>`; }).join('')}
     </svg>
-    <div class="legend row">${[['실형', 'prison'], ['집행유예', 'suspended'], ['벌금', 'fine'], ['무죄', 'acquitted']].map(([l, k]) => `<div><i style="background:${cols[k]}"></i>${l}</div>`).join('')}<div class="lg-note">오른쪽 숫자 = 실형 선고의 중앙값</div></div>`;
+    <div class="legend row">${[['실형', 'prison'], ['집행유예', 'suspended'], ['벌금', 'fine'], ['무죄', 'acquitted']].map(([l, k]) => `<div><i style="background:${cols[k]}"></i>${l}</div>`).join('')}<div class="lg-note">오른쪽 숫자 = 유기 실형의 중앙값 (무기 제외)</div></div>`;
   }
   function renderBrief() {
     const B = S.content.briefing, SN = S.content.sentencing_news;
@@ -447,7 +447,7 @@
         <div><h4 class="h4" style="margin-top:0">이번 주 발의 법안</h4><div class="rows">${B.bills.top.map(b => `<a class="row" href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener"><span class="ri">${ic('landmark')}</span><span class="rm"><span class="rt">${esc(b.name)}</span><span class="rs"><span class="tp">${esc(b.domain || '')}</span><span>${esc(b.proposer || '')}</span><span class="num">${esc(dotDate(b.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
         <div><h4 class="h4" style="margin-top:0">최근 법령해석·헌재 결정</h4><div class="rows">${[...B.constitutional.slice(0, 2).map(x => ({ t: x.name, a: '헌재 ' + (x.case_no || ''), d: x.date, u: x.url, i: 'landmark' })), ...B.interpretations.slice(0, 3).map(x => ({ t: x.title, a: x.requester || '법령해석', d: x.date, u: x.url, i: 'scroll' }))].map(x => `<a class="row" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener"><span class="ri">${ic(x.i)}</span><span class="rm"><span class="rt">${esc(x.t)}</span><span class="rs"><span class="tp">${esc(x.a)}</span><span class="num">${esc(dotDate(x.d))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
       </div>
-      ${SN?.rows?.length ? `<div class="chart stack" style="margin-top:48px"><h4>언론에 보도된 판결, 어떻게 끝났나</h4><p class="cs">${esc(SN.rule)} · 보도 ${fmtN(SN.total_reported)}건 중 ${fmtN(SN.total_corroborated)}건</p>${svgStack(SN.rows.slice(0, 8))}</div>` : ''}
+      ${SN?.rows?.length ? `<div class="chart stack" style="margin-top:48px"><h4>언론에 보도된 판결, 어떻게 끝났나</h4><p class="cs">${esc(SN.rule)} · 보도 ${fmtN(SN.total_reported)}건 중 ${fmtN(SN.total_corroborated)}건${SN.excluded_out_of_bounds ? ` · 분류 오류 ${fmtN(SN.excluded_out_of_bounds)}건 제외` : ''}</p>${svgStack(SN.rows.slice(0, 8))}</div>` : ''}
       <p class="src-line">${ic('info')}법안 열린국회정보 · 해석·결정 법제처 · 보도 판결 뉴스보드 수집 기사에서 형량을 읽은 값으로, 판결문과 다를 수 있습니다 · 생성 ${esc(relTime(S.content.generated_at))}</p>`;
   }
 
