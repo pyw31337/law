@@ -4,7 +4,7 @@ scripts/collect_korean_law_live.py
 렛츠로(Let's Law) 대한민국 실데이터 수집·동기화 엔진
 1. 뉴스보드가 수집한 열린국회정보 22대 국회 의안 원장 동기화
    - 최신 발의 의안 + 주거·복지·육아·보험·노동 핵심 생활법안
-2. 국가법령정보센터(law.go.kr) 정규 아카이브 동기화 (pyw31337/news:legal 단일 진실 소스)
+2. 국가법령정보센터(law.go.kr) 정규 아카이브 동기화 (pyw31337/law:legal 공식 아카이브)
    - 대법원/각급법원 판례(prec), 헌법재판소 결정례(detc), 법령해석례(expc) 2024~2026
 3. statutes_master.db SQLite FTS5 갱신 및 원천별(외부수집 vs 큐레이션시드) 분리 기록
 """
@@ -14,6 +14,7 @@ import gzip
 import hashlib
 import html
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -31,7 +32,8 @@ NEWS_POL_HEAD = "https://api.github.com/repos/pyw31337/news/commits/politicians"
 NEWS_RAW = "https://raw.githubusercontent.com/pyw31337/news"
 BILL_KEYWORDS = ("임대차", "아동수당", "영유아보육", "건강보험", "보험업법", "근로기준", "전세사기", "가족돌봄")
 
-NEWS_LEGAL_RAW = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1"  # 렛츠로 자체 아카이브(원본 소유). 예전: pyw31337/news:legal
+LAW_ARCHIVE_URL = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1"
+LAW_ARCHIVE_ROOT = Path(os.environ["LETSLAW_LEGAL_ROOT"]) if os.environ.get("LETSLAW_LEGAL_ROOT") else None
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from law_taxonomy import classify  # noqa: E402  (RULE #77 분류 체계)
@@ -60,6 +62,27 @@ def fetch_json(url: str, timeout: int = 20):
         if url.endswith(".gz"):
             raw = gzip.decompress(raw)
         return json.loads(raw.decode("utf-8"))
+
+
+def archive_json(relative: str, timeout: int = 25):
+    if LAW_ARCHIVE_ROOT is None:
+        return fetch_json(f"{LAW_ARCHIVE_URL}/{relative}", timeout=timeout)
+    path = LAW_ARCHIVE_ROOT / relative
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as source:
+            return json.load(source)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def archive_years(kind: str, fallback):
+    if LAW_ARCHIVE_ROOT is None:
+        return fallback
+    folder = LAW_ARCHIVE_ROOT / "lawgo" / kind
+    years = sorted((path.name.split(".", 1)[0] for path in folder.glob("*.json.gz")
+                    if re.fullmatch(r"[0-9]{1,4}\.json\.gz", path.name)), key=int, reverse=True)
+    if not years:
+        raise ValueError(f"The pinned legal snapshot has no {kind} files")
+    return years
 
 
 def select_assembly_bills(rows: list[dict], previous: list[dict]) -> list[dict]:
@@ -145,14 +168,15 @@ def sync_assembly_bills(previous: dict, now: str) -> dict:
 
 
 def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
-    """pyw31337/news:legal 브랜치의 공식 LAW_OC 실수집 아카이브 동기화."""
-    coverage = fetch_json(f"{NEWS_LEGAL_RAW}/coverage.json", timeout=20)
-    index_meta = fetch_json(f"{NEWS_LEGAL_RAW}/index.json", timeout=20)
+    """렛츠로 legal 브랜치의 한 판본에서 공개용 최근 판례를 만든다."""
+    coverage = archive_json("coverage.json", timeout=20)
+    index_meta = archive_json("index.json", timeout=20)
+    year = datetime.now(KST).year
 
     prec_rows: list[dict] = []
-    for yr in (2026, 2025):
+    for yr in archive_years("prec", (year, year - 1))[:2]:
         try:
-            arr = fetch_json(f"{NEWS_LEGAL_RAW}/lawgo/prec/{yr}.json.gz", timeout=25)
+            arr = archive_json(f"lawgo/prec/{yr}.json.gz")
             for item in arr:
                 m = item.get("meta") or {}
                 s = item.get("summary") or {}
@@ -180,11 +204,14 @@ def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
                     "provenance": "external_lawgo_sync",
                 })
         except Exception as e:
+            if LAW_ARCHIVE_ROOT is not None:
+                raise
             print(f"[warn] prec {yr} fetch error: {e}")
 
     detc_rows: list[dict] = []
     try:
-        arr = fetch_json(f"{NEWS_LEGAL_RAW}/lawgo/detc/2026.json.gz", timeout=25)
+        latest = archive_years("detc", (year,))[0]
+        arr = archive_json(f"lawgo/detc/{latest}.json.gz")
         for item in arr[:300]:
             m = item.get("meta") or {}
             seq = str(m.get("헌재결정례일련번호") or (item.get("id", "").split(":")[-1]))
@@ -205,12 +232,14 @@ def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
                 "provenance": "external_lawgo_sync",
             })
     except Exception as e:
-        print(f"[warn] detc 2026 fetch error: {e}")
+        if LAW_ARCHIVE_ROOT is not None:
+            raise
+        print(f"[warn] detc fetch error: {e}")
 
     expc_rows: list[dict] = []
-    for yr in (2026, 2025):
+    for yr in archive_years("expc", (year, year - 1))[:2]:
         try:
-            arr = fetch_json(f"{NEWS_LEGAL_RAW}/lawgo/expc/{yr}.json.gz", timeout=25)
+            arr = archive_json(f"lawgo/expc/{yr}.json.gz")
             for item in arr:
                 m = item.get("meta") or {}
                 s = item.get("summary") or {}
@@ -234,6 +263,8 @@ def collect_lawgo_sync() -> tuple[dict, list[dict], list[dict], list[dict]]:
                     "provenance": "external_lawgo_sync",
                 })
         except Exception as e:
+            if LAW_ARCHIVE_ROOT is not None:
+                raise
             print(f"[warn] expc {yr} fetch error: {e}")
 
     summary_meta = {
@@ -299,16 +330,16 @@ def update_sqlite_fts(bills: list[dict], prec_rows: list[dict], expc_rows: list[
 
 
 def collect_lawgo_archive(db_path: Path) -> dict:
-    """news:legal 아카이브 전 연도(판례 2017~, 헌재 1998~, 해석례 2005~)를 statutes_master.db 의 lawgo_decisions 로 옮긴다.
-    예전에는 최근 1~2년만 가져와 판례가 66건으로 보였다. 실제 건수는 이 함수가 DB 에 넣은 행 수다(고정 숫자 없음)."""
+    """공식 원장에 있는 연도별 자료를 로컬 검색 SQLite에 반영한다."""
     counts = {"prec": 0, "detc": 0, "expc": 0}
     errors = []
     if not db_path.exists():
         return {"counts": counts, "errors": ["statutes_master.db 없음"]}
+    year = datetime.now(KST).year
     spec = {
-        "prec": (range(2026, 2009, -1), "판례일련번호", "사건번호", "사건명", "법원명", "선고일자", "판결요지", "precInfoP.do?precSeq="),
-        "detc": (range(2026, 1997, -1), "헌재결정례일련번호", "사건번호", "사건명", None, "종국일자", None, "detcInfoP.do?detcSeq="),
-        "expc": (range(2026, 2004, -1), "법령해석례일련번호", "안건번호", "안건명", "회신기관명", "회신일자", "회답", "expcInfoP.do?expcSeq="),
+        "prec": (range(year, 2009, -1), "판례일련번호", "사건번호", "사건명", "법원명", "선고일자", "판결요지", "precInfoP.do?precSeq="),
+        "detc": (range(year, 1997, -1), "헌재결정례일련번호", "사건번호", "사건명", None, "종국일자", None, "detcInfoP.do?detcSeq="),
+        "expc": (range(year, 2004, -1), "법령해석례일련번호", "안건번호", "안건명", "회신기관명", "회신일자", "회답", "expcInfoP.do?expcSeq="),
     }
     with sqlite3.connect(db_path) as conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS lawgo_decisions (
@@ -316,10 +347,12 @@ def collect_lawgo_archive(db_path: Path) -> dict:
             decided TEXT, summary TEXT, official_url TEXT)""")
         conn.execute("CREATE INDEX IF NOT EXISTS lawgo_decisions_kind_date ON lawgo_decisions(kind, decided)")
         for kind, (years, k_id, k_no, k_title, k_court, k_date, k_sum, path) in spec.items():
-            for yr in years:
+            for yr in archive_years(kind, years):
                 try:
-                    arr = fetch_json(f"{NEWS_LEGAL_RAW}/lawgo/{kind}/{yr}.json.gz", timeout=60)
+                    arr = archive_json(f"lawgo/{kind}/{yr}.json.gz", timeout=60)
                 except Exception as e:
+                    if LAW_ARCHIVE_ROOT is not None:
+                        raise
                     if "404" not in str(e):
                         errors.append(f"{kind} {yr}: {str(e)[:80]}")
                     continue
@@ -334,8 +367,15 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                     summ = clean_html_text(sm.get(k_sum) or sm.get("판시사항") or sm.get("질의요지") or "")[:600] if k_sum else ""
                     rows.append((f"{kind}:{seq}", kind, m.get(k_no, ""), clean_html_text(m.get(k_title, "")), court,
                                  m.get(k_date, ""), summ, f"https://www.law.go.kr/LSW/{path}{seq}"))
-                conn.executemany("INSERT OR REPLACE INTO lawgo_decisions VALUES (?,?,?,?,?,?,?,?)", rows)
-                conn.commit()
+                conn.executemany("""
+                    INSERT INTO lawgo_decisions VALUES (?,?,?,?,?,?,?,?)
+                    ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, case_no=excluded.case_no,
+                        title=excluded.title, court=excluded.court, decided=excluded.decided,
+                        summary=excluded.summary, official_url=excluded.official_url
+                    WHERE (kind, case_no, title, court, decided, summary, official_url)
+                        IS NOT (excluded.kind, excluded.case_no, excluded.title, excluded.court,
+                                excluded.decided, excluded.summary, excluded.official_url)
+                """, rows)
         for kind in counts:
             counts[kind] = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (kind,)).fetchone()[0]
     return {"counts": counts, "errors": errors[:10]}
@@ -383,8 +423,9 @@ def main():
     lawgo_payload = {
         "schema": "letslaw.lawgo_sync.v1",
         "updated_at": now_kst,
-        "source": "law.go.kr (synced via pyw31337/news:legal)",
+        "source": "law.go.kr (synced via pyw31337/law:legal)",
         "archive_updated_at": lawgo_meta["index"].get("updated"),
+        "archive_revision": os.environ.get("LETSLAW_LEGAL_REVISION"),
         "archive_totals": {
             "court_precedent": lawgo_cats.get("court_precedent", {}).get("current", 0),
             "constitutional": lawgo_cats.get("constitutional", {}).get("current", 0),
