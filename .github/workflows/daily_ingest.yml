@@ -25,9 +25,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      # 실패는 숨기지 않는다: 수집이 깨지면 워크플로가 빨간불로 남아야 한다.
-      - name: Collect source evidence
-        run: python3 scripts/collect_korean_law_live.py
+      - name: Checkout one official archive revision
+        uses: actions/checkout@v4
+        with:
+          ref: legal
+          path: official-law
+          sparse-checkout: legal/v1
+          persist-credentials: false
+
+      - name: Build from official archive snapshot
+        env:
+          LETSLAW_LEGAL_ROOT: ${{ github.workspace }}/official-law/legal/v1
+        run: |
+          export LETSLAW_LEGAL_REVISION="$(git -C official-law rev-parse HEAD)"
+          python3 scripts/collect_korean_law_live.py
 
       - name: Normalize categories & build search index
         run: python3 scripts/build_search_index.py
