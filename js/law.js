@@ -57,6 +57,21 @@
     if (/법|규칙|시행령/.test(basis || '')) return `https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent((basis || '').replace(/\s*시행령$/, ''))}`;
     return '';
   }
+  /* 교차검증 배지: cross_validation.json lookup 기반 (원문 대조 결과를 그대로 보여준다) */
+  const lawKey = law => (LAW_ALIAS[law] || law).replace(/\s+/g, '');
+  function vStatute(law, art) {
+    const v = S.cv?.lookup?.statutes?.[`${lawKey(law)}|${art}`];
+    if (!v) return '';
+    if (v.s === 'ok') return `<span class="vb ok" title="법령 원문과 조문·제목 일치${v.e ? ` · 시행 ${esc(dotDate(v.e))}` : ''}"><i></i>원문 대조</span>`;
+    if (v.s === 'n/a') return '';
+    return `<span class="vb warn" title="법령 원문과 대조 중 불일치가 나와 확인 중입니다"><i></i>확인 중</span>`;
+  }
+  function vFact(tid, i) {
+    const v = S.cv?.lookup?.facts?.[`${tid}|${i}`];
+    if (v === 'ok') return `<span class="vb ok" title="이 숫자가 근거 조문 본문에 그대로 나오는지 대조했습니다"><i></i>조문 대조</span>`;
+    if (v && v !== 'n/a') return `<span class="vb warn" title="근거 조문 본문에서 이 숫자를 찾지 못해 확인 중입니다"><i></i>확인 중</span>`;
+    return '';
+  }
   const precSearch = q => `https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(q)}`;
   function relTime(iso) {
     if (!iso) return '';
@@ -112,11 +127,14 @@
 
   /* ---------------------------------------------------------------- load */
   async function load() {
-    const [idx, lawgo, bills, topics, concepts, linked, sent, rules, traffic] = await Promise.all([
+    const [idx, lawgo, bills, topics, concepts, linked, sent, rules, traffic, content, cv] = await Promise.all([
       getJSON('data/search_index.json'), getJSON('data/korean_lawgo_live.json'), getJSON('data/korean_bills_live.json'),
       getJSON('data/topics.json'), getJSON('data/legal_concepts.json'), getJSON('data/linked_feeds.json'),
       getJSON('data/sentencing_guidelines.json'), getJSON('data/contract_clause_rules.json'), getJSON('data/traffic_accident_cases_db.json'),
+      getJSON('data/content.json'), getJSON('data/cross_validation.json'),
     ]);
+    S.content = content || {};
+    S.cv = cv || { checks: [], lookup: {} };
     S.index = idx || S.index;
     S.lawgo = lawgo || {};
     S.bills = bills?.bills || [];
@@ -128,7 +146,7 @@
     S.rules = rules || S.rules;
     S.traffic = traffic || S.traffic;
 
-    const steps = [renderHero, renderQuick, renderTiles, renderLesson, renderNews, renderPeople, renderInsu, renderStats, initTools, renderFooter];
+    const steps = [renderHero, renderQuick, renderTiles, renderLesson, renderNews, renderBrief, renderPeople, renderInsu, renderStats, renderLedger, initTools, renderFooter];
     for (const f of steps) { try { f(); } catch (e) { console.error(f.name, e); } }
     selectTopic(S.topics[0]?.id, false);
     applyHash();
@@ -251,12 +269,22 @@
     $('#topicNotice').textContent = S.topicNotice;
     $('#exStamp').textContent = `조문 확인 ${dotDate('2026-12-05')}`;
   }
+  function precCard(p) {
+    return `<a class="pcard" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
+      <span class="pm"><span class="num">${esc(p.case_no)}</span><span>${esc(p.court)} · ${esc(dotDate(p.date))}</span></span>
+      <b>${esc(p.case_name.replace(/\[.*$/, ''))}</b>
+      <span class="pi"><em>쟁점</em>${esc(p.issue)}</span>
+      ${p.match?.articles?.length ? `<span class="pa">${p.match.articles.map(a => `<span>${esc(a)}</span>`).join('')}</span>` : ''}
+    </a>`;
+  }
   function selectTopic(id, scroll = true) {
     const t = topicById(id); if (!t) return;
     S.topic = t;
     $$('#tiles .tile').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === id)));
     const c = t._c || topicCounts(t);
-    const precs = matchItems(t.keywords, ['prec', 'detc', 'expc'], 6);
+    const tp = S.content.topic_precedents?.[t.id] || {};
+    const shown = new Set((tp.items || []).map(p => p.case_no));
+    const precs = matchItems(t.keywords, ['prec', 'detc', 'expc'], 8).filter(p => !shown.has((p.no || '').replace(/\s/g, ''))).slice(0, 4);
     const seenB = new Set();
     const bills = matchItems(t.keywords, ['bill'], 12).filter(b => !seenB.has(b.title) && seenB.add(b.title)).slice(0, 3);
     const news = (S.linked.news.items || []).filter(n => (n.topics || []).includes(t.id) || t.keywords.slice(0, 3).some(k => n.title.includes(k))).slice(0, 4);
@@ -265,12 +293,15 @@
     $('#explorer').innerHTML = `
       <div>
         <div class="ex-head"><span class="ico">${ic(t.icon, 'xl')}</span><div><h3>${esc(t.name)}</h3><p class="q">${esc(t.q)}</p></div></div>
-        <div class="facts">${t.facts.map(f => { const u = basisUrl(f.basis); return `<div class="fact"><div class="n">${esc(f.n)}</div><div class="l">${esc(f.label)}</div><div class="s">${esc(f.sub || '')}</div>${u ? `<a class="b" href="${esc(u)}" target="_blank" rel="noopener">${esc(f.basis)} ${ic('ext', 'sm')}</a>` : `<span class="b" style="color:var(--mute)">${esc(f.basis)}</span>`}</div>`; }).join('')}</div>
+        <div class="facts">${t.facts.map((f, fi) => { const u = basisUrl(f.basis); return `<div class="fact"><div class="n">${esc(f.n)}</div><div class="l">${esc(f.label)} ${vFact(t.id, fi)}</div><div class="s">${esc(f.sub || '')}</div>${u ? `<a class="b" href="${esc(u)}" target="_blank" rel="noopener">${esc(f.basis)} ${ic('ext', 'sm')}</a>` : `<span class="b" style="color:var(--mute)">${esc(f.basis)}</span>`}</div>`; }).join('')}</div>
         <h4 class="h4">이렇게 대응하세요</h4>
         <div class="steps">${t.steps.map((s, i) => `<div class="step"><div class="dot"><b>${i + 1}</b></div><div><h5>${esc(s.t)}</h5><p>${esc(s.d)}</p></div></div>`).join('')}</div>
         <h4 class="h4">근거 조문 <small>국가법령정보센터 현행 조문으로 연결</small></h4>
-        <div class="rows">${t.statutes.map(s => `<a class="row" href="${esc(lawUrl(s.law, s.art))}" target="_blank" rel="noopener"><span class="ri">${ic('scroll')}</span><span class="rm"><span class="rt">${esc(s.law)} ${esc(s.art)}</span><span class="rs">${esc(s.title)}</span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div>
-        <h4 class="h4">관련 판례·결정 <a href="${esc(precSearch(t.keywords[0]))}" target="_blank" rel="noopener">판례 더 찾기 ${ic('ext', 'sm')}</a></h4>
+        <div class="rows">${t.statutes.map(s => `<a class="row" href="${esc(lawUrl(s.law, s.art))}" target="_blank" rel="noopener"><span class="ri">${ic('scroll')}</span><span class="rm"><span class="rt">${esc(s.law)} ${esc(s.art)} ${vStatute(s.law, s.art)}</span><span class="rs">${esc(s.title)}</span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div>
+        ${tp.items?.length ? `<h4 class="h4">이 상황의 대법원 판례 <small>근거 조문이 겹치는 판례 ${fmtN(tp.count_matched)}건 중 ${tp.items.length}건</small></h4>
+        <div class="pcards">${tp.items.slice(0, tp.items.length >= 6 ? 6 : tp.items.length >= 4 ? 4 : tp.items.length).map(precCard).join('')}</div>
+        <p class="src-line">${ic('info')}판례의 참조조문이 위 근거 조문과 같은지, 사건명·판시사항에 이 상황의 핵심어가 있는지로 골랐습니다 · 법제처 판례 원문 ${fmtN(S.content.sources?.precedent_archive?.supreme_with_summary)}건</p>` : ''}
+        <h4 class="h4">최근 수집된 판례·결정 <a href="${esc(precSearch(t.keywords[0]))}" target="_blank" rel="noopener">판례 더 찾기 ${ic('ext', 'sm')}</a></h4>
         <div class="rows">${precs.map(itemRow).join('') || `<p class="empty">최근 수집분에서 맞는 판례를 찾지 못했습니다. ‘판례 더 찾기’로 국가법령정보센터 전체를 검색하세요.</p>`}</div>
         ${bills.length ? `<h4 class="h4">국회에서 논의 중인 법안</h4><div class="rows">${bills.map(itemRow).join('')}</div>` : ''}
       </div>
@@ -295,6 +326,8 @@
     return { year: m[1], code: m[2], serial: m[3], meaning: CASE_CODE[m[2]] || '사건 종류 부호' };
   }
   function renderLesson() {
+    S.lessons = S.content.lessons || [];
+    if (S.lessons.length) { S.lessonDay = 0; drawLesson2(); return; }
     const precs = (S.lawgo.precedents_recent || []).filter(p => p.holding && p.holding.length > 120);
     const sc = precs.filter(p => p.court === '대법원');
     S.lessonPicks = (sc.length >= 7 ? sc : precs).slice().sort((a, b) => (a.case_number > b.case_number ? 1 : -1));
@@ -336,6 +369,115 @@
         <div class="week">${week.map(w => `<button type="button" data-lesson="${w.k}" aria-current="${w.k === S.lessonDay}"><b>${w.dd.getDate()}</b>${['일', '월', '화', '수', '목', '금', '토'][w.dd.getDay()]}<span>${esc(w.p.case_name)}</span></button>`).join('')}</div>
         <p class="src-line">${ic('info')}법제처 국가법령정보센터 판례를 날짜별로 하나씩 고릅니다 · 최근 동기화 ${esc(dotDate(S.lawgo.updated_at))}</p>
       </div>`;
+  }
+
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function lessonFor(offset) {
+    const d = new Date(); d.setDate(d.getDate() - offset);
+    const key = ymd(d);
+    const L = S.lessons;
+    return L.find(l => l.date === key) || L[(((dayOfYear(d)) % L.length) + L.length) % L.length];
+  }
+  function drawLesson2() {
+    const p = lessonFor(S.lessonDay);
+    const d = new Date(); d.setDate(d.getDate() - S.lessonDay);
+    const label = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
+    const terms = conceptHits(`${p.case_name} ${p.issues.join(' ')} ${p.holdings.join(' ')}`).slice(0, 3);
+    const dc = decodeCase(p.case_no);
+    const t = topicById(p.topic);
+    const week = [];
+    for (let k = 6; k >= 0; k--) { const dd = new Date(); dd.setDate(dd.getDate() - k); week.push({ k, dd, p: lessonFor(k) }); }
+    $('#lessonBox').innerHTML = `
+      <div class="card">
+        <div class="court"><span class="ico">${ic('landmark', 'lg')}</span><div><b>${esc(p.court)} · ${esc(p.type || '')} · ${esc(p.case_no)}</b><span class="num">${esc(label)} · 선고 ${esc(dotDate(p.decided))}</span></div></div>
+        <h3>${esc(p.case_name.replace(/\[.*$/, ''))}</h3>
+        ${/\[(.+)\]$/.test(p.case_name) ? `<p class="lsub">${esc(/\[(.+)\]$/.exec(p.case_name)[1])}</p>` : ''}
+        <ol class="qa">
+          <li><span class="qk">쟁점</span><div>${p.issues.map(x => `<p>${esc(x)}</p>`).join('')}</div></li>
+          <li><span class="qk a">판단</span><div>${p.holdings.slice(0, 2).map(x => `<p>${esc(x)}</p>`).join('')}</div></li>
+        </ol>
+        ${p.refs.length ? `<div class="lrefs"><span>참조조문</span>${p.refs.map(r => `<a href="${esc(lawUrl(r.law, r.art))}" target="_blank" rel="noopener">${esc(r.law)} ${esc(r.art)}</a>${vStatute(r.law, r.art)}`).join('')}</div>` : ''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">
+          <a class="btn pri sm" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">판결문 원문 ${ic('ext', 'sm')}</a>
+          ${t ? `<button class="btn line sm" type="button" data-topic="${esc(t.id)}">${ic(t.icon, 'sm')}${esc(t.name)} 상황 보기</button>` : ''}
+        </div>
+        ${terms.length ? `<div class="terms">${terms.map(c => `<div class="term"><b>${esc(c.name)}</b><p>${esc(c.plain)}${c.statutes?.[0] ? `<a href="${esc(lawUrl(c.statutes[0].law, c.statutes[0].art))}" target="_blank" rel="noopener">${esc(c.statutes[0].law)} ${esc(c.statutes[0].art)}</a>` : ''}</p></div>`).join('')}</div>` : ''}
+      </div>
+      <div>
+        <h4 class="h4" style="margin-top:0">사건번호 읽는 법</h4>
+        ${dc ? `<div class="decoder"><div class="no"><span>${esc(dc.year)}</span><span>${esc(dc.code)}</span><span>${esc(dc.serial)}</span></div>
+          <div class="lg"><div><b>${esc(dc.year)}년</b>사건이 접수된 해</div><div><b>${esc(dc.meaning)}</b>‘${esc(dc.code)}’ 사건 종류 부호</div><div><b>${esc(dc.serial)}번</b>그해 접수 순번</div></div></div>` : ''}
+        <div class="codes"><div><b>다</b>민사 상고심</div><div><b>도</b>형사 상고심</div><div><b>두</b>행정 상고심</div><div><b>므</b>가사 상고심</div><div><b>가합</b>민사 1심</div><div><b>고합</b>형사 1심</div><div><b>나</b>민사 항소심</div><div><b>헌바</b>헌법소원</div></div>
+        <h4 class="h4">이번 주 판례 <small>날짜를 누르면 그날의 판례</small></h4>
+        <div class="week">${week.map(w => `<button type="button" data-lesson="${w.k}" aria-current="${w.k === S.lessonDay}"><b>${w.dd.getDate()}</b>${['일', '월', '화', '수', '목', '금', '토'][w.dd.getDay()]}<span>${esc(w.p.topic_name)}</span></button>`).join('')}</div>
+        ${p.ref_cases?.length ? `<h4 class="h4">함께 읽을 판례</h4><div class="rel-topics">${p.ref_cases.map(c => `<a href="${esc(precSearch(c))}" target="_blank" rel="noopener">${ic('gavel', 'sm')}${esc(c)}</a>`).join('')}</div>` : ''}
+        <p class="src-line">${ic('info')}상황 탐색 12개 주제의 대법원 판례를 하루 한 건씩 배정합니다 · 법제처 판례 원문 판시사항·판결요지</p>
+      </div>`;
+  }
+
+  /* ---------------------------------------------------------------- 이번 주 브리핑 */
+  function svgStack(rows) {
+    const w = 880, rowH = 36, label = 190, bw = w - label - 80;
+    const cols = { prison: BLUES[1], suspended: BLUES[4], fine: BLUES[6], acquitted: '#cbd5e1' };
+    return `<svg viewBox="0 0 ${w} ${rows.length * rowH + 4}" role="img" aria-label="${esc(rows.map(r => `${r.charge} 실형 ${r.prison} 집행유예 ${r.suspended} 벌금 ${r.fine} 무죄 ${r.acquitted}`).join(', '))}">
+      ${rows.map((r, i) => { const y = i * rowH; const tot = Math.max(1, r.prison + r.suspended + r.fine + r.acquitted); let x = label; return `
+        <text x="0" y="${y + rowH / 2 + 5}" font-size="14" fill="#334155">${esc(r.charge)}<tspan fill="#94a3b8" font-size="12"> ${r.corroborated}건</tspan></text>
+        ${['prison', 'suspended', 'fine', 'acquitted'].map(k => { const ww = (r[k] / tot) * bw; const el = ww > 0 ? `<rect x="${x}" y="${y + 10}" width="${Math.max(0, ww - 1)}" height="${rowH - 20}" fill="${cols[k]}"/>` : ''; x += ww; return el; }).join('')}
+        <text x="${label + bw + 10}" y="${y + rowH / 2 + 5}" font-size="13" font-weight="700" fill="#0f172a">${r.median_months ? `${r.median_months >= 12 ? Math.round(r.median_months / 12 * 10) / 10 + '년' : r.median_months + '개월'}` : '-'}</text>`; }).join('')}
+    </svg>
+    <div class="legend row">${[['실형', 'prison'], ['집행유예', 'suspended'], ['벌금', 'fine'], ['무죄', 'acquitted']].map(([l, k]) => `<div><i style="background:${cols[k]}"></i>${l}</div>`).join('')}<div class="lg-note">오른쪽 숫자 = 실형 선고의 중앙값</div></div>`;
+  }
+  function renderBrief() {
+    const B = S.content.briefing, SN = S.content.sentencing_news;
+    if (!B) { $('#brief').hidden = true; return; }
+    const days = B.bills.by_day.map(([d, n]) => [`${+d.slice(8)}일`, n]);
+    $('#briefRange').textContent = `${dotDate(B.range[0])} – ${dotDate(B.range[1])}`;
+    $('#briefBox').innerHTML = `
+      <div class="brief-top">
+        <div><span class="k">새로 발의된 법안</span><b class="num">${fmtN(B.bills.count)}</b><span>건 · 7일</span></div>
+        <div><span class="k">새 법령해석</span><b class="num">${fmtN(B.interpretations.length)}</b><span>건 · 최근 회신</span></div>
+        <div><span class="k">헌재 결정</span><b class="num">${fmtN(B.constitutional.length)}</b><span>건 · 최근 선고</span></div>
+        <div><span class="k">교차 확인된 보도 판결</span><b class="num">${fmtN(SN?.total_corroborated)}</b><span>건 · ${esc((SN?.months || []).map(m => +m.slice(5) + '월').join('·'))}</span></div>
+      </div>
+      <div class="charts">
+        <div class="chart"><h4>하루별 발의 법안</h4><p class="cs">열린국회정보 · 최근 7일</p>${svgColumns(days, { h: 180 })}</div>
+        <div class="chart"><h4>분야별 발의 법안</h4><p class="cs">렛츠로 8개 법률 분야 분류</p>${svgHBars(B.bills.by_domain.slice(0, 6), { w: 480, label: 130 })}</div>
+      </div>
+      <div class="charts">
+        <div><h4 class="h4" style="margin-top:0">이번 주 발의 법안</h4><div class="rows">${B.bills.top.map(b => `<a class="row" href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener"><span class="ri">${ic('landmark')}</span><span class="rm"><span class="rt">${esc(b.name)}</span><span class="rs"><span class="tp">${esc(b.domain || '')}</span><span>${esc(b.proposer || '')}</span><span class="num">${esc(dotDate(b.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
+        <div><h4 class="h4" style="margin-top:0">최근 법령해석·헌재 결정</h4><div class="rows">${[...B.constitutional.slice(0, 2).map(x => ({ t: x.name, a: '헌재 ' + (x.case_no || ''), d: x.date, u: x.url, i: 'landmark' })), ...B.interpretations.slice(0, 3).map(x => ({ t: x.title, a: x.requester || '법령해석', d: x.date, u: x.url, i: 'scroll' }))].map(x => `<a class="row" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener"><span class="ri">${ic(x.i)}</span><span class="rm"><span class="rt">${esc(x.t)}</span><span class="rs"><span class="tp">${esc(x.a)}</span><span class="num">${esc(dotDate(x.d))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
+      </div>
+      ${SN?.rows?.length ? `<div class="chart stack" style="margin-top:48px"><h4>언론에 보도된 판결, 어떻게 끝났나</h4><p class="cs">${esc(SN.rule)} · 보도 ${fmtN(SN.total_reported)}건 중 ${fmtN(SN.total_corroborated)}건</p>${svgStack(SN.rows.slice(0, 8))}</div>` : ''}
+      <p class="src-line">${ic('info')}법안 열린국회정보 · 해석·결정 법제처 · 보도 판결 뉴스보드 수집 기사에서 형량을 읽은 값으로, 판결문과 다를 수 있습니다 · 생성 ${esc(relTime(S.content.generated_at))}</p>`;
+  }
+
+  /* ---------------------------------------------------------------- 교차검증 */
+  const SVC_URL = { '렛츠로': '', '렛츠인슈': 'https://pyw31337.github.io/insu/', '렛츠피플': 'https://pyw31337.github.io/people/', '뉴스보드': 'https://pyw31337.github.io/news/' };
+  function renderLedger() {
+    const V = S.cv;
+    if (!V?.checks?.length) { $('#verify').hidden = true; return; }
+    const sm = V.summary || {};
+    const svc = {};
+    V.checks.forEach(c => c.services.forEach(s => { const o = svc[s] || (svc[s] = { p: 0, f: 0, u: 0 }); o.p += c.passed; o.f += c.flagged; o.u += c.unverified || 0; }));
+    const pct = (a, b) => b ? Math.round((a / b) * 1000) / 10 : 0;
+    $('#verifyStamp').textContent = `검증 ${relTime(V.generated_at)}`;
+    $('#verifyBox').innerHTML = `
+      <div class="v-top">
+        <div><span class="k">대조한 기록</span><b class="num">${fmtN(sm.records)}</b><span>건 · ${fmtN(sm.checks)}개 검사</span></div>
+        <div><span class="k">일치</span><b class="num">${fmtN(sm.passed)}</b><span>건</span></div>
+        <div><span class="k">불일치</span><b class="num ${sm.flagged ? 'red' : ''}">${fmtN(sm.flagged)}</b><span>건</span></div>
+        <div><span class="k">확인 불가</span><b class="num">${fmtN(sm.unverified)}</b><span>건 · 원천이 하나뿐이거나 근거 없음</span></div>
+      </div>
+      <div class="v-svc">${Object.entries(svc).map(([k, o]) => { const t = o.p + o.f + o.u; return `<div><b>${SVC_URL[k] ? `<a href="${SVC_URL[k]}" target="_blank" rel="noopener">${esc(k)} ${ic('ext', 'sm')}</a>` : esc(k)}</b>
+        <div class="vbar" role="img" aria-label="${esc(k)} 일치 ${o.p} 불일치 ${o.f} 확인 불가 ${o.u}"><i class="p" style="width:${pct(o.p, t)}%"></i><i class="f" style="width:${pct(o.f, t)}%"></i><i class="u" style="width:${pct(o.u, t)}%"></i></div>
+        <span class="num">일치 ${fmtN(o.p)} · 불일치 ${fmtN(o.f)} · 확인 불가 ${fmtN(o.u)}</span></div>`; }).join('')}</div>
+      <div class="v-list">${V.checks.map(c => { const bad = c.items.filter(i => i.status !== 'ok' && i.status !== 'n/a').slice(0, 4); return `<details class="vc">
+        <summary><span class="st ${c.flagged ? 'f' : c.unverified ? 'u' : 'p'}"><i></i>${c.flagged ? '불일치' : c.unverified ? '확인 필요' : '일치'}</span><b>${esc(c.title)}</b><span class="svc">${c.services.map(esc).join(' · ')}</span><span class="num cnt">${fmtN(c.passed)}/${fmtN(c.total)}</span></summary>
+        <p class="vm">${esc(c.method)}</p>
+        ${bad.length ? `<ul class="vi">${bad.map(i => `<li><b>${esc(i.law ? `${i.law} ${i.art}` : i.case_no || i.label || i.scenario || i.title || i.charge || i.id || '')}</b> ${esc(i.note || i.value || i.status)}</li>`).join('')}</ul>` : ''}
+      </details>`; }).join('')}</div>
+      ${V.corrections?.length ? `<h4 class="h4">교차검증으로 바로잡은 내용</h4><div class="v-fix">${V.corrections.map(x => `<div><span class="num d">${esc(dotDate(x.date))}</span><div><b>${esc(x.where)} · ${esc(x.field)}</b><p><s>${esc(x.before)}</s> → <strong>${esc(x.after)}</strong></p><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.basis)} ${ic('ext', 'sm')}</a></div></div>`).join('')}</div>` : ''}
+      <p class="src-line">${ic('info')}${Object.values(V.sources || {}).map(esc).join(' · ')} · 불일치는 자동으로 고치지 않고 원문 확인 후 수정합니다</p>`;
   }
 
   /* ---------------------------------------------------------------- 뉴스 속 법 */
@@ -438,8 +580,15 @@
     const all = (S.linked.insu.scenarios || []).filter(s => insuCat === '전체' || insuGroup(s.category) === insuCat);
     const sc = insuAll ? all : all.slice(0, 7);
     $('#insuList').innerHTML = sc.map(s => `<div class="scn"><button type="button" data-scn="${esc(s.id)}" style="text-align:left"><span class="c">${esc(s.category)}</span><b>${esc(s.issue)}</b><p>${esc(s.denial)}</p></button>
-      <div class="cases">${s.cases.length ? s.cases.map(c => `<a class="case-no" href="${esc(c.url)}" target="_blank" rel="noopener">${ic('gavel', 'sm')}대법원 ${esc(c.no)}</a>`).join('') : `<span class="case-no none">인용 판례 없음</span>`}</div></div>`).join('') +
+      <div class="cases">${s.cases.length ? s.cases.map(c => `<a class="case-no" href="${esc(c.url)}" target="_blank" rel="noopener">${ic('gavel', 'sm')}대법원 ${esc(c.no)}${vCase(c.no, true)}</a>`).join('') : `<span class="case-no none">인용 판례 없음</span>`}</div></div>`).join('') +
       (all.length > sc.length ? `<button class="btn line sm" type="button" data-insu-more style="margin-top:16px">사례 ${all.length - sc.length}건 더 보기</button>` : '');
+  }
+  function vCase(no, short) {
+    const v = S.cv?.lookup?.insu_cases?.[String(no).replace(/\s/g, '')];
+    if (!v) return '';
+    if (v.s === 'ok') return short ? `<span class="vb ok" title="판례 원장에서 확인 · ${esc(v.name)}"><i></i></span>` : `<span class="vnote ok"><i></i>판례 원장 대조 일치 · ${esc(v.name)} ${esc(dotDate(v.date))}</span>`;
+    if (v.s === 'not_in_archive') return short ? `<span class="vb warn" title="렛츠로 판례 원장(2017~)에서 이 사건번호를 찾지 못했습니다"><i></i></span>` : `<span class="vnote warn"><i></i>렛츠로 판례 원장(2017~)에서 이 사건번호를 찾지 못했습니다. 비공개 판결이거나 표기가 다를 수 있어 원문에서 확인하세요.</span>`;
+    return short ? '' : `<span class="vnote"><i></i>판례 원장 수록 기간(2017~) 이전 판결</span>`;
   }
   function openScenario(id) {
     const s = (S.linked.insu.scenarios || []).find(x => x.id === id); if (!s) return;
@@ -449,7 +598,7 @@
       <div class="issue-block"><h4>${ic('shield')}보험사 부지급 논리</h4><p>${esc(s.denial)}</p></div>
       ${s.clause ? `<div class="issue-block"><h4>${ic('file')}관련 약관</h4><p>${esc(s.clause)}</p></div>` : ''}
       ${s.docs?.length ? `<div class="issue-block"><h4>${ic('scroll')}준비할 서류</h4>${s.docs.map(d => `<p>· ${esc(d)}</p>`).join('')}</div>` : ''}
-      ${s.cases.length ? `<div class="issue-block"><h4>${ic('gavel')}인용된 대법원 판례</h4><div class="law">${s.cases.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">대법원 ${esc(c.no)} 국가법령정보센터에서 확인 ${ic('ext', 'sm')}</a>`).join('')}</div></div>` : ''}
+      ${s.cases.length ? `<div class="issue-block"><h4>${ic('gavel')}인용된 대법원 판례</h4><div class="law">${s.cases.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">대법원 ${esc(c.no)} 국가법령정보센터에서 확인 ${ic('ext', 'sm')}</a>${vCase(c.no)}`).join('')}</div></div>` : ''}
       <div class="issue-block"><h4>${ic('scale')}함께 알아 둘 조문</h4><div class="law"><a href="${esc(lawUrl('상법', '제662조'))}" target="_blank" rel="noopener">상법 제662조 (보험금청구권 소멸시효 3년) ${ic('ext', 'sm')}</a><a href="${esc(lawUrl('약관의 규제에 관한 법률', '제5조'))}" target="_blank" rel="noopener">약관법 제5조 (작성자 불리 해석) ${ic('ext', 'sm')}</a></div></div>
       <div class="mact"><a class="btn pri" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈에서 청구 가이드 보기 ${ic('ext', 'sm')}</a><a class="btn line" href="#topic=insurance" data-close>보험금 분쟁 상황 보기</a></div>
       <p class="mfoot">${ic('info')}렛츠인슈 보험금 심사 매트릭스 · 판례 결론은 원문으로 확인하세요</p></div>`, '#scn=' + s.id);
@@ -717,7 +866,7 @@
     if (t.dataset.news) { openNews(t.dataset.news, t.dataset.concept); return; }
     if (t.dataset.person) { openPerson(t.dataset.person); return; }
     if (t.dataset.scn) { openScenario(t.dataset.scn); return; }
-    if (t.dataset.lesson !== undefined) { S.lessonDay = +t.dataset.lesson; drawLesson(); return; }
+    if (t.dataset.lesson !== undefined) { S.lessonDay = +t.dataset.lesson; (S.lessons?.length ? drawLesson2 : drawLesson)(); return; }
     if (t.matches('[data-insu-more]')) { insuAll = true; drawInsuList(); return; }
     if (t.dataset.insuCat) { insuAll = false; insuCat = t.dataset.insuCat; $$('[data-insu-cat]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.insuCat === insuCat))); drawInsuList(); return; }
     if (t.dataset.gotoTool) { showTool(t.dataset.gotoTool); $('#tools').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); return; }

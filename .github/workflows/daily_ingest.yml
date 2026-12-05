@@ -33,6 +33,12 @@ jobs:
       - name: Link NewsBoard · People · Insu feeds
         run: python3 scripts/build_linked_feeds.py
 
+      - name: Cross-validate against statute text · precedent ledger · sibling services
+        run: python3 scripts/cross_validate.py
+
+      - name: Build curated content (topic precedents · daily lessons · weekly briefing)
+        run: python3 scripts/build_content.py
+
       - name: Build analytics & observability
         run: |
           python3 scripts/build_integrated_legal_analytics.py

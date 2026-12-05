@@ -1,0 +1,245 @@
+"""공식 원천 로더 (교차검증·콘텐츠 생성 공용).
+
+- 법령 원문: legalize-kr (법제처 국가법령정보센터 법령을 법령별 Markdown으로 미러링한 공개 저장소)
+- 판례 원장: 뉴스보드 legal 브랜치의 법제처 판례 아카이브 (연도별 gz)
+- 언론 보도 판결: 뉴스보드 legal 브랜치 news/cases (월별 gz)
+
+모든 원본은 .cache/ 에 하루 단위로 보관해 재실행 시 원천 서버에 다시 요청하지 않는다.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".cache"
+KST = timezone(timedelta(hours=9))
+UA = {"User-Agent": "letslaw-verifier/1.0"}
+LEGALIZE_RAW = "https://raw.githubusercontent.com/legalize-kr/legalize-kr/main/kr"
+LEGALIZE_API = "https://api.github.com/repos/legalize-kr/legalize-kr/contents/kr"
+NEWS_LEGAL = "https://raw.githubusercontent.com/pyw31337/news/legal/legal/v1"
+MAX_AGE = 20 * 3600
+
+
+def log(*a):
+    print("[sources]", *a, file=sys.stderr)
+
+
+def _get(url: str, timeout: int = 60) -> bytes | None:
+    req = urllib.request.Request(url, headers=UA)
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            log("http", e.code, url)
+        except Exception as e:  # noqa: BLE001
+            log("fetch error", url, e)
+        time.sleep(1 + attempt)
+    return None
+
+
+def cached(name: str, url: str, timeout: int = 60) -> bytes | None:
+    p = CACHE / name
+    if p.exists() and time.time() - p.stat().st_mtime < MAX_AGE:
+        return p.read_bytes()
+    data = _get(url, timeout)
+    if data is not None:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+        return data
+    if p.exists():  # 원천 장애 시 직전 사본 사용
+        log("using stale cache", name)
+        return p.read_bytes()
+    return None
+
+
+# ----------------------------------------------------------------------------- 법령
+LAW_ALIAS = {
+    "전세사기피해자법": "전세사기피해자 지원 및 주거안정에 관한 특별법",
+    "특정경제범죄법": "특정경제범죄 가중처벌 등에 관한 법률",
+    "정보통신망법": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
+    "통신사기피해환급법": "전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법",
+    "금융소비자보호법": "금융소비자 보호에 관한 법률",
+    "약관법": "약관의 규제에 관한 법률",
+    "퇴직급여법": "근로자퇴직급여 보장법",
+    "주임법": "주택임대차보호법",
+    "상임법": "상가건물 임대차보호법",
+}
+ART_RE = re.compile(r"^#{2,6}\s*(제\d+조(?:의\d+)?)\s*(?:\(([^)]*)\))?\s*(.*)$")
+
+
+def law_key(name: str) -> str:
+    return re.sub(r"\s+", "", LAW_ALIAS.get(name, name))
+
+
+_statutes: dict[str, dict | None] = {}
+_tree: set | None | bool = False
+
+
+def mirror_index() -> set | None:
+    """legalize-kr kr/ 디렉터리 이름 집합. 미러에 없는 법령(law_missing)과 미러 범위 밖(not_mirrored)을 구분한다."""
+    global _tree
+    if _tree is not False:
+        return _tree
+    _tree = None
+    root = cached("legalize_kr_root.json", "https://api.github.com/repos/legalize-kr/legalize-kr/git/trees/main")
+    try:
+        sha = next(t["sha"] for t in json.loads(root)["tree"] if t["path"] == "kr")
+        sub = cached("legalize_kr_tree.json", f"https://api.github.com/repos/legalize-kr/legalize-kr/git/trees/{sha}")
+        data = json.loads(sub)
+        if not data.get("truncated"):
+            _tree = {t["path"] for t in data["tree"]}
+    except Exception as e:  # noqa: BLE001
+        log("mirror index unavailable", e)
+    return _tree
+
+
+def _is_repealed(raw: bytes) -> bool:
+    head = raw[:4000].decode("utf-8", "replace")
+    return bool(re.search(r"이를 폐지한다", head)) and head.count("#####") <= 2
+
+
+def statute(name: str) -> dict | None:
+    """{'name','meta','articles':{'제3조': {'title','text'}}} 또는 None(원문 없음)."""
+    key = law_key(name)
+    if key in _statutes:
+        return _statutes[key]
+    q = urllib.parse.quote(key)
+    tree = mirror_index()
+    if tree is not None and key not in tree:
+        _statutes[key] = None
+        return None
+    raw = cached(f"statutes/{key}/법률.md", f"{LEGALIZE_RAW}/{q}/%EB%B2%95%EB%A5%A0.md")
+    if raw is None or _is_repealed(raw):
+        # 같은 이름으로 폐지·재제정된 법률(예: 근로기준법)이나 대통령령·규칙은 디렉터리 목록에서 고른다
+        listing = cached(f"statutes/{key}/_list.json", f"{LEGALIZE_API}/{q}")
+        try:
+            files = [f["name"] for f in json.loads(listing or b"[]") if f["name"].endswith(".md")]
+        except Exception:  # noqa: BLE001
+            files = []
+        files.sort(key=lambda f: (not f.startswith("법률"), "시행" in f, f == "법률.md"))
+        for fn in files:
+            cand = cached(f"statutes/{key}/{fn}", f"{LEGALIZE_RAW}/{q}/{urllib.parse.quote(fn)}")
+            if cand and not _is_repealed(cand):
+                raw = cand
+                break
+    if raw is None:
+        _statutes[key] = None
+        return None
+    text = raw.decode("utf-8", "replace")
+    meta = {}
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line and not line.startswith(" ") and not line.startswith("-"):
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip().strip("'")
+    arts: dict[str, dict] = {}
+    cur = None
+    # 부칙 이후의 조문 번호는 본문과 겹치므로 본문만 파싱
+    body = re.split(r"\n#{1,4}\s*부칙", text, maxsplit=1)[0]
+    for line in body.splitlines():
+        am = ART_RE.match(line)
+        if am:
+            cur = am.group(1)
+            arts[cur] = {"title": (am.group(2) or "").strip(), "text": am.group(3).strip()}
+        elif cur:
+            arts[cur]["text"] += "\n" + line
+    st = {"name": meta.get("제목", name), "meta": meta, "articles": arts}
+    _statutes[key] = st
+    return st
+
+
+def norm_title(s: str) -> str:
+    return re.sub(r"[\s·ㆍ,、.\-()]", "", s or "")
+
+
+# ----------------------------------------------------------------------------- 판례 아카이브
+def strip_html(s: str) -> str:
+    s = re.sub(r"<br\s*/?>", "\n", s or "")
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+
+def prec_archive(years=None) -> list[dict]:
+    now = datetime.now(KST)
+    years = years or range(2017, now.year + 1)
+    out = []
+    for y in years:
+        raw = cached(f"legal/prec_{y}.json.gz", f"{NEWS_LEGAL}/lawgo/prec/{y}.json.gz", timeout=90)
+        if not raw:
+            continue
+        try:
+            arr = json.loads(gzip.decompress(raw))
+        except Exception as e:  # noqa: BLE001
+            log("archive parse failed", y, e)
+            continue
+        for r in arr:
+            m, s = r.get("meta") or {}, r.get("summary") or {}
+            seq = m.get("판례일련번호") or str(r.get("id", "")).split(":")[-1]
+            out.append({
+                "id": f"prec:{seq}",
+                "case_no": (m.get("사건번호") or "").replace(" ", ""),
+                "case_name": m.get("사건명") or "",
+                "court": m.get("법원명") or "",
+                "case_type": m.get("사건종류명") or "",
+                "date": m.get("선고일자") or "",
+                "kind": m.get("판결유형") or "",
+                "issue": strip_html(s.get("판시사항", "")),
+                "gist": strip_html(s.get("판결요지", "")),
+                "refs": strip_html(s.get("참조조문", "")),
+                "ref_cases": strip_html(s.get("참조판례", "")),
+                "url": f"https://www.law.go.kr/LSW/precInfoP.do?precSeq={seq}",
+            })
+    log("prec archive", len(out))
+    return out
+
+
+def news_cases(months: int = 2) -> list[dict]:
+    now = datetime.now(KST)
+    out = []
+    y, m = now.year, now.month
+    for _ in range(months):
+        raw = cached(f"legal/news_cases_{y}-{m:02d}.json.gz", f"{NEWS_LEGAL}/news/cases/{y}-{m:02d}.json.gz")
+        if raw:
+            try:
+                for c in json.loads(gzip.decompress(raw)):
+                    c["_month"] = f"{y}-{m:02d}"
+                    out.append(c)
+            except Exception as e:  # noqa: BLE001
+                log("news cases parse failed", y, m, e)
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    return out
+
+
+STATUTE_REF_RE = re.compile(r"([가-힣][가-힣ㆍ·\s]{0,40}?(?:법률|법|규칙|령|특례법|특별법))\s*(제\d+조(?:의\d+)?)")
+
+
+def parse_refs(text: str) -> list[tuple[str, str]]:
+    """'민법 제245조 제2항, 제741조' 같은 참조조문 문자열 → [(법명, 조)]. 법명 생략 시 직전 법명 사용."""
+    out, last = [], None
+    text = re.sub(r"\([^()]*\)", "", text or "")  # (2014. 1. 1. 법률 제12173호로 개정되기 전의 것)
+    text = re.sub(r"\[\d+\]", "/", text)
+    for part in re.split(r"[,/]|\n", text):
+        part = part.strip()
+        m = STATUTE_REF_RE.search(part)
+        if m:
+            last = re.sub(r"^(구|舊)\s*", "", m.group(1)).strip()
+            out.append((last, m.group(2)))
+        else:
+            a = re.search(r"(제\d+조(?:의\d+)?)", part)
+            if a and last:
+                out.append((last, a.group(1)))
+    return out

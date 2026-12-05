@@ -1,0 +1,2686 @@
+{
+ "schema": "letslaw.cross_validation.v1",
+ "generated_at": "2026-12-05T17:26:33+09:00",
+ "sources": {
+  "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
+  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,422건 (2017~2026)",
+  "news_cases": "뉴스보드 언론 보도 판결 3076건"
+ },
+ "summary": {
+  "checks": 11,
+  "records": 3473,
+  "passed": 879,
+  "flagged": 0,
+  "unverified": 2594
+ },
+ "corrections": [
+  {
+   "date": "2026-12-05",
+   "where": "상황 탐색 · 전세사기 / 계약사기",
+   "field": "사기죄 법정형",
+   "before": "10년 이하 징역 · 2천만 원 이하 벌금",
+   "after": "20년 이하 징역 · 5천만 원 이하 벌금",
+   "basis": "형법 제347조 (2025.12.23 개정)",
+   "check": "topic_facts",
+   "url": "https://www.law.go.kr/법령/형법/제347조"
+  },
+  {
+   "date": "2026-12-05",
+   "where": "뉴스 속 법 · 용어 ‘사기’",
+   "field": "용어 설명 법정형",
+   "before": "10년 이하 징역 또는 2천만 원 이하 벌금",
+   "after": "20년 이하 징역 또는 5천만 원 이하 벌금",
+   "basis": "형법 제347조 (2025.12.23 개정)",
+   "check": "concept_numbers",
+   "url": "https://www.law.go.kr/법령/형법/제347조"
+  },
+  {
+   "date": "2026-12-05",
+   "where": "상황 탐색 · 명예훼손·악플",
+   "field": "온라인 허위사실 명예훼손 벌금",
+   "before": "5천만 원 이하",
+   "after": "7천만 원 이하",
+   "basis": "정보통신망법 제70조 제2항 (2026.1.6 개정)",
+   "check": "topic_facts",
+   "url": "https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률/제70조"
+  }
+ ],
+ "checks": [
+  {
+   "id": "statute_refs",
+   "title": "편집 콘텐츠의 법령 인용 ↔ 법령 원문",
+   "services": [
+    "렛츠로"
+   ],
+   "method": "상황 안내·법률 용어·계약서 규칙이 인용한 법령과 조문을 법제처 법령 원문 미러(legalize-kr)에서 찾아 조문 존재와 제목을 대조",
+   "total": 100,
+   "passed": 100,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 4,
+   "items": [
+    {
+     "law": "공동주택관리법",
+     "art": "제20조",
+     "expect": "층간소음의 방지 등",
+     "status": "ok",
+     "actual": "층간소음의 방지 등",
+     "effective": "2028-05-13",
+     "used_in": [
+      "상황:층간소음"
+     ]
+    },
+    {
+     "law": "공직선거법",
+     "art": "제250조",
+     "expect": "허위사실공표죄",
+     "status": "ok",
+     "actual": "허위사실공표죄",
+     "effective": "2026-10-02",
+     "used_in": [
+      "용어:선거법 위반"
+     ]
+    },
+    {
+     "law": "공직선거법",
+     "art": "제264조",
+     "expect": "당선인의 선거범죄로 인한 당선무효",
+     "status": "ok",
+     "actual": "당선인의 선거범죄로 인한 당선무효",
+     "effective": "2026-10-02",
+     "used_in": [
+      "용어:선거법 위반"
+     ]
+    },
+    {
+     "law": "교통사고처리 특례법",
+     "art": "제3조",
+     "expect": "처벌의 특례",
+     "status": "ok",
+     "actual": "처벌의 특례",
+     "effective": "2025-06-04",
+     "used_in": [
+      "상황:교통사고",
+      "숫자:교통사고"
+     ]
+    },
+    {
+     "law": "교통사고처리 특례법",
+     "art": "제4조",
+     "expect": "보험 등에 가입된 경우의 특례",
+     "status": "ok",
+     "actual": "보험 등에 가입된 경우의 특례",
+     "effective": "2025-06-04",
+     "used_in": [
+      "상황:교통사고"
+     ]
+    },
+    {
+     "law": "국민의 형사재판 참여에 관한 법률",
+     "art": "제46조",
+     "expect": "재판장의 설명·평의·평결·토의 등",
+     "status": "ok",
+     "actual": "재판장의 설명ㆍ평의ㆍ평결ㆍ토의 등",
+     "effective": "2026-10-02",
+     "used_in": [
+      "용어:국민참여재판"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제20조",
+     "expect": "",
+     "status": "ok",
+     "actual": "위약 예정의 금지",
+     "effective": "2026-10-02",
+     "used_in": [
+      "계약서:근로자 위약금·손해배상 예정"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제23조",
+     "expect": "해고 등의 제한",
+     "status": "ok",
+     "actual": "해고 등의 제한",
+     "effective": "2026-10-02",
+     "used_in": [
+      "상황:부당해고"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제26조",
+     "expect": "해고의 예고",
+     "status": "ok",
+     "actual": "해고의 예고",
+     "effective": "2026-10-02",
+     "used_in": [
+      "상황:부당해고",
+      "숫자:부당해고"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제27조",
+     "expect": "해고사유 등의 서면통지",
+     "status": "ok",
+     "actual": "해고사유 등의 서면통지",
+     "effective": "2026-10-02",
+     "used_in": [
+      "상황:부당해고",
+      "숫자:부당해고"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제28조",
+     "expect": "부당해고등의 구제신청",
+     "status": "ok",
+     "actual": "부당해고등의 구제신청",
+     "effective": "2026-10-02",
+     "used_in": [
+      "상황:부당해고",
+      "숫자:부당해고"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제36조",
+     "expect": "금품 청산",
+     "status": "ok",
+     "actual": "금품 청산",
+     "effective": "2026-10-02",
+     "used_in": [
+      "상황:임금체불·퇴직금",
+      "숫자:임금체불·퇴직금"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제43조",
+     "expect": "임금 지급",
+     "status": "ok",
+     "actual": "임금 지급",
+     "effective": "2026-10-02",
+     "used_in": [
+      "계약서:임금 임의 공제·상계",
+      "상황:임금체불·퇴직금"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제49조",
+     "expect": "",
+     "status": "ok",
+     "actual": "임금의 시효",
+     "effective": "2026-10-02",
+     "used_in": [
+      "숫자:임금체불·퇴직금"
+     ]
+    },
+    {
+     "law": "근로기준법",
+     "art": "제56조",
+     "expect": "",
+     "status": "ok",
+     "actual": "연장ㆍ야간 및 휴일 근로",
+     "effective": "2026-10-02",
+     "used_in": [
+      "계약서:포괄임금 약정"
+     ]
+    },
+    {
+     "law": "근로자퇴직급여 보장법",
+     "art": "제8조",
+     "expect": "퇴직금제도의 설정 등",
+     "status": "ok",
+     "actual": "퇴직금제도의 설정 등",
+     "effective": "2026-07-01",
+     "used_in": [
+      "계약서:퇴직금 사전 포기",
+      "상황:임금체불·퇴직금",
+      "숫자:임금체불·퇴직금"
+     ]
+    },
+    {
+     "law": "금융소비자 보호에 관한 법률",
+     "art": "제36조",
+     "expect": "분쟁의 조정",
+     "status": "ok",
+     "actual": "분쟁의 조정",
+     "effective": "2026-01-02",
+     "used_in": [
+      "상황:보험금 분쟁"
+     ]
+    },
+    {
+     "law": "금융소비자보호법",
+     "art": "제36조",
+     "expect": "",
+     "status": "ok",
+     "actual": "분쟁의 조정",
+     "effective": "2026-01-02",
+     "used_in": [
+      "숫자:보험금 분쟁"
+     ]
+    },
+    {
+     "law": "대한민국헌법",
+     "art": "제113조",
+     "expect": "결정 정족수",
+     "status": "ok",
+     "actual": "",
+     "effective": "1988-02-25",
+     "used_in": [
+      "용어:탄핵"
+     ]
+    },
+    {
+     "law": "대한민국헌법",
+     "art": "제27조",
+     "expect": "무죄추정 등",
+     "status": "ok",
+     "actual": "",
+     "effective": "1988-02-25",
+     "used_in": [
+      "용어:기소"
+     ]
+    },
+    {
+     "law": "대한민국헌법",
+     "art": "제65조",
+     "expect": "탄핵소추",
+     "status": "ok",
+     "actual": "",
+     "effective": "1988-02-25",
+     "used_in": [
+      "용어:탄핵"
+     ]
+    },
+    {
+     "law": "도로교통법",
+     "art": "제148조의2",
+     "expect": "벌칙",
+     "status": "ok",
+     "actual": "벌칙",
+     "effective": "2027-04-14",
+     "used_in": [
+      "용어:음주운전"
+     ]
+    },
+    {
+     "law": "도로교통법",
+     "art": "제44조",
+     "expect": "",
+     "status": "ok",
+     "actual": "술에 취한 상태에서의 운전 금지",
+     "effective": "2027-04-14",
+     "used_in": [
+      "숫자:교통사고",
+      "용어:음주운전"
+     ]
+    },
+    {
+     "law": "도로교통법",
+     "art": "제54조",
+     "expect": "사고발생 시의 조치",
+     "status": "ok",
+     "actual": "사고발생 시의 조치",
+     "effective": "2027-04-14",
+     "used_in": [
+      "상황:교통사고"
+     ]
+    },
+    {
+     "law": "민법",
+     "art": "제1000조",
+     "expect": "상속의 순위",
+     "status": "ok",
+     "actual": "상속의 순위",
+     "effective": "2026-03-17",
+     "used_in": [
+      "상황:상속·유류분"
+     ]
+    },
+    {
+     "law": "민법",
+     "art": "제1009조",
+     "expect": "법정상속분",
+     "status": "ok",
+     "actual": "법정상속분",
+     "effective": "2026-03-17",
+     "used_in": [
+      "상황:상속·유류분",
+      "숫자:상속·유류분"
+     ]
+    },
+    {
+     "law": "민법",
+     "art": "제1019조",
+     "expect": "승인, 포기의 기간",
+     "status": "ok",
+     "actual": "승인, 포기의 기간",
+     "effective": "2026-03-17",
+     "used_in": [
+      "상황:상속·유류분",
+      "숫자:상속·유류분"
+     ]
+    },
+    {
+     "law": "민법",
+     "art": "제110조",
+     "expect": "사기, 강박에 의한 의사표시",
+     "status": "ok",
+     "actual": "사기, 강박에 의한 의사표시",
+     "effective": "2026-03-17",
+     "used_in": [
+      "상황:계약사기"
+     ]
+    },
+    {
+     "law": "민법",
+     "art": "제1112조",
+     "expect": "유류분의 권리자와 유류분",
+     "status": "ok",
+     "actual": "유류분의 권리자와 유류분",
+     "effective": "2026-03-17",
+     "used_in": [
+      "상황:상속·유류분",
+      "숫자:상속·유류분"
+     ]
+    },
+    {
+     "law": "민법",
+     "art": "제146조",
+     "expect": "",
+     "status": "ok",
+     "actual": "취소권의 소멸",
+     "effective": "2026-03-17",
+     "used_in": [
+      "숫자:계약사기"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "topic_facts",
+   "title": "상황 안내 핵심 숫자 ↔ 근거 조문 본문",
+   "services": [
+    "렛츠로"
+   ],
+   "method": "상황별 큰 숫자(기간·금액·횟수)가 근거로 적은 조문 본문에 실제로 나오는지 문자열로 대조",
+   "total": 27,
+   "passed": 27,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 9,
+   "items": [
+    {
+     "topic": "jeonse-fraud",
+     "idx": 0,
+     "n": "5억",
+     "label": "피해자 인정 보증금 기준",
+     "basis": "전세사기피해자법 제3조",
+     "status": "ok"
+    },
+    {
+     "topic": "jeonse-fraud",
+     "idx": 1,
+     "n": "20년",
+     "label": "사기죄 법정형 상한",
+     "basis": "형법 제347조",
+     "status": "ok"
+    },
+    {
+     "topic": "jeonse-fraud",
+     "idx": 2,
+     "n": "50억+",
+     "label": "무기 또는 5년 이상",
+     "basis": "특정경제범죄법 제3조",
+     "status": "ok"
+    },
+    {
+     "topic": "deposit",
+     "idx": 0,
+     "n": "익일 0시",
+     "label": "대항력이 생기는 시점",
+     "basis": "주택임대차보호법 제3조",
+     "status": "ok"
+    },
+    {
+     "topic": "deposit",
+     "idx": 1,
+     "n": "1회·2년",
+     "label": "계약갱신요구권",
+     "basis": "주택임대차보호법 제6조의3",
+     "status": "ok"
+    },
+    {
+     "topic": "deposit",
+     "idx": 2,
+     "n": "5%",
+     "label": "차임·보증금 증액 상한",
+     "basis": "주택임대차보호법 제7조",
+     "status": "ok"
+    },
+    {
+     "topic": "commercial-lease",
+     "idx": 0,
+     "n": "10년",
+     "label": "갱신요구권 보장 기간",
+     "basis": "상가건물 임대차보호법 제10조",
+     "status": "ok"
+    },
+    {
+     "topic": "commercial-lease",
+     "idx": 1,
+     "n": "6개월",
+     "label": "권리금 회수기회 보호",
+     "basis": "상가건물 임대차보호법 제10조의4",
+     "status": "ok"
+    },
+    {
+     "topic": "commercial-lease",
+     "idx": 2,
+     "n": "3기",
+     "label": "차임 연체 해지 사유",
+     "basis": "상가건물 임대차보호법 제10조의8",
+     "status": "ok"
+    },
+    {
+     "topic": "contract-fraud",
+     "idx": 0,
+     "n": "20년",
+     "label": "사기죄 법정형 상한",
+     "basis": "형법 제347조",
+     "status": "ok"
+    },
+    {
+     "topic": "contract-fraud",
+     "idx": 1,
+     "n": "3년",
+     "label": "사기 계약 취소 기간",
+     "basis": "민법 제146조",
+     "status": "ok"
+    },
+    {
+     "topic": "contract-fraud",
+     "idx": 2,
+     "n": "5억+",
+     "label": "3년 이상 유기징역",
+     "basis": "특정경제범죄법 제3조",
+     "status": "ok"
+    },
+    {
+     "topic": "dismissal",
+     "idx": 0,
+     "n": "3개월",
+     "label": "구제신청 기한",
+     "basis": "근로기준법 제28조",
+     "status": "ok"
+    },
+    {
+     "topic": "dismissal",
+     "idx": 1,
+     "n": "30일",
+     "label": "해고 예고 기간",
+     "basis": "근로기준법 제26조",
+     "status": "ok"
+    },
+    {
+     "topic": "wages",
+     "idx": 0,
+     "n": "14일",
+     "label": "퇴직 후 지급 기한",
+     "basis": "근로기준법 제36조",
+     "status": "ok"
+    },
+    {
+     "topic": "wages",
+     "idx": 1,
+     "n": "1년",
+     "label": "퇴직금 발생 요건",
+     "basis": "근로자퇴직급여 보장법 제8조",
+     "status": "ok"
+    },
+    {
+     "topic": "wages",
+     "idx": 2,
+     "n": "3년",
+     "label": "임금채권 소멸시효",
+     "basis": "근로기준법 제49조",
+     "status": "ok"
+    },
+    {
+     "topic": "traffic",
+     "idx": 1,
+     "n": "20km/h",
+     "label": "과속 중과실 기준",
+     "basis": "교통사고처리 특례법 제3조",
+     "status": "ok"
+    },
+    {
+     "topic": "traffic",
+     "idx": 2,
+     "n": "0.03%",
+     "label": "음주운전 기준",
+     "basis": "도로교통법 제44조",
+     "status": "ok"
+    },
+    {
+     "topic": "inheritance",
+     "idx": 0,
+     "n": "3개월",
+     "label": "승인·포기 결정 기간",
+     "basis": "민법 제1019조",
+     "status": "ok"
+    },
+    {
+     "topic": "inheritance",
+     "idx": 1,
+     "n": "1.5 : 1",
+     "label": "배우자 : 자녀 상속분",
+     "basis": "민법 제1009조",
+     "status": "ok"
+    },
+    {
+     "topic": "inheritance",
+     "idx": 2,
+     "n": "1/2",
+     "label": "자녀·배우자 유류분",
+     "basis": "민법 제1112조",
+     "status": "ok"
+    },
+    {
+     "topic": "defamation",
+     "idx": 0,
+     "n": "7년",
+     "label": "온라인 허위사실 명예훼손",
+     "basis": "정보통신망법 제70조",
+     "status": "ok"
+    },
+    {
+     "topic": "defamation",
+     "idx": 1,
+     "n": "3년",
+     "label": "온라인 사실 적시 명예훼손",
+     "basis": "정보통신망법 제70조",
+     "status": "ok"
+    },
+    {
+     "topic": "defamation",
+     "idx": 2,
+     "n": "6개월",
+     "label": "모욕죄 고소 기간",
+     "basis": "형사소송법 제230조",
+     "status": "ok"
+    },
+    {
+     "topic": "insurance",
+     "idx": 0,
+     "n": "3년",
+     "label": "보험금청구권 소멸시효",
+     "basis": "상법 제662조",
+     "status": "ok"
+    },
+    {
+     "topic": "insurance",
+     "idx": 1,
+     "n": "1개월·3년",
+     "label": "고지의무 위반 해지 기한",
+     "basis": "상법 제651조",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "id": "concept_numbers",
+   "title": "법률 용어 설명의 법정형·기간 ↔ 인용 조문",
+   "services": [
+    "렛츠로",
+    "뉴스보드"
+   ],
+   "method": "뉴스 해설에 붙는 법률 용어 설명에서 ‘N년 이하’·‘N천만 원 이하’ 같은 표현을 뽑아 함께 인용한 조문 본문과 대조",
+   "total": 6,
+   "passed": 6,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 20,
+   "items": [
+    {
+     "concept": "집행유예",
+     "id": "probation",
+     "claims": [
+      "3년",
+      "500만원",
+      "1년",
+      "5년"
+     ],
+     "status": "ok"
+    },
+    {
+     "concept": "공무집행방해",
+     "id": "obstruction",
+     "claims": [
+      "5년",
+      "1천만원"
+     ],
+     "status": "ok"
+    },
+    {
+     "concept": "사기",
+     "id": "fraud",
+     "claims": [
+      "20년",
+      "5천만원"
+     ],
+     "status": "ok"
+    },
+    {
+     "concept": "성범죄",
+     "id": "sexual",
+     "claims": [
+      "3년",
+      "10년",
+      "500만원"
+     ],
+     "status": "ok"
+    },
+    {
+     "concept": "살인",
+     "id": "homicide",
+     "claims": [
+      "5년"
+     ],
+     "status": "ok"
+    },
+    {
+     "concept": "선거법 위반",
+     "id": "election",
+     "claims": [
+      "100만원"
+     ],
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "id": "insu_case_refs",
+   "title": "렛츠인슈 분쟁 사례 인용 판례 ↔ 법제처 판례 아카이브",
+   "services": [
+    "렛츠인슈",
+    "뉴스보드",
+    "렛츠로"
+   ],
+   "method": "보험금 분쟁 사례 본문의 대법원 사건번호를 뉴스보드가 동기화한 법제처 판례 아카이브에서 찾아 존재·사건명·선고일 확인",
+   "total": 4,
+   "passed": 0,
+   "flagged": 0,
+   "unverified": 4,
+   "skipped": 1,
+   "items": [
+    {
+     "case_no": "2022다216749",
+     "scenario": "백내장 다초점 인공수정체 삽입술 입원의료비 부지급 분쟁",
+     "scenario_id": "indemnity_cataract_multifocal",
+     "status": "not_in_archive",
+     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+    },
+    {
+     "case_no": "2018다254203",
+     "scenario": "직장/위 신경내분비종양(유암종 D37.5) 경계성종양 분류 및 일반암 삭감 분쟁",
+     "scenario_id": "cancer_d37_neuroendocrine",
+     "status": "not_in_archive",
+     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+    },
+    {
+     "case_no": "2017다278144",
+     "scenario": "급성심근경색증(I21) 돌연사 또는 효소 수치 미충족 시 진단비 분쟁",
+     "scenario_id": "heart_i21_unspecified_infarction",
+     "status": "not_in_archive",
+     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+    },
+    {
+     "case_no": "2019다282218",
+     "scenario": "아파트 누수로 인한 우리 집 바닥 철거 및 배관 방수 공사비 부지급",
+     "scenario_id": "liability_water_leak_preservation",
+     "status": "not_in_archive",
+     "note": "아카이브 기간 안이지만 사건번호를 찾지 못함 (오기·미공개 판결 가능성)"
+    }
+   ]
+  },
+  {
+   "id": "insu_crosslinks",
+   "title": "렛츠인슈 판례 교차링크 ↔ 판례 아카이브",
+   "services": [
+    "렛츠인슈",
+    "뉴스보드"
+   ],
+   "method": "렛츠인슈가 연결한 판례의 사건번호·선고일·법원을 아카이브 원장과 필드 단위로 대조",
+   "total": 28,
+   "passed": 28,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 0,
+   "items": [
+    {
+     "id": "prec:624755",
+     "case_no": "2026고합1",
+     "case_name": "업무상과실치사",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624961",
+     "case_no": "2022도924",
+     "case_name": "자동차불법사용",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624945",
+     "case_no": "2025다217842",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624907",
+     "case_no": "2024다208865",
+     "case_name": "임대료청구의소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624943",
+     "case_no": "2026다202771",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624525",
+     "case_no": "2026두30419",
+     "case_name": "종합소득세부과처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624503",
+     "case_no": "2023다282927",
+     "case_name": "보험금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624567",
+     "case_no": "2026마6750",
+     "case_name": "채권압류및추심명령",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624553",
+     "case_no": "2026다202857",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624501",
+     "case_no": "2026다200535",
+     "case_name": "보험금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624321",
+     "case_no": "2023도3217",
+     "case_name": "업무상과실치상",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624319",
+     "case_no": "2026다202526",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624317",
+     "case_no": "2024므12628",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624309",
+     "case_no": "2026두30111",
+     "case_name": "법인세부과처분등취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624307",
+     "case_no": "2026다201337",
+     "case_name": "건물인도·손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624233",
+     "case_no": "2026다201325",
+     "case_name": "보험금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:623717",
+     "case_no": "2026모683",
+     "case_name": "추징보전청구인용결정에대한재항고",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:623839",
+     "case_no": "2023다290355",
+     "case_name": "채무부존재확인·부정경쟁행위금지및손해배상",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622919",
+     "case_no": "2026다201948",
+     "case_name": "계약금반환등·손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622961",
+     "case_no": "2025다220404",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622945",
+     "case_no": "2026다200335",
+     "case_name": "구상금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622971",
+     "case_no": "2026다201978",
+     "case_name": "보증금반환",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:623069",
+     "case_no": "2025도11170",
+     "case_name": "범인도피방조·도로교통법위반(음주운전)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:623955",
+     "case_no": "2026가합3511",
+     "case_name": "부당이득반환청구의소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622897",
+     "case_no": "2025가단51631",
+     "case_name": "약정금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622875",
+     "case_no": "2025나204080",
+     "case_name": "배당이의",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624003",
+     "case_no": "2025나10110",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:622259",
+     "case_no": "2025다219520",
+     "case_name": "손해배상(기)[지방자치단체가 다함께돌봄센터를 설치하여 민간단체에 운영을 위탁한 경우, 민간단체에 고용된 돌봄교사의 불법행위에 대하여 지방자치단체의 사용자책임이 인정되는지 여부가 문제 된 사건]",
+     "status": "ok",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "law_sync",
+   "title": "렛츠로 최근 판례 ↔ 판례 아카이브",
+   "services": [
+    "렛츠로",
+    "뉴스보드"
+   ],
+   "method": "렛츠로 화면에 쓰는 최근 판례 120건이 원장과 같은 사건번호·선고일·사건명인지 대조",
+   "total": 120,
+   "passed": 120,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 0,
+   "items": [
+    {
+     "id": "prec:624755",
+     "case_no": "2026고합1",
+     "case_name": "업무상과실치사",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624699",
+     "case_no": "2025고단6389",
+     "case_name": "부정청탁및금품등수수의금지에관한법률위반",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624879",
+     "case_no": "2025마7481",
+     "case_name": "가등기말소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624905",
+     "case_no": "2026으552",
+     "case_name": "이행명령",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624949",
+     "case_no": "2026다200569",
+     "case_name": "약정금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624969",
+     "case_no": "2025다218240",
+     "case_name": "토지인도·소유권말소등기",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624971",
+     "case_no": "2023두36473",
+     "case_name": "폐기물처리(중간처분-기계적처분)사업계획부적합통보처분취소청구",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624895",
+     "case_no": "2024두61155",
+     "case_name": "교원소청심사위원회결정취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624903",
+     "case_no": "2026다202155",
+     "case_name": "예금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624961",
+     "case_no": "2022도924",
+     "case_name": "자동차불법사용",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624959",
+     "case_no": "2026도2207",
+     "case_name": "업무방해·명예훼손",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624945",
+     "case_no": "2025다217842",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624907",
+     "case_no": "2024다208865",
+     "case_name": "임대료청구의소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624967",
+     "case_no": "2026다201223",
+     "case_name": "주식매매대금청구의소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624943",
+     "case_no": "2026다202771",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624537",
+     "case_no": "2026다202594",
+     "case_name": "렌탈계약의양수금·부당이득금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624525",
+     "case_no": "2026두30419",
+     "case_name": "종합소득세부과처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624555",
+     "case_no": "2025두32147",
+     "case_name": "양도소득세경정거부처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624495",
+     "case_no": "2022두42020",
+     "case_name": "법인세경정거부처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624493",
+     "case_no": "2023후10736",
+     "case_name": "등록무효(상)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624503",
+     "case_no": "2023다282927",
+     "case_name": "보험금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624519",
+     "case_no": "2022두67357",
+     "case_name": "양도소득세경정거부처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624567",
+     "case_no": "2026마6750",
+     "case_name": "채권압류및추심명령",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624563",
+     "case_no": "2026모1971",
+     "case_name": "재판확정기록열람등사거부처분취소·변경기각결정에대한재항고",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624247",
+     "case_no": "2026두30500",
+     "case_name": "경정거부처분취소의소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624551",
+     "case_no": "2026다203274",
+     "case_name": "소유권이전등기",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624553",
+     "case_no": "2026다202857",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624501",
+     "case_no": "2026다200535",
+     "case_name": "보험금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624489",
+     "case_no": "2026두30758",
+     "case_name": "경정거부처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624235",
+     "case_no": "2025두33035",
+     "case_name": "부가가치세경정거부처분취소",
+     "status": "ok",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "index_counts",
+   "title": "검색 색인 ↔ 원천 파일 건수",
+   "services": [
+    "렛츠로"
+   ],
+   "method": "검색 색인의 유형별 건수가 원천 JSON 레코드 수와 같은지 대조",
+   "total": 5,
+   "passed": 5,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 0,
+   "items": [
+    {
+     "type": "prec",
+     "index": 120,
+     "source": 120,
+     "status": "ok"
+    },
+    {
+     "type": "detc",
+     "index": 60,
+     "source": 60,
+     "status": "ok"
+    },
+    {
+     "type": "expc",
+     "index": 80,
+     "source": 80,
+     "status": "ok"
+    },
+    {
+     "type": "bill",
+     "index": 273,
+     "source": 273,
+     "status": "ok"
+    },
+    {
+     "type": "guide",
+     "index": 6,
+     "source": 6,
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "id": "people_links",
+   "title": "렛츠로 인물 연결 ↔ 렛츠피플 프로필 · 뉴스보드 기사",
+   "services": [
+    "렛츠로",
+    "렛츠피플",
+    "뉴스보드"
+   ],
+   "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
+   "total": 15,
+   "passed": 15,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 0,
+   "items": [
+    {
+     "id": "wd-Q18733656",
+     "name": "조희대",
+     "status": "ok",
+     "role": "판사"
+    },
+    {
+     "id": "wd-Q16092129",
+     "name": "최민희",
+     "status": "ok",
+     "role": "언론인, 정치인"
+    },
+    {
+     "id": "wd-Q97199071",
+     "name": "한동훈",
+     "status": "ok",
+     "role": "검사, 공무원"
+    },
+    {
+     "id": "wd-Q16090635",
+     "name": "윤석열",
+     "status": "ok",
+     "role": "검사, 변호사"
+    },
+    {
+     "id": "wd-Q356666",
+     "name": "한덕수",
+     "status": "ok",
+     "role": "외교관, 행정부 수반"
+    },
+    {
+     "id": "wd-Q113490128",
+     "name": "김용현",
+     "status": "ok",
+     "role": "군인, 정치인"
+    },
+    {
+     "id": "wd-Q12625765",
+     "name": "황교안",
+     "status": "ok",
+     "role": "정치인, 변호사"
+    },
+    {
+     "id": "wd-Q12614976",
+     "name": "전광훈",
+     "status": "ok",
+     "role": "정치인, 신학자"
+    },
+    {
+     "id": "wd-Q112063662",
+     "name": "장동혁",
+     "status": "ok",
+     "role": "정치인, 변호사"
+    },
+    {
+     "id": "wd-Q12612463",
+     "name": "이재명",
+     "status": "ok",
+     "role": "변호사"
+    },
+    {
+     "id": "wd-Q6314326",
+     "name": "이준석",
+     "status": "ok",
+     "role": "정치인, 사업가"
+    },
+    {
+     "id": "wd-Q14345",
+     "name": "노무현",
+     "status": "ok",
+     "role": "판사, 변호사"
+    },
+    {
+     "id": "wd-Q16091294",
+     "name": "이혜훈",
+     "status": "ok",
+     "role": "정치인"
+    },
+    {
+     "id": "wd-Q41103379",
+     "name": "박지원",
+     "status": "ok",
+     "role": "정치인"
+    },
+    {
+     "id": "wd-Q483892",
+     "name": "이재룡",
+     "status": "ok",
+     "role": "영화 배우, 배우"
+    }
+   ]
+  },
+  {
+   "id": "news_links",
+   "title": "뉴스보드 법률 기사 연결",
+   "services": [
+    "뉴스보드",
+    "렛츠로"
+   ],
+   "method": "원문 링크·중복·쟁점 연결 여부 확인",
+   "total": 37,
+   "passed": 37,
+   "flagged": 0,
+   "unverified": 0,
+   "skipped": 0,
+   "items": [
+    {
+     "id": "news:i23b2ccb6",
+     "title": "‘원광보건대 학력 누락’ 한준호 행안부 장관 후보자, 중수청에 고발당해",
+     "press": "매일경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:원광보건대학력누락한준호공무집행방해",
+     "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:전국법원장회의재판독립침해하는부당한",
+     "title": "전국법원장회의 \"재판 독립 침해하는 부당한 탄핵에 단호히 반대\"",
+     "press": "조선일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:평양무인기투입윤석열2심징역23년1",
+     "title": "[속보] ‘평양 무인기 투입’ 윤석열 2심 징역 23년…1심보다 7년 줄어",
+     "press": "경향신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:제자성폭행남경주징역1년6개월판결에",
+     "title": "‘제자 성폭행’ 남경주 징역 1년 6개월 판결에 공소청 항소…유준상·송승환 탄원 철회",
+     "press": "강원일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i7f6b7be3",
+     "title": "장동혁 “대법원장 탄핵, 개가 주인 무는 짓”",
+     "press": "문화일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i18e5861f",
+     "title": "국힘 “민주당, 曺 탄핵 인용에 자신 있다면 기각시 전원 의원직 사퇴·당 해산 약속하라”",
+     "press": "서울경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i89ed72d7",
+     "title": "‘세종시 중학교 흉기살인’ 피의자는 35세 김건학…신상공개",
+     "press": "디지털타임스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:평양무인기윤석열2심서징역23년1심",
+     "title": "[속보] ’평양 무인기’ 윤석열, 2심서 징역 23년…1심보다 7년 줄어",
+     "press": "연합뉴스TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:id596bf6b",
+     "title": "전국 법원장 \"부당한 탄핵 등 정치적 시도 단호히 반대\"",
+     "press": "머니투데이",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i783cc77f",
+     "title": "세종 중학교 흉기난동 피의자 신상공개…35세 김건학",
+     "press": "국민일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i07a7355e",
+     "title": "윤석열, ‘북한 무인기 작전’ 혐의 2심 징역 23년…7년 감형",
+     "press": "세계일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:iff45e02a",
+     "title": "[속보] 세무사 수석 구속영장 기각…\"증거인멸 염려 적어\"",
+     "press": "부산일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i150d5f4c",
+     "title": "김어준 만난 최민희 “정치적 사형 선고…재심 기각시 법적 대응”",
+     "press": "중앙일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ieafa6a2c",
+     "title": "‘제자 성폭행 혐의’ 남경주, 사건 열흘 뒤 편지…“세상에 알리지 말아달라”",
+     "press": "강원일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i20e35e19",
+     "title": "'내란선동 혐의' 황교안에 징역 10년 구형…내년 1월 28일 선고(종합)",
+     "press": "뉴스1",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ic11bd0fa",
+     "title": "카카오 SM엔터 인수부터 김범수 무죄 확정까지 '격랑의 3년 9개월'",
+     "press": "아이뉴스24",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i9b58a3eb",
+     "title": "경찰 ‘AI 커닝 자수’ 세무 수석 구속영장 신청…“도주 우려”",
+     "press": "국민일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i2a2a305c",
+     "title": "창원지법 전체판사회의 \"법관 탄핵 추진, 사법권 독립·헌법 가치 훼손\"",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i01d40a48",
+     "title": "공소청, 전광훈 구속영장 청구…102억대 불법 기부 혐의",
+     "press": "노컷뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i06c710c5",
+     "title": "초등 여학생 숙박업소 불러내 술 먹이고 성폭행한 30대 강남 유명 학원장 구속",
+     "press": "강원일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ia50bd266",
+     "title": "조희대 탄핵 추진에 판사들 ‘부글부글’… 30일 법관회의 촉각",
+     "press": "국민일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:icfe147e1",
+     "title": "한덕수 '파기환송' 후폭풍...'탄핵 추진'에 조희대 묵묵부답",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ifb5b3124",
+     "title": "박지윤 ‘이혼 악플러’ 잡고 보니 전남편 최동석…명예훼손 혐의 송치",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie24a6ac2",
+     "title": "[속보] 김민석 \"조희대 탄핵해야겠다 판단\"… 한덕수 파기환송에 \"역사적 반역\"",
+     "press": "한국일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i776f048d",
+     "title": "與, 조희대 대법원장 탄핵 추진키로…\"절차·내용 지도부 위임\"",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:icc07c9bf",
+     "title": "대법원, ‘내란 중요 임무 종사’ 혐의 한덕수 사건 일부 파기환송",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:if00e8c45",
+     "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i4ba93d20",
+     "title": "[속보] 20대 성범죄 피의자 뒤쫓은 형사들, 7km 추격전 끝 실탄 쏴 검거",
+     "press": "디지털타임스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i1283156d",
+     "title": "최동석, ‘박지윤 상간자’ 위자료 소송 항소심서 일부 승소",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "news_cases",
+   "title": "언론 보도 판결 ↔ 복수 언론사 교차 확인",
+   "services": [
+    "뉴스보드"
+   ],
+   "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
+   "total": 3076,
+   "passed": 508,
+   "flagged": 0,
+   "unverified": 2568,
+   "skipped": 0,
+   "items": [
+    {
+     "id": "ne558171943b7",
+     "charge": "사기",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n95191e9a650c",
+     "charge": "기타",
+     "reports": 2,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": ""
+    },
+    {
+     "id": "n70ea67fb74dd",
+     "charge": "기타",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n4ac194da2365",
+     "charge": "성범죄",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "nd36c09b88d7f",
+     "charge": "기타",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n4c5c368abce5",
+     "charge": "기타",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n6f6ae50744cd",
+     "charge": "공무집행방해",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n84aae05960c6",
+     "charge": "상해",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n4c496cd6d715",
+     "charge": "선거·정치자금",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "nb08a7d789f99",
+     "charge": "교통(위험운전·사망)",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n763884afb0a6",
+     "charge": "사기",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n83d391f2e82c",
+     "charge": "마약",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "ne3190051ed30",
+     "charge": "기타",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n01ee5fa3bae1",
+     "charge": "성범죄",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "ndf345b51cbb5",
+     "charge": "횡령·배임",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "ndc543bed4d62",
+     "charge": "기타",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n6f88962077e7",
+     "charge": "상해",
+     "reports": 1,
+     "date": "2026-12-01",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n364b4ac114e3",
+     "charge": "기타",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n5a0ba0adb97d",
+     "charge": "내란",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n462916969b57",
+     "charge": "내란",
+     "reports": 1,
+     "date": "2026-11-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "nf0918a43d9b7",
+     "charge": "아동학대",
+     "reports": 3,
+     "date": "2026-12-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "ne9ffa3fbcd02",
+     "charge": "상해",
+     "reports": 39,
+     "date": "2026-12-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "ne07b5ed89b5f",
+     "charge": "뇌물",
+     "reports": 12,
+     "date": "2026-12-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n3e3645925cf2",
+     "charge": "상해",
+     "reports": 24,
+     "date": "2026-12-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "nf624068e6414",
+     "charge": "내란",
+     "reports": 13,
+     "date": "2026-11-30",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "nc49fd6b76447",
+     "charge": "기타",
+     "reports": 2,
+     "date": "2026-11-30",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n1984756c47e0",
+     "charge": "아동학대",
+     "reports": 2,
+     "date": "2026-12-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n3bbd36fde798",
+     "charge": "교통(위험운전·사망)",
+     "reports": 2,
+     "date": "2026-12-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "nd08269b854a2",
+     "charge": "내란",
+     "reports": 2,
+     "date": "2026-11-30",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n63f0415b2d2f",
+     "charge": "내란",
+     "reports": 3,
+     "date": "2026-11-30",
+     "status": "ok",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "service_audit",
+   "title": "서비스별 출처 없는 지표 점검",
+   "services": [
+    "렛츠인슈",
+    "렛츠피플",
+    "뉴스보드"
+   ],
+   "method": "수치 필드에 측정 시각·출처·근거 링크가 함께 있는지 점검 (RULE #75 실측 원칙)",
+   "total": 55,
+   "passed": 33,
+   "flagged": 0,
+   "unverified": 22,
+   "skipped": 0,
+   "items": [
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "indemnity_cataract_multifocal",
+     "value": "적정 검사지 및 6시간 입원 차트 구비 시 85% 이상 수령 가능",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "indemnity_chiro_10th_audit",
+     "value": "치료 호전 평가 기록지 구비 시 90% 이상 지급",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "indemnity_mammotome_breast",
+     "value": "초음파 차트 및 병리결과지 첨부 시 95% 이상 승소",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "indemnity_rhinitis_septoplasty",
+     "value": "비강통기도 검사지 구비 시 90% 이상 지급",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "cancer_c77_metastasis_primary",
+     "value": "설명의무 위반 입증 시 95% 승소",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "cancer_d37_neuroendocrine",
+     "value": "병리검사지 기재 항목 충족 시 90% 일반암 전액 수령",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "brain_i63_lacunar_infarction",
+     "value": "급성 병변 확인 시 90% 이상 지급",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "heart_i21_unspecified_infarction",
+     "value": "구급일지상 흉통 정황 확인 시 80% 이상 수령",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "surgery_hifu_uterine_fibroid",
+     "value": "괴사율 입증 시 95% 전액 지급",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "liability_water_leak_preservation",
+     "value": "손해방지비용 청구서와 판례 제출 시 90% 이상 전액 수령",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "dental_implant_bone_graft",
+     "value": "자가골/인공골 이식 확인서 구비 시 90% 이상 수령",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "dementia_caregiver_cdr2",
+     "value": "종합인지평가 결과지 구비 시 92% 승인",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "indemnity_knee_cartistem",
+     "value": "KL 등급 충족 시 90% 이상 지급",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "cancer_targeted_drug_offlabel",
+     "value": "다학제 승인 서류 구비 시 88% 수령",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "surgery_colon_polypectomy_grade",
+     "value": "내시경 수술기록지 첨부 시 98% 승소",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠인슈",
+     "file": "claim_examination_matrix.json",
+     "field": "success_rate_eval",
+     "id": "traffic_victim_fault_ratio_680",
+     "value": "특약 약관 확인 시 95% 즉시 지급",
+     "status": "unsourced_metric",
+     "note": "수령 가능성 %에 산출 근거·출처 필드 없음"
+    },
+    {
+     "service": "렛츠피플",
+     "file": "trending_people.json",
+     "field": "trend_score·sparkline·change_rate",
+     "id": "wd-Q495980",
+     "value": "봉준호 98 +38.4%",
+     "status": "unsourced_metric",
+     "note": "화제도·추이 수치에 측정 시각·출처 없음"
+    },
+    {
+     "service": "렛츠피플",
+     "file": "trending_people.json",
+     "field": "trend_score·sparkline·change_rate",
+     "id": "wd-Q439722",
+     "value": "손흥민 96 +27.6%",
+     "status": "unsourced_metric",
+     "note": "화제도·추이 수치에 측정 시각·출처 없음"
+    },
+    {
+     "service": "렛츠피플",
+     "file": "trending_people.json",
+     "field": "trend_score·sparkline·change_rate",
+     "id": "wd-Q305177",
+     "value": "젠슨 황 94 +45.2%",
+     "status": "unsourced_metric",
+     "note": "화제도·추이 수치에 측정 시각·출처 없음"
+    },
+    {
+     "service": "렛츠피플",
+     "file": "trending_people.json",
+     "field": "trend_score·sparkline·change_rate",
+     "id": "wd-Q12612463",
+     "value": "이재명 93 +18.5%",
+     "status": "unsourced_metric",
+     "note": "화제도·추이 수치에 측정 시각·출처 없음"
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q56226",
+     "value": "김정은 142건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": null,
+     "value": "남경주 125건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q18733656",
+     "value": "조희대 113건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i23b2ccb6",
+     "value": "28건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:원광보건대학력누락한준호공무집행방해",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:전국법원장회의재판독립침해하는부당한",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:평양무인기투입윤석열2심징역23년1",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:제자성폭행남경주징역1년6개월판결에",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i7f6b7be3",
+     "value": "16건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i18e5861f",
+     "value": "12건",
+     "status": "ok",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "lookup": {
+  "statutes": {
+   "공동주택관리법|제20조": {
+    "s": "ok",
+    "t": "층간소음의 방지 등",
+    "e": "2028-05-13"
+   },
+   "공직선거법|제250조": {
+    "s": "ok",
+    "t": "허위사실공표죄",
+    "e": "2026-10-02"
+   },
+   "공직선거법|제264조": {
+    "s": "ok",
+    "t": "당선인의 선거범죄로 인한 당선무효",
+    "e": "2026-10-02"
+   },
+   "교통사고처리특례법|제3조": {
+    "s": "ok",
+    "t": "처벌의 특례",
+    "e": "2025-06-04"
+   },
+   "교통사고처리특례법|제4조": {
+    "s": "ok",
+    "t": "보험 등에 가입된 경우의 특례",
+    "e": "2025-06-04"
+   },
+   "국민의형사재판참여에관한법률|제46조": {
+    "s": "ok",
+    "t": "재판장의 설명ㆍ평의ㆍ평결ㆍ토의 등",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제20조": {
+    "s": "ok",
+    "t": "위약 예정의 금지",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제23조": {
+    "s": "ok",
+    "t": "해고 등의 제한",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제26조": {
+    "s": "ok",
+    "t": "해고의 예고",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제27조": {
+    "s": "ok",
+    "t": "해고사유 등의 서면통지",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제28조": {
+    "s": "ok",
+    "t": "부당해고등의 구제신청",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제36조": {
+    "s": "ok",
+    "t": "금품 청산",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제43조": {
+    "s": "ok",
+    "t": "임금 지급",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제49조": {
+    "s": "ok",
+    "t": "임금의 시효",
+    "e": "2026-10-02"
+   },
+   "근로기준법|제56조": {
+    "s": "ok",
+    "t": "연장ㆍ야간 및 휴일 근로",
+    "e": "2026-10-02"
+   },
+   "근로자퇴직급여보장법|제8조": {
+    "s": "ok",
+    "t": "퇴직금제도의 설정 등",
+    "e": "2026-07-01"
+   },
+   "금융소비자보호에관한법률|제36조": {
+    "s": "ok",
+    "t": "분쟁의 조정",
+    "e": "2026-01-02"
+   },
+   "대한민국헌법|제113조": {
+    "s": "ok",
+    "t": "",
+    "e": "1988-02-25"
+   },
+   "대한민국헌법|제27조": {
+    "s": "ok",
+    "t": "",
+    "e": "1988-02-25"
+   },
+   "대한민국헌법|제65조": {
+    "s": "ok",
+    "t": "",
+    "e": "1988-02-25"
+   },
+   "도로교통법|제148조의2": {
+    "s": "ok",
+    "t": "벌칙",
+    "e": "2027-04-14"
+   },
+   "도로교통법|제44조": {
+    "s": "ok",
+    "t": "술에 취한 상태에서의 운전 금지",
+    "e": "2027-04-14"
+   },
+   "도로교통법|제54조": {
+    "s": "ok",
+    "t": "사고발생 시의 조치",
+    "e": "2027-04-14"
+   },
+   "민법|제1000조": {
+    "s": "ok",
+    "t": "상속의 순위",
+    "e": "2026-03-17"
+   },
+   "민법|제1009조": {
+    "s": "ok",
+    "t": "법정상속분",
+    "e": "2026-03-17"
+   },
+   "민법|제1019조": {
+    "s": "ok",
+    "t": "승인, 포기의 기간",
+    "e": "2026-03-17"
+   },
+   "민법|제110조": {
+    "s": "ok",
+    "t": "사기, 강박에 의한 의사표시",
+    "e": "2026-03-17"
+   },
+   "민법|제1112조": {
+    "s": "ok",
+    "t": "유류분의 권리자와 유류분",
+    "e": "2026-03-17"
+   },
+   "민법|제146조": {
+    "s": "ok",
+    "t": "취소권의 소멸",
+    "e": "2026-03-17"
+   },
+   "민법|제217조": {
+    "s": "ok",
+    "t": "매연 등에 의한 인지에 대한 방해금지",
+    "e": "2026-03-17"
+   },
+   "민법|제615조": {
+    "s": "ok",
+    "t": "차주의 원상회복의무와 철거권",
+    "e": "2026-03-17"
+   },
+   "민법|제750조": {
+    "s": "ok",
+    "t": "불법행위의 내용",
+    "e": "2026-03-17"
+   },
+   "민법|제751조": {
+    "s": "ok",
+    "t": "재산 이외의 손해의 배상",
+    "e": "2026-03-17"
+   },
+   "민사소송법|제396조": {
+    "s": "ok",
+    "t": "항소기간",
+    "e": "2026-10-02"
+   },
+   "부정청탁및금품등수수의금지에관한법률|제8조": {
+    "s": "ok",
+    "t": "금품등의 수수 금지",
+    "e": "2027-04-14"
+   },
+   "산업안전보건법|제38조": {
+    "s": "ok",
+    "t": "안전조치",
+    "e": "2027-04-28"
+   },
+   "상가건물임대차보호법|제10조": {
+    "s": "ok",
+    "t": "계약갱신 요구 등",
+    "e": "2026-05-12"
+   },
+   "상가건물임대차보호법|제10조의4": {
+    "s": "ok",
+    "t": "권리금 회수기회 보호 등",
+    "e": "2026-05-12"
+   },
+   "상가건물임대차보호법|제10조의8": {
+    "s": "ok",
+    "t": "차임연체와 해지",
+    "e": "2026-05-12"
+   },
+   "상가건물임대차보호법|제11조": {
+    "s": "ok",
+    "t": "차임 등의 증감청구권",
+    "e": "2026-05-12"
+   },
+   "상가건물임대차보호법|제3조": {
+    "s": "ok",
+    "t": "대항력 등",
+    "e": "2026-05-12"
+   },
+   "상법|제651조": {
+    "s": "ok",
+    "t": "고지의무위반으로 인한 계약해지",
+    "e": "2026-03-06"
+   },
+   "상법|제662조": {
+    "s": "ok",
+    "t": "소멸시효",
+    "e": "2026-03-06"
+   },
+   "소송촉진등에관한특례법|제25조": {
+    "s": "ok",
+    "t": "배상명령",
+    "e": "2026-06-02"
+   },
+   "소음ㆍ진동관리법|제21조의2": {
+    "s": "ok",
+    "t": "층간소음기준 등",
+    "e": "2025-10-01"
+   },
+   "약관의규제에관한법률|제14조": {
+    "s": "ok",
+    "t": "소송 제기의 금지 등",
+    "e": "2024-02-09"
+   },
+   "약관의규제에관한법률|제5조": {
+    "s": "ok",
+    "t": "약관의 해석",
+    "e": "2024-02-09"
+   },
+   "약관의규제에관한법률|제8조": {
+    "s": "ok",
+    "t": "손해배상액의 예정",
+    "e": "2024-02-09"
+   },
+   "약관의규제에관한법률|제9조": {
+    "s": "ok",
+    "t": "계약의 해제ㆍ해지",
+    "e": "2024-02-09"
+   },
+   "임금채권보장법|제7조": {
+    "s": "ok",
+    "t": "퇴직한 근로자에 대한 대지급금의 지급",
+    "e": "2026-12-08"
+   },
+   "자동차손해배상보장법|제3조": {
+    "s": "ok",
+    "t": "자동차손해배상책임",
+    "e": "2026-10-02"
+   },
+   "저작권법|제14조": {
+    "s": "ok",
+    "t": "저작인격권의 일신전속성",
+    "e": "2027-04-21"
+   },
+   "저작권법|제45조": {
+    "s": "ok",
+    "t": "저작재산권의 양도",
+    "e": "2027-04-21"
+   },
+   "전기통신금융사기피해방지및피해금환급에관한특별법|제3조": {
+    "s": "n/a",
+    "t": "",
+    "e": ""
+   },
+   "전기통신금융사기피해방지및피해금환급에관한특별법|제4조": {
+    "s": "n/a",
+    "t": "",
+    "e": ""
+   },
+   "전세사기피해자지원및주거안정에관한특별법|제3조": {
+    "s": "ok",
+    "t": "전세사기피해자의 요건",
+    "e": "2026-05-12"
+   },
+   "정보통신망이용촉진및정보보호등에관한법률|제44조의2": {
+    "s": "ok",
+    "t": "정보의 삭제요청 등",
+    "e": "2026-10-02"
+   },
+   "정보통신망이용촉진및정보보호등에관한법률|제70조": {
+    "s": "ok",
+    "t": "벌칙",
+    "e": "2026-10-02"
+   },
+   "주택임대차보호법|제3조": {
+    "s": "ok",
+    "t": "대항력 등",
+    "e": "2026-01-02"
+   },
+   "주택임대차보호법|제3조의2": {
+    "s": "ok",
+    "t": "보증금의 회수",
+    "e": "2026-01-02"
+   },
+   "주택임대차보호법|제3조의3": {
+    "s": "ok",
+    "t": "임차권등기명령",
+    "e": "2026-01-02"
+   },
+   "주택임대차보호법|제6조의3": {
+    "s": "ok",
+    "t": "계약갱신 요구 등",
+    "e": "2026-01-02"
+   },
+   "주택임대차보호법|제7조": {
+    "s": "ok",
+    "t": "차임 등의 증감청구권",
+    "e": "2026-01-02"
+   },
+   "주택임대차보호법|제8조": {
+    "s": "ok",
+    "t": "보증금 중 일정액의 보호",
+    "e": "2026-01-02"
+   },
+   "중대재해처벌등에관한법률|제6조": {
+    "s": "ok",
+    "t": "중대산업재해 사업주와 경영책임자등의 처벌",
+    "e": "2022-01-27"
+   },
+   "질서위반행위규제법|제2조": {
+    "s": "ok",
+    "t": "정의",
+    "e": "2026-10-02"
+   },
+   "전기통신금융사기피해방지및피해금환급에관한특별법|제9조": {
+    "s": "n/a",
+    "t": "",
+    "e": ""
+   },
+   "특정경제범죄가중처벌등에관한법률|제3조": {
+    "s": "ok",
+    "t": "(특정재산범죄의 가중처벌",
+    "e": "2018-03-20"
+   },
+   "특정중대범죄피의자등신상정보공개에관한법률|제4조": {
+    "s": "ok",
+    "t": "피의자의 신상정보 공개",
+    "e": "2026-10-02"
+   },
+   "행정기본법|제28조": {
+    "s": "ok",
+    "t": "과징금의 기준",
+    "e": "2025-03-18"
+   },
+   "헌법재판소법|제41조": {
+    "s": "ok",
+    "t": "위헌여부 심판의 제청",
+    "e": "1998-01-01"
+   },
+   "헌법재판소법|제68조": {
+    "s": "ok",
+    "t": "청구사유",
+    "e": "1998-01-01"
+   },
+   "형법|제129조": {
+    "s": "ok",
+    "t": "수뢰, 사전수뢰",
+    "e": "2026-10-02"
+   },
+   "형법|제136조": {
+    "s": "ok",
+    "t": "공무집행방해",
+    "e": "2026-10-02"
+   },
+   "형법|제137조": {
+    "s": "ok",
+    "t": "위계에 의한 공무집행방해",
+    "e": "2026-10-02"
+   },
+   "형법|제250조": {
+    "s": "ok",
+    "t": "살인, 존속살해",
+    "e": "2026-10-02"
+   },
+   "형법|제297조": {
+    "s": "ok",
+    "t": "강간",
+    "e": "2026-10-02"
+   },
+   "형법|제298조": {
+    "s": "ok",
+    "t": "강제추행",
+    "e": "2026-10-02"
+   },
+   "형법|제307조": {
+    "s": "ok",
+    "t": "명예훼손",
+    "e": "2026-10-02"
+   },
+   "형법|제310조": {
+    "s": "ok",
+    "t": "위법성의 조각",
+    "e": "2026-10-02"
+   },
+   "형법|제311조": {
+    "s": "ok",
+    "t": "모욕",
+    "e": "2026-10-02"
+   },
+   "형법|제347조": {
+    "s": "ok",
+    "t": "사기",
+    "e": "2026-10-02"
+   },
+   "형법|제347조의2": {
+    "s": "ok",
+    "t": "컴퓨터등 사용사기",
+    "e": "2026-10-02"
+   },
+   "형법|제355조": {
+    "s": "ok",
+    "t": "횡령, 배임",
+    "e": "2026-10-02"
+   },
+   "형법|제356조": {
+    "s": "ok",
+    "t": "업무상의 횡령과 배임",
+    "e": "2026-10-02"
+   },
+   "형법|제41조": {
+    "s": "ok",
+    "t": "형의 종류",
+    "e": "2026-10-02"
+   },
+   "형법|제51조": {
+    "s": "ok",
+    "t": "양형의 조건",
+    "e": "2026-10-02"
+   },
+   "형법|제62조": {
+    "s": "ok",
+    "t": "집행유예의 요건",
+    "e": "2026-10-02"
+   },
+   "형법|제65조": {
+    "s": "ok",
+    "t": "집행유예의 효과",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제201조의2": {
+    "s": "ok",
+    "t": "구속영장 청구와 피의자 심문",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제215조": {
+    "s": "ok",
+    "t": "압수, 수색, 검증",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제223조": {
+    "s": "ok",
+    "t": "고소권자",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제230조": {
+    "s": "ok",
+    "t": "고소기간",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제234조": {
+    "s": "ok",
+    "t": "고발",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제246조": {
+    "s": "ok",
+    "t": "국가소추주의",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제358조": {
+    "s": "ok",
+    "t": "항소제기기간",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제371조": {
+    "s": "ok",
+    "t": "상고할 수 있는 판결",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제374조": {
+    "s": "ok",
+    "t": "상고기간",
+    "e": "2026-10-02"
+   },
+   "형사소송법|제70조": {
+    "s": "ok",
+    "t": "구속의 사유",
+    "e": "2026-10-02"
+   }
+  },
+  "facts": {
+   "jeonse-fraud|0": "ok",
+   "jeonse-fraud|1": "ok",
+   "jeonse-fraud|2": "ok",
+   "deposit|0": "ok",
+   "deposit|1": "ok",
+   "deposit|2": "ok",
+   "commercial-lease|0": "ok",
+   "commercial-lease|1": "ok",
+   "commercial-lease|2": "ok",
+   "contract-fraud|0": "ok",
+   "contract-fraud|1": "ok",
+   "contract-fraud|2": "ok",
+   "phishing|0": "n/a",
+   "phishing|1": "n/a",
+   "phishing|2": "n/a",
+   "dismissal|0": "ok",
+   "dismissal|1": "ok",
+   "dismissal|2": "n/a",
+   "wages|0": "ok",
+   "wages|1": "ok",
+   "wages|2": "ok",
+   "traffic|0": "n/a",
+   "traffic|1": "ok",
+   "traffic|2": "ok",
+   "noise|0": "n/a",
+   "noise|1": "n/a",
+   "noise|2": "n/a",
+   "inheritance|0": "ok",
+   "inheritance|1": "ok",
+   "inheritance|2": "ok",
+   "defamation|0": "ok",
+   "defamation|1": "ok",
+   "defamation|2": "ok",
+   "insurance|0": "ok",
+   "insurance|1": "ok",
+   "insurance|2": "n/a"
+  },
+  "insu_cases": {
+   "2022다216749": {
+    "s": "not_in_archive",
+    "name": "",
+    "date": "",
+    "court": "",
+    "url": ""
+   },
+   "2015다1039": {
+    "s": "n/a",
+    "name": "",
+    "date": "",
+    "court": "",
+    "url": ""
+   },
+   "2018다254203": {
+    "s": "not_in_archive",
+    "name": "",
+    "date": "",
+    "court": "",
+    "url": ""
+   },
+   "2017다278144": {
+    "s": "not_in_archive",
+    "name": "",
+    "date": "",
+    "court": "",
+    "url": ""
+   },
+   "2019다282218": {
+    "s": "not_in_archive",
+    "name": "",
+    "date": "",
+    "court": "",
+    "url": ""
+   }
+  }
+ }
+}
