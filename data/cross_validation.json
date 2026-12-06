@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-06T09:40:49+09:00",
+ "generated_at": "2026-12-06T10:34:08+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
-  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,525건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 3124건"
+  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
+  "news_cases": "뉴스보드 언론 보도 판결 3076건"
  },
  "summary": {
   "checks": 12,
-  "records": 5006,
-  "passed": 2385,
-  "flagged": 17,
-  "unverified": 2604
+  "records": 4941,
+  "passed": 2358,
+  "flagged": 15,
+  "unverified": 2568
  },
  "corrections": [
   {
@@ -43,6 +43,16 @@
    "basis": "정보통신망법 제70조 제2항 (2026.1.6 개정)",
    "check": "topic_facts",
    "url": "https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률/제70조"
+  },
+  {
+   "date": "2026-12-06",
+   "where": "상황 탐색 · 보이스피싱",
+   "field": "근거 법령 이름",
+   "before": "전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법",
+   "after": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
+   "basis": "2026.3.31 개정 — 제명 변경(피해금 → 피해자산), 시행 2026-10-02",
+   "check": "statute_refs",
+   "url": "https://www.law.go.kr/법령/전기통신금융사기피해방지및피해자산환급에관한특별법"
   }
  ],
  "checks": [
@@ -53,11 +63,11 @@
     "렛츠로"
    ],
    "method": "상황 안내·법률 용어·계약서 규칙이 인용한 법령과 조문을 법제처 법령 원문 미러(legalize-kr)에서 찾아 조문 존재와 제목을 대조",
-   "total": 100,
-   "passed": 100,
+   "total": 104,
+   "passed": 104,
    "flagged": 0,
    "unverified": 0,
-   "skipped": 4,
+   "skipped": 0,
    "items": [
     {
      "law": "공동주택관리법",
@@ -410,11 +420,11 @@
     "렛츠로"
    ],
    "method": "상황별 큰 숫자(기간·금액·횟수)가 근거로 적은 조문 본문에 실제로 나오는지 문자열로 대조",
-   "total": 27,
-   "passed": 27,
+   "total": 28,
+   "passed": 28,
    "flagged": 0,
    "unverified": 0,
-   "skipped": 9,
+   "skipped": 8,
    "items": [
     {
      "topic": "jeonse-fraud",
@@ -510,6 +520,14 @@
      "n": "5억+",
      "label": "3년 이상 유기징역",
      "basis": "특정경제범죄법 제3조",
+     "status": "ok"
+    },
+    {
+     "topic": "phishing",
+     "idx": 2,
+     "n": "2개월",
+     "label": "채권소멸 공고 기간",
+     "basis": "통신사기피해환급법 제9조",
      "status": "ok"
     },
     {
@@ -1297,7 +1315,7 @@
      "id": "wd-Q16090635",
      "name": "윤석열",
      "status": "ok",
-     "role": ""
+     "role": "검사, 변호사"
     },
     {
      "id": "wd-Q16092129",
@@ -1339,7 +1357,7 @@
      "id": "wd-Q12612463",
      "name": "이재명",
      "status": "ok",
-     "role": ""
+     "role": "변호사, 정치인"
     },
     {
      "id": "wd-Q6314326",
@@ -1606,10 +1624,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 3124,
-   "passed": 520,
+   "total": 3076,
+   "passed": 508,
    "flagged": 0,
-   "unverified": 2604,
+   "unverified": 2568,
    "skipped": 0,
    "items": [
     {
@@ -1862,9 +1880,9 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 1504,
-   "passed": 1487,
-   "flagged": 17,
+   "total": 1482,
+   "passed": 1467,
+   "flagged": 15,
    "unverified": 0,
    "skipped": 0,
    "items": [
@@ -1895,26 +1913,6 @@
      "cap": 135,
      "date": "2026-12-04",
      "url": "https://www.donga.com/news/NewsStand/article/all/20261204/135147028/2?utm_source=newsstand&utm_medium=referral&utm_campaign=sub4",
-     "status": "exceeds_statutory_max",
-     "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n128a1d9cac04",
-     "charge": "공무집행방해",
-     "months": 276,
-     "cap": 135,
-     "date": "2026-12-05",
-     "url": "https://www.christiandaily.co.kr/amp/news/168626",
-     "status": "exceeds_statutory_max",
-     "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "na5651af99ebf",
-     "charge": "공무집행방해",
-     "months": 276,
-     "cap": 135,
-     "date": "2026-12-04",
-     "url": "https://www.donga.com/news/Society/article/all/20261204/135147028/2",
      "status": "exceeds_statutory_max",
      "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 죄명 분류·숫자 판독 오류 (통계에서 제외)"
     },
@@ -2154,6 +2152,24 @@
      "date": "2026-12-01",
      "url": "https://www.hankookilbo.com/news/article/A2026120112510004370",
      "status": "ok"
+    },
+    {
+     "id": "n96097e6ebec4",
+     "charge": "상해",
+     "months": 18,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://www.fnnews.com/news/202612011350364474",
+     "status": "ok"
+    },
+    {
+     "id": "ndd031a158fae",
+     "charge": "내란",
+     "months": 60,
+     "cap": 600,
+     "date": "2026-12-01",
+     "url": "https://newtamsa.org/news/Iomipq",
+     "status": "ok"
     }
    ]
   },
@@ -2176,8 +2192,17 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q22686",
-     "value": "도널드 트럼프 179건",
+     "id": "wd-Q56226",
+     "value": "김정은 142건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": null,
+     "value": "남경주 125건",
      "status": "ok",
      "note": ""
     },
@@ -2186,16 +2211,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 102건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
-     "id": "wd-Q488339",
-     "value": "유시민 43건",
+     "value": "조희대 113건",
      "status": "ok",
      "note": ""
     },
@@ -2712,15 +2728,15 @@
     "t": "저작재산권의 양도",
     "e": "2027-04-21"
    },
-   "전기통신금융사기피해방지및피해금환급에관한특별법|제3조": {
-    "s": "n/a",
-    "t": "",
-    "e": ""
+   "전기통신금융사기피해방지및피해자산환급에관한특별법|제3조": {
+    "s": "ok",
+    "t": "피해구제의 신청 등",
+    "e": "2026-10-02"
    },
-   "전기통신금융사기피해방지및피해금환급에관한특별법|제4조": {
-    "s": "n/a",
-    "t": "",
-    "e": ""
+   "전기통신금융사기피해방지및피해자산환급에관한특별법|제4조": {
+    "s": "ok",
+    "t": "지급정지",
+    "e": "2026-10-02"
    },
    "전세사기피해자지원및주거안정에관한특별법|제3조": {
     "s": "ok",
@@ -2777,10 +2793,10 @@
     "t": "정의",
     "e": "2026-10-02"
    },
-   "전기통신금융사기피해방지및피해금환급에관한특별법|제9조": {
-    "s": "n/a",
-    "t": "",
-    "e": ""
+   "전기통신금융사기피해방지및피해자산환급에관한특별법|제9조": {
+    "s": "ok",
+    "t": "채권의 소멸",
+    "e": "2026-10-02"
    },
    "특정경제범죄가중처벌등에관한법률|제3조": {
     "s": "ok",
@@ -2958,7 +2974,7 @@
    "contract-fraud|2": "ok",
    "phishing|0": "n/a",
    "phishing|1": "n/a",
-   "phishing|2": "n/a",
+   "phishing|2": "ok",
    "dismissal|0": "ok",
    "dismissal|1": "ok",
    "dismissal|2": "n/a",

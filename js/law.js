@@ -24,7 +24,8 @@
     '전세사기피해자법': '전세사기피해자 지원 및 주거안정에 관한 특별법',
     '특정경제범죄법': '특정경제범죄 가중처벌 등에 관한 법률',
     '정보통신망법': '정보통신망 이용촉진 및 정보보호 등에 관한 법률',
-    '통신사기피해환급법': '전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법',
+    '통신사기피해환급법': '전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법',
+    '전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법': '전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법',
     '금융소비자보호법': '금융소비자 보호에 관한 법률',
   };
   const CASE_CODE = {
@@ -267,7 +268,7 @@
         <span class="cnt">판례·해석 <b class="num">${c.prec + c.detc + c.expc}</b> · 법안 <b class="num">${c.bill}</b></span></button>`;
     }).join('');
     $('#topicNotice').textContent = S.topicNotice;
-    $('#exStamp').textContent = `조문 확인 ${dotDate('2026-12-05')}`;
+    $('#exStamp').textContent = S.cv?.generated_at ? `법령 원문 대조 ${dotDate(S.cv.generated_at)}` : '';
   }
   function precCard(p) {
     return `<a class="pcard" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">

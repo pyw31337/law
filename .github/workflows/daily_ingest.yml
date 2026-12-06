@@ -47,9 +47,13 @@ jobs:
         run: python3 scripts/build_linked_feeds.py
 
       - name: Cross-validate against statute text · precedent ledger · sibling services
+        env:
+          LETSLAW_LEGAL_ROOT: ${{ github.workspace }}/official-law/legal/v1
         run: python3 scripts/cross_validate.py
 
       - name: Build curated content (topic precedents · daily lessons · weekly briefing)
+        env:
+          LETSLAW_LEGAL_ROOT: ${{ github.workspace }}/official-law/legal/v1
         run: python3 scripts/build_content.py
 
       - name: Build analytics & observability

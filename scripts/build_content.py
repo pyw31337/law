@@ -67,8 +67,17 @@ def fmt_date(d: str) -> str:
 
 
 # ----------------------------------------------------------------------------- 1. 상황별 판례
+MIN_SUPREME = 6  # 대법원 판례가 이보다 적은 상황은 하급심(고등·지방법원) 판례로 6건까지 채운다
+
+
 def topic_precedents(topics, arch):
-    sc = [p for p in arch if p["court"] == "대법원" and p["issue"] and p["gist"]]
+    pool = [p for p in arch if p["issue"] or p["gist"]]
+    for p in pool:
+        if not p["issue"]:
+            p["issue"] = p["gist"]
+        if not p["gist"]:
+            p["gist"] = p["issue"]
+    sc = pool
     for p in sc:
         p["_refs"] = {(law_key(l), a) for l, a in parse_refs(p["refs"])}
         p["_laws"] = {l for l, _ in p["_refs"]}
@@ -95,8 +104,13 @@ def topic_precedents(topics, arch):
             if hit_art or (name_kw and issue_kw):
                 scored.append((score, p["date"], p, sorted({*name_kw, *issue_kw})))
         scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        supreme = [x for x in scored if x[2]["court"] == "대법원"]
+        lower = [x for x in scored if x[2]["court"] != "대법원" and x[0] >= 5]  # 하급심은 근거 조문 일치 이상만
+        chosen = supreme[:PER_TOPIC]
+        if len(chosen) < MIN_SUPREME:
+            chosen += lower[: max(0, 6 - len(chosen))]
         picks = []
-        for score, _, p, kw in scored[:PER_TOPIC]:
+        for score, _, p, kw in chosen:
             used_total[p["id"]] += 1
             picks.append({
                 "id": p["id"], "case_no": p["case_no"], "case_name": p["case_name"], "court": p["court"],
@@ -107,9 +121,10 @@ def topic_precedents(topics, arch):
                 "match": {"score": score, "articles": sorted(f"{l} {a}" for l, a in arts & p["_refs"])[:3], "keywords": kw[:4]},
                 "url": p["url"],
             })
-        out[t["id"]] = {"count_matched": len(scored), "items": picks}
-        log("topic", t["id"], "matched", len(scored))
-    return out, {p["id"]: p for p in sc}
+        out[t["id"]] = {"count_matched": len(supreme), "count_lower": len(lower),
+                        "lower_filled": sum(1 for x in chosen if x[2]["court"] != "대법원"), "items": picks}
+        log("topic", t["id"], "supreme", len(supreme), "lower", len(lower), "picked", len(picks))
+    return out, {p["id"]: p for p in sc if p["court"] == "대법원"}
 
 
 # ----------------------------------------------------------------------------- 2. 판례 수업
@@ -122,7 +137,7 @@ def lessons(tp, by_id, topics, today):
         for tid, v in tp.items():
             if rank < len(v["items"]):
                 it = v["items"][rank]
-                if it["id"] not in seen:
+                if it["id"] not in seen and it["court"] == "대법원":
                     seen.add(it["id"])
                     pool.append((tid, it))
         rank += 1

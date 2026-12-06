@@ -29,11 +29,11 @@
 맥미니(M2)에서 집 아이맥(M1) 또는 다른 기기로 손쉽게 작업 환경과 데이터를 무손실 이관할 수 있도록 다음 규칙을 엄격히 적용합니다:
 
 1. **외장하드 우선 적재 (External Vault First)**:
-   - 모든 대용량 원천 데이터(수집된 원본 파일, SQLite DB 스냅샷, 아카이브 번들)는 맥미니 내장 SSD에 단독 보관하지 않고, 외장하드 통일 경로인 **`/Volumes/My Passport for Mac/LETS_DATA_VAULT/`** 에 실시간 미러링·우선 저장한다.
+   - 모든 대용량 원천 데이터(수집된 원본 파일, SQLite DB 스냅샷, 아카이브 번들)는 맥미니 내장 SSD에 단독 보관하지 않고, 외장하드 통일 경로인 **`/Volumes/LETS-Developer/LETS_DATA_VAULT/`** 에 실시간 미러링·우선 저장한다. (실물 외장하드 `/Volumes/UX550A`의 `Developer/LETS-Developer.sparsebundle`을 마운트한 볼륨이다. 스크립트는 경로를 자동으로 찾고 필요하면 마운트한다.)
    - 외장하드 표준 디렉터리 구조:
-     - `/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/<service_name>/data/` (원천 DB)
-     - `/Volumes/My Passport for Mac/LETS_DATA_VAULT/backups/` (단일 번들 아카이브)
-     - `/Volumes/My Passport for Mac/LETS_DATA_VAULT/manifests/` (무결성 검증 매니페스트)
+     - `/Volumes/LETS-Developer/LETS_DATA_VAULT/services/<service_name>/data/` (원천 DB)
+     - `/Volumes/LETS-Developer/LETS_DATA_VAULT/backups/` (단일 번들 아카이브)
+     - `/Volumes/LETS-Developer/LETS_DATA_VAULT/manifests/` (무결성 검증 매니페스트)
 2. **동기화 파이프라인 필수 실행**:
    - 대량 데이터 수집 및 온톨로지 빌드가 완료될 때마다 `python3 scripts/migration/sync_to_external_vault.py`를 호출하여 외장하드와 로컬의 동기화 상태를 100% 일치시킨다.
 3. **1-클릭 무손실 이전 원칙**:

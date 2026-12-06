@@ -24,7 +24,13 @@ KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "letslaw-verifier/1.0"}
 LEGALIZE_RAW = "https://raw.githubusercontent.com/legalize-kr/legalize-kr/main/kr"
 LEGALIZE_API = "https://api.github.com/repos/legalize-kr/legalize-kr/contents/kr"
-NEWS_LEGAL = "https://raw.githubusercontent.com/pyw31337/news/legal/legal/v1"
+# 공식 법률 원장: 렛츠로 legal 브랜치가 소유 (WORKFLOW_HANDOFF.md). 뉴스보드 legal 브랜치는 예비 경로.
+LEGAL_ROOT_ENV = "LETSLAW_LEGAL_ROOT"
+LEGAL_REMOTES = [
+    "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1",
+    "https://raw.githubusercontent.com/pyw31337/news/legal/legal/v1",
+]
+NEWS_LEGAL = LEGAL_REMOTES[0]
 MAX_AGE = 20 * 3600
 
 
@@ -48,6 +54,20 @@ def _get(url: str, timeout: int = 60) -> bytes | None:
     return None
 
 
+def legal_file(rel: str, timeout: int = 90) -> bytes | None:
+    """공식 법률 원장 파일 (rel 예: 'lawgo/prec/2026.json.gz').
+    LETSLAW_LEGAL_ROOT(Actions 체크아웃·iMac 미러)가 있으면 로컬을 먼저, 없으면 원격 원장을 순서대로 읽는다."""
+    import os
+    root = os.environ.get(LEGAL_ROOT_ENV)
+    if root and (Path(root) / rel).is_file():
+        return (Path(root) / rel).read_bytes()
+    for i, base in enumerate(LEGAL_REMOTES):
+        raw = cached(f"legal/{'' if i == 0 else 'mirror_'}{rel.replace('/', '_')}", f"{base}/{rel}", timeout)
+        if raw:
+            return raw
+    return None
+
+
 def cached(name: str, url: str, timeout: int = 60) -> bytes | None:
     p = CACHE / name
     if p.exists() and time.time() - p.stat().st_mtime < MAX_AGE:
@@ -68,7 +88,9 @@ LAW_ALIAS = {
     "전세사기피해자법": "전세사기피해자 지원 및 주거안정에 관한 특별법",
     "특정경제범죄법": "특정경제범죄 가중처벌 등에 관한 법률",
     "정보통신망법": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-    "통신사기피해환급법": "전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법",
+    "통신사기피해환급법": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
+    # 2026.3.31 개정으로 제명 변경(피해금 → 피해자산). 예전 판례 참조조문의 옛 이름도 새 법으로 잇는다.
+    "전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
     "금융소비자보호법": "금융소비자 보호에 관한 법률",
     "약관법": "약관의 규제에 관한 법률",
     "퇴직급여법": "근로자퇴직급여 보장법",
@@ -176,7 +198,7 @@ def prec_archive(years=None) -> list[dict]:
     years = years or range(2017, now.year + 1)
     out = []
     for y in years:
-        raw = cached(f"legal/prec_{y}.json.gz", f"{NEWS_LEGAL}/lawgo/prec/{y}.json.gz", timeout=90)
+        raw = legal_file(f"lawgo/prec/{y}.json.gz")
         if not raw:
             continue
         try:
@@ -210,7 +232,7 @@ def news_cases(months: int = 2) -> list[dict]:
     out = []
     y, m = now.year, now.month
     for _ in range(months):
-        raw = cached(f"legal/news_cases_{y}-{m:02d}.json.gz", f"{NEWS_LEGAL}/news/cases/{y}-{m:02d}.json.gz")
+        raw = legal_file(f"news/cases/{y}-{m:02d}.json.gz", timeout=60)
         if raw:
             try:
                 for c in json.loads(gzip.decompress(raw)):
