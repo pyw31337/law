@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-05T21:47:57+09:00",
+ "generated_at": "2026-12-06T09:40:49+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,525건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 3102건"
+  "news_cases": "뉴스보드 언론 보도 판결 3124건"
  },
  "summary": {
   "checks": 12,
-  "records": 4978,
-  "passed": 2378,
+  "records": 5006,
+  "passed": 2385,
   "flagged": 17,
-  "unverified": 2583
+  "unverified": 2604
  },
  "corrections": [
   {
@@ -1282,22 +1282,28 @@
      "role": "판사"
     },
     {
-     "id": "wd-Q16092129",
-     "name": "최민희",
-     "status": "ok",
-     "role": "언론인, 정치인"
-    },
-    {
      "id": "wd-Q97199071",
      "name": "한동훈",
      "status": "ok",
      "role": "검사, 공무원"
     },
     {
+     "id": "wd-Q112063662",
+     "name": "장동혁",
+     "status": "ok",
+     "role": "정치인, 변호사"
+    },
+    {
      "id": "wd-Q16090635",
      "name": "윤석열",
      "status": "ok",
      "role": ""
+    },
+    {
+     "id": "wd-Q16092129",
+     "name": "최민희",
+     "status": "ok",
+     "role": "언론인, 정치인"
     },
     {
      "id": "wd-Q356666",
@@ -1328,12 +1334,6 @@
      "name": "전광훈",
      "status": "ok",
      "role": "정치인, 신학자"
-    },
-    {
-     "id": "wd-Q112063662",
-     "name": "장동혁",
-     "status": "ok",
-     "role": "정치인, 변호사"
     },
     {
      "id": "wd-Q12612463",
@@ -1381,23 +1381,30 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 40,
-   "passed": 40,
+   "total": 38,
+   "passed": 38,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:민주당저격프로고발러원광보건대학력누",
-     "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
-     "press": "경향신문",
+     "id": "news:i8491c706",
+     "title": "국민의힘, 조희대 탄핵 거론 \"개가 주인을 무는 짓\"… 경북 영주에서 규탄 집회",
+     "press": "한국일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:전국법원장회의재판독립침해하는부당한",
-     "title": "전국법원장회의 \"재판 독립 침해하는 부당한 탄핵에 단호히 반대\"",
-     "press": "조선일보",
+     "id": "news:국민의힘한준호고발검토민주당악의적왜",
+     "title": "국민의힘 “한준호 고발 검토”…민주당 “악의적 왜곡”",
+     "press": "KBS 뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
+     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
@@ -1409,58 +1416,44 @@
      "note": ""
     },
     {
-     "id": "news:제자성폭행남경주징역1년6개월판결에",
-     "title": "‘제자 성폭행’ 남경주 징역 1년 6개월 판결에 공소청 항소…유준상·송승환 탄원 철회",
-     "press": "강원일보",
+     "id": "news:iee0dc586",
+     "title": "[속보] '원광보건대·연세대 원주캠' 학력 빠뜨린 한준호, 중수청에 피고발",
+     "press": "프레시안",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i350dc68d",
-     "title": "[속보] ‘학력 누락’ 한준호 행안장관 후보자, 중수청 고발당해",
-     "press": "디지털타임스",
+     "id": "news:ib10d2c16",
+     "title": "국힘 \"조희대 탄핵 기각 시 민주당 전원 의원직 사퇴·당 해산해야\"",
+     "press": "아시아경제",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ia19c9ab4",
-     "title": "장동혁 \"조희대 탄핵은 삼권분립 탄핵\"…한동훈 \"보수 합쳐야 이겨\"(종합)",
-     "press": "뉴스1",
+     "id": "news:장동혁한동훈오늘각각TK찾아조희대탄",
+     "title": "장동혁·한동훈, 오늘 각각 TK 찾아 '조희대 탄핵 추진' 규탄",
+     "press": "MBC 뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i2a02ff4e",
+     "id": "news:민주당내란땐침묵한법원장들탄핵엔단호",
      "title": "민주당 “내란 땐 침묵한 법원장들, 탄핵엔 단호히 반대···정치를 그만두라”",
      "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i2a1b57bb",
-     "title": "장동혁, 曺 탄핵에 “개가 주인을 무는 짓”…국힘, 경북서 규탄대회",
-     "press": "디지털타임스",
+     "id": "news:이종섭해외도피尹2심尹체포방해국힘의",
+     "title": "'이종섭 해외도피' 尹 2심·'尹 체포방해' 국힘 의원들 1심, 본격 시작",
+     "press": "뉴스1",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:if9780f8f",
-     "title": "국힘, 경북 영주서 장외집회... “조희대 탄핵, 국민을 탄핵하는 것”",
-     "press": "조선일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i1a0a51f8",
-     "title": "야 \"한준호 학력세탁 고발\"…'연대 출신' 여당의원 \"동문 자랑스럽다\"",
-     "press": "한국경제TV",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i0d6cb69b",
-     "title": "검찰총장은 불명예직?…인재 사라지는 공소청 [서초동 야단법석]",
-     "press": "서울경제",
+     "id": "news:민주내란감싸는야당국민의힘대법원장탄",
+     "title": "민주 “내란 감싸는 야당”…국민의힘 “대법원장 탄핵 광기”",
+     "press": "KBS 뉴스",
      "status": "ok",
      "note": ""
     },
@@ -1596,6 +1589,13 @@
      "press": "한겨레",
      "status": "ok",
      "note": ""
+    },
+    {
+     "id": "news:if00e8c45",
+     "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
     }
    ]
   },
@@ -1606,10 +1606,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 3102,
-   "passed": 519,
+   "total": 3124,
+   "passed": 520,
    "flagged": 0,
-   "unverified": 2583,
+   "unverified": 2604,
    "skipped": 0,
    "items": [
     {
@@ -1862,8 +1862,8 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 1496,
-   "passed": 1479,
+   "total": 1504,
+   "passed": 1487,
    "flagged": 17,
    "unverified": 0,
    "skipped": 0,
@@ -2177,7 +2177,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q22686",
-     "value": "도널드 트럼프 161건",
+     "value": "도널드 트럼프 179건",
      "status": "ok",
      "note": ""
     },
@@ -2185,8 +2185,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q97199071",
-     "value": "한동훈 99건",
+     "id": "wd-Q18733656",
+     "value": "조희대 102건",
      "status": "ok",
      "note": ""
     },
@@ -2195,7 +2195,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q488339",
-     "value": "유시민 37건",
+     "value": "유시민 43건",
      "status": "ok",
      "note": ""
     },
@@ -2203,7 +2203,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:민주당저격프로고발러원광보건대학력누",
+     "id": "news:i8491c706",
+     "value": "13건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:국민의힘한준호고발검토민주당악의적왜",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2212,7 +2221,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:전국법원장회의재판독립침해하는부당한",
+     "id": "news:민주당저격프로고발러원광보건대학력누",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2230,25 +2239,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:제자성폭행남경주징역1년6개월판결에",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i350dc68d",
-     "value": "22건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ia19c9ab4",
+     "id": "news:iee0dc586",
      "value": "14건",
      "status": "ok",
      "note": ""
@@ -2257,8 +2248,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i2a02ff4e",
-     "value": "10건",
+     "id": "news:ib10d2c16",
+     "value": "6건",
      "status": "ok",
      "note": ""
     },
@@ -2266,8 +2257,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i2a1b57bb",
-     "value": "8건",
+     "id": "news:장동혁한동훈오늘각각TK찾아조희대탄",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2275,8 +2266,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:if9780f8f",
-     "value": "8건",
+     "id": "news:민주당내란땐침묵한법원장들탄핵엔단호",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2284,8 +2275,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i1a0a51f8",
-     "value": "7건",
+     "id": "news:이종섭해외도피尹2심尹체포방해국힘의",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2293,8 +2284,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i0d6cb69b",
-     "value": "9건",
+     "id": "news:민주내란감싸는야당국민의힘대법원장탄",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2439,6 +2430,15 @@
      "field": "mentions",
      "id": "news:ifb5b3124",
      "value": "28건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ie24a6ac2",
+     "value": "63건",
      "status": "ok",
      "note": ""
     }

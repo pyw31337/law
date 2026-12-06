@@ -1,23 +1,51 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-05T21:47:45+09:00",
+ "generated_at": "2026-12-06T09:40:41+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-05T21:12:49.734942+09:00",
+  "updated_at": "2026-12-06T09:12:45.197700+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 40,
+  "count": 38,
   "items": [
    {
-    "id": "news:민주당저격프로고발러원광보건대학력누",
-    "date": "2026-12-05",
-    "time": "2026-12-05T13:33:00+09:00",
-    "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
+    "id": "news:i8491c706",
+    "date": "2026-12-06",
+    "time": "",
+    "title": "국민의힘, 조희대 탄핵 거론 \"개가 주인을 무는 짓\"… 경북 영주에서 규탄 집회",
+    "summary": "장동혁 국민의힘 대표는 5일 이재명 대통령 관련 사건 재판 재개를 촉구하며 조희대 대법원장 탄핵을 추진하는 여권을 겨냥해 \"개가 주인을 무는 짓\"이라고 비판했다.",
+    "url": "https://n.news.naver.com/article/469/0000969685",
+    "press": "한국일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/6c/b8c8761c99edbe30.webp",
+    "section": "issue",
+    "score": 142.6,
+    "mentions": 13,
+    "entities": [
+     "장동혁",
+     "경북",
+     "영주",
+     "조희대"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q112063662",
+     "wd-Q18733656"
+    ]
+   },
+   {
+    "id": "news:국민의힘한준호고발검토민주당악의적왜",
+    "date": "2026-12-06",
+    "time": "2026-12-05T21:03:00+09:00",
+    "title": "국민의힘 “한준호 고발 검토”…민주당 “악의적 왜곡”",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rNTJJYmNzSXM1VlNQZzhGVGFtZy11U1A3eEhXZ2J3MkRxcHhKWE05QVlEcWhvZEZVQ1lnRkE1OEJiRUQ3Z21yOTN4eF9ORjVQc2V0NU9pMHYtd9IBX0FVX3lxTE9FdkhXV09XdS1OR1NEQXFndlpsNi1yWmlXNHBGeXd4SHpadTdBanJfNHE0V2VIOHFmZXNuaHdmTlhDSmxobFdVeXNhWXNNUU91SjJ6NlZaMVhKdGc4aFhz?oc=5",
-    "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8e/d19eec2aec7648ec.webp",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5pcW53eDhCeGtXSWQzX3dfZ2tYR3dSVVVGLXliMUI2bWlxc2Z0eVA5N05jUTdlcUlwQi1aUWlBTmZFaTFEZHNVaHJ4Z2RJUnlvb1phS0R2Qm80V1U?oc=5",
+    "press": "KBS 뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/a8/f6a28984c22b1d66.webp",
     "section": "주요",
     "score": 0.0,
     "mentions": 5,
@@ -29,27 +57,27 @@
     "related": []
    },
    {
-    "id": "news:전국법원장회의재판독립침해하는부당한",
-    "date": "2026-12-05",
-    "time": "2026-12-04T21:56:14+09:00",
-    "title": "전국법원장회의 \"재판 독립 침해하는 부당한 탄핵에 단호히 반대\"",
+    "id": "news:민주당저격프로고발러원광보건대학력누",
+    "date": "2026-12-06",
+    "time": "2026-12-05T13:33:00+09:00",
+    "title": "민주당 저격 ‘프로고발러’, 원광보건대 학력 누락한 한준호 중수청에 고발",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSVNNR0lqWWxKZTViNHFCOGQ3NlVHTDR5Mk1icTdYTi1fbjVCSS1SbFV1YUcxTk11ZDM4NFZlQl9QRUNQR0ZxemtDSWtoMlFMNHFQSGxpNlpfYVpfZUZodmdXNC1GTlcxZUJpSElhUGhDM2daVHVlb3BNV2hRVFc5bF9SNVkwbjQ?oc=5",
-    "press": "조선일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/c3/04381ea622fb589a.webp",
-    "section": "주요",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rNTJJYmNzSXM1VlNQZzhGVGFtZy11U1A3eEhXZ2J3MkRxcHhKWE05QVlEcWhvZEZVQ1lnRkE1OEJiRUQ3Z21yOTN4eF9ORjVQc2V0NU9pMHYtd9IBX0FVX3lxTE9FdkhXV09XdS1OR1NEQXFndlpsNi1yWmlXNHBGeXd4SHpadTdBanJfNHE0V2VIOHFmZXNuaHdmTlhDSmxobFdVeXNhWXNNUU91SjJ6NlZaMVhKdGc4aFhz?oc=5",
+    "press": "경향신문",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8e/d19eec2aec7648ec.webp",
+    "section": "정치",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
     "concepts": [
-     "impeachment"
+     "accusation"
     ],
     "topics": [],
     "related": []
    },
    {
     "id": "news:젠슨황감싸다역풍공화당서도트럼프탄핵",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "time": "2026-12-05T18:44:00+09:00",
     "title": "젠슨 황 감싸다 역풍…공화당서도 ‘트럼프 탄핵’ 가능성",
     "summary": "",
@@ -67,173 +95,127 @@
     "related": []
    },
    {
-    "id": "news:제자성폭행남경주징역1년6개월판결에",
-    "date": "2026-12-05",
-    "time": "2026-12-05T10:33:44+09:00",
-    "title": "‘제자 성폭행’ 남경주 징역 1년 6개월 판결에 공소청 항소…유준상·송승환 탄원 철회",
+    "id": "news:iee0dc586",
+    "date": "2026-12-06",
+    "time": "",
+    "title": "[속보] '원광보건대·연세대 원주캠' 학력 빠뜨린 한준호, 중수청에 피고발",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9EUl80ajFJTFJyaGZsLWlMWEtoTmloVTlPbjZxRGUyWFR4eXBBLUt4Y0RnektDSW40TlV1aHBoVlZYS0I3Z2ptVzdxLVpSOHJzOVRnTDhkcGU3enc?oc=5",
-    "press": "강원일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/b4/4341e6078caeeb58.webp",
-    "section": "연예",
+    "url": "https://n.news.naver.com/article/002/0002469103",
+    "press": "프레시안",
+    "image": "",
+    "section": "more",
+    "score": 125.3,
+    "mentions": 14,
+    "entities": [],
+    "concepts": [
+     "accusation"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ib10d2c16",
+    "date": "2026-12-06",
+    "time": "",
+    "title": "국힘 \"조희대 탄핵 기각 시 민주당 전원 의원직 사퇴·당 해산해야\"",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/277/0005852403",
+    "press": "아시아경제",
+    "image": "",
+    "section": "more",
+    "score": 42.5,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:장동혁한동훈오늘각각TK찾아조희대탄",
+    "date": "2026-12-06",
+    "time": "2026-12-05T19:59:09+09:00",
+    "title": "장동혁·한동훈, 오늘 각각 TK 찾아 '조희대 탄핵 추진' 규탄",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5OMEtUTlAwbkMxVXJvU0oteTA4WXgxRFdxTXZKYm9Dd21kVEc3XzNYYXRNelhfWW5zZm93UVU3c0wwSkZfLXFWVnkwTmEyeVBBWG9xZnplZDNVZkJZSy03V2lCRjZuNVliU0xfZkQxU195czdNVDhTNdIBeEFVX3lxTE12TFI3SWgyZWtJZTVNTFlwNmJhNDNVbVB5SzE2Q3dObndlTXJmdVo3bXJPUTM4NmFMYXkwOHVzLUhaaHpvcDQ0YXM2dVJNYXQwZXprbl9WZ3FEZlV4ajhGOFg5RmF3cHg0cDZQbDkyV0trRXNOLUVYdQ?oc=5",
+    "press": "MBC 뉴스",
+    "image": "",
+    "section": "주요",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
     "concepts": [
-     "indictment",
-     "appeal",
-     "sentence",
-     "sexual"
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:민주당내란땐침묵한법원장들탄핵엔단호",
+    "date": "2026-12-06",
+    "time": "2026-12-05T16:55:00+09:00",
+    "title": "민주당 “내란 땐 침묵한 법원장들, 탄핵엔 단호히 반대···정치를 그만두라”",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBJVkdnZzA4STExX01OeTNTQS1zR3FZZnV4b0hvWmxDalFWV0p6M1dXMmQ0NlNvMHhyVlQtVEd1UXdoY3JJVW9vN1JZYXRFQzg5bGQtel9IeklWQdIBX0FVX3lxTE9sMWpfVnZlUGpOcmRLVGpQSGFCOXRhT0JmQXc1RnRORDNITWJDaVlYRUIzVHg4bWw0Qlh3TXZvTE9iRThpOWl4WEZ3eDZvVk1QOThyRU91bTV2dk1sbTJN?oc=5",
+    "press": "경향신문",
+    "image": "",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:이종섭해외도피尹2심尹체포방해국힘의",
+    "date": "2026-12-06",
+    "time": "2026-12-06T07:00:00+09:00",
+    "title": "'이종섭 해외도피' 尹 2심·'尹 체포방해' 국힘 의원들 1심, 본격 시작",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xRnVjZTc0anJ2T0J5ZzkyWV9pYlhSME9QSXdkNzBfWjNZYi1rVWdieDRVRXhjWGhfcVlNbGNwWm4yWmZTZDdXY3RRcGFGclVoZGhMemIyQzRTVDRTMUF2TkhxSXc?oc=5",
+    "press": "뉴스1",
+    "image": "",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "appeal"
     ],
     "topics": [],
     "related": [
      "prec:624879",
      "prec:624961",
-     "prec:623017",
-     "prec:623839"
+     "prec:623839",
+     "prec:622245"
     ]
    },
    {
-    "id": "news:i350dc68d",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "[속보] ‘학력 누락’ 한준호 행안장관 후보자, 중수청 고발당해",
+    "id": "news:민주내란감싸는야당국민의힘대법원장탄",
+    "date": "2026-12-06",
+    "time": "2026-12-04T12:04:00+09:00",
+    "title": "민주 “내란 감싸는 야당”…국민의힘 “대법원장 탄핵 광기”",
     "summary": "",
-    "url": "https://n.news.naver.com/article/029/0003062854",
-    "press": "디지털타임스",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80LXUyMWdhcmF1cks1em05TW1Qb1FtRzBYbllqdGZvTlpnVklMWHF4RlZtNzhXZkhId3lEU3VoUWNTSHpLSkxHQkh6RVl5NHNjTkhhc3VxYUVWQUU?oc=5",
+    "press": "KBS 뉴스",
     "image": "",
-    "section": "more",
-    "score": 291.8,
-    "mentions": 22,
-    "entities": [],
-    "concepts": [
-     "accusation"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:ia19c9ab4",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "장동혁 \"조희대 탄핵은 삼권분립 탄핵\"…한동훈 \"보수 합쳐야 이겨\"(종합)",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/421/0009328570",
-    "press": "뉴스1",
-    "image": "",
-    "section": "more",
-    "score": 143.9,
-    "mentions": 14,
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
     "entities": [],
     "concepts": [
      "impeachment"
     ],
     "topics": [],
     "related": []
-   },
-   {
-    "id": "news:i2a02ff4e",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "민주당 “내란 땐 침묵한 법원장들, 탄핵엔 단호히 반대···정치를 그만두라”",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/032/0003487166",
-    "press": "경향신문",
-    "image": "",
-    "section": "more",
-    "score": 76.2,
-    "mentions": 10,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i2a1b57bb",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "장동혁, 曺 탄핵에 “개가 주인을 무는 짓”…국힘, 경북서 규탄대회",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/029/0003062863",
-    "press": "디지털타임스",
-    "image": "",
-    "section": "more",
-    "score": 57.9,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:if9780f8f",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "국힘, 경북 영주서 장외집회... “조희대 탄핵, 국민을 탄핵하는 것”",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/023/0004013653",
-    "press": "조선일보",
-    "image": "",
-    "section": "more",
-    "score": 52.1,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i1a0a51f8",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "야 \"한준호 학력세탁 고발\"…'연대 출신' 여당의원 \"동문 자랑스럽다\"",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/215/0001275122",
-    "press": "한국경제TV",
-    "image": "",
-    "section": "more",
-    "score": 41.4,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "accusation"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i0d6cb69b",
-    "date": "2026-12-05",
-    "time": "",
-    "title": "검찰총장은 불명예직?…인재 사라지는 공소청 [서초동 야단법석]",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/011/0004689752",
-    "press": "서울경제",
-    "image": "",
-    "section": "more",
-    "score": 30.7,
-    "mentions": 9,
-    "entities": [],
-    "concepts": [
-     "indictment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
-    ]
    },
    {
     "id": "news:윤석열평양무인기항소심징역23년북한",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "time": "2026-12-05T01:21:00+09:00",
     "title": "윤석열 ‘평양 무인기’ 항소심 징역 23년…“북한 도발 유도하려 한 것”",
     "summary": "",
@@ -1042,33 +1024,6 @@
     ],
     "topics": [],
     "related": []
-   },
-   {
-    "id": "news:id6e95056",
-    "date": "2026-11-12",
-    "time": "",
-    "title": "최민희 “李대통령이 尹 탄핵 반대”... 김민석, 崔 감찰조사 지시",
-    "summary": "靑 ”사실무근, 강한 유감” 청와대는 12일 이재명 대통령이 윤석열 전 대통령 탄핵에 반대했다는 최민희 더불어민주당 최고위원의 발언에 대해 “사실무근이며, 강한 유감을 표한다”고 밝혔다.",
-    "url": "https://n.news.naver.com/article/023/0004009306",
-    "press": "조선일보",
-    "image": "https://imgnews.pstatic.net/image/023/2026/11/12/0004009306_001_20261112221420930.JPG?type=w800",
-    "section": "issue",
-    "score": 1307.1,
-    "mentions": 51,
-    "entities": [
-     "최민희",
-     "김민석",
-     "민주당",
-     "청와대"
-    ],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": [],
-    "people": [
-     "wd-Q16092129"
-    ]
    }
   ]
  },
@@ -1087,6 +1042,7 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
+     "news:i8491c706",
      "news:id596bf6b",
      "news:i2a2a305c",
      "news:ia50bd266",
@@ -1099,25 +1055,6 @@
      "appeal",
      "sentence",
      "indictment"
-    ]
-   },
-   {
-    "id": "wd-Q16092129",
-    "name": "최민희",
-    "role": "언론인, 정치인",
-    "org": "더불어민주당",
-    "category": "정치·행정",
-    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Choi_Min-hee%27s_Portrait_%282026.8%29.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16092129",
-    "news": [
-     "news:i150d5f4c",
-     "news:i01822b0f",
-     "news:id6e95056"
-    ],
-    "concepts": [
-     "sentence",
-     "election",
-     "impeachment"
     ]
    },
    {
@@ -1141,6 +1078,24 @@
     ]
    },
    {
+    "id": "wd-Q112063662",
+    "name": "장동혁",
+    "role": "정치인, 변호사",
+    "org": "국민의힘",
+    "category": "정치·행정",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
+    "news": [
+     "news:i8491c706",
+     "news:icfe147e1"
+    ],
+    "concepts": [
+     "impeachment",
+     "appeal",
+     "sentence"
+    ]
+   },
+   {
     "id": "wd-Q16090635",
     "name": "윤석열",
     "role": "대한민국의 제20대 대통령",
@@ -1155,6 +1110,23 @@
     "concepts": [
      "appeal",
      "sentence"
+    ]
+   },
+   {
+    "id": "wd-Q16092129",
+    "name": "최민희",
+    "role": "언론인, 정치인",
+    "org": "더불어민주당",
+    "category": "정치·행정",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Choi_Min-hee%27s_Portrait_%282026.8%29.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16092129",
+    "news": [
+     "news:i150d5f4c",
+     "news:i01822b0f"
+    ],
+    "concepts": [
+     "sentence",
+     "election"
     ]
    },
    {
@@ -1235,23 +1207,6 @@
     "concepts": [
      "indictment",
      "arrest"
-    ]
-   },
-   {
-    "id": "wd-Q112063662",
-    "name": "장동혁",
-    "role": "정치인, 변호사",
-    "org": "국민의힘",
-    "category": "정치·행정",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
-    "news": [
-     "news:icfe147e1"
-    ],
-    "concepts": [
-     "appeal",
-     "sentence",
-     "impeachment"
     ]
    },
    {
