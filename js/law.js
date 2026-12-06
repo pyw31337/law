@@ -272,7 +272,7 @@
   }
   function precCard(p) {
     return `<a class="pcard" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
-      <span class="pm"><span class="num">${esc(p.case_no)}</span><span>${esc(p.court)} · ${esc(dotDate(p.date))}</span></span>
+      <span class="pm"><span class="num">${esc(p.case_no)}</span><span>${esc(p.court)} · ${esc(dotDate(p.date))}</span>${p.new ? '<span class="vb new"><i></i>새 판례</span>' : ''}</span>
       <b>${esc(p.case_name.replace(/\[.*$/, ''))}</b>
       <span class="pi"><em>쟁점</em>${esc(p.issue)}</span>
       ${p.match?.articles?.length ? `<span class="pa">${p.match.articles.map(a => `<span>${esc(a)}</span>`).join('')}</span>` : ''}
@@ -301,7 +301,7 @@
         <div class="rows">${t.statutes.map(s => `<a class="row" href="${esc(lawUrl(s.law, s.art))}" target="_blank" rel="noopener"><span class="ri">${ic('scroll')}</span><span class="rm"><span class="rt">${esc(s.law)} ${esc(s.art)} ${vStatute(s.law, s.art)}</span><span class="rs">${esc(s.title)}</span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div>
         ${tp.items?.length ? `<h4 class="h4">이 상황의 대법원 판례 <small>근거 조문이 겹치는 판례 ${fmtN(tp.count_matched)}건 중 ${tp.items.length}건</small></h4>
         <div class="pcards">${tp.items.slice(0, tp.items.length >= 6 ? 6 : tp.items.length >= 4 ? 4 : tp.items.length).map(precCard).join('')}</div>
-        <p class="src-line">${ic('info')}판례의 참조조문이 위 근거 조문과 같은지, 사건명·판시사항에 이 상황의 핵심어가 있는지로 골랐습니다 · 법제처 판례 원문 ${fmtN(S.content.sources?.precedent_archive?.supreme_with_summary)}건</p>` : ''}
+        <p class="src-line">${ic('info')}${tp.items.some(p => p.court !== '대법원') ? '대법원 판례가 적어 근거 조문이 같은 하급심 판례로 보강했습니다 · ' : ''}판례의 참조조문이 위 근거 조문과 같은지, 사건명·판시사항에 이 상황의 핵심어가 있는지로 골랐습니다 · 법제처 판례 원문 ${fmtN(S.content.sources?.precedent_archive?.supreme_with_summary)}건</p>` : ''}
         <h4 class="h4">최근 수집된 판례·결정 <a href="${esc(precSearch(t.keywords[0]))}" target="_blank" rel="noopener">판례 더 찾기 ${ic('ext', 'sm')}</a></h4>
         <div class="rows">${precs.map(itemRow).join('') || `<p class="empty">최근 수집분에서 맞는 판례를 찾지 못했습니다. ‘판례 더 찾기’로 국가법령정보센터 전체를 검색하세요.</p>`}</div>
         ${bills.length ? `<h4 class="h4">국회에서 논의 중인 법안</h4><div class="rows">${bills.map(itemRow).join('')}</div>` : ''}
@@ -422,11 +422,11 @@
     const cols = { prison: BLUES[1], suspended: BLUES[4], fine: BLUES[6], acquitted: '#cbd5e1' };
     return `<svg viewBox="0 0 ${w} ${rows.length * rowH + 4}" role="img" aria-label="${esc(rows.map(r => `${r.charge} 실형 ${r.prison} 집행유예 ${r.suspended} 벌금 ${r.fine} 무죄 ${r.acquitted}`).join(', '))}">
       ${rows.map((r, i) => { const y = i * rowH; const tot = Math.max(1, r.prison + r.suspended + r.fine + r.acquitted); let x = label; return `
-        <text x="0" y="${y + rowH / 2 + 5}" font-size="14" fill="#334155">${esc(r.charge)}<tspan fill="#94a3b8" font-size="12"> ${r.corroborated}건${r.life ? ` · 무기 ${r.life}` : ''}</tspan></text>
+        <text x="0" y="${y + rowH / 2 + 5}" font-size="14" fill="#334155">${esc(r.charge)}<tspan fill="#94a3b8" font-size="12"> ${r.corroborated}건</tspan></text>
         ${['prison', 'suspended', 'fine', 'acquitted'].map(k => { const ww = (r[k] / tot) * bw; const el = ww > 0 ? `<rect x="${x}" y="${y + 10}" width="${Math.max(0, ww - 1)}" height="${rowH - 20}" fill="${cols[k]}"/>` : ''; x += ww; return el; }).join('')}
         <text x="${label + bw + 10}" y="${y + rowH / 2 + 5}" font-size="13" font-weight="700" fill="#0f172a">${r.median_months ? `${r.median_months >= 12 ? Math.round(r.median_months / 12 * 10) / 10 + '년' : r.median_months + '개월'}` : '-'}</text>`; }).join('')}
     </svg>
-    <div class="legend row">${[['실형', 'prison'], ['집행유예', 'suspended'], ['벌금', 'fine'], ['무죄', 'acquitted']].map(([l, k]) => `<div><i style="background:${cols[k]}"></i>${l}</div>`).join('')}<div class="lg-note">오른쪽 숫자 = 유기 실형의 중앙값 (무기 제외)</div></div>`;
+    <div class="legend row">${[['실형', 'prison'], ['집행유예', 'suspended'], ['벌금', 'fine'], ['무죄', 'acquitted']].map(([l, k]) => `<div><i style="background:${cols[k]}"></i>${l}</div>`).join('')}<div class="lg-note">오른쪽 숫자 = 실형 선고의 중앙값</div></div>`;
   }
   function renderBrief() {
     const B = S.content.briefing, SN = S.content.sentencing_news;
@@ -448,8 +448,8 @@
         <div><h4 class="h4" style="margin-top:0">이번 주 발의 법안</h4><div class="rows">${B.bills.top.map(b => `<a class="row" href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener"><span class="ri">${ic('landmark')}</span><span class="rm"><span class="rt">${esc(b.name)}</span><span class="rs"><span class="tp">${esc(b.domain || '')}</span><span>${esc(b.proposer || '')}</span><span class="num">${esc(dotDate(b.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
         <div><h4 class="h4" style="margin-top:0">최근 법령해석·헌재 결정</h4><div class="rows">${[...B.constitutional.slice(0, 2).map(x => ({ t: x.name, a: '헌재 ' + (x.case_no || ''), d: x.date, u: x.url, i: 'landmark' })), ...B.interpretations.slice(0, 3).map(x => ({ t: x.title, a: x.requester || '법령해석', d: x.date, u: x.url, i: 'scroll' }))].map(x => `<a class="row" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener"><span class="ri">${ic(x.i)}</span><span class="rm"><span class="rt">${esc(x.t)}</span><span class="rs"><span class="tp">${esc(x.a)}</span><span class="num">${esc(dotDate(x.d))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
       </div>
-      ${SN?.rows?.length ? `<div class="chart stack" style="margin-top:48px"><h4>언론에 보도된 판결, 어떻게 끝났나</h4><p class="cs">${esc(SN.rule)} · 보도 ${fmtN(SN.total_reported)}건 중 ${fmtN(SN.total_corroborated)}건${SN.excluded_out_of_bounds ? ` · 분류 오류 ${fmtN(SN.excluded_out_of_bounds)}건 제외` : ''}</p>${svgStack(SN.rows.slice(0, 8))}</div>` : ''}
-      <p class="src-line">${ic('info')}법안 열린국회정보 · 해석·결정 법제처 · 보도 판결 뉴스보드 수집 기사에서 형량을 읽은 값으로, 판결문과 다를 수 있습니다 · 생성 ${esc(relTime(S.content.generated_at))}</p>`;
+      ${SN?.rows?.length ? `<div class="chart stack" style="margin-top:48px"><h4>언론에 보도된 판결, 어떻게 끝났나</h4><p class="cs">${esc(SN.rule)} · 보도 ${fmtN(SN.total_reported)}건 중 ${fmtN(SN.total_corroborated)}건${SN.excluded_out_of_bounds ? ` · 외국 판결·오분류 ${fmtN(SN.excluded_out_of_bounds)}건 제외` : ''}</p>${svgStack(SN.rows.slice(0, 8))}</div>` : ''}
+      <p class="src-line">${ic('info')}${S.content.sources?.precedent_archive?.new_this_week ? `이번 주 판례 원장에 새로 들어온 판례 ${fmtN(S.content.sources.precedent_archive.new_this_week)}건 · ` : ''}법안 열린국회정보 · 해석·결정 법제처 · 보도 판결 뉴스보드 수집 기사에서 형량을 읽은 값으로, 판결문과 다를 수 있습니다 · 생성 ${esc(relTime(S.content.generated_at))}</p>`;
   }
 
   /* ---------------------------------------------------------------- 교차검증 */
@@ -472,6 +472,10 @@
       <div class="v-svc">${Object.entries(svc).map(([k, o]) => { const t = o.p + o.f + o.u; return `<div><b>${SVC_URL[k] ? `<a href="${SVC_URL[k]}" target="_blank" rel="noopener">${esc(k)} ${ic('ext', 'sm')}</a>` : esc(k)}</b>
         <div class="vbar" role="img" aria-label="${esc(k)} 일치 ${o.p} 불일치 ${o.f} 확인 불가 ${o.u}"><i class="p" style="width:${pct(o.p, t)}%"></i><i class="f" style="width:${pct(o.f, t)}%"></i><i class="u" style="width:${pct(o.u, t)}%"></i></div>
         <span class="num">일치 ${fmtN(o.p)} · 불일치 ${fmtN(o.f)} · 확인 불가 ${fmtN(o.u)}</span></div>`; }).join('')}</div>
+      ${(V.history || []).length ? `<h4 class="h4">날짜별 검증 추이 <small>매일 같은 검사를 다시 돌린 결과</small></h4>
+      <div class="v-hist"><table><thead><tr><th>날짜</th><th>대조 기록</th><th>일치</th><th>불일치</th><th>확인 불가</th><th>일치율</th></tr></thead><tbody>
+      ${V.history.slice(-7).reverse().map(h => { const t = (h.passed || 0) + (h.flagged || 0) + (h.unverified || 0); return `<tr><td class="num">${esc(dotDate(h.date))}</td><td class="num">${fmtN(h.records)}</td><td class="num">${fmtN(h.passed)}</td><td class="num ${h.flagged ? 'red' : ''}">${fmtN(h.flagged)}</td><td class="num">${fmtN(h.unverified)}</td><td class="num"><span class="hbar"><i style="width:${t ? (h.passed / t) * 100 : 0}%"></i></span>${t ? Math.round((h.passed / t) * 1000) / 10 : 0}%</td></tr>`; }).join('')}
+      </tbody></table></div>` : ''}
       <div class="v-list">${V.checks.map(c => { const bad = c.items.filter(i => i.status !== 'ok' && i.status !== 'n/a').slice(0, 4); return `<details class="vc">
         <summary><span class="st ${c.flagged ? 'f' : c.unverified ? 'u' : 'p'}"><i></i>${c.flagged ? '불일치' : c.unverified ? '확인 필요' : '일치'}</span><b>${esc(c.title)}</b><span class="svc">${c.services.map(esc).join(' · ')}</span><span class="num cnt">${fmtN(c.passed)}/${fmtN(c.total)}</span></summary>
         <p class="vm">${esc(c.method)}</p>

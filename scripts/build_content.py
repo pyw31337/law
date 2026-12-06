@@ -128,35 +128,88 @@ def topic_precedents(topics, arch):
 
 
 # ----------------------------------------------------------------------------- 2. 판례 수업
+def _lesson_card(p, tid, name, day):
+    return {
+        "date": day, "topic": tid, "topic_name": name.get(tid, ""),
+        "id": p["id"], "case_no": p["case_no"], "case_name": p["case_name"], "court": p["court"],
+        "decided": fmt_date(p["date"]), "type": p["case_type"],
+        "issues": [clip(x, 220) for x in split_points(p["issue"])][:3],
+        "holdings": [clip(x, 420) for x in split_points(p["gist"])][:3],
+        "refs": [{"law": l, "art": a} for l, a in parse_refs(p["refs"])][:6],
+        "ref_cases": re.findall(r"\d{2,4}[가-힣]{1,3}\d+", p["ref_cases"] or "")[:4],
+        "url": p["url"],
+    }
+
+
 def lessons(tp, by_id, topics, today):
+    """하루 한 건 판례 수업. 이미 소개한 판례는 data/lesson_log.json 에 날짜와 함께 고정되어
+    다시 나오지 않는다. 지난 날짜는 기록 그대로, 오늘부터는 아직 소개하지 않은 판례를 상황별로 번갈아 배정."""
     name = {t["id"]: t["name"] for t in topics}
-    pool, seen = [], set()
-    # 상황별 상위 판례를 번갈아 섞어 하루 한 건씩 배정
-    rank = 0
-    while len(pool) < LESSON_DAYS and rank < PER_TOPIC:
+    log_ = read("lesson_log.json", {"served": {}})
+    served = log_.setdefault("served", {})  # date -> {"id","topic"}
+    used = {v["id"] for v in served.values()}
+    # 후보: 상황별 판례를 순위대로 번갈아 (대법원만)
+    cands, seen = [], set()
+    for rank in range(PER_TOPIC):
         for tid, v in tp.items():
             if rank < len(v["items"]):
                 it = v["items"][rank]
-                if it["id"] not in seen and it["court"] == "대법원":
+                if it["court"] == "대법원" and it["id"] in by_id and it["id"] not in seen:
                     seen.add(it["id"])
-                    pool.append((tid, it))
-        rank += 1
-    out = []
-    for i, (tid, it) in enumerate(pool[:LESSON_DAYS]):
-        p = by_id[it["id"]]
-        issues = [clip(x, 220) for x in split_points(p["issue"])][:3]
-        holds = [clip(x, 420) for x in split_points(p["gist"])][:3]
-        out.append({
-            "date": (today + timedelta(days=i - 6)).strftime("%Y-%m-%d"),  # 지난 6일 + 오늘 + 앞으로 3주
-            "topic": tid, "topic_name": name.get(tid, ""),
-            "id": p["id"], "case_no": p["case_no"], "case_name": p["case_name"], "court": p["court"],
-            "decided": fmt_date(p["date"]), "type": p["case_type"],
-            "issues": issues, "holdings": holds,
-            "refs": [{"law": l, "art": a} for l, a in parse_refs(p["refs"])][:6],
-            "ref_cases": re.findall(r"\d{2,4}[가-힣]{1,3}\d+", p["ref_cases"] or "")[:4],
-            "url": p["url"],
-        })
+                    cands.append((tid, it["id"]))
+    fresh = [c for c in cands if c[1] not in used]
+    # 모두 소개했으면 가장 오래전에 소개한 판례부터 다시
+    if len(fresh) < LESSON_DAYS:
+        order = sorted(served.items())
+        fresh += [(v["topic"], v["id"]) for _, v in order if v["id"] in by_id and (v["topic"], v["id"]) not in fresh]
+    out, fi = [], 0
+    for i in range(LESSON_DAYS):
+        day = (today + timedelta(days=i - 6)).strftime("%Y-%m-%d")  # 지난 6일 + 오늘 + 앞으로 3주
+        if day in served and served[day]["id"] in by_id:
+            v = served[day]
+            out.append(_lesson_card(by_id[v["id"]], v["topic"], name, day))
+            continue
+        while fi < len(fresh) and any(o["id"] == fresh[fi][1] for o in out):
+            fi += 1
+        if fi >= len(fresh):
+            break
+        tid, pid = fresh[fi]
+        fi += 1
+        out.append(_lesson_card(by_id[pid], tid, name, day))
+        if day == today.strftime("%Y-%m-%d"):  # 실제로 보여 준 날만 기록
+            served[day] = {"id": pid, "topic": tid}
+    log_["notice"] = "하루 한 건 판례 수업으로 소개한 판례 기록. 지난 날짜는 바꾸지 않는다."
+    log_["count"] = len(served)
+    (DATA / "lesson_log.json").write_text(json.dumps(log_, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
+
+
+def mark_new(tp, arch, today):
+    """판례가 원장에 처음 들어온 날을 data/precedent_seen.json 에 남겨 '새 판례'를 표시한다.
+    첫 실행은 기준선(baseline)으로 기록해 기존 판례를 새 판례로 오인하지 않는다."""
+    path = DATA / "precedent_seen.json"
+    day = today.strftime("%Y-%m-%d")
+    first_run = not path.exists()
+    seen = read("precedent_seen.json", {"baseline": day, "first_seen": {}})
+    fs = seen.setdefault("first_seen", {})
+    added = 0
+    for p in arch:
+        if p["id"] not in fs:
+            fs[p["id"]] = seen["baseline"] if first_run else day
+            added += 0 if first_run else 1
+    week_ago = (today - timedelta(days=7)).strftime("%Y-%m-%d")
+    def is_new(pid):
+        d = fs.get(pid, "")
+        return d > seen["baseline"] and d >= week_ago
+    for v in tp.values():
+        for it in v["items"]:
+            it["new"] = is_new(it["id"])
+        v["new_this_week"] = sum(1 for it in v["items"] if it["new"])
+    seen["updated_at"] = day
+    path.write_text(json.dumps(seen, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    new_week = [p for p in arch if is_new(p["id"])]
+    return {"added_today": added, "new_this_week": len(new_week),
+            "new_supreme_this_week": sum(1 for p in new_week if p["court"] == "대법원"), "baseline": seen["baseline"]}
 
 
 # ----------------------------------------------------------------------------- 3. 이번 주 브리핑
@@ -203,7 +256,7 @@ def sentencing_news(cases):
         doms = {urlparse(u).netloc.replace("www.", "") for u in c.get("sources") or [] if u}
         return len(doms) >= 2  # cross_validate.py news_cases 와 같은 기준
 
-    rows = defaultdict(lambda: {"n": 0, "corroborated": 0, "prison": [], "suspended": 0, "acquitted": 0, "fine": 0, "out_of_bounds": 0, "life": 0})
+    rows = defaultdict(lambda: {"n": 0, "corroborated": 0, "prison": [], "suspended": 0, "acquitted": 0, "fine": 0, "out_of_bounds": 0})
     for c in cases:
         ch = c.get("charge") or "기타"
         if ch == "기타":
@@ -221,9 +274,7 @@ def sentencing_news(cases):
             r["fine"] += 1
         elif c.get("sentenceMonths"):
             st = sentence_status(ch, c["sentenceMonths"])
-            if st == "life":
-                r["life"] += 1
-            elif st == "exceeds":
+            if st == "exceeds":
                 # 법정형 상한을 넘는 형량 = 죄명 분류·숫자 판독 오류 → 집계에서 뺀다 (cross_validate news_case_bounds)
                 r["out_of_bounds"] += 1
                 r["corroborated"] -= 1
@@ -232,22 +283,22 @@ def sentencing_news(cases):
     out = []
     for ch, r in rows.items():
         k = r["corroborated"]
-        decided = len(r["prison"]) + r["life"] + r["suspended"] + r["acquitted"] + r["fine"]
+        decided = len(r["prison"]) + r["suspended"] + r["acquitted"] + r["fine"]
         if k < 5 or decided < 5:  # 형량을 읽지 못한 보도만 있으면 그래프에서 뺀다
             continue
         pr = sorted(r["prison"])
         out.append({
             "charge": ch, "reported": r["n"], "corroborated": k,
-            "prison": len(pr) + r["life"], "suspended": r["suspended"], "acquitted": r["acquitted"], "fine": r["fine"],
+            "prison": len(pr), "suspended": r["suspended"], "acquitted": r["acquitted"], "fine": r["fine"],
             "median_months": pr[len(pr) // 2] if pr else None,
-            "life": r["life"], "excluded": r["out_of_bounds"],
+            "excluded": r["out_of_bounds"],
         })
     out.sort(key=lambda x: x["corroborated"], reverse=True)
     months = sorted({c["_month"] for c in cases})
     total = sum(1 for c in cases if (c.get("charge") or "기타") != "기타")
     return {"months": months, "total_reported": total, "total_corroborated": sum(x["corroborated"] for x in out),
             "excluded_out_of_bounds": sum(r["out_of_bounds"] for r in rows.values()),
-            "rule": "서로 다른 언론사 2곳 이상이 보도한 판결만 집계, 법정형 상한을 넘는 형량(분류 오류)은 제외", "rows": out[:10]}
+            "rule": "서로 다른 언론사 2곳 이상이 보도한 판결만 집계, 법정형 상한을 넘는 형량(외국 판결·죄명 오분류)은 제외", "rows": out[:10]}
 
 
 def main():
@@ -255,12 +306,13 @@ def main():
     topics = read("topics.json", {"topics": []})["topics"]
     arch = prec_archive()
     tp, by_id = topic_precedents(topics, arch)
+    growth = mark_new(tp, arch, today)
     out = {
         "schema": "letslaw.content.v1",
         "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
         "sources": {
             "precedent_archive": {"records": len(arch), "supreme_with_summary": len(by_id),
-                                  "via": "뉴스보드 legal 브랜치 · 법제처 판례 원문"},
+                                  "via": "렛츠로 공식 법률 원장 · 법제처 판례 원문", **growth},
         },
         "topic_precedents": tp,
         "lessons": lessons(tp, by_id, topics, today),

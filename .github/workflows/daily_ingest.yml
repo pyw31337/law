@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   ingest:
@@ -24,6 +25,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      # 판정 로직(참조조문 파서·법령명 별칭·형량 상한 등)이 깨졌으면 데이터를 만들기 전에 멈춘다
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests
 
       - name: Checkout one official archive revision
         uses: actions/checkout@v4
@@ -49,11 +54,15 @@ jobs:
       - name: Cross-validate against statute text · precedent ledger · sibling services
         env:
           LETSLAW_LEGAL_ROOT: ${{ github.workspace }}/official-law/legal/v1
-        run: python3 scripts/cross_validate.py
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/cross_validate.py
+          python3 scripts/validation_alert.py
 
       - name: Build curated content (topic precedents · daily lessons · weekly briefing)
         env:
           LETSLAW_LEGAL_ROOT: ${{ github.workspace }}/official-law/legal/v1
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build_content.py
 
       - name: Build analytics & observability
@@ -67,3 +76,17 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore(auto-ingest): 24/7 daily law update $(date -u +'%Y-%m-%d')" && git push origin main)
+
+      # 새 불일치·조문 개정이 생기면 이슈로 알린다 (열린 알림 이슈가 있으면 댓글)
+      - name: Open or update validation alert issue
+        if: hashFiles('.cache/validation_alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create validation-alert --color D93F0B --description "교차검증 새 불일치" 2>/dev/null || true
+          num=$(gh issue list --label validation-alert --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file .cache/validation_alert.md
+          else
+            gh issue create --title "교차검증 알림: 새 불일치 확인 필요" --label validation-alert --body-file .cache/validation_alert.md
+          fi

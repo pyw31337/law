@@ -612,3 +612,13 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
 }
 
 .chart.stack svg, .chart.stack .legend { max-width: 880px; }
+
+/* 검증 추이 표 */
+.v-hist { overflow-x: auto; border-top: 1px solid var(--line); }
+.v-hist table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.v-hist th { text-align: left; font-size: 12px; font-weight: 600; color: var(--mute); padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); }
+.v-hist td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.v-hist td.red { color: var(--red); font-weight: 700; }
+.v-hist .hbar { display: inline-block; width: 64px; height: 6px; border-radius: 3px; background: var(--line); margin-right: 8px; vertical-align: middle; overflow: hidden; }
+.v-hist .hbar i { display: block; height: 100%; background: var(--green); }
+.vb.new { color: var(--blue); }

@@ -39,7 +39,13 @@ def log(*a):
 
 
 def _get(url: str, timeout: int = 60) -> bytes | None:
-    req = urllib.request.Request(url, headers=UA)
+    headers = dict(UA)
+    # GitHub API 는 인증 없이 시간당 60회 — Actions 에서는 GITHUB_TOKEN 으로 5,000회 한도를 쓴다
+    import os
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url, headers=headers)
     for attempt in range(2):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -132,7 +138,21 @@ def _is_repealed(raw: bytes) -> bool:
 
 
 def statute(name: str) -> dict | None:
-    """{'name','meta','articles':{'제3조': {'title','text'}}} 또는 None(원문 없음)."""
+    """{'name','meta','articles':{'제3조': {'title','text'}},'body'} 또는 None(원문 없음).
+    '○○법 시행령' / '○○법 시행규칙' 은 같은 법 디렉터리의 시행령.md·시행규칙.md 를 읽는다."""
+    dm = re.match(r"^(.*?)\s*(시행령|시행규칙)$", name.strip())
+    if dm:
+        key = law_key(dm.group(1))
+        ck = f"{key}|{dm.group(2)}"
+        if ck in _statutes:
+            return _statutes[ck]
+        tree = mirror_index()
+        raw = None
+        if tree is None or key in tree:
+            q = urllib.parse.quote(key)
+            raw = cached(f"statutes/{key}/{dm.group(2)}.md", f"{LEGALIZE_RAW}/{q}/{urllib.parse.quote(dm.group(2) + '.md')}")
+        _statutes[ck] = _parse_statute(raw, name) if raw else None
+        return _statutes[ck]
     key = law_key(name)
     if key in _statutes:
         return _statutes[key]
@@ -158,6 +178,11 @@ def statute(name: str) -> dict | None:
     if raw is None:
         _statutes[key] = None
         return None
+    _statutes[key] = _parse_statute(raw, name)
+    return _statutes[key]
+
+
+def _parse_statute(raw: bytes, name: str) -> dict:
     text = raw.decode("utf-8", "replace")
     meta = {}
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
@@ -169,7 +194,7 @@ def statute(name: str) -> dict | None:
     arts: dict[str, dict] = {}
     cur = None
     # 부칙 이후의 조문 번호는 본문과 겹치므로 본문만 파싱
-    body = re.split(r"\n#{1,4}\s*부칙", text, maxsplit=1)[0]
+    body = re.split(r"\n#{1,4}\s*부칙", text[m.end():] if m else text, maxsplit=1)[0]
     for line in body.splitlines():
         am = ART_RE.match(line)
         if am:
@@ -177,9 +202,8 @@ def statute(name: str) -> dict | None:
             arts[cur] = {"title": (am.group(2) or "").strip(), "text": am.group(3).strip()}
         elif cur:
             arts[cur]["text"] += "\n" + line
-    st = {"name": meta.get("제목", name), "meta": meta, "articles": arts}
-    _statutes[key] = st
-    return st
+    attachments = re.findall(r"제목:\s*(.+)", m.group(1).split("첨부파일:", 1)[1]) if m and "첨부파일:" in m.group(1) else []
+    return {"name": meta.get("제목", name), "meta": meta, "articles": arts, "body": body, "attachments": attachments}
 
 
 def norm_title(s: str) -> str:
@@ -283,13 +307,9 @@ def sentence_cap(charge: str) -> int:
     return SENTENCE_CAP_MONTHS.get(charge or "", GENERIC_CAP_MONTHS)
 
 
-# 뉴스보드는 무기징역을 2400개월로 적는다. 무기형이 법정형에 있는 죄명에서만 정상으로 본다.
-LIFE_MONTHS = 1200
-LIFE_OK = {"살인", "내란", "교통(위험운전·사망)", "성범죄", "마약", "뇌물", "횡령·배임", "사기", "아동학대", "강도", "방화"}
-
-
 def sentence_status(charge: str, months: int) -> str:
-    """'ok' | 'life' | 'exceeds' — 보도 형량이 죄명의 법정형 안에 있는지."""
-    if months >= LIFE_MONTHS:
-        return "life" if (charge or "") in LIFE_OK else "exceeds"
+    """'ok' | 'exceeds' — 보도 형량이 죄명의 법정형 안에 있는지.
+    600개월(50년)을 넘는 값은 국내 유기징역으로 불가능하다: 외국 법원 판결(예: '징역 200년')이거나 판독 오류."""
+    if months > GENERIC_CAP_MONTHS:
+        return "exceeds"
     return "ok" if months <= sentence_cap(charge) else "exceeds"

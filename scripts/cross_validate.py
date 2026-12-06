@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -49,7 +50,7 @@ def sibling(rel: str, url: str):
 
 
 # 불일치(오류)와 달리 '확인 불가'는 원천이 하나뿐이거나 근거가 없어 판정할 수 없는 상태다
-UNVERIFIED = {"single_source", "not_in_archive", "unsourced_metric"}
+UNVERIFIED = {"single_source", "not_in_archive", "unsourced_metric", "in_attachment"}
 
 
 def check(cid, title, services, method, items, ok_key="ok"):
@@ -98,6 +99,8 @@ SPECIAL_TOKENS = {
     "50억+": [["50억"]],
     "5억+": [["5억"]],
     "3기": [["3기"]],
+    "39dB": [["39"]],
+    "34dB": [["34"]],
 }
 NUM_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:억|천만|백만|만|년|개월|월|일|시간)")
 
@@ -132,8 +135,25 @@ def fact_status(topic_id: str, i: int, fact: dict) -> dict:
     m = re.match(r"^(.*?)\s*(제\d+조(?:의\d+)?)$", basis)
     base = {"topic": topic_id, "idx": i, "n": fact.get("n"), "label": fact.get("label"), "basis": basis}
     groups = fact_tokens(fact)
-    if not m or groups is None:
-        return {**base, "status": "n/a", "note": "조문 단위 근거가 아니거나 숫자 표현이 아님"}
+    if groups is None:
+        return {**base, "status": "n/a", "note": "숫자 표현이 아님"}
+    if not m:
+        # 조문 번호 없이 시행령·규칙 이름만 적은 근거: 그 법령 전문에서 숫자를 찾는다 (조문 단위보다 약한 대조)
+        if not re.search(r"(법|령|규칙)$", basis.strip()):
+            return {**base, "status": "n/a", "note": "법령이 아닌 근거(기관 안내 등)"}
+        st = statute(basis.strip())
+        if not st:
+            idx = mirror_index()
+            return {**base, "status": "n/a" if idx is not None else "basis_missing", "note": "법령 원문 미러에서 찾지 못함"}
+        text = re.sub(r"\s+", "", st.get("body", ""))
+        missing = [g[0] for g in groups if not any(re.sub(r"\s+", "", t) in text for t in g)]
+        if missing and "별표" in text and st.get("attachments"):
+            return {**base, "status": "in_attachment", "missing": missing,
+                    "note": f"기준이 별표(‘{st['attachments'][0][:30]}’) PDF에 있어 본문 대조 불가 — 원문 별표 확인 필요",
+                    "url": st["meta"].get("출처", "")}
+        if missing:
+            return {**base, "status": "number_not_in_article", "missing": missing, "note": "법령 전문에서 " + ", ".join(missing) + " 표현을 찾지 못함"}
+        return {**base, "status": "ok", "scope": "fulltext", "note": "조문 번호 없이 법령 전문에서 대조"}
     st = statute(m.group(1))
     a = st and st["articles"].get(m.group(2))
     idx = mirror_index()
@@ -155,6 +175,60 @@ def fact_status(topic_id: str, i: int, fact: dict) -> dict:
     if missing:
         return {**base, "status": "number_not_in_article", "missing": missing, "note": "조문 본문에서 " + ", ".join(missing) + " 표현을 찾지 못함 (시행령 위임·다른 표현 가능성)"}
     return {**base, "status": "ok"}
+
+
+# ----------------------------------------------------------------------------- 개정 감지
+WATCH = None  # data/statute_watch.json 경로 (main 에서 설정)
+
+
+def _fingerprint(a: dict) -> str:
+    norm = re.sub(r"<[^>]*>|\s+", "", (a.get("title", "") + "|" + a.get("text", "")))
+    return hashlib.sha256(norm.encode()).hexdigest()[:16]
+
+
+def amendment_watch(refs: dict) -> list[dict]:
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    watch = read("statute_watch.json", {"articles": {}})
+    changes = read("statute_changes.json", {"events": []})
+    arts = watch.setdefault("articles", {})
+    events = changes.setdefault("events", [])
+    for (law, art), v in sorted(refs.items()):
+        st = statute(law)
+        a = st and st["articles"].get(art)
+        if not a:
+            continue
+        key = f"{law_key(law)}|{art}"
+        fp = _fingerprint(a)
+        cur = {"sha": fp, "title": a["title"], "law_effective": st["meta"].get("시행일자", ""),
+               "excerpt": re.sub(r"\s+", " ", a["text"])[:400]}
+        prev = arts.get(key)
+        if prev and prev.get("sha") != fp:
+            events.append({
+                "id": f"{key}|{today}", "detected": today, "law": law, "art": art,
+                "used_in": sorted(set(v["used_in"]))[:6], "status": "open",
+                "before": {k: prev.get(k) for k in ("title", "law_effective", "excerpt")},
+                "after": {k: cur[k] for k in ("title", "law_effective", "excerpt")},
+                "url": f"https://www.law.go.kr/법령/{law_key(law)}/{art}",
+            })
+            cur["last_changed"] = today
+        arts[key] = {**(prev or {"first_seen": today}), **cur, "checked": today}
+    watch["updated_at"] = today
+    (DATA / "statute_watch.json").write_text(json.dumps(watch, ensure_ascii=False, indent=1), encoding="utf-8")
+    changes["notice"] = "인용 조문 원문이 바뀐 기록. 편집자가 콘텐츠를 확인·수정한 뒤 status 를 'reviewed' 로 바꾸고 reviewed_at·note 를 적는다."
+    (DATA / "statute_changes.json").write_text(json.dumps(changes, ensure_ascii=False, indent=1), encoding="utf-8")
+    items = []
+    for e in events[-200:]:
+        if e.get("status") == "reviewed":
+            items.append({"law": e["law"], "art": e["art"], "status": "ok", "note": f"{e['detected']} 개정 감지 → 검토 완료"})
+        else:
+            items.append({"law": e["law"], "art": e["art"], "status": "amended_unreviewed", "url": e.get("url"),
+                          "note": f"{e['detected']} 원문 변경 감지 — 인용한 콘텐츠({', '.join(e['used_in'][:3])}) 확인 필요"})
+    # 지문이 저장된 조문은 '변경 없음'으로 센다
+    open_keys = {f"{law_key(e['law'])}|{e['art']}" for e in events if e.get("status") != "reviewed"}
+    for key, w in arts.items():
+        if key not in open_keys and w.get("checked") == today and not w.get("last_changed"):
+            items.append({"law": key.split("|")[0], "art": key.split("|")[1], "status": "ok", "note": f"{w.get('first_seen')}부터 변경 없음"})
+    return items
 
 
 # ----------------------------------------------------------------------------- main
@@ -191,6 +265,12 @@ def main():
     checks.append(check("statute_refs", "편집 콘텐츠의 법령 인용 ↔ 법령 원문", ["렛츠로"],
                         "상황 안내·법률 용어·계약서 규칙이 인용한 법령과 조문을 법제처 법령 원문 미러(legalize-kr)에서 찾아 조문 존재와 제목을 대조", st_items))
     log("statute refs", len(st_items))
+
+    # 1-b. 개정 감지: 인용 조문의 원문 지문(SHA-256)이 지난 실행과 달라지면 '검토 대기'로 올린다.
+    #      사람이 data/statute_changes.json 의 status 를 'reviewed' 로 바꾸기 전까지 불일치로 남는다.
+    am_items = amendment_watch(refs)
+    checks.append(check("statute_amendments", "인용 조문 개정 감지 ↔ 편집 검토", ["렛츠로"],
+                        "인용한 조문의 본문·제목 지문을 매일 저장해 두고, 원문이 바뀌면 개정 사실과 바뀐 문장을 기록해 편집자가 확인할 때까지 표시", am_items))
 
     # 2. 핵심 숫자
     f_items = [fact_status(t["id"], i, f) for t in topics for i, f in enumerate(t.get("facts", []))]
@@ -342,7 +422,7 @@ def main():
         ok_ = sentence_status(c.get("charge"), m_) != "exceeds"
         b_items.append({"id": c.get("id"), "charge": c.get("charge"), "months": m_, "cap": cap, "date": c.get("date"),
                         "url": c.get("url"), "status": "ok" if ok_ else "exceeds_statutory_max",
-                        **({} if ok_ else {"note": (f"{c.get('charge')} 무기징역 보도 — 이 죄명 법정형에 무기형 없음" if m_ >= 1200 else f"{c.get('charge')} 보도 형량 {m_}개월 > 법정형 기준 상한 {cap}개월") + f" — 죄명 분류·숫자 판독 오류 (통계에서 제외)"})})
+                        **({} if ok_ else {"note": (f"보도 형량 {m_}개월(50년 초과) — 외국 법원 판결이거나 판독 오류" if m_ > 600 else f"{c.get('charge')} 보도 형량 {m_}개월 > 법정형 기준 상한 {cap}개월 — 여러 죄명 기사의 대표 죄명 오분류 가능") + " (통계에서 제외)"})})
     checks.append(check("news_case_bounds", "보도 판결 형량 ↔ 죄명별 법정형 상한", ["뉴스보드", "렛츠로"],
                         "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조", b_items))
 
@@ -387,6 +467,16 @@ def main():
         "checks": checks,
         "lookup": lookup,
     }
+    # 날짜별 요약 이력 — 품질이 좋아지는지 나빠지는지 추세로 본다 (같은 날 재실행은 덮어씀)
+    hist = read("validation_history.json", {"days": []})
+    day = datetime.now(KST).strftime("%Y-%m-%d")
+    entry = {"date": day, **out["summary"],
+             "checks": {c["id"]: [c["passed"], c["flagged"], c.get("unverified", 0)] for c in checks},
+             "source_records": {"precedent_archive": len(arch), "news_cases": len(cases)}}
+    days = [d for d in hist.get("days", []) if d.get("date") != day] + [entry]
+    hist = {"schema": "letslaw.validation_history.v1", "days": days[-400:]}
+    (DATA / "validation_history.json").write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    out["history"] = [{k: d.get(k) for k in ("date", "records", "passed", "flagged", "unverified")} for d in days[-60:]]
     (DATA / "cross_validation.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for c in checks:
         log(f"{c['id']:16} total={c['total']:4} ok={c['passed']:4} flagged={c['flagged']:3} unverified={c['unverified']:4} skipped={c['skipped']}")
