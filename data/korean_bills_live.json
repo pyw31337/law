@@ -6269,9 +6269,9 @@
     }
   ],
   "last_attempt": {
-    "observed_at": "2026-12-06T09:40:32.706944+09:00",
-    "status": "mirrored",
-    "received": 21569,
-    "changed": 154
+    "observed_at": "2026-12-07T09:48:00.469232+09:00",
+    "status": "failed",
+    "received": 0,
+    "changed": 0
   }
 }

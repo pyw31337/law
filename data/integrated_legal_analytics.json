@@ -1,10 +1,10 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-06T09:40:51.282577+09:00",
+  "generated_at": "2026-12-07T09:48:25.060555+09:00",
   "sources": {
     "bills_count": 391,
     "bills_catalog_total": 21569,
-    "lawgo_archive_total": 63879,
+    "lawgo_archive_total": 65585,
     "recent_unique_precedents": 123,
     "recent_constitutional": 60,
     "recent_interpretations": 80,
@@ -39,9 +39,9 @@
         "assembly_bills": 0,
         "court_precedents": 36,
         "constitutional_rulings": 0,
-        "legal_interpretations": 18,
+        "legal_interpretations": 17,
         "daily_solutions": 2,
-        "total_linked": 56
+        "total_linked": 55
       },
       "top_bills": [],
       "top_precedents": [
@@ -88,9 +88,9 @@
         "assembly_bills": 0,
         "court_precedents": 4,
         "constitutional_rulings": 0,
-        "legal_interpretations": 4,
+        "legal_interpretations": 6,
         "daily_solutions": 0,
-        "total_linked": 8
+        "total_linked": 10
       },
       "top_bills": [],
       "top_precedents": [
@@ -210,9 +210,9 @@
         "assembly_bills": 0,
         "court_precedents": 12,
         "constitutional_rulings": 0,
-        "legal_interpretations": 6,
+        "legal_interpretations": 7,
         "daily_solutions": 1,
-        "total_linked": 19
+        "total_linked": 20
       },
       "top_bills": [],
       "top_precedents": [
@@ -259,9 +259,9 @@
         "assembly_bills": 43,
         "court_precedents": 4,
         "constitutional_rulings": 0,
-        "legal_interpretations": 7,
+        "legal_interpretations": 6,
         "daily_solutions": 1,
-        "total_linked": 55
+        "total_linked": 54
       },
       "top_bills": [
         {
@@ -334,9 +334,9 @@
         "assembly_bills": 5,
         "court_precedents": 0,
         "constitutional_rulings": 0,
-        "legal_interpretations": 2,
+        "legal_interpretations": 1,
         "daily_solutions": 0,
-        "total_linked": 7
+        "total_linked": 6
       },
       "top_bills": [
         {
@@ -380,7 +380,7 @@
         "asset",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 36건 · 법령해석 18건 교차연결"
+      "signal": "22대 의안 0건 · 판례 36건 · 법령해석 17건 교차연결"
     },
     {
       "domain": "보험·배상·의료",
@@ -388,7 +388,7 @@
         "insu",
         "limery"
       ],
-      "signal": "22대 의안 0건 · 판례 4건 · 법령해석 4건 교차연결"
+      "signal": "22대 의안 0건 · 판례 4건 · 법령해석 6건 교차연결"
     },
     {
       "domain": "가족·보육·복지",
@@ -403,7 +403,7 @@
         "limery",
         "asset"
       ],
-      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 6건 교차연결"
+      "signal": "22대 의안 0건 · 판례 12건 · 법령해석 7건 교차연결"
     },
     {
       "domain": "교통·운전·생활안전",
@@ -411,7 +411,7 @@
         "insu",
         "cctv"
       ],
-      "signal": "22대 의안 43건 · 판례 4건 · 법령해석 7건 교차연결"
+      "signal": "22대 의안 43건 · 판례 4건 · 법령해석 6건 교차연결"
     },
     {
       "domain": "소비자·개인정보·상거래",
@@ -420,7 +420,7 @@
         "buy",
         "pick"
       ],
-      "signal": "22대 의안 5건 · 판례 0건 · 법령해석 2건 교차연결"
+      "signal": "22대 의안 5건 · 판례 0건 · 법령해석 1건 교차연결"
     }
   ]
 }
