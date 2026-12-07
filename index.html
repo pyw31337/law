@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="law">
 <head>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>렛츠로 · 판례로 미리 보는 내 상황</title>
-  <meta name="description" content="전세사기·보증금·상가임대차·계약사기·부당해고 같은 상황별로 관련 법조문과 판례, 대응 순서를 한 화면에서 살펴봅니다. 오늘의 판례와 뉴스 속 법률 쟁점도 함께 제공합니다.">
+  <meta name="description" content="전세사기·보증금·상가임대차·계약사기·부당해고 같은 상황별로 근거 조문과 판례·헌재 결정·법령해석·행정심판을 한 번에 살펴봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/">
-  <link rel="preconnect" href="https://newsboard-sync.pyw213.workers.dev">
   <link rel="preconnect" href="https://commons.wikimedia.org">
-  <link rel="stylesheet" href="css/law.css">
+  <link rel="stylesheet" href="css/law.css?v=20261208a">
   <link rel="stylesheet" href="css/lds-controls.css">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -25,41 +24,19 @@
 <meta property="og:site_name" content="렛츠로">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠로 · 판례로 미리 보는 내 상황">
-<meta property="og:description" content="전세사기·보증금·상가임대차·부당해고, 상황별 법조문과 판례·대응 순서를 공식 출처와 함께.">
+<meta property="og:description" content="전세사기·보증금·상가임대차·부당해고, 상황별 근거 조문과 판례·대응 순서를 공식 출처와 함께.">
 <meta property="og:url" content="https://pyw31337.github.io/law/">
 <meta property="og:image" content="https://pyw31337.github.io/law/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠로 — 전세사기·보증금·상가임대차·부당해고, 상황별 법조문과 판례·대응 순서를 공식 출처와 함께.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="렛츠로 · 판례로 미리 보는 내 상황">
-<meta name="twitter:description" content="전세사기·보증금·상가임대차·부당해고, 상황별 법조문과 판례·대응 순서를 공식 출처와 함께.">
-<meta name="twitter:image" content="https://pyw31337.github.io/law/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
 </head>
-<body>
+<body data-page="home">
+<div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
-
-<header class="hd" id="hd">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="렛츠로 처음으로"><span class="mk"><svg class="ic"><use href="#i-scale"/></svg></span>렛츠로</a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#explore">상황 탐색</a>
-      <a href="#lesson">오늘의 판례</a>
-      <a href="#news">뉴스 속 법</a>
-      <a href="#people">인물과 법</a>
-      <a href="#brief">이번 주</a>
-      <a href="#insu">보험과 판례</a>
-      <a href="#tools">계산기</a>
-    </nav>
-    <div class="act">
-      <button type="button" id="hdSearch" aria-label="검색"><svg class="ic"><use href="#i-search"/></svg><span class="lbl">검색</span></button>
-      <a href="https://www.klac.or.kr/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-phone"/></svg><span class="lbl">무료 상담 132</span></a>
-    </div>
-  </div>
-</header>
 
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="오늘의 법률 이슈">
   <div id="heroBgs"></div>
@@ -72,7 +49,7 @@
   </div>
   <div class="meta">
     <span class="src" id="heroCredit"></span>
-    <span class="ctl"><span><b id="heroIdx">01</b> / <span id="heroTotal">05</span></span><button type="button" id="heroToggle" aria-label="자동 넘김 멈춤"><svg class="ic"><use href="#i-pause"/></svg></button></span>
+    <span class="ctl"><span><b id="heroIdx">01</b> / <span id="heroTotal">05</span></span><button type="button" id="heroToggle" aria-label="자동 넘김 멈춤"></button></span>
   </div>
 </section>
 
@@ -81,246 +58,82 @@
     <div class="box">
       <form id="searchForm" role="search">
         <svg class="ic"><use href="#i-search"/></svg>
-        <input id="q" type="search" autocomplete="off" placeholder="전세사기, 보증금, 권리금, 해고처럼 내 상황을 입력하세요" aria-label="상황·판례·법조문 검색">
+        <input id="q" type="search" autocomplete="off" placeholder="사건명·키워드로 찾기 — 전세사기, 보증금, 부당해고" aria-label="판례·법령 검색">
         <button class="btn pri" type="submit">찾기</button>
       </form>
       <div class="quick" id="quick"><span>많이 찾는 상황</span></div>
-      <div class="results" id="results" aria-live="polite"></div>
     </div>
   </div>
 
-  <!-- 상황 탐색 -->
   <section class="sec wrap" id="explore">
     <div class="sec-h">
       <div>
         <div class="ey"><svg class="ic sm"><use href="#i-compass"/></svg>상황 탐색</div>
-        <h2>내 상황을 고르면 법조문·판례·대응 순서가 한 번에</h2>
+        <h2>내 상황을 고르면 근거 조문·판례·대응 순서가 한 번에</h2>
       </div>
       <span class="more" id="exStamp"></span>
     </div>
     <div class="tiles" id="tiles" role="group" aria-label="상황 선택"></div>
     <div class="explorer" id="explorer" aria-live="polite"></div>
-    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="topicNotice"></span></p>
   </section>
 
-  <!-- 오늘의 판례 -->
   <section class="sec wrap" id="lesson">
     <div class="sec-h">
       <div>
         <div class="ey"><svg class="ic sm"><use href="#i-book"/></svg>오늘의 판례</div>
         <h2>하루 한 건, 실제 판결로 배우는 법</h2>
       </div>
-      <a class="more" href="https://www.law.go.kr/LSW/precSc.do" target="_blank" rel="noopener">국가법령정보센터 판례 <svg class="ic sm"><use href="#i-ext"/></svg></a>
+      <a class="more" href="cases.html?t=prec">판례 전체 보기 <svg class="ic sm"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="lesson" id="lessonBox"></div>
   </section>
 
-  <!-- 뉴스 속 법 -->
-  <section class="sec wrap" id="news">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-news"/></svg>뉴스 속 법</div>
-        <h2>오늘 기사에 나온 법률 쟁점, 조문으로 읽기</h2>
-      </div>
-      <a class="more" href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드 <svg class="ic sm"><use href="#i-ext"/></svg></a>
-    </div>
-    <div class="news-grid" id="newsGrid"></div>
-    <div class="nstrip" id="newsStrip"></div>
-    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="newsNotice"></span></p>
-  </section>
-
-  <!-- 이번 주 브리핑 -->
   <section class="sec wrap" id="brief">
     <div class="sec-h">
       <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-calendar"/></svg>이번 주 브리핑</div>
-        <h2>일주일 동안 법은 이렇게 움직였습니다</h2>
+        <div class="ey"><svg class="ic sm"><use href="#i-chart"/></svg>지금 렛츠로에 쌓인 자료</div>
+        <h2>수집한 만큼 그대로 보여 드립니다</h2>
       </div>
       <span class="more num" id="briefRange"></span>
     </div>
     <div id="briefBox"></div>
+    <h4 class="h4">바로 가기</h4>
+    <div class="menu-cards" id="menuCards"></div>
   </section>
 
-  <!-- 인물과 법 -->
-  <section class="sec wrap" id="people">
+  <section class="sec wrap" id="newsStripSection">
     <div class="sec-h">
       <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-users"/></svg>인물과 법</div>
-        <h2>뉴스 속 인물이 마주한 법적 쟁점</h2>
+        <div class="ey"><svg class="ic sm"><use href="#i-news"/></svg>뉴스 속 법</div>
+        <h2>오늘 기사에 나온 법률 쟁점</h2>
       </div>
-      <a class="more" href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플 <svg class="ic sm"><use href="#i-ext"/></svg></a>
+      <a class="more" href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드 <svg class="ic sm"><use href="#i-ext"/></svg></a>
     </div>
-    <div class="people" id="peopleGrid"></div>
-    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg>기사에 함께 등장한 인물을 렛츠피플 인물 원장과 연결했습니다. 수사·재판 중인 사안은 확정 전까지 무죄로 추정됩니다.</p>
+    <div class="plist" id="newsStrip"></div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="newsNotice"></span></p>
   </section>
 
-  <!-- 보험과 판례 -->
-  <section class="sec wrap" id="insu">
+  <section class="sec wrap" id="stats" style="padding-bottom:72px">
     <div class="sec-h">
       <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-shield"/></svg>보험과 판례</div>
-        <h2>보험금 분쟁, 대법원은 어떻게 판단했나</h2>
-      </div>
-      <a class="more" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 <svg class="ic sm"><use href="#i-ext"/></svg></a>
-    </div>
-    <div class="insu" id="insuBox"></div>
-  </section>
-
-  <!-- 숫자로 보는 법 -->
-  <section class="sec wrap" id="stats">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-chart"/></svg>숫자로 보는 법</div>
-        <h2>렛츠로가 매일 모으는 공식 법률 데이터</h2>
+        <div class="ey"><svg class="ic sm"><use href="#i-scale"/></svg>숫자로 보는 법</div>
+        <h2>법제처·국회 공식 자료를 매일 받아 셉니다</h2>
       </div>
       <span class="more" id="statStamp"></span>
     </div>
-    <div class="stats-top" id="statsTop"></div>
-    <div class="charts">
-      <div class="chart"><h4>분야별 최신 자료</h4><p class="cs">판례·헌재 결정·법령해석·국회 의안 최근 수집분</p><div id="chartCat"></div></div>
-      <div class="chart"><h4>22대 국회 생활법안 처리 단계</h4><p class="cs" id="billCs">열린국회정보 최근 발의 의안</p><div class="donut-wrap" id="chartBill"></div></div>
-    </div>
-    <div class="charts">
-      <div class="chart"><h4>월별 판례 선고 건수</h4><p class="cs">법제처 최근 동기화 판례 기준</p><div id="chartMonth"></div></div>
-      <div class="chart"><h4>최근 법령해석 회신 기관</h4><p class="cs">법제처 법령해석례 질의 기관</p><div id="chartExpc"></div></div>
-    </div>
-  </section>
-
-  <!-- 교차검증 -->
-  <section class="sec wrap" id="verify">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-shield-check"/></svg>교차검증</div>
-        <h2>렛츠로·렛츠인슈·렛츠피플·뉴스보드 데이터를 원문과 대조합니다</h2>
-        <p>법령 인용은 법령 원문, 판례 번호는 판례 원장, 인물 연결은 프로필, 보도 판결은 복수 언론사로 매일 확인합니다.</p>
-      </div>
-      <span class="more" id="verifyStamp"></span>
-    </div>
-    <div id="verifyBox"></div>
-  </section>
-
-  <!-- 계산기 -->
-  <section class="sec wrap" id="tools">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-calc"/></svg>계산기</div>
-        <h2>공식 기준으로 직접 따져 보기</h2>
-      </div>
-    </div>
-    <div class="tools-tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tool="sentencing"><svg class="ic"><use href="#i-gavel"/></svg>양형기준</button>
-      <button role="tab" aria-selected="false" data-tool="traffic"><svg class="ic"><use href="#i-car"/></svg>과실비율</button>
-      <button role="tab" aria-selected="false" data-tool="contract"><svg class="ic"><use href="#i-file"/></svg>계약서 점검</button>
-    </div>
-
-    <div class="tool on" id="tool-sentencing" role="tabpanel">
-      <div>
-        <div class="field"><label for="crimeSelect">범죄 유형</label><select id="crimeSelect" class="sel"></select><div class="hint" id="crimeLaw"></div></div>
-        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" value="70000" min="0" step="100"><div class="hint" id="amountHuman"></div></div>
-        <div class="field"><span class="lb">특별양형인자</span>
-          <div class="fcols">
-            <div><div class="fh"><i style="background:var(--green)"></i>감경요소</div><div class="checks" id="factorsMit"></div></div>
-            <div><div class="fh"><i style="background:var(--red)"></i>가중요소</div><div class="checks" id="factorsAgg"></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="out">
-        <div class="k" id="sentenceType">권고 형량범위</div>
-        <div class="big" id="sentenceText">-</div>
-        <div class="why" id="suspendedText"></div>
-        <table class="rtable" id="rangeTable" aria-label="감경·기본·가중 형량범위"></table>
-        <p class="note"><svg class="ic"><use href="#i-info"/></svg><span id="sentenceSource"></span></p>
-        <p class="note"><svg class="ic"><use href="#i-info"/></svg>법률 자문이 아닙니다. 집행유예 여부, 다른 죄와의 경합, 일반양형인자는 반영하지 않았습니다.</p>
-      </div>
-    </div>
-
-    <div class="tool" id="tool-traffic" role="tabpanel">
-      <div>
-        <div class="field"><label for="trafficInput">사고 상황</label>
-          <div style="display:flex; gap:8px;"><input id="trafficInput" class="inp" placeholder="예: 비보호 좌회전 중 맞은편 직진 차량과 충돌"><button class="btn pri" type="button" id="trafficFind">찾기</button></div>
-          <div class="hint" id="trafficMatchHint">대표 유형 중에서 비슷한 사고를 찾습니다</div>
-        </div>
-        <div class="field"><span class="lb">대표 사고 유형</span><div class="preset-row" id="trafficPresets"></div></div>
-        <div class="canvas-wrap"><canvas id="trafficCanvas" width="560" height="320" role="img" aria-label="사고 상황 위에서 본 그림"></canvas></div>
-        <div class="canvas-ctl"><button class="btn line sm" type="button" id="trafficPlay"><svg class="ic sm"><use href="#i-play"/></svg>재현</button><input type="range" id="simSlider" min="0" max="100" value="100" aria-label="재현 진행률"><span id="txtSimProgress" class="num">100%</span></div>
-      </div>
-      <div class="out">
-        <div class="k" id="faultTitle">과실비율</div>
-        <div class="fault"><div class="lr"><span id="txtFaultA">-</span><span id="txtFaultB">-</span></div><div class="lbl"><span id="lblA">차량 A</span><span id="lblB">차량 B</span></div><div class="bar"><i id="barFaultA" style="width:50%"></i></div></div>
-        <div style="margin-top:12px;" id="badge12Gross" hidden><span class="flag"><i></i>12대 중과실 해당</span></div>
-        <div class="field" style="margin-top:24px;"><span class="lb">수정요소</span><div class="checks" id="factorGroup"></div></div>
-        <div class="kv"><div><b>관련 법조</b><span id="txtGoverningLaw"></span></div><div><b>참고 판례</b><span id="txtPrecedent"></span></div><div><b>보험 처리</b><span id="txtInsuranceGuide"></span></div></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;"><a class="btn line sm" href="https://accident.knia.or.kr/" target="_blank" rel="noopener">과실비율정보포털 공식 기준 <svg class="ic sm"><use href="#i-ext"/></svg></a><a class="btn line sm" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 자동차보험 <svg class="ic sm"><use href="#i-ext"/></svg></a></div>
-        <p class="note"><svg class="ic"><use href="#i-info"/></svg>대표 유형을 단순화한 참고값입니다. 공식 과실비율은 「자동차사고 과실비율 인정기준」과 법원 판단에 따릅니다.</p>
-      </div>
-    </div>
-
-    <div class="tool" id="tool-contract" role="tabpanel">
-      <div>
-        <div class="field"><label for="contractInput">계약서 문구</label>
-          <div class="preset-row" style="margin-bottom:8px;"><button type="button" data-sample="freelance">IT 외주 용역</button><button type="button" data-sample="jeonse">주택 전세</button><button type="button" data-sample="employment">근로계약</button></div>
-          <textarea id="contractInput" class="ta" rows="10" placeholder="계약서 문장을 붙여 넣으세요"></textarea>
-          <div class="hint">입력한 내용은 이 브라우저 밖으로 전송되지 않습니다 · 규칙 <b id="ruleCount">-</b>개</div>
-        </div>
-        <button class="btn pri" type="button" id="contractScan" style="width:100%;">위험 문구 점검</button>
-      </div>
-      <div id="contractResultArea"><p class="empty">예시를 고르거나 계약서 문장을 붙여 넣고 점검을 누르세요.</p></div>
-    </div>
+    <div class="stat-strip" id="statsTop"></div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg>건수는 모두 SQLite 원장에서 센 실측값입니다 · 법제처 국가법령정보센터·열린국회정보</p>
   </section>
 </main>
 
-<footer class="ft">
-  <div class="wrap">
-    <div><b>렛츠로는 법률 자문을 제공하지 않습니다</b><p>판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단(☎ 132)</a>이나 변호사와 상담하세요.</p></div>
-    <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">대법원 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">손해보험협회 과실비율정보포털</a></li></ul></div>
-    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li id="ftStamp"></li></ul></div>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mcard" id="mcard"></div>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M12 3l-1 4h2z"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
-    <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="m3 3 18 18"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
-    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V4H8v16a2 2 0 0 1-4 0V9h4"/><path d="M12 8h4M12 12h4M12 16h4"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></symbol>
-<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M11 10v8M15 12v6M19 6v12"/></symbol>
-    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></symbol>
-    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2M3 12h18M9.5 17h5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
-    <symbol id="i-file-warning" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 10v4M12 17v.01"/></symbol>
-    <symbol id="i-home-alert" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9M12 11v4M12 17.5v.01"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M19 4l2 2"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 4h16l1 5H3zM5 9v11h14V9M10 20v-6h4v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 14h.01"/></symbol>
-    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
-    <symbol id="i-message-alert" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14v.01"/></symbol>
-    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 21h11a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-4 0V5a2 2 0 0 0-2-2 2 2 0 0 0-2 2v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4M10 8h6M10 12h6"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
-    <symbol id="i-bill" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
-  </defs>
-</svg>
-
-<script src="js/law.js"></script>
+<script src="js/law-common.js?v=20261208a"></script>
+<script src="js/law.js?v=20261208a"></script>
 <script src="js/lds-controls.js"></script>
 </body>
 </html>

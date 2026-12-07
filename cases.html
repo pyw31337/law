@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="law">
+<head>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>판례·결정·해석 — 렛츠로</title>
+  <meta name="description" content="법제처 판례·헌법재판소 결정·법령해석·행정심판 재결을 유형·분야·연도로 찾아보고, 사건명과 요지를 확인합니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/law/cases.html">
+  <link rel="stylesheet" href="css/law.css?v=20261208a">
+  <link rel="stylesheet" href="css/lds-controls.css">
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠로">
+<meta property="og:title" content="판례·결정·해석 — 렛츠로">
+<meta property="og:url" content="https://pyw31337.github.io/law/cases.html">
+<meta property="og:image" content="https://pyw31337.github.io/law/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+</head>
+<body data-page="cases">
+<div id="site-header"></div>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
+
+<main id="main">
+  <div class="wrap page-head">
+    <div class="ey"><svg class="ic sm"><use href="#i-gavel"/></svg>판례·결정·해석</div>
+    <h1 id="pageTitle">법제처에 있는 판례·결정·해석을 그대로</h1>
+    <p id="pageDesc">법원 판례, 헌법재판소 결정, 법제처 법령해석, 행정심판 재결을 한 곳에서 유형·분야·연도로 찾습니다. 건수는 렛츠로가 실제로 받아 둔 원장 기준입니다.</p>
+    <div class="counts" id="pageCounts"></div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="filters" id="filters">
+      <div class="seg" role="tablist" id="typeTabs"></div>
+      <div class="grow">
+        <input type="search" id="listQ" placeholder="이 목록에서 찾기 — 사건명·사건번호" aria-label="목록에서 검색">
+        <select class="sel" id="yearSel" aria-label="연도"></select>
+      </div>
+      <div class="chips" id="catChips"></div>
+    </div>
+    <div class="list-meta" id="listMeta"></div>
+    <div class="plist" id="list"></div>
+    <div class="pager" id="pager"></div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="srcNote">법제처 국가법령정보센터 OPEN API · 매일 증분 수집</span></p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
+
+<script src="js/law-common.js?v=20261208a"></script>
+<script src="js/cases.js?v=20261208a"></script>
+<script src="js/lds-controls.js"></script>
+</body>
+</html>

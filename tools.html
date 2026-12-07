@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="law">
+<head>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>계산기 — 렛츠로</title>
+  <meta name="description" content="대법원 양형위원회 양형기준, 손해보험협회 과실비율, 계약서 위험 문구 점검을 공식 기준으로 직접 따져 봅니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/law/tools.html">
+  <link rel="stylesheet" href="css/law.css?v=20261208a">
+  <link rel="stylesheet" href="css/lds-controls.css">
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+</head>
+<body data-page="tools">
+<div id="site-header"></div>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
+
+<main id="main">
+  <div class="wrap page-head">
+    <div class="ey"><svg class="ic sm"><use href="#i-calc"/></svg>계산기</div>
+    <h1>공식 기준으로 직접 따져 보기</h1>
+    <p>양형기준·과실비율·계약서 문구를 공식 자료에 맞춰 계산합니다. 결과는 참고값이며 법률 자문이 아닙니다.</p>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="filters" style="border-top:1px solid var(--line)">
+      <div class="seg" role="tablist">
+        <button role="tab" aria-selected="true" data-tool="sentencing">양형기준</button>
+        <button role="tab" aria-selected="false" data-tool="traffic">과실비율</button>
+        <button role="tab" aria-selected="false" data-tool="contract">계약서 점검</button>
+      </div>
+    </div>
+
+    <div class="tool on" id="tool-sentencing" role="tabpanel" style="padding-top:28px">
+      <div>
+        <div class="field"><label for="crimeSelect">범죄 유형</label><select id="crimeSelect" class="sel"></select><div class="hint" id="crimeLaw"></div></div>
+        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" value="70000" min="0" step="100"><div class="hint" id="amountHuman"></div></div>
+        <div class="field"><span class="lb">특별양형인자</span>
+          <div class="fcols">
+            <div><div class="fh"><i style="background:var(--green)"></i>감경요소</div><div class="checks" id="factorsMit"></div></div>
+            <div><div class="fh"><i style="background:var(--red)"></i>가중요소</div><div class="checks" id="factorsAgg"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="out">
+        <div class="k" id="sentenceType">권고 형량범위</div>
+        <div class="big" id="sentenceText">-</div>
+        <div class="why" id="suspendedText"></div>
+        <table class="rtable" id="rangeTable" aria-label="감경·기본·가중 형량범위"></table>
+        <p class="note"><svg class="ic"><use href="#i-info"/></svg><span id="sentenceSource"></span></p>
+        <p class="note"><svg class="ic"><use href="#i-info"/></svg>법률 자문이 아닙니다. 집행유예 여부, 다른 죄와의 경합, 일반양형인자는 반영하지 않았습니다.</p>
+      </div>
+    </div>
+
+    <div class="tool" id="tool-traffic" role="tabpanel" style="padding-top:28px">
+      <div>
+        <div class="field"><label for="trafficInput">사고 상황</label>
+          <div style="display:flex; gap:8px;"><input id="trafficInput" class="inp" placeholder="예: 비보호 좌회전 중 맞은편 직진 차량과 충돌"><button class="btn pri" type="button" id="trafficFind">찾기</button></div>
+          <div class="hint" id="trafficMatchHint">대표 유형 중에서 비슷한 사고를 찾습니다</div>
+        </div>
+        <div class="field"><span class="lb">대표 사고 유형</span><div class="preset-row" id="trafficPresets"></div></div>
+        <div class="canvas-wrap"><canvas id="trafficCanvas" width="560" height="320" role="img" aria-label="사고 상황 위에서 본 그림"></canvas></div>
+        <div class="canvas-ctl"><button class="btn line sm" type="button" id="trafficPlay"><svg class="ic sm"><use href="#i-play"/></svg>재현</button><input type="range" id="simSlider" min="0" max="100" value="100" aria-label="재현 진행률"><span id="txtSimProgress" class="num">100%</span></div>
+      </div>
+      <div class="out">
+        <div class="k" id="faultTitle">과실비율</div>
+        <div class="fault"><div class="lr"><span id="txtFaultA">-</span><span id="txtFaultB">-</span></div><div class="lbl"><span id="lblA">차량 A</span><span id="lblB">차량 B</span></div><div class="bar"><i id="barFaultA" style="width:50%"></i></div></div>
+        <div style="margin-top:12px;" id="badge12Gross" hidden><span class="flag"><i></i>12대 중과실 해당</span></div>
+        <div class="field" style="margin-top:24px;"><span class="lb">수정요소</span><div class="checks" id="factorGroup"></div></div>
+        <div class="kv"><div><b>관련 법조</b><span id="txtGoverningLaw"></span></div><div><b>참고 판례</b><span id="txtPrecedent"></span></div><div><b>보험 처리</b><span id="txtInsuranceGuide"></span></div></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;"><a class="btn line sm" href="https://accident.knia.or.kr/" target="_blank" rel="noopener">과실비율정보포털 공식 기준 <svg class="ic sm"><use href="#i-ext"/></svg></a><a class="btn line sm" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 자동차보험 <svg class="ic sm"><use href="#i-ext"/></svg></a></div>
+        <p class="note"><svg class="ic"><use href="#i-info"/></svg>대표 유형을 단순화한 참고값입니다. 공식 과실비율은 「자동차사고 과실비율 인정기준」과 법원 판단에 따릅니다.</p>
+      </div>
+    </div>
+
+    <div class="tool" id="tool-contract" role="tabpanel" style="padding-top:28px">
+      <div>
+        <div class="field"><label for="contractInput">계약서 문구</label>
+          <div class="preset-row" style="margin-bottom:8px;"><button type="button" data-sample="freelance">IT 외주 용역</button><button type="button" data-sample="jeonse">주택 전세</button><button type="button" data-sample="employment">근로계약</button></div>
+          <textarea id="contractInput" class="ta" rows="12" placeholder="계약서 문장을 붙여 넣으세요"></textarea>
+          <div class="hint">입력한 내용은 이 브라우저 밖으로 전송되지 않습니다 · 규칙 <b id="ruleCount">-</b>개</div>
+        </div>
+        <button class="btn pri" type="button" id="contractScan" style="width:100%;">위험 문구 점검</button>
+      </div>
+      <div id="contractResultArea"><p class="empty">예시를 고르거나 계약서 문장을 붙여 넣고 점검을 누르세요.</p></div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
+
+<script src="js/law-common.js?v=20261208a"></script>
+<script src="js/tools.js?v=20261208a"></script>
+<script src="js/lds-controls.js"></script>
+</body>
+</html>

@@ -481,6 +481,45 @@ def main():
         f"archive_total={total_archive_count:,}"
     )
 
+    run_web_pipeline(now_kst)
+
+
+def run_web_pipeline(now_kst: str) -> None:
+    """화면·색인이 읽는 자료를 이어서 채운다.
+
+    워크플로 파일을 고치지 않아도 되도록(권한 제약) 여기서 순서대로 호출한다.
+      1) 아카이브의 행정심판례(decc) 적재  2) OPEN API 증분(하루 예산)
+      3) 시행일이 바뀐 법령 조문 갱신      4) 정적 색인(상황·연도·조문·검색) 재생성
+    실패는 숨기지 않고 모아서 마지막에 0이 아닌 종료코드로 남긴다.
+    """
+    import importlib
+    steps = [
+        ("ingest_legal_archive", ["ingest_legal_archive.py"]),
+        ("collect_lawgo_api", ["collect_lawgo_api.py", "--pages", "20", "--detail", "10"]),
+        ("collect_statutes_articles", ["collect_statutes_articles.py", "--limit", "12"]),
+        ("build_archive_web", ["build_archive_web.py"]),
+    ]
+    failed = []
+    for module_name, argv in steps:
+        saved = sys.argv
+        try:
+            sys.argv = argv
+            mod = importlib.import_module(module_name)
+            importlib.reload(mod)
+            mod.main()
+            print(f"[web] {module_name} ok")
+        except SystemExit as exc:      # argparse/main 이 0 이외 코드로 끝난 경우
+            if exc.code:
+                failed.append(f"{module_name}: exit {exc.code}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] {module_name}: {type(exc).__name__}: {exc}", file=sys.stderr)
+            failed.append(f"{module_name}: {type(exc).__name__}")
+        finally:
+            sys.argv = saved
+    if failed:
+        print("[web] failed steps: " + ", ".join(failed), file=sys.stderr)
+        raise SystemExit(1)
+
 
 if __name__ == "__main__":
     main()

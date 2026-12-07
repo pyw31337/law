@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""
+scripts/build_archive_web.py
+SQLite(statutes_master.db)에 쌓인 법제처 자료 전체를 화면이 바로 읽는 정적 JSON 으로 만든다.
+
+만드는 것 (data/archive/)
+  manifest.json          전체·유형별·분야별·연도별 실측 건수 (DB SELECT count 기준)
+  t/<topic>.json         12개 상황별 목록(유형별 최근 N건 + 전체 건수)
+  type/<t>/<year>.json   판례·헌재·법령해석·행정심판 연도별 전체 목록
+  search.json            전체 검색색인 [유형, 일련번호, 제목, 날짜]
+  statutes.json          법령 목록(조문 수·시행일)
+  law/<law_id>.json      법령 조문 전문
+  judges.json            보도에 등장한 재판장 색인(법원별)
+
+원칙: 화면에 보이는 건수는 모두 이 스크립트가 DB에서 센 값이다(허수 금지, RULE #75).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sqlite3
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+KST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+OUT = DATA / "archive"
+DB = DATA / "statutes_master.db"
+TOPIC_CAP = 600           # 상황 페이지에 바로 보여줄 유형별 최근 건수(나머지는 전체 목록에서)
+SNIP = 150
+TYPE_ORDER = ("prec", "detc", "expc", "decc")
+
+
+def snip_of(text: str) -> str:
+    s = re.sub(r"\s+", " ", (text or "")).strip()
+    return s[:SNIP]
+
+
+def year_of(date: str, fallback: str) -> str:
+    m = re.match(r"(\d{4})", date or "")
+    if m:
+        return m.group(1)
+    return fallback
+
+
+def load_topics() -> list[dict]:
+    return json.loads((DATA / "topics.json").read_text(encoding="utf-8"))["topics"]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cap", type=int, default=TOPIC_CAP)
+    args = ap.parse_args()
+
+    now = datetime.now(KST).isoformat(timespec="seconds")
+    topics = load_topics()
+    for name in ("t", "type", "law"):
+        (OUT / name).mkdir(parents=True, exist_ok=True)
+
+    with sqlite3.connect(DB) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT id, kind, case_no, title, court, decided, summary, cat FROM lawgo_decisions"
+        ).fetchall()
+        statutes = conn.execute(
+            "SELECT law_id, law_name, total_articles, enforced_at, ministry, law_type FROM statutes ORDER BY law_name"
+        ).fetchall()
+        bills = conn.execute(
+            "SELECT bill_no, bill_name, committee, proposer, propose_dt, proc_result, domain, detail_link"
+            " FROM korean_bills_live ORDER BY propose_dt DESC"
+        ).fetchall()
+        article_total = conn.execute("SELECT count(*) FROM articles").fetchone()[0]
+
+    # ---- 유형·연도별 목록 -------------------------------------------------
+    by_type: dict[str, list] = {t: [] for t in TYPE_ORDER}
+    by_type["bill"] = []
+    year_index: dict[str, dict[str, list]] = {t: {} for t in TYPE_ORDER}
+    year_counts: dict[str, dict[str, int]] = {t: {} for t in TYPE_ORDER}
+
+    for row in rows:
+        kind = row["kind"]
+        if kind not in by_type:
+            continue
+        seq = row["id"].split(":", 1)[1]
+        date = (row["decided"] or "").strip()
+        rec = [seq, row["title"] or row["case_no"] or "", row["case_no"] or "", date,
+               row["court"] or "", row["cat"] or "", snip_of(row["summary"])]
+        by_type[kind].append(rec)
+        year = year_of(date, "0000")
+        year_index[kind].setdefault(year, []).append(rec)
+        year_counts[kind][year] = year_counts[kind].get(year, 0) + 1
+
+    # 분야별 건수는 법제처 자료 전체(판례·헌재·해석·행정심판) 기준으로 센다
+    all_cat: dict[str, int] = {}
+    for kind in TYPE_ORDER:
+        for rec in by_type[kind]:
+            key = rec[5] or "기타"
+            all_cat[key] = all_cat.get(key, 0) + 1
+
+    bill_recs = []
+    for b in bills:
+        bill_recs.append([b["bill_no"] or "", b["bill_name"] or "", b["proposer"] or "", b["propose_dt"] or "",
+                          b["committee"] or "", b["domain"] or "", (b["proc_result"] or ""), b["detail_link"] or ""])
+
+    for kind in TYPE_ORDER:
+        folder = OUT / "type" / kind
+        folder.mkdir(parents=True, exist_ok=True)
+        for year, recs in year_index[kind].items():
+            recs.sort(key=lambda r: (r[3] or ""), reverse=True)
+            (folder / f"{year}.json").write_text(
+                json.dumps(recs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        for old in folder.glob("*.json"):
+            if old.stem not in year_index[kind]:
+                old.unlink()
+
+    # ---- 상황(토픽)별 -----------------------------------------------------
+    topic_manifest = []
+    for topic in topics:
+        kws = [k for k in (topic.get("keywords") or []) if k]
+        counts = {t: 0 for t in TYPE_ORDER}
+        counts["bill"] = 0
+        picked: dict[str, list] = {t: [] for t in TYPE_ORDER}
+        picked["bill"] = []
+        for kind in TYPE_ORDER:
+            for rec in by_type[kind]:
+                hay = (rec[1] or "") + " " + (rec[6] or "")
+                if any(k in hay for k in kws):
+                    counts[kind] += 1
+                    if len(picked[kind]) < args.cap:
+                        picked[kind].append(rec)
+        for rec in bill_recs:
+            hay = (rec[1] or "") + " " + (rec[4] or "")
+            if any(k in hay for k in kws):
+                counts["bill"] += 1
+                if len(picked["bill"]) < args.cap:
+                    picked["bill"].append(rec)
+        total = sum(counts.values())
+        payload = {   # generated_at 은 넣지 않는다 — 내용이 같으면 파일도 같아야 git 이 매일 같은 blob 을 쌓지 않는다
+            "id": topic["id"], "name": topic["name"], "q": topic.get("q", ""),
+            "counts": counts, "total": total, "cap": args.cap,
+            "items": picked,
+        }
+        (OUT / "t" / f"{topic['id']}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        topic_manifest.append({"id": topic["id"], "name": topic["name"], "counts": counts, "total": total})
+
+    (OUT / "bills.json").write_text(
+        json.dumps(bill_recs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    # ---- 검색 색인 -------------------------------------------------------
+    search = []
+    for kind in TYPE_ORDER:
+        for rec in by_type[kind]:
+            search.append([kind, rec[0], (rec[1] or "")[:64], rec[3] or ""])
+    for rec in bill_recs:
+        search.append(["bill", rec[0], (rec[1] or "")[:64], rec[3] or ""])
+    (OUT / "search.json").write_text(
+        json.dumps(search, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    # ---- 법령 ------------------------------------------------------------
+    with sqlite3.connect(DB) as conn:
+        conn.row_factory = sqlite3.Row
+        for law in statutes:
+            arts = conn.execute(
+                "SELECT art_no, art_sub, art_title, content FROM articles WHERE law_id=? ORDER BY art_no, art_sub",
+                (law["law_id"],)).fetchall()
+            payload = {
+                "id": law["law_id"], "name": law["law_name"], "enforced": law["enforced_at"] or "",
+                "ministry": law["ministry"] or "", "type": law["law_type"] or "",
+                "count": len(arts),
+                "articles": [[a["art_sub"] or f"제{a['art_no']}조", a["art_title"] or "", a["content"]] for a in arts],
+            }
+            (OUT / "law" / f"{law['law_id']}.json").write_text(
+                json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    statute_index = [[s["law_id"], s["law_name"], s["total_articles"] or 0, s["enforced_at"] or "",
+                      s["ministry"] or "", s["law_type"] or ""] for s in statutes]
+    (OUT / "statutes.json").write_text(
+        json.dumps(statute_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    # ---- 재판장 색인(보도 기반) -----------------------------------------
+    judges_path = OUT / "judges.json"
+    src = DATA / "judges_from_news.json"
+    if not src.exists():
+        try:
+            import urllib.request
+            url = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1/people/judges_from_news.json"
+            with urllib.request.urlopen(url, timeout=30) as resp:
+                src.write_bytes(resp.read())
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] judges index: {exc}")
+    if src.exists():
+        raw = json.loads(src.read_text(encoding="utf-8"))
+        judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), (v.get("cases") or [])[:6]]
+                  for v in raw.values() if v.get("name")]
+        judges.sort(key=lambda x: (-x[2], x[0]))
+        judges_path.write_text(json.dumps(judges, ensure_ascii=False, separators=(",", ":")) + "\n",
+                               encoding="utf-8")
+
+    # ---- 매니페스트 -------------------------------------------------------
+    totals = {t: len(by_type[t]) for t in TYPE_ORDER}
+    totals["bill"] = len(bill_recs)
+    totals["statutes"] = len(statutes)
+    totals["articles"] = article_total
+    manifest = {
+        "generated_at": now,
+        "totals": totals,
+        "sum_lawgo": sum(len(by_type[t]) for t in TYPE_ORDER),
+        "years": year_counts,
+        "categories": dict(sorted(all_cat.items(), key=lambda x: -x[1])),
+        "topics": topic_manifest,
+        "cap": args.cap,
+        "sources": {
+            "prec": "법제처 국가법령정보센터 판례", "detc": "헌법재판소 결정례",
+            "expc": "법제처 법령해석례", "decc": "행정심판 재결례",
+            "bill": "열린국회정보 22대 국회 의안", "statutes": "법제처 현행 법령 조문",
+        },
+    }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({"totals": totals, "topics": [(t["id"], t["total"]) for t in topic_manifest][:12]},
+                     ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

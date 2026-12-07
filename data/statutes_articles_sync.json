@@ -1,0 +1,304 @@
+{
+  "at": "2026-12-08T08:14:49+09:00",
+  "totals": {
+    "statutes": 59,
+    "articles": 9619
+  },
+  "results": [
+    {
+      "law": "대한민국헌법",
+      "status": "unchanged",
+      "articles": 130
+    },
+    {
+      "law": "민법",
+      "status": "unchanged",
+      "articles": 1193
+    },
+    {
+      "law": "형법",
+      "status": "unchanged",
+      "articles": 402
+    },
+    {
+      "law": "민사소송법",
+      "status": "unchanged",
+      "articles": 527
+    },
+    {
+      "law": "민사집행법",
+      "status": "unchanged",
+      "articles": 313
+    },
+    {
+      "law": "형사소송법",
+      "status": "unchanged",
+      "articles": 619
+    },
+    {
+      "law": "주택임대차보호법",
+      "status": "unchanged",
+      "articles": 42
+    },
+    {
+      "law": "상가건물 임대차보호법",
+      "status": "unchanged",
+      "articles": 33
+    },
+    {
+      "law": "전세사기피해자 지원 및 주거안정에 관한 특별법",
+      "status": "unchanged",
+      "articles": 53
+    },
+    {
+      "law": "공인중개사법",
+      "status": "unchanged",
+      "articles": 73
+    },
+    {
+      "law": "부동산등기법",
+      "status": "unchanged",
+      "articles": 121
+    },
+    {
+      "law": "주민등록법",
+      "status": "unchanged",
+      "articles": 57
+    },
+    {
+      "law": "공동주택관리법",
+      "status": "unchanged",
+      "articles": 113
+    },
+    {
+      "law": "소음ㆍ진동관리법",
+      "status": "unchanged",
+      "articles": 75
+    },
+    {
+      "law": "근로기준법",
+      "status": "unchanged",
+      "articles": 133
+    },
+    {
+      "law": "근로자퇴직급여 보장법",
+      "status": "unchanged",
+      "articles": 68
+    },
+    {
+      "law": "최저임금법",
+      "status": "unchanged",
+      "articles": 34
+    },
+    {
+      "law": "임금채권보장법",
+      "status": "unchanged",
+      "articles": 41
+    },
+    {
+      "law": "산업안전보건법",
+      "status": "unchanged",
+      "articles": 184
+    },
+    {
+      "law": "산업재해보상보험법",
+      "status": "unchanged",
+      "articles": 161
+    },
+    {
+      "law": "중대재해 처벌 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 16
+    },
+    {
+      "law": "노동조합 및 노동관계조정법",
+      "status": "unchanged",
+      "articles": 108
+    },
+    {
+      "law": "남녀고용평등과 일·가정 양립 지원에 관한 법률",
+      "status": "unchanged",
+      "articles": 72
+    },
+    {
+      "law": "개인정보 보호법",
+      "status": "unchanged",
+      "articles": 127
+    },
+    {
+      "law": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 167
+    },
+    {
+      "law": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
+      "status": "unchanged",
+      "articles": 32
+    },
+    {
+      "law": "보험업법",
+      "status": "unchanged",
+      "articles": 253
+    },
+    {
+      "law": "상법",
+      "status": "unchanged",
+      "articles": 1184
+    },
+    {
+      "law": "약관의 규제에 관한 법률",
+      "status": "unchanged",
+      "articles": 43
+    },
+    {
+      "law": "금융소비자 보호에 관한 법률",
+      "status": "unchanged",
+      "articles": 73
+    },
+    {
+      "law": "자동차손해배상 보장법",
+      "status": "unchanged",
+      "articles": 86
+    },
+    {
+      "law": "도로교통법",
+      "status": "unchanged",
+      "articles": 215
+    },
+    {
+      "law": "교통사고처리 특례법",
+      "status": "unchanged",
+      "articles": 6
+    },
+    {
+      "law": "가사소송법",
+      "status": "unchanged",
+      "articles": 90
+    },
+    {
+      "law": "국민기초생활 보장법",
+      "status": "unchanged",
+      "articles": 85
+    },
+    {
+      "law": "국민건강보험법",
+      "status": "unchanged",
+      "articles": 152
+    },
+    {
+      "law": "국민연금법",
+      "status": "unchanged",
+      "articles": 164
+    },
+    {
+      "law": "아동수당법",
+      "status": "unchanged",
+      "articles": 27
+    },
+    {
+      "law": "영유아보육법",
+      "status": "unchanged",
+      "articles": 109
+    },
+    {
+      "law": "아동복지법",
+      "status": "unchanged",
+      "articles": 111
+    },
+    {
+      "law": "장애인복지법",
+      "status": "unchanged",
+      "articles": 147
+    },
+    {
+      "law": "노인장기요양보험법",
+      "status": "unchanged",
+      "articles": 94
+    },
+    {
+      "law": "행정심판법",
+      "status": "unchanged",
+      "articles": 65
+    },
+    {
+      "law": "행정소송법",
+      "status": "unchanged",
+      "articles": 46
+    },
+    {
+      "law": "국가배상법",
+      "status": "unchanged",
+      "articles": 19
+    },
+    {
+      "law": "행정절차법",
+      "status": "unchanged",
+      "articles": 70
+    },
+    {
+      "law": "행정기본법",
+      "status": "unchanged",
+      "articles": 41
+    },
+    {
+      "law": "저작권법",
+      "status": "unchanged",
+      "articles": 202
+    },
+    {
+      "law": "부정경쟁방지 및 영업비밀보호에 관한 법률",
+      "status": "unchanged",
+      "articles": 47
+    },
+    {
+      "law": "특정경제범죄 가중처벌 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 14
+    },
+    {
+      "law": "부정청탁 및 금품등 수수의 금지에 관한 법률",
+      "status": "unchanged",
+      "articles": 26
+    },
+    {
+      "law": "스토킹범죄의 처벌 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 35
+    },
+    {
+      "law": "성폭력범죄의 처벌 등에 관한 특례법",
+      "status": "unchanged",
+      "articles": 77
+    },
+    {
+      "law": "가정폭력범죄의 처벌 등에 관한 특례법",
+      "status": "unchanged",
+      "articles": 80
+    },
+    {
+      "law": "소송촉진 등에 관한 특례법",
+      "status": "unchanged",
+      "articles": 43
+    },
+    {
+      "law": "질서위반행위규제법",
+      "status": "unchanged",
+      "articles": 61
+    },
+    {
+      "law": "헌법재판소법",
+      "status": "unchanged",
+      "articles": 86
+    },
+    {
+      "law": "공직선거법",
+      "status": "unchanged",
+      "articles": 375
+    },
+    {
+      "law": "자본시장과 금융투자업에 관한 법률",
+      "status": "unchanged",
+      "articles": 599
+    }
+  ]
+}

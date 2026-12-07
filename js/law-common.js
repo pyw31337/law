@@ -1,0 +1,349 @@
+/* 렛츠로 v5 공통 — 머리말·꼬리말·검색·모달·자료 접근 (모든 페이지가 같은 템플릿을 쓴다) */
+window.LAW = (() => {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ESC[c]);
+  const safeUrl = u => (/^https?:\/\//i.test(u || '') ? u : '#');
+  const fmtN = n => Number(n || 0).toLocaleString('ko-KR');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const TYPE = { prec: '판례', detc: '헌재 결정', expc: '법령해석', decc: '행정심판', bill: '국회 의안' };
+  const TYPE_SHORT = { prec: '판례', detc: '헌재', expc: '해석', decc: '행정심판', bill: '의안' };
+  const TYPE_IC = { prec: 'gavel', detc: 'landmark', expc: 'scroll', decc: 'landmark', bill: 'bill' };
+  const TYPE_PATH = { prec: 'precInfoP.do?precSeq=', detc: 'detcInfoP.do?detcSeq=', expc: 'expcInfoP.do?expcSeq=', decc: 'deccInfoP.do?deccSeq=' };
+
+  function itemUrl(t, seq) {
+    if (t === 'bill' || /^https?:/.test(seq)) return safeUrl(seq);
+    const p = TYPE_PATH[t];
+    return p ? `https://www.law.go.kr/LSW/${p}${encodeURIComponent(seq)}` : '#';
+  }
+  function dotDate(s) {
+    if (!s) return '';
+    const m = /(\d{4})[-.](\d{2})[-.](\d{2})/.exec(s);
+    return m ? `${m[1]}.${m[2]}.${m[3]}` : s;
+  }
+  function relTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso); if (isNaN(d)) return iso;
+    const m = Math.round((Date.now() - d) / 60000);
+    if (m < 60) return `${Math.max(1, m)}분 전`;
+    if (m < 1440) return `${Math.round(m / 60)}시간 전`;
+    return `${Math.round(m / 1440)}일 전`;
+  }
+  const cache = new Map();
+  async function json(path) {
+    if (cache.has(path)) return cache.get(path);
+    const p = (async () => {
+      const r = await fetch(path, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`${path} ${r.status}`);
+      return r.json();
+    })();
+    cache.set(path, p);
+    try { return await p; } catch (e) { cache.delete(path); throw e; }
+  }
+
+  /* ------------------------------------------------------------------ 아이콘 */
+  const ICONS = {
+    scale: '<path d="M12 3v18M7 21h10M4 7h16M12 3l-1 4h2z"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    pause: '<path d="M9 5v14M15 5v14"/>',
+    play: '<path d="M7 4v16l13-8z"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    book: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    news: '<path d="M4 22h14a2 2 0 0 0 2-2V4H8v16a2 2 0 0 1-4 0V9h4"/><path d="M12 8h4M12 12h4M12 16h4"/>',
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    'shield-check': '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M7 15v3M11 10v8M15 12v6M19 6v12"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/>',
+    gavel: '<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',
+    car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2M3 12h18M9.5 17h5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
+    file: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    'file-warning': '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 10v4M12 17v.01"/>',
+    'home-alert': '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9M12 11v4M12 17.5v.01"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M19 4l2 2"/>',
+    store: '<path d="M4 4h16l1 5H3zM5 9v11h14V9M10 20v-6h4v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+    briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    wallet: '<path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 14h.01"/>',
+    volume: '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+    'message-alert': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14v.01"/>',
+    landmark: '<path d="M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
+    ext: '<path d="M14 4h6v6M10 14 20 4M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    scroll: '<path d="M8 21h11a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-4 0V5a2 2 0 0 0-2-2 2 2 0 0 0-2 2v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4M10 8h6M10 12h6"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    bill: '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2z"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    filter: '<path d="M3 6h18M7 12h10M11 18h2"/>',
+  };
+  const ic = (name, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const sprite = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${
+    Object.entries(ICONS).map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('')
+  }</defs></svg>`;
+
+  /* ------------------------------------------------------------------ 머리말 */
+  const NAV = [
+    ['home', 'index.html', '홈'],
+    ['cases', 'cases.html', '판례·결정·해석'],
+    ['statutes', 'statutes.html', '국회 의안·법령'],
+    ['people', 'people.html', '인물·법조인맥'],
+    ['disputes', 'disputes.html', '보험·생활분쟁'],
+    ['tools', 'tools.html', '계산기'],
+  ];
+  function headerHTML(page) {
+    const links = NAV.map(([k, href, label]) =>
+      `<a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
+    const mob = NAV.map(([k, href, label]) =>
+      `<a href="${href}"${k === page ? ' class="on"' : ''}>${label}${k === page ? '<span>현재</span>' : ''}</a>`).join('');
+    return `
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="렛츠로 홈"><span class="mk">${ic('scale')}</span>렛츠로</a>
+    <nav class="nav" aria-label="주요 메뉴">${links}</nav>
+    <div class="act">
+      <button type="button" id="hdSearch" aria-label="판례·법령 검색">${ic('search')}<span class="lbl">검색</span></button>
+      <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">${ic('phone')}<span class="lbl">무료 상담 132</span></a>
+      <span class="auth-slot" id="hdAuth" data-lets-slot></span>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false">${ic('menu')}</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu"><div class="wrap">${mob}</div></div>
+</header>`;
+  }
+
+  function footerHTML() {
+    return `
+<footer class="ft">
+  <div class="wrap">
+    <div><b>렛츠로는 법률 자문을 제공하지 않습니다</b><p>판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단(☎ 132)</a>이나 변호사와 상담하세요.</p></div>
+    <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">대법원 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">손해보험협회 과실비율정보포털</a></li></ul></div>
+    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li id="ftStamp"></li></ul></div>
+  </div>
+</footer>`;
+  }
+
+  function mountChrome(page) {
+    document.body.insertAdjacentHTML('afterbegin', sprite());
+    const host = $('#site-header');
+    if (host) host.outerHTML = headerHTML(page);
+    const fhost = $('#site-footer');
+    if (fhost) fhost.outerHTML = footerHTML();
+    const tgl = $('#navToggle'), menu = $('#mobileMenu');
+    if (tgl && menu) {
+      tgl.addEventListener('click', () => {
+        const on = menu.classList.toggle('on');
+        tgl.setAttribute('aria-expanded', String(on));
+      });
+    }
+    const hdSearch = $('#hdSearch');
+    if (hdSearch) hdSearch.addEventListener('click', () => openSearch());
+    // 하단 고정 헤더: 홈은 히어로 위에서 투명, 나머지는 흰 바탕
+    const hd = $('#hd');
+    if (hd && page !== 'home') hd.classList.add('solid');
+    if (hd && page === 'home') {
+      const hero = $('#top');
+      const onScroll = () => hd.classList.toggle('solid', hero ? scrollY > hero.offsetHeight - 80 : scrollY > 40);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
+    return { page };
+  }
+
+  /* ------------------------------------------------------------------ 모달 */
+  let lastFocus = null;
+  function openModal(html, hash) {
+    const m = $('#modal');
+    if (!m) return;
+    lastFocus = document.activeElement;
+    $('#mcard').innerHTML = `<button class="mx" type="button" aria-label="닫기" data-close>${ic('x')}</button>${html}`;
+    m.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    $('#mcard').scrollTop = 0;
+    const x = $('#mcard .mx'); if (x) x.focus();
+    if (hash) history.replaceState(null, '', hash);
+  }
+  function closeModal() {
+    const m = $('#modal');
+    if (!m) return;
+    m.classList.remove('on');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ------------------------------------------------------------------ 항목 상세 */
+  function itemBody(it) {
+    const url = it.url || itemUrl(it.t, it.seq);
+    return `<div class="mb-in">
+      <div class="mk"><span>${esc(TYPE[it.t] || '')}</span>${it.cat ? `<span style="color:var(--mute);font-weight:500">${esc(it.cat)}</span>` : ''}</div>
+      <h3 id="mTitle">${esc(it.title)}</h3>
+      <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
+      ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
+      <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
+      <p class="mfoot">${ic('info')}${it.t === 'bill' ? '열린국회정보' : '법제처 국가법령정보센터'} 원문 요약 · 법률 자문이 아닙니다</p>
+    </div>`;
+  }
+  function openItem(it) { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); }
+
+  /* ------------------------------------------------------------------ 목록 렌더 */
+  function toItem(t, rec) {
+    if (t === 'bill') {
+      return { t, seq: rec[0], title: rec[1], no: rec[2] || '', date: rec[3] || '', org: rec[4] || '',
+        cat: rec[5] || '', snip: rec[6] || '', url: rec[7] || '' };
+    }
+    return { t, seq: rec[0], title: rec[1], no: rec[2] || '', date: rec[3] || '', org: rec[4] || '',
+      cat: rec[5] || '', snip: rec[6] || '' };
+  }
+  function rowHTML(it) {
+    return `<button class="row" type="button" data-item='${esc(JSON.stringify(it))}'>
+      <span class="ri">${ic(TYPE_IC[it.t] || 'scroll')}</span>
+      <span class="rm"><span class="rt">${esc(it.title)}</span>
+        <span class="rs"><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}<span class="num">${esc(dotDate(it.date))}</span></span>
+        ${it.snip ? `<span class="snip">${esc(it.snip)}</span>` : ''}</span>
+      <span class="rx">${ic('arrow', 'sm')}</span></button>`;
+  }
+
+  /* ------------------------------------------------------------------ 전체 검색 */
+  let searchIdx = null;
+  async function loadSearchIndex() {
+    if (searchIdx) return searchIdx;
+    searchIdx = await json('data/archive/search.json');
+    return searchIdx;
+  }
+  function searchShell() {
+    let el = $('#searchOverlay');
+    if (el) return el;
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+        <div class="search-panel" role="dialog" aria-modal="true" aria-label="판례·법령 검색">
+          <div class="search-bar">${ic('search')}
+            <input type="search" id="searchQ" placeholder="사건명·키워드로 찾기 — 전세사기, 보증금, 부당해고" aria-label="검색어">
+            <kbd>ESC</kbd>
+          </div>
+          <div class="search-body" id="searchBody"><p class="empty">법제처 판례·헌재 결정·법령해석·행정심판·국회 의안 전체에서 찾습니다.</p></div>
+          <div class="search-foot"><span id="searchNote">검색 색인을 불러오는 중…</span><a href="cases.html">전체 목록</a></div>
+        </div>
+      </div>`);
+    el = $('#searchOverlay');
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-close-search]')) closeSearch(); });
+    $('#searchQ').addEventListener('input', e => runSearch(e.target.value));
+    return el;
+  }
+  async function openSearch(preset) {
+    const el = searchShell();
+    el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    const q = $('#searchQ');
+    q.focus();
+    if (preset) { q.value = preset; runSearch(preset); }
+    try {
+      const [idx] = await Promise.all([loadSearchIndex(), loadTopicIndex()]);
+      $('#searchNote').textContent = `전체 ${fmtN(idx.length)}건에서 찾습니다`;
+    } catch {
+      $('#searchNote').textContent = '검색 색인을 불러오지 못했습니다';
+    }
+  }
+  function closeSearch() {
+    const el = $('#searchOverlay');
+    if (!el) return;
+    el.classList.remove('on'); el.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+  }
+  function runSearch(raw) {
+    const q = (raw || '').trim().toLowerCase();
+    const body = $('#searchBody');
+    if (!q) { body.innerHTML = '<p class="empty">검색어를 입력하세요.</p>'; return; }
+    if (!searchIdx) { body.innerHTML = '<p class="empty">색인을 불러오는 중…</p>'; return; }
+    const words = q.split(/\s+/).filter(Boolean);
+    const out = [];
+    for (const [t, seq, title, date] of searchIdx) {
+      const hay = (title || '').toLowerCase();
+      if (words.every(w => hay.includes(w))) {
+        out.push({ t, seq, title, date });
+        if (out.length >= 60) break;
+      }
+    }
+    if (!out.length) {
+      body.innerHTML = `<p class="empty">‘${esc(raw)}’에 맞는 자료가 없습니다. <a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(raw)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a></p>`;
+      return;
+    }
+    const topicCard = topicHit(q, raw);
+    const byType = {};
+    out.forEach(x => { (byType[x.t] = byType[x.t] || []).push(x); });
+    body.innerHTML = `${topicCard}<div class="search-count">‘${esc(raw)}’ 제목·사건명에서 <b class="num">${fmtN(out.length)}${out.length >= 60 ? '+' : ''}</b>건</div>` +
+      Object.entries(byType).map(([t, rows]) => {
+        const seen = new Map();
+        rows.forEach(x => { const k = x.title; const cur = seen.get(k); if (cur) cur.n += 1; else seen.set(k, { ...x, n: 1 }); });
+        const uniq = [...seen.values()];
+        return `<div class="search-group">
+          <div class="search-gh">${ic(TYPE_IC[t] || 'scroll')}${esc(TYPE[t])} <span class="num">${rows.length}</span></div>
+          ${uniq.slice(0, 10).map(x => `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '').slice(0, 4))}">
+            <span class="st">${esc(x.title)}${x.n > 1 ? ` <b class="num" style="color:var(--blue-d)">외 ${x.n - 1}</b>` : ''}</span><span class="sd num">${esc(dotDate(x.date))}</span></a>`).join('')}
+        </div>`;
+      }).join('');
+  }
+
+  /* 검색어가 상황(토픽)과 맞으면 상황 자료 카드를 먼저 보여 준다 */
+  let topicIndex = null;
+  function topicHit(q, raw) {
+    if (!topicIndex) return '';
+    const hit = topicIndex.topics.find(t => {
+      const words = [t.name, ...(t.keywords || [])];
+      return words.some(w => w && (w.toLowerCase() === q || (q.length >= 2 && w.toLowerCase().includes(q))));
+    });
+    if (!hit) return '';
+    const c = (topicIndex.counts || {})[hit.id] || {};
+    const total = Object.values(c).reduce((a, b) => a + (b || 0), 0);
+    if (!total) return '';
+    return `<a class="search-topic" href="cases.html?topic=${encodeURIComponent(hit.id)}">
+      <span class="ic-wrap">${ic('compass')}</span>
+      <span><b>‘${esc(hit.name)}’ 상황 자료 ${fmtN(total)}건</b>
+      <span>판례 ${fmtN(c.prec || 0)} · 헌재 ${fmtN(c.detc || 0)} · 법령해석 ${fmtN(c.expc || 0)} · 행정심판 ${fmtN(c.decc || 0)} · 의안 ${fmtN(c.bill || 0)}</span></span>
+      ${ic('arrow', 'sm')}</a>`;
+  }
+  async function loadTopicIndex() {
+    if (topicIndex) return;
+    try {
+      const [topics, manifest] = await Promise.all([json('data/topics.json'), json('data/archive/manifest.json')]);
+      const counts = {};
+      (manifest?.topics || []).forEach(t => { counts[t.id] = t.counts; });
+      topicIndex = { topics: topics?.topics || [], counts };
+    } catch { topicIndex = { topics: [], counts: {} }; }
+  }
+
+  /* ------------------------------------------------------------------ 문서 전역 동작 */
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+      navigator.clipboard?.writeText(location.origin + location.pathname + c.dataset.copy).then(() => {
+        if (window.LetsAuth?.toast) window.LetsAuth.toast('링크를 복사했습니다'); else c.textContent = '복사됨';
+      });
+      return;
+    }
+    if (e.target.closest('[data-close]')) { closeModal(); return; }
+    if (e.target.closest('[data-close-search]')) { closeSearch(); return; }
+    const it = e.target.closest('[data-item]');
+    if (it) { try { openItem(JSON.parse(it.dataset.item)); } catch { /* noop */ } }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSearch(); closeModal(); }
+  });
+  // 이미 열려 있는 링크(#item=)로 들어오면 그 항목을 연다
+  const hashItem = /^#item=([a-z]+):(.+)$/.exec(location.hash);
+  const boot = () => {
+    if (hashItem) {
+      openItem({ t: hashItem[1], seq: decodeURIComponent(hashItem[2]), title: '자료 보기', url: itemUrl(hashItem[1], hashItem[2]) });
+    }
+  };
+
+  return {
+    $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
+    mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
+    loadSearchIndex, boot, reduced,
+  };
+})();

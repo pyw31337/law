@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="law">
+<head>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>국회 의안·법령 — 렛츠로</title>
+  <meta name="description" content="주요 생활법령 60개의 현행 조문 전문과 22대 국회 의안을 함께 봅니다. 조문은 법제처 현행 법령을 그대로 받아 표시합니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/law/statutes.html">
+  <link rel="stylesheet" href="css/law.css?v=20261208a">
+  <link rel="stylesheet" href="css/lds-controls.css">
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠로">
+<meta property="og:title" content="국회 의안·법령 — 렛츠로">
+<meta property="og:url" content="https://pyw31337.github.io/law/statutes.html">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+</head>
+<body data-page="statutes">
+<div id="site-header"></div>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
+
+<main id="main">
+  <div class="wrap page-head">
+    <div class="ey"><svg class="ic sm"><use href="#i-scroll"/></svg>국회 의안·법령</div>
+    <h1 id="pageTitle">법령 조문과 국회 의안을 한 화면에서</h1>
+    <p id="pageDesc">생활법령의 현행 조문을 법제처에서 그대로 받아 보여 드리고, 22대 국회에서 발의된 생활법안의 처리 단계를 함께 확인합니다.</p>
+    <div class="counts" id="pageCounts"></div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="seg" role="tablist" id="viewTabs" style="margin-bottom:8px">
+      <button role="tab" type="button" data-view="law" aria-selected="true">법령 조문</button>
+      <button role="tab" type="button" data-view="bill" aria-selected="false">국회 의안</button>
+    </div>
+
+    <section id="view-law">
+      <div class="filters" style="border-top:1px solid var(--line)">
+        <div class="grow"><input type="search" id="lawQ" placeholder="법령 이름으로 찾기 — 주택임대차, 근로기준, 민법"></div>
+      </div>
+      <div class="law-layout">
+        <div class="law-list" id="lawList" role="listbox" aria-label="법령 목록"></div>
+        <div class="law-body" id="lawBody"><p class="empty">법령을 고르세요.</p></div>
+      </div>
+    </section>
+
+    <section id="view-bill" hidden>
+      <div class="filters" style="border-top:1px solid var(--line)">
+        <div class="grow"><input type="search" id="billQ" placeholder="의안 이름으로 찾기 — 전세사기, 보증금"></div>
+        <select class="sel" id="billDomain" aria-label="분야"></select>
+        <select class="sel" id="billResult" aria-label="처리 결과"></select>
+      </div>
+      <div class="list-meta" id="billMeta"></div>
+      <div class="plist" id="billList"></div>
+      <div class="pager" id="billPager"></div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
+
+<script src="js/law-common.js?v=20261208a"></script>
+<script src="js/statutes.js?v=20261208a"></script>
+<script src="js/lds-controls.js"></script>
+</body>
+</html>

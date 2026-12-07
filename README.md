@@ -3,29 +3,38 @@
 > 22대 국회 생활법안, 법제처 최신 판례·법령해석, 대법원 양형위원회 형량범위 계산기, 계약서 위험 문구 점검을 **출처와 함께** 제공하는 무료 생활법률 서비스입니다.
 > 서비스 주소: https://pyw31337.github.io/law/
 
-## 📊 데이터 범위 (수치는 `data/observability/latest.json`에서 자동 집계)
+## 📊 데이터 범위 (건수는 `data/archive/manifest.json`에서 실측 집계)
 | 구분 | 내용 | 원천 |
 |---|---|---|
-| 법제처 아카이브 색인 | 판례·헌재 결정례·법령해석·행정심판 총계 (원문은 법제처 링크) | law.go.kr (pyw31337/news:legal 동기화) |
-| 화면 내 검색 색인 | 최신 판례 120 · 헌재 60 · 법령해석 80 · 국회 의안 · 편집 요약 | `data/search_index.json` |
-| 국회 의안 | 22대 국회 발의 의안 (생활 키워드 중심) | open.assembly.go.kr |
-| 양형기준 | 일반사기·조직적 사기·횡령·배임·뇌물수수·뇌물공여 형량범위와 특별양형인자 | 대법원 양형위원회 (`data/sentencing_guidelines.json`) |
-| 계약서 점검 규칙 | 근로·임대차·용역·약관 위험 문구 13개 | 편집 규칙 (`data/contract_clause_rules.json`) |
-| 편집 요약 | 생활법률 판례 요약 6건 (사건번호 원문 대조 전) · 대응 로드맵 3건 | `data/curated_guides.json` |
+| 판례·헌재 결정·법령해석·행정심판 | `statutes_master.db` → `lawgo_decisions` (판례 34,839 · 헌재 결정 38,760 · 법령해석 8,980 · 행정심판 35,352, 2026-12-08 기준) | 법제처 국가법령정보센터 OPEN API + `pyw31337/law:legal` 아카이브 |
+| 화면 색인 | `data/archive/` — 상황 12종(`t/*.json`) · 유형·연도별 전체 목록(`type/<t>/<연도>.json`) · 전체 검색색인(`search.json`) · 법령 조문(`law/*.json`) | 위 원장에서 생성 |
+| 법령 조문 | 생활법령 59개 법령 9,619조 현행 조문 전문 | 법제처 OPEN API `lawService.do` |
+| 국회 의안 | 22대 국회 생활법안 391건 | 열린국회정보 (뉴스보드 경유) |
+| 양형기준 | 일반사기·조직적 사기·횡령·배임·뇌물수수·뇌물공여 형량범위 | 대법원 양형위원회 |
+| 계약서 점검 규칙 | 근로·임대차·용역·약관 위험 문구 13개 | 편집 규칙 |
 
-국제법·SCOTUS·EU 데이터는 현재 수집하지 않습니다.
+## 🗂 화면 구조 (2026-12-08 개편)
+| 페이지 | 내용 |
+|---|---|
+| `index.html` | 홈 — 오늘의 법률 이슈, 통합 검색, 상황 탐색 12종, 오늘의 판례, 자료 현황 |
+| `cases.html` | 판례·결정·해석 — 유형·분야·연도 필터, 전체 검색, 사건 상세 모달 |
+| `statutes.html` | 국회 의안·법령 — 현행 조문 전문 뷰어(조문 검색·하이라이트)와 의안 목록 |
+| `people.html` | 인물·법조인맥 — 뉴스 속 인물, 보도에 이름이 나온 재판장 색인 |
+| `disputes.html` | 보험·생활분쟁 — 보험금 부지급 분쟁 사례, 생명보험 지급 비교공시, 관련 판례 |
+| `tools.html` | 계산기 — 양형기준·과실비율·계약서 점검 |
+
+개인화 메뉴(로그인·활동 기록·설정)는 렛츠 통합 계정 SDK(`lets-auth.js`)가 머리말 오른쪽 슬롯(`#hdAuth`)에 그리는
+**로그인 / 마이페이지** 한 곳으로 모았습니다. 페이지마다 머리말·꼬리말은 `js/law-common.js`가 같은 템플릿으로 그립니다.
 
 ## 🔄 일일 파이프라인 (`.github/workflows/daily_ingest.yml`, 매일 04:00 KST)
-1. `scripts/collect_korean_law_live.py` — 국회 의안 + 법제처 아카이브 동기화 (API 장애 시 직전 의안 유지)
-2. `scripts/build_search_index.py` — `law_taxonomy.py`(RULE #77 분류)로 재분류, 검색 색인 생성
-3. `scripts/build_integrated_legal_analytics.py`, `scripts/record_observability.py` — 분석·관측 기록
+1. `scripts/collect_korean_law_live.py` — 국회 의안 + 법제처 아카이브 동기화
+2. `scripts/ingest_legal_archive.py` — 아카이브에서 행정심판례(decc) 포함 적재
+3. `scripts/collect_lawgo_api.py` — OPEN API 목록 증분(하루 40페이지)·최근 상세 요지 보강
+4. `scripts/collect_statutes_articles.py` — 시행일이 바뀐 법령의 조문만 다시 받기
+5. `scripts/build_search_index.py`, `build_content.py`, 분석·관측 기록
+6. `scripts/build_archive_web.py` — 화면이 읽는 정적 색인(상황·연도·조문·검색) 재생성
 
 수집 단계가 실패하면 워크플로가 실패로 남습니다(실패를 숨기지 않음).
-
-## 🔗 URN
-- 판례: `urn:law:prec:{법제처 판례일련번호}` · 헌재: `urn:law:detc:{일련번호}`
-- 편집 요약: `urn:law:curated:{id}`
-- 공유 링크: `https://pyw31337.github.io/law/#item={id}` · 검색: `#q={검색어}`
 
 ## ⚠️ 면책
 렛츠로는 법률 자문을 제공하지 않습니다. 구체적인 사건은 대한법률구조공단(☎ 132) 또는 변호사와 상담하세요.

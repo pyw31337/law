@@ -1,0 +1,203 @@
+/* 렛츠로 — 판례·결정·해석 전체 목록 */
+(() => {
+  'use strict';
+  const L = window.LAW;
+  const { $, esc, ic, fmtN, dotDate, json } = L;
+
+  const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['bill', '국회 의안']];
+  const PAGE = 40;
+  const S = {
+    manifest: null, topics: [], type: 'prec', year: 'latest', cat: 'all', q: '',
+    rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false,
+  };
+  const params = new URLSearchParams(location.search);
+
+  function headCounts() {
+    const m = S.manifest; if (!m) return;
+    const t = m.totals;
+    $('#pageCounts').innerHTML = [
+      ['판례', t.prec], ['헌재 결정', t.detc], ['법령해석', t.expc], ['행정심판', t.decc], ['국회 의안', t.bill],
+    ].map(([k, n]) => `<span><b class="num">${fmtN(n)}</b>${k}</span>`).join('') +
+      `<span style="color:var(--faint)">동기화 ${esc(dotDate((m.generated_at || '').slice(0, 10)))}</span>`;
+  }
+
+  function renderTabs() {
+    $('#typeTabs').innerHTML = TABS.map(([k, label]) =>
+      `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}">${label}</button>`).join('');
+    $('#typeTabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-type]'); if (!b) return;
+      S.type = b.dataset.type; S.cat = 'all'; S.shown = PAGE; S.q = ''; $('#listQ').value = '';
+      history.replaceState(null, '', `cases.html?t=${S.type}${S.year !== 'latest' ? `&y=${S.year}` : ''}`);
+      renderTabs(); loadAll();
+    });
+  }
+
+  function renderYears() {
+    const years = new Set();
+    const t = S.type === 'all' ? null : S.type;
+    Object.entries(S.manifest?.years || {}).forEach(([kind, map]) => {
+      if (t && kind !== t) return;
+      Object.keys(map).forEach(y => { if (/^\d{4}$/.test(y)) years.add(y); });
+    });
+    const list = [...years].sort().reverse();
+    if (S.type === 'bill') {
+      $('#yearSel').innerHTML = `<option value="latest">최근 발의</option>`;
+      $('#yearSel').disabled = true;
+      return;
+    }
+    $('#yearSel').disabled = false;
+    $('#yearSel').innerHTML = list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}>${y}년</option>`).join('');
+    if (!list.includes(String(S.year)) && S.year !== 'latest') S.year = list[0] || 'latest';
+    $('#yearSel').value = String(S.year === 'latest' ? (list[0] || 'latest') : S.year);
+  }
+
+  function renderCats() {
+    const counts = {};
+    S.rows.forEach(r => { const c = r.cat || ''; if (c) counts[c] = (counts[c] || 0) + 1; });
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    if (!top.length) { $('#catChips').innerHTML = ''; return; }
+    $('#catChips').innerHTML = [`<button class="chip" type="button" data-cat="all" aria-pressed="${S.cat === 'all'}">분야 전체</button>`]
+      .concat(top.map(([c, n]) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${esc(c)} <span class="num" style="opacity:.6">${n}</span></button>`)).join('');
+  }
+
+  function filtered() {
+    let rows = S.rows;
+    if (S.type && S.source !== 'topic' && S.type !== 'bill') rows = rows.filter(r => r.t === S.type);
+    if (S.cat !== 'all') rows = rows.filter(r => r.cat === S.cat);
+    if (S.q) {
+      const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+      rows = rows.filter(r => { const hay = `${r.title} ${r.no} ${r.org} ${r.snip}`.toLowerCase(); return words.every(w => hay.includes(w)); });
+    }
+    return rows;
+  }
+
+  function drawList(append = false) {
+    const rows = filtered();
+    const visible = rows.slice(0, S.shown);
+    const box = $('#list');
+    const html = visible.map(L.rowHTML).join('');
+    if (append) box.insertAdjacentHTML('beforeend', html);
+    else box.innerHTML = html || `<p class="empty">조건에 맞는 자료가 없습니다. 검색어를 줄이거나 유형·연도를 바꿔 보세요.</p>`;
+    const demo = S.topic ? `‘${esc(S.topic.name)}’ 상황에서 ` : '';
+    $('#listMeta').innerHTML = `<span>${demo}${S.source === 'search' ? '전체 색인에서 ' : ''}<b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>건 표시</span>
+      <span>${S.seenNote || ''}</span>`;
+    $('#pager').innerHTML = rows.length > S.shown
+      ? `<button type="button" data-more>${fmtN(Math.min(PAGE, rows.length - S.shown))}건 더 보기</button>`
+      : '';
+  }
+
+  async function loadType() {
+    const type = S.type;
+    S.source = type;
+    if (type === 'bill') {
+      const b = await json('data/archive/bills.json').catch(() => null);
+      S.rows = (b || []).map(r => L.toItem('bill', r));
+      S.seenNote = '열린국회정보 22대 국회 의안';
+      renderCats(); drawList(); return;
+    }
+    const years = Object.keys(S.manifest?.years?.[type] || {}).filter(y => /^\d{4}$/.test(y)).sort().reverse();
+    const year = S.year === 'latest' ? (years[0] || '0000') : String(S.year);
+    const recs = await json(`data/archive/type/${type}/${year}.json`).catch(() => []);
+    S.rows = recs.map(r => L.toItem(type, r));
+    S.seenNote = `${year}년 ${L.TYPE[type]} 전체`;
+    renderCats(); drawList();
+  }
+
+  async function loadAll() {
+    if (S.loading) return;
+    S.loading = true;
+    $('#list').innerHTML = '<p class="empty">자료를 불러오는 중…</p>';
+    try {
+      if (S.topic) {
+        const data = await json(`data/archive/t/${S.topic.id}.json`);
+        const rows = [];
+        Object.entries(data.items || {}).forEach(([t, arr]) => (arr || []).forEach(r => rows.push(L.toItem(t, r))));
+        rows.sort((a, b) => (a.date < b.date ? 1 : -1));
+        S.rows = rows;
+        S.source = 'topic';
+        S.seenNote = `최근 ${fmtN(data.cap)}건까지 표시 · 전체 ${fmtN(data.total)}건`;
+        renderCats(); drawList();
+      } else {
+        await loadType();
+      }
+    } catch (e) {
+      console.error(e);
+      $('#list').innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>';
+    } finally { S.loading = false; }
+  }
+
+  async function runSearch(q) {
+    S.q = q.trim();
+    if (!S.q) { S.source = S.topic ? 'topic' : S.type; loadAll(); return; }
+    if (!S.search) {
+      $('#list').innerHTML = '<p class="empty">전체 색인을 불러오는 중…</p>';
+      S.search = await L.loadSearchIndex();
+    }
+    const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const out = [];
+    for (const [t, seq, title, date] of S.search) {
+      if (S.type && t !== S.type) continue;
+      if (!words.every(w => (title || '').toLowerCase().includes(w))) continue;
+      out.push({ t, seq, title, date, no: '', org: '', cat: '', snip: '' });
+      if (out.length >= 3000) break;
+    }
+    S.rows = out; S.source = 'search'; S.shown = PAGE;
+    S.seenNote = out.length >= 3000 ? '앞 3,000건까지 표시' : '전체 색인 검색';
+    renderCats(); drawList();
+  }
+
+  async function openDeepLink() {
+    const t = params.get('t'), id = params.get('id'), y = params.get('y');
+    if (!t || !id) return;
+    if (y) {
+      const recs = await json(`data/archive/type/${t}/${y}.json`).catch(() => []);
+      const hit = recs.find(r => r[0] === id);
+      if (hit) { L.openItem(L.toItem(t, hit)); return; }
+    }
+    L.openItem({ t, seq: id, title: '자료 보기', url: L.itemUrl(t, id) });
+  }
+
+  async function boot() {
+    L.mountChrome('cases');
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-more]')) { S.shown += PAGE; drawList(true); }
+      const c = e.target.closest('[data-cat]');
+      if (c) { S.cat = c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }
+    });
+    let timer = 0;
+    $('#listQ').addEventListener('input', e => {
+      clearTimeout(timer);
+      const v = e.target.value;
+      timer = setTimeout(() => runSearch(v), 220);
+    });
+    $('#yearSel').addEventListener('change', e => {
+      S.year = e.target.value; S.shown = PAGE; history.replaceState(null, '', `cases.html?t=${S.type}&y=${S.year}`); loadType();
+    });
+
+    const [manifest, topics] = await Promise.all([
+      json('data/archive/manifest.json').catch(() => null),
+      json('data/topics.json').catch(() => null),
+    ]);
+    S.manifest = manifest;
+    S.topics = topics?.topics || [];
+    headCounts();
+
+    const topicId = params.get('topic');
+    if (topicId) {
+      S.topic = S.topics.find(t => t.id === topicId) || { id: topicId, name: topicId };
+      $('#pageTitle').textContent = `${S.topic.name} — 판례·결정·해석`;
+      $('#pageDesc').textContent = '이 상황의 핵심어가 사건명·요지에 들어 있는 법제처 자료를 모아 보여 드립니다. 목록은 최신순입니다.';
+      S.type = '';
+    } else {
+      S.type = TABS.some(([k]) => k === params.get('t')) ? params.get('t') : 'prec';
+      S.year = params.get('y') || 'latest';
+    }
+    renderTabs(); renderYears();
+    await loadAll();
+    await openDeepLink();
+    L.boot();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
