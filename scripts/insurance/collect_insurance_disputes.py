@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import html as _html
 import io
 import json
 import re
@@ -87,8 +88,7 @@ def strip_tags(s: str) -> str:
     s = re.sub(r"<script.*?</script>", " ", s, flags=re.S | re.I)
     s = re.sub(r"<style.*?</style>", " ", s, flags=re.S | re.I)
     s = re.sub(r"<[^>]+>", " ", s)
-    s = s.replace("&nbsp;", " ").replace("&middot;", "·").replace("&amp;", "&")
-    return re.sub(r"\s+", " ", s).strip()
+    return re.sub(r"\s+", " ", _html.unescape(s)).strip()
 
 
 def parse_list(html: str) -> list[dict]:
@@ -186,16 +186,22 @@ def hwp_text(attach_url: str, name: str) -> str:
         if r.status_code != 200 or len(r.content) < 2000:
             return ""
         dest.write_bytes(r.content)
+    cache = dest.with_suffix(dest.suffix + ".txt")
+    if cache.exists():
+        return cache.read_text(encoding="utf-8", errors="ignore")
     if dest.suffix.lower() == ".pdf":
         try:
             p = subprocess.run(["pdftotext", "-layout", str(dest), "-"], capture_output=True, text=True, timeout=120)
+            cache.write_text(p.stdout, encoding="utf-8")
             return p.stdout
         except Exception:  # noqa: BLE001
             return ""
     try:
         p = subprocess.run(["rhwp", "export-text", str(dest), "--json"], capture_output=True, text=True, timeout=180)
         d = json.loads(p.stdout)
-        return "\n".join(pg.get("text", "") for pg in d.get("pages", []))
+        txt = "\n".join(pg.get("text", "") for pg in d.get("pages", []))
+        cache.write_text(txt, encoding="utf-8")
+        return txt
     except Exception as e:  # noqa: BLE001
         log(f"  ! hwp text failed {name}: {type(e).__name__}")
         return ""
@@ -376,6 +382,13 @@ def court_cases(limit: int = 200) -> list[dict]:
             if not re.search(r"보험", hay):
                 continue
             if len(holding) < 80:
+                continue
+            # 보험 분쟁과 무관한 형사·조세 사건을 걸러낸다: 본문에 보험계약/보험금/보험자 등 핵심어가 있어야 한다.
+            core = len(re.findall(r"보험금|보험계약|보험자|보험회사|보험가입|보험료|보험사고|보험약관|피보험자", holding))
+            if core < 2 and not re.search(r"보험", name):
+                continue
+            # 보험이 사건의 중심인지: 판시사항 첫머리에 보험 쟁점이 있어야 한다.
+            if not re.search(r"보험금|보험계약|보험자|피보험자|보험회사|보험약관|보험가입", holding[:420]):
                 continue
             date_s = meta.get("선고일자") or ""
             pid = meta.get("판례일련번호") or it.get("id", "").replace("prec:", "")
