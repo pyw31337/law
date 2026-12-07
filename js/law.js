@@ -175,9 +175,9 @@
     for (let k = 0; k < 7; k += 1) { const d = new Date(); d.setDate(d.getDate() - k); week.push({ d, l: lessons[(idx - k + lessons.length * 2) % lessons.length] }); }
     box.innerHTML = `<div class="lesson">
       <div class="card">
-        <div class="court"><span class="ico">${ic('gavel', 'lg')}</span><div><b>${esc(l.court || '대법원')} · ${esc(l.topic_name || '오늘의 판례')}</b><span>${esc(l.case_no || '')} · 선고 ${esc(dotDate(l.date))}</span></div></div>
-        <h3>${esc(l.case_name || l.title)}</h3>
-        <p class="holding">${esc(l.issue || l.holding || '')}</p>
+        <div class="court"><span class="ico">${ic('gavel', 'lg')}</span><div><b>${esc(l.court || '대법원')} · ${esc(l.topic_name || '오늘의 판례')}</b><span>${esc(l.case_no || '')} · 선고 ${esc(dotDate(l.decided || l.date))}</span></div></div>
+        <h3>${esc((l.case_name || l.title || '').replace(/\[.*$/, ''))}</h3>
+        <p class="holding">${esc((l.issues && l.issues[0]) || l.issue || l.holding || '')}</p>
         <div class="mact" style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
           <a class="btn pri" href="${esc(safeUrl(l.url || '#'))}" target="_blank" rel="noopener">판결 원문 ${ic('ext', 'sm')}</a>
           ${l.topic ? `<button class="btn line" type="button" data-topic="${esc(l.topic)}">${esc(l.topic_name || '상황')} 보기</button>` : ''}
@@ -220,7 +220,7 @@
     const tcount = k => (c.topics || []).reduce((a, x) => a + (x.counts[k] || 0), 0);
     $('#menuCards').innerHTML = [
       ['cases.html', 'gavel', '판례·결정·해석', '법제처 판례·헌재 결정·법령해석·행정심판 전체를 유형·분야·연도로 찾습니다.', c.sum_lawgo],
-      ['statutes.html', 'scroll', '국회 의안·법령', '60개 생활법령의 현행 조문 전문과 22대 국회 의안을 함께 봅니다.', t.articles],
+      ['statutes.html', 'scroll', '국회 의안·법령', `${fmtN(t.statutes)}개 생활법령의 현행 조문 전문과 22대 국회 의안을 함께 봅니다.`, t.articles],
       ['people.html', 'users', '인물·법조인맥', '뉴스 속 인물의 법적 쟁점과 보도에 등장한 재판장을 확인합니다.', (S.linked.people.items || []).length],
       ['disputes.html', 'shield', '보험·생활분쟁', '보험금 부지급 분쟁 사례와 대법원 판단을 연결해 봅니다.', (S.linked.insu.scenarios || []).length],
       ['tools.html', 'calc', '계산기', '양형기준·과실비율·계약서 위험 문구를 공식 기준으로 따져 봅니다.', 3],
