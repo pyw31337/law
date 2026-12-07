@@ -35,7 +35,7 @@
     const shown = arts.slice(0, S.artShown);
     $('#lawBody').innerHTML = `
       <h2>${esc(law.name)}</h2>
-      <div class="lm"><span>${esc(law.type || '법률')}</span>${law.ministry ? `<span>소관 ${esc(law.ministry)}</span>` : ''}<span>시행 ${esc(dotDate(law.enforced))}</span><span class="num">조문 ${fmtN(law.count)}개</span></div>
+      <div class="lm"><span>${esc(law.type || '법률')}</span>${law.ministry ? `<span>소관 ${esc(law.ministry)}</span>` : ''}<span>시행 ${esc(law.enforced ? dotDate(law.enforced) : '')}</span><span class="num">조문 ${fmtN(law.count)}개</span></div>
       <div class="filters" style="position:static;margin-top:16px;border-bottom:1px solid var(--line)">
         <div class="grow"><input type="search" id="artQ" placeholder="이 법령의 조문에서 찾기 — 보증금, 해고" value="${esc(S.artQ)}" aria-label="조문 검색"></div>
         <a class="btn line sm" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}" target="_blank" rel="noopener">법제처 원문 ${ic('ext', 'sm')}</a>

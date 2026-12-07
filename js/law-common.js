@@ -23,7 +23,9 @@ window.LAW = (() => {
   function dotDate(s) {
     if (!s) return '';
     const m = /(\d{4})[-.](\d{2})[-.](\d{2})/.exec(s);
-    return m ? `${m[1]}.${m[2]}.${m[3]}` : s;
+    if (m) return `${m[1]}.${m[2]}.${m[3]}`;
+    const d8 = /^(\d{4})(\d{2})(\d{2})$/.exec(String(s));   // 법제처 API 는 20260102 형식도 준다
+    return d8 ? `${d8[1]}.${d8[2]}.${d8[3]}` : s;
   }
   function relTime(iso) {
     if (!iso) return '';
