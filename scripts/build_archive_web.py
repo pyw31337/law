@@ -204,7 +204,8 @@ def main() -> int:
         raw = json.loads(src.read_text(encoding="utf-8"))
         judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), (v.get("cases") or [])[:6]]
                   for v in raw.values() if v.get("name")]
-        judges.sort(key=lambda x: (-x[2], x[0]))
+        # 보도 건수로 줄 세우면 순위처럼 보인다 — 법원 이름순으로만 정렬한다
+        judges.sort(key=lambda x: (x[1] or "", x[0]))
         judges_path.write_text(json.dumps(judges, ensure_ascii=False, separators=(",", ":")) + "\n",
                                encoding="utf-8")
 
