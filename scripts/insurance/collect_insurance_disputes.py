@@ -391,7 +391,7 @@ def court_cases(limit: int = 200) -> list[dict]:
             if not re.search(r"보험금|보험계약|보험자|피보험자|보험회사|보험약관|보험가입", holding[:420]):
                 continue
             # 보험 분쟁이 아닌 사건(조세·배당·집행이의 등)은 제외
-            if re.search(r"법인세|배당이의|채무부존재확인|집행에관한이의|범인도피|사기·|개인정보보호법위반", name) and not re.search(r"보험금", name):
+            if re.search(r"법인세|배당이의|채무부존재확인|집행에관한이의|범인도피|사기|횡령|배임|위반|도피|폭행|상해", name) and not re.search(r"보험금|보험계약", name):
                 continue
             date_s = meta.get("선고일자") or ""
             pid = meta.get("판례일련번호") or it.get("id", "").replace("prec:", "")
@@ -493,11 +493,16 @@ def main() -> int:
     log(f"court: {len(court)}")
     cases.extend(court)
 
-    # 이전 수집분 중 이번 목록에 없는 항목도 보존(증분 누적)
+    # 이전 수집분 중 이번 목록에 없는 항목도 보존(증분 누적).
+    # 단, 이번에 법원 판례를 다시 뽑았다면 필터에서 빠진 판례는 제거한다.
     have = {c["id"] for c in cases}
+    court_ids = {c["id"] for c in court}
     for cid, c in prev_cases.items():
-        if cid not in have:
-            cases.append(c)
+        if cid in have:
+            continue
+        if args.court and c.get("source") == "court" and cid not in court_ids:
+            continue
+        cases.append(c)
     # id 중복 제거(최신 우선)
     uniq = {}
     for c in cases:
