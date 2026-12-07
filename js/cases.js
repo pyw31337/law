@@ -110,12 +110,13 @@
     try {
       if (S.topic) {
         const data = await json(`data/archive/t/${S.topic.id}.json`);
+        // 파일은 이미 '상황 단어가 많이 겹치는 순 → 최신순'으로 정렬돼 있다. 순서를 그대로 쓴다.
         const rows = [];
         Object.entries(data.items || {}).forEach(([t, arr]) => (arr || []).forEach(r => rows.push(L.toItem(t, r))));
-        rows.sort((a, b) => (a.date < b.date ? 1 : -1));
         S.rows = rows;
         S.source = 'topic';
-        S.seenNote = `최근 ${fmtN(data.cap)}건까지 표시 · 전체 ${fmtN(data.total)}건`;
+        const c = data.counts || {};
+        S.seenNote = `관련 ${fmtN(data.total)}건(판례 ${fmtN(c.prec || 0)} · 헌재 ${fmtN(c.detc || 0)} · 해석 ${fmtN(c.expc || 0)} · 행정심판 ${fmtN(c.decc || 0)} · 의안 ${fmtN(c.bill || 0)}) · 유형별 최근 ${fmtN(data.cap)}건 표시`;
         renderCats(); drawList();
       } else {
         await loadType();

@@ -151,7 +151,7 @@
       </div>
       <aside class="side">
         <div><h4 class="h4">렛츠로에 모인 자료</h4><div class="mini-bars">${bar('판례', c.prec)}${bar('헌재 결정', c.detc)}${bar('법령해석', c.expc)}${bar('행정심판', c.decc)}${bar('국회 의안', c.bill)}</div>
-          <p class="src-line">${ic('info')}제목과 요지에 이 상황의 핵심어가 있는 자료를 셉니다 · 법제처 국가법령정보센터·열린국회정보</p></div>
+          <p class="src-line">${ic('info')}제목·요지에 이 상황의 단어가 2개 이상 겹치거나 같은 법률 분야인 자료를 셉니다(넓게 잡으면 ${fmtN((data.loose_counts?.prec || 0) + (data.loose_counts?.detc || 0) + (data.loose_counts?.expc || 0) + (data.loose_counts?.decc || 0))}건) · 법제처 국가법령정보센터·열린국회정보</p></div>
         <div><h4 class="h4">도움받을 곳</h4>${t.agencies.map(a => `<div class="agency"><div><b>${esc(a.name)}</b>${a.url ? `<a class="web" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ${ic('ext', 'sm')}</a>` : ''}</div>${a.tel ? `<a class="tel" href="tel:${esc(a.tel.replace(/-/g, ''))}">${ic('phone', 'sm')}${esc(a.tel)}</a>` : ''}</div>`).join('')}</div>
         ${t.tool ? `<div><h4 class="h4">직접 따져 보기</h4><a class="btn pri" href="tools.html#${esc(t.tool)}">${ic('calc', 'sm')}${t.tool === 'traffic' ? '과실비율 계산기' : '계산기 열기'}</a></div>` : ''}
         ${t.related.length ? `<div><h4 class="h4">함께 보는 상황</h4><div class="rel-topics">${t.related.map(r => S.topics.find(x => x.id === r)).filter(Boolean).map(r => `<button type="button" data-topic="${esc(r.id)}">${ic(r.icon, 'sm')}${esc(r.name)}</button>`).join('')}</div></div>` : ''}

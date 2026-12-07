@@ -119,35 +119,45 @@ def main() -> int:
     topic_manifest = []
     for topic in topics:
         kws = [k for k in (topic.get("keywords") or []) if k]
+        strong = [k for k in kws if len(k) >= 4]   # 그 상황에만 쓰이는 긴 단어(전세사기·계약사기 등)
+        cat = topic.get("cat", "")
         counts = {t: 0 for t in TYPE_ORDER}
         counts["bill"] = 0
+        loose = {t: 0 for t in TYPE_ORDER}
+        loose["bill"] = 0
         picked: dict[str, list] = {t: [] for t in TYPE_ORDER}
         picked["bill"] = []
+
+        def collect(kind: str, rec, hay: str, date: str, item_cat: str):
+            hits = sum(1 for k in kws if k in hay)
+            if not hits:
+                return
+            loose[kind] += 1
+            # 관련 판정: 단어가 2개 이상 겹치거나, 같은 법률 분야이거나, 그 상황에만 쓰는 긴 단어가 들어 있을 때
+            if hits >= 2 or (item_cat and item_cat == cat) or any(k in hay for k in strong):
+                counts[kind] += 1
+                picked[kind].append((hits, str(date or ""), rec))
+
         for kind in TYPE_ORDER:
             for rec in by_type[kind]:
-                hay = (rec[1] or "") + " " + (rec[6] or "")
-                if any(k in hay for k in kws):
-                    counts[kind] += 1
-                    if len(picked[kind]) < args.cap:
-                        picked[kind].append(rec)
-        for rec in bill_recs:
-            hay = (rec[1] or "") + " " + (rec[4] or "")
-            if any(k in hay for k in kws):
-                counts["bill"] += 1
-                if len(picked["bill"]) < args.cap:
-                    picked["bill"].append(rec)
+                collect(kind, rec, (rec[1] or "") + " " + (rec[6] or ""), rec[3], rec[5])
+        for rec in bill_recs:   # 의안은 이름만 본다(소관위원회 이름이 섞이면 '교통' 같은 단어가 과대 집계된다)
+            collect("bill", rec, (rec[1] or ""), rec[3], rec[5])
+        for kind in picked:
+            rows_k = picked[kind]
+            rows_k.sort(key=lambda x: x[1], reverse=True)     # 최신순
+            rows_k.sort(key=lambda x: x[0], reverse=True)     # 겹친 단어가 많은 순(안정 정렬)
+            picked[kind] = [rec for _, _, rec in rows_k[:args.cap]]
         total = sum(counts.values())
         payload = {   # generated_at 은 넣지 않는다 — 내용이 같으면 파일도 같아야 git 이 매일 같은 blob 을 쌓지 않는다
-            "id": topic["id"], "name": topic["name"], "q": topic.get("q", ""),
-            "counts": counts, "total": total, "cap": args.cap,
+            "id": topic["id"], "name": topic["name"], "q": topic.get("q", ""), "cat": cat,
+            "counts": counts, "loose_counts": loose, "total": total, "cap": args.cap,
             "items": picked,
         }
         (OUT / "t" / f"{topic['id']}.json").write_text(
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-        topic_manifest.append({"id": topic["id"], "name": topic["name"], "counts": counts, "total": total})
-
-    (OUT / "bills.json").write_text(
-        json.dumps(bill_recs, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        topic_manifest.append({"id": topic["id"], "name": topic["name"], "cat": cat,
+                               "counts": counts, "loose": loose, "total": total})
 
     # ---- 검색 색인 -------------------------------------------------------
     search = []
