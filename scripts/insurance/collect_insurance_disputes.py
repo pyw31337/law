@@ -390,6 +390,9 @@ def court_cases(limit: int = 200) -> list[dict]:
             # 보험이 사건의 중심인지: 판시사항 첫머리에 보험 쟁점이 있어야 한다.
             if not re.search(r"보험금|보험계약|보험자|피보험자|보험회사|보험약관|보험가입", holding[:420]):
                 continue
+            # 보험 분쟁이 아닌 사건(조세·배당·집행이의 등)은 제외
+            if re.search(r"법인세|배당이의|채무부존재확인|집행에관한이의|범인도피|사기·|개인정보보호법위반", name) and not re.search(r"보험금", name):
+                continue
             date_s = meta.get("선고일자") or ""
             pid = meta.get("판례일련번호") or it.get("id", "").replace("prec:", "")
             out.append({
