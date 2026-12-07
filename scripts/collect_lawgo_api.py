@@ -240,6 +240,21 @@ def main() -> int:
             have = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (target,)).fetchone()[0]
             added = changed = 0
             pages_read = 0
+            # 하루 커서가 어디에 있든 '가장 최근 자료'는 매번 확인한다(새 자료가 늦게 들어오지 않게)
+            for fresh_page in (1, 2):
+                payload = fetch_json(
+                    f"https://www.law.go.kr/DRF/lawSearch.do?OC={quote(OC)}&target={target}"
+                    f"&type=JSON&display=100&page={fresh_page}&sort=ddes")
+                if not payload:
+                    break
+                body, rows = body_of(payload, target)
+                if body.get("totalCnt"):
+                    st["catalog"] = int(str(body["totalCnt"]))
+                if rows:
+                    ins, upd = upsert_rows(conn, target, rows, st.get("catalog", 0))
+                    added += ins
+                    changed += upd
+                time.sleep(0.15)
             for _ in range(args.pages):
                 if total_rows + added >= args.max_total:
                     break
