@@ -372,7 +372,8 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                     rows.append((f"{kind}:{seq}", kind, m.get(k_no, ""), clean_html_text(m.get(k_title, "")), court,
                                  m.get(k_date, ""), summ, f"https://www.law.go.kr/LSW/{path}{seq}"))
                 store.executemany("""
-                    INSERT INTO lawgo_decisions VALUES (?,?,?,?,?,?,?,?)
+                    INSERT INTO lawgo_decisions (id, kind, case_no, title, court, decided, summary, official_url)
+                    VALUES (?,?,?,?,?,?,?,?)
                     ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, case_no=excluded.case_no,
                         title=excluded.title, court=excluded.court, decided=excluded.decided,
                         summary=excluded.summary, official_url=excluded.official_url
