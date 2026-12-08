@@ -142,9 +142,28 @@ def parse_order(order: str) -> dict[str, Any]:
                       ("이유무죄", "이유무죄"), ("각하", "각하"), ("취소", "취소")):
         if kw in flat:
             disposition.append(label)
-    total_months = 0
-    for t in terms:
-        total_months = max(total_months, (t["years"] * 12 + t["months"]) if not t["life"] else 99 * 12)
+    # 집행유예는 '그 형' 바로 뒤에 붙는다 — 가장 긴 형량 뒤 60자 안에 있을 때만 그 형의 유예로 본다
+    top_pos, top_len = -1, -1
+    for m in _TERM.finditer(flat):
+        if not (m.group("life") or m.group("y") or m.group("m")):
+            continue
+        months = 99 * 12 if m.group("life") else int(m.group("y") or 0) * 12 + int(m.group("m") or 0)
+        if months > top_len:
+            top_len, top_pos = months, m.end()
+    if life:
+        lm = _LIFE.search(flat)
+        top_len, top_pos = 99 * 12, (lm.end() if lm else top_pos)
+    if top_pos >= 0:
+        nxt = None
+        for m in _TERM.finditer(flat, top_pos):
+            if m.group("life") or m.group("y") or m.group("m"):
+                nxt = m.start()
+                break
+        end = min(nxt if nxt else len(flat), top_pos + 100)
+        tail = flat[top_pos:end]
+        if "집행유예" not in tail and not re.search(r"집행을\s*유예", tail):
+            suspension = None
+    total_months = top_len if top_len > 0 else 0
     return {
         "terms": terms,
         "life": life,
@@ -392,7 +411,7 @@ def canon_law(raw: str) -> str:
     for key in _LAW_NORM_KEYS:
         if n.endswith(key):
             return _LAW_NORM[key]
-    if 2 <= len(n) <= 12 and n.endswith(("법", "법률")):
+    if 2 <= len(n) <= 12 and n.endswith(("법", "법률")) and n not in ("특례법", "법률", "특별법", "시행령", "시행규칙"):
         return raw.strip()
     return ""
 
