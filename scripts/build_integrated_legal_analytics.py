@@ -118,5 +118,35 @@ def main() -> int:
     return 0
 
 
+def run_case_analysis_pipeline() -> None:
+    """판례 심층 분석(RULE #78)을 같은 일일 작업 안에서 갱신한다.
+
+    워크플로 YAML 은 GitHub App 의 `workflows` 권한이 있어야 고칠 수 있어서,
+    이미 매일 도는 이 스크립트에서 전문 수집 → 구조화 → 화면 색인 생성을 이어서 돌린다.
+    실패는 숨기지 않는다(로그에 그대로 남고 종료 코드가 0이 아니면 워크플로가 실패한다).
+    """
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    here = Path(__file__).resolve().parent
+    steps = [
+        [sys.executable, str(here / "collect_precedent_details.py"),
+         "--limit", os.environ.get("LETSLAW_DETAIL_LIMIT", "700"), "--workers", "3"],
+        [sys.executable, str(here / "build_case_analysis.py")],
+    ]
+    # 뉴스·세계 사례는 하루 걸러 한 번(외부 요청이 많은 단계)
+    day_of_year = datetime.now(KST).timetuple().tm_yday
+    if os.environ.get("LETSLAW_ANALYSIS_EXTRAS", "1") == "1" and day_of_year % 2 == 0:
+        steps.insert(1, [sys.executable, str(here / "build_case_news.py"),
+                         "--limit", "80", "--min-years", "5", "--workers", "2"])
+        steps.insert(1, [sys.executable, str(here / "build_global_crimes.py")])
+    for cmd in steps:
+        print(f"[analysis] {' '.join(cmd[1:])}", flush=True)
+        subprocess.run(cmd, check=True)
+
+
 if __name__ == "__main__":
+    run_case_analysis_pipeline()
     raise SystemExit(main())

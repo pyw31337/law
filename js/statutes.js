@@ -24,7 +24,8 @@
       const rx = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
       text = text.replace(rx, '<mark>$1</mark>');
     }
-    return `<div class="art"><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p></div>`;
+    const no = String(a[0] || '').replace(/[^0-9]/g, '');
+    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p></div>`;
   }
 
   function drawLaw() {
@@ -59,7 +60,11 @@
       if (!S.laws[id]) S.laws[id] = await json(`data/archive/law/${id}.json`);
       S.law = S.laws[id];
       drawLaw();
-      if (push) history.replaceState(null, '', `statutes.html?law=${encodeURIComponent(id)}`);
+      if (S.artFocus) {
+        const el = document.getElementById(`art-${S.artFocus}`);
+        if (el) { el.scrollIntoView({ block: 'center' }); }
+      }
+      if (push) history.replaceState(null, '', `statutes.html?law=${encodeURIComponent(id)}${S.artFocus ? `&art=${S.artFocus}` : ''}`);
     } catch {
       $('#lawBody').innerHTML = '<p class="empty">조문을 불러오지 못했습니다.</p>';
     }
@@ -125,7 +130,9 @@
     $('#billDomain').addEventListener('change', e => { S.billDomain = e.target.value; S.billShown = 40; drawBills(); });
     $('#billResult').addEventListener('change', e => { S.billResult = e.target.value; S.billShown = 40; drawBills(); });
 
-    const wanted = new URLSearchParams(location.search).get('law');
+    const qs = new URLSearchParams(location.search);
+    const wanted = qs.get('law');
+    S.artFocus = (qs.get('art') || '').replace(/[^0-9]/g, '');
     await selectLaw(wanted || S.statutes[0]?.[0], false);
     L.boot();
   }

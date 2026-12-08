@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""scripts/build_case_analysis.py — 판례 심층 분석 산출물 (RULE #78).
+
+`data/prec_analysis.db`(판례별 구조화 레코드)와 `data/lawgo_prec.db`(전체 색인),
+`data/statutes_master.db`(조문)를 읽어 화면이 바로 쓰는 정적 JSON을 만든다.
+
+산출물 (`data/analysis/`)
+- meta.json          : 수집·분석 커버리지 실측치(화면 상단 수치의 근거)
+- facets.json        : 형량구간·범죄·장소·대상·지역·연대별 건수
+- index/<crime>.json : 목록용 압축 행(범죄 대분류별로 나눠 모바일에서 필요한 것만 읽는다)
+- detail/<crime>.json: 사건 상세(주문 발췌·참조조문·인물·심급 언급) — 목록에서 사건을 열 때만
+- chains.json        : 1심→2심→3심 형량 변화 체인
+- trends.json        : 연대별·범죄별 선고형 통계(중앙값·평균·구간 분포)
+- featured.json      : 형량이 크게 바뀐 사건·중형 사건 하이라이트
+"""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import statistics
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+KST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+DATA = ROOT / "data"
+OUT = DATA / "analysis"
+SOURCE_DB = DATA / "lawgo_prec.db"
+STATUTE_DB = DATA / "statutes_master.db"
+
+CRIME_ORDER = ["살인", "성폭력", "상해·폭행", "절도·강도", "사기·횡령·배임", "마약",
+               "교통사고", "뇌물·공직", "조세·경제", "사이버·명예", "기타"]
+GRADES = ["20년 이상", "15년 이상", "10년 이상", "5년 이상", "3년 이상", "3년 미만"]
+
+
+def slug(name: str) -> str:
+    table = {"살인": "murder", "성폭력": "sex", "상해·폭행": "assault", "절도·강도": "theft",
+             "사기·횡령·배임": "fraud", "마약": "drug", "교통사고": "traffic", "뇌물·공직": "corrupt",
+             "조세·경제": "econ", "사이버·명예": "cyber", "기타": "etc"}
+    return table.get(name, "etc")
+
+
+def decade(year: int) -> str:
+    if not year:
+        return ""
+    return f"{(year // 10) * 10}년대"
+
+
+def median(values: list[float]) -> float | None:
+    return round(statistics.median(values), 2) if values else None
+
+
+def load_records() -> list[dict]:
+    import case_store
+    out = []
+    for seq, rec in case_store.load_all().items():
+        rec["seq"] = seq
+        rec["id"] = rec.get("id") or f"prec:{seq}"
+        rec["year"] = int(rec.get("case_year") or (rec.get("decided") or "")[:4] or 0) or 0
+        out.append(rec)
+    out.sort(key=lambda r: (r.get("decided") or ""), reverse=True)
+    return out
+
+
+# ------------------------------------------------------------------ 심급 체인
+class UF:
+    def __init__(self) -> None:
+        self.parent: dict[str, str] = {}
+
+    def find(self, x: str) -> str:
+        self.parent.setdefault(x, x)
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
+    def union(self, a: str, b: str) -> None:
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.parent[rb] = ra
+
+
+def norm_court(c: str) -> str:
+    c = re.sub(r"^[\d.,\s]+", "", c or "")
+    c = re.sub(r"\s+", "", c)
+    c = c.replace("지법", "지방법원").replace("고법", "고등법원")
+    c = c.replace("법원지원", "지원")
+    return c
+
+
+def build_chains(records: list[dict]) -> tuple[list[dict], dict[str, str]]:
+    """같은 사건번호가 다른 법원에 있을 수 있으므로 (법원, 사건번호)로 잇는다."""
+    by_no: dict[str, list[dict]] = defaultdict(list)
+    for rec in records:
+        if rec.get("case_no"):
+            by_no[rec["case_no"]].append(rec)
+    by_key = {(norm_court(r.get("court")), r["case_no"]): r for r in records if r.get("case_no")}
+
+    def parent_of(rec: dict) -> dict | None:
+        ap = rec.get("appeal") or {}
+        pno = ap.get("case_no")
+        if not pno or pno == rec.get("case_no"):
+            return None
+        court = ap.get("court")
+        if court:
+            hit = by_key.get((norm_court(court), pno))
+            if hit:
+                return hit
+        pool = [r for r in by_no.get(pno, []) if (r.get("instance") or 9) < (rec.get("instance") or 0)]
+        return pool[0] if len(pool) == 1 else None
+
+    uf = UF()
+    for rec in records:
+        if not rec.get("case_no"):
+            continue
+        uf.find(rec["id"])
+    for rec in records:
+        if not rec.get("case_no"):
+            continue
+        parent = parent_of(rec)
+        if parent:
+            uf.union(parent["id"], rec["id"])
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for rec in records:
+        if rec.get("case_no"):
+            groups[uf.find(rec["id"])].append(rec)
+    chains = []
+    for root, members in groups.items():
+        if len(members) < 2:
+            continue
+        # 심급마다 한 건만 — 형량이 있는 건 → 판결문이 긴 건
+        picked: dict[int, dict] = {}
+        for m in members:
+            inst = m.get("instance") or 0
+            score = (1 if (m.get("sentence") or {}).get("years") else 0, m.get("text_len") or 0)
+            cur = picked.get(inst)
+            if not cur or score > (1 if (cur.get("sentence") or {}).get("years") else 0, cur.get("text_len") or 0):
+                picked[inst] = m
+        if len(picked) < 2:
+            continue
+        members = [picked[k] for k in sorted(picked)]
+        nodes = []
+        for m in members:
+            s = m.get("sentence") or {}
+            nodes.append({
+                "id": m["id"], "seq": m["seq"], "case_no": m["case_no"], "court": m.get("court"),
+                "date": m.get("decided"), "instance": m.get("instance"),
+                "years": (0 if (s.get("source") == "본문언급" and m.get("instance") == 3) else (s.get("years") or 0)),
+                "suspended": bool(s.get("suspended")), "src": s.get("source") or "주문",
+                "fine": s.get("fine") or 0, "life": bool(s.get("life")),
+                "disposition": s.get("disposition") or [], "order": (m.get("order_excerpt") or "")[:160],
+            })
+        # 형량이 확인된 노드만으로 변화를 잰다. 무기(99)가 끼면 숫자 차이는 의미가 없다.
+        sent_nodes = [n for n in nodes if n["years"] and n["src"] == "주문"]
+        first = sent_nodes[0] if sent_nodes else None
+        last = sent_nodes[-1] if len(sent_nodes) > 1 else None
+        delta = None
+        if first and last and first["years"] < 99 and last["years"] < 99:
+            delta = round(last["years"] - first["years"], 2)
+        chain = {
+            "id": "chain:" + members[0]["id"], "case_no": members[0]["case_no"],
+            "crime": (members[0].get("crime") or {}).get("primary") or "기타",
+            "title": members[0].get("title"), "region": members[0].get("region"),
+            "start_year": min((n["date"] or "")[:4] for n in nodes if n["date"]) if any(n["date"] for n in nodes) else "",
+            "nodes": nodes, "delta": delta,
+            "life_change": bool(any(n["years"] >= 99 for n in nodes[:2])),
+            "outcome": (nodes[-1]["disposition"][0] if nodes[-1]["disposition"] else ""),
+        }
+        chains.append(chain)
+    chains.sort(key=lambda c: (-abs(c["delta"] or 0), -(c["nodes"][-1]["years"] or 0)))
+    chain_of = {}
+    for c in chains:
+        for n in c["nodes"]:
+            chain_of[n["id"]] = c["id"]
+    return chains, chain_of
+
+
+# ------------------------------------------------------------------ 통계
+def rep_sentences(records: list[dict], chains: list[dict]) -> list[dict]:
+    """사건 1건당 한 번만 세도록 대표 심급(1심 우선, 없으면 가장 낮은 심급)의 형량을 고른다."""
+    by_id = {r["id"]: r for r in records}
+    seen: set[str] = set()
+    out = []
+    for chain in chains:
+        pool = [by_id[n["id"]] for n in chain["nodes"] if n["id"] in by_id]
+        seen.update(n["id"] for n in chain["nodes"])
+        with_sentence = [r for r in pool if (r.get("sentence") or {}).get("years")]
+        if with_sentence:
+            with_sentence.sort(key=lambda r: (r.get("instance") or 9))
+            out.append(with_sentence[0])
+    for rec in records:
+        if rec["id"] in seen:
+            continue
+        if not rec.get("year"):
+            continue
+        if (rec.get("sentence") or {}).get("years"):
+            out.append(rec)
+    return out
+
+
+def trend_table(rows: list[dict]) -> dict:
+    table: dict[str, dict[str, dict]] = {}
+    for rec in rows:
+        crime = (rec.get("crime") or {}).get("primary") or "기타"
+        dec = decade(rec.get("year") or 0)
+        s = rec.get("sentence") or {}
+        if not dec or not s.get("years"):
+            continue
+        cell = table.setdefault(crime, {}).setdefault(dec, {"n": 0, "years": [], "suspended": 0, "life": 0})
+        cell["n"] += 1
+        cell["years"].append(float(s["years"]))
+        cell["suspended"] += 1 if s.get("suspended") else 0
+        cell["life"] += 1 if s.get("life") else 0
+    out = {}
+    for crime, decades in table.items():
+        if sum(v["n"] for v in decades.values()) < 3:
+            continue
+        out[crime] = {}
+        for dec, v in sorted(decades.items()):
+            out[crime][dec] = {
+                "n": v["n"],
+                "median": median(v["years"]),
+                "mean": round(sum(v["years"]) / len(v["years"]), 2),
+                "max": max(v["years"]),
+                "suspended_rate": round(100 * v["suspended"] / v["n"], 1) if v["n"] else 0,
+                "life": v["life"],
+            }
+    return out
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for sub in ("index", "detail", "chains"):
+        (OUT / sub).mkdir(exist_ok=True)
+    news = {}
+    news_path = OUT / "news.json"
+    if news_path.exists():
+        try:
+            news = json.loads(news_path.read_text(encoding="utf-8")).get("items", {})
+        except json.JSONDecodeError:
+            news = {}
+    records = load_records()
+    chains, chain_of = build_chains(records)
+    chain_by_id = {c["id"]: c for c in chains}
+
+    # 법조문 이름 정규화(자체 조문 DB 와 맞추기)
+    laws = {}
+    try:
+        con = sqlite3.connect(STATUTE_DB)
+        for law_id, name in con.execute("SELECT law_id, law_name FROM statutes"):
+            laws[re.sub(r"\s+", "", name)] = (law_id, name)
+        con.close()
+    except sqlite3.Error:
+        pass
+
+    index_buckets: dict[str, list] = defaultdict(list)
+    detail_buckets: dict[str, dict] = defaultdict(dict)
+    all_rows: list[list] = []
+    facet = {"crime": Counter(), "grade": Counter(), "place": Counter(), "target": Counter(),
+             "region": Counter(), "decade": Counter(), "traffic": Counter(), "instance": Counter(),
+             "suspended": Counter()}
+    with_sentence = 0
+    for rec in records:
+        s = rec.get("sentence") or {}
+        crime = (rec.get("crime") or {}).get("primary") or "기타"
+        y = s.get("years") or 0
+        if y:
+            with_sentence += 1
+        grade = rec.get("grade") or ""
+        facet["crime"][crime] += 1
+        facet["region"][rec.get("region") or "미상"] += 1
+        facet["decade"][decade(rec.get("year") or 0) or "연도 미상"] += 1
+        facet["instance"][f"{rec.get('instance') or 0}심" if rec.get("instance") else "미상"] += 1
+        if grade:
+            facet["grade"][grade] += 1
+        if s.get("suspended"):
+            facet["suspended"]["집행유예"] += 1
+        for p in rec.get("places") or []:
+            facet["place"][p["name"] if isinstance(p, dict) else str(p)] += 1
+        for t in rec.get("targets") or []:
+            facet["target"][t["name"] if isinstance(t, dict) else str(t)] += 1
+        for t in (rec.get("crime") or {}).get("traffic") or []:
+            facet["traffic"][t] += 1
+
+        statutes = []
+        for st in rec.get("statutes") or []:
+            key = re.sub(r"\s+", "", st["law"])
+            hit = laws.get(key)
+            statutes.append({"law": st["law"], "article": st["article"], "sub": st["sub"],
+                             "law_id": hit[0] if hit else ""})
+        chain = chain_by_id.get(chain_of.get(rec["id"], ""))
+        row = [
+            rec["seq"], rec["case_no"], (rec.get("title") or "")[:70], (rec.get("court") or "")[:20],
+            (rec.get("decided") or "")[:10], rec.get("instance") or 0, crime,
+            ",".join((rec.get("crime") or {}).get("cats") or []), grade, y,
+            1 if s.get("suspended") else 0, rec.get("region") or "",
+            ",".join(p["name"] if isinstance(p, dict) else str(p) for p in rec.get("places") or []),
+            ",".join(t["name"] if isinstance(t, dict) else str(t) for t in rec.get("targets") or []),
+            len(statutes), sum(len(v) for v in (rec.get("persons") or {}).values()),
+            1 if chain else 0, (chain["id"] if chain else ""),
+        ]
+        index_buckets[slug(crime)].append(row)
+        all_rows.append(row)
+        block = str(int(rec["seq"]) // 1000) if str(rec["seq"]).isdigit() else "x"
+        detail_buckets[block][rec["seq"]] = {
+            "id": rec["id"], "order": (rec.get("order_excerpt") or "")[:420],
+            "appeal": rec.get("appeal") or {}, "statutes": statutes[:24],
+            "persons": rec.get("persons") or {}, "instance_sentences": (rec.get("instance_sentences") or [])[:6],
+            "facts": (rec.get("facts_excerpt") or "")[:300],
+            "text_len": rec.get("text_len") or 0,
+            "news": news.get(rec["seq"]) or [],
+            "title": (rec.get("title") or "")[:120], "court": rec.get("court") or "",
+            "case_no": rec.get("case_no") or "", "date": rec.get("decided") or "",
+            "instance": rec.get("instance") or 0, "years": y, "suspended": 1 if s.get("suspended") else 0,
+            "grade": grade, "crime": crime, "region": rec.get("region") or "",
+            "places": [p["name"] if isinstance(p, dict) else str(p) for p in rec.get("places") or []],
+            "targets": [t["name"] if isinstance(t, dict) else str(t) for t in rec.get("targets") or []],
+        }
+
+    for name, rows in index_buckets.items():
+        (OUT / "index" / f"{name}.json").write_text(
+            json.dumps({"schema": "letslaw.analysis.index.v1", "crime": name, "rows": rows},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    all_rows.sort(key=lambda r: (-(r[9] or 0), r[4]))
+    (OUT / "index" / "all.json").write_text(
+        json.dumps({"schema": "letslaw.analysis.index.v1", "crime": "all", "rows": all_rows[:3000],
+                    "total": len(all_rows), "note": "형량이 확인된 사건을 선고형 큰 순으로 3,000건까지"},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for name, rows in detail_buckets.items():
+        (OUT / "detail" / f"{name}.json").write_text(
+            json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    reps = rep_sentences(records, chains)
+    trends = trend_table(reps)
+    chain_map = {c["id"]: c for c in chains}
+
+    featured = {
+        "big_changes": [c for c in chains if c["delta"] is not None and abs(c["delta"]) >= 2][:24],
+        "long_term": sorted([c for c in chains if any((n["years"] or 0) >= 10 for n in c["nodes"])],
+                            key=lambda c: -max((n["years"] or 0) for n in c["nodes"]))[:24],
+        "three_instances": [c for c in chains if len({n["instance"] for n in c["nodes"]}) >= 3][:24],
+        "life": [c for c in chains if any(n["life"] for n in c["nodes"])][:12],
+    }
+
+    # 커버리지 실측
+    src = sqlite3.connect(SOURCE_DB)
+    total_prec = src.execute("SELECT count(*) FROM lawgo_decisions").fetchone()[0]
+    src.close()
+    years = sorted({r["year"] for r in records if r["year"]})
+    meta = {
+        "schema": "letslaw.analysis.meta.v1",
+        "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "source": "법제처 국가법령정보센터 OPEN API 판례 전문(lawService.do)",
+        "total_precedents": total_prec,
+        "analysed": len(records),
+        "with_order": sum(1 for r in records if r.get("has_order")),
+        "with_sentence": with_sentence,
+        "with_statutes": sum(1 for r in records if r.get("statutes")),
+        "with_persons": sum(1 for r in records if any((r.get("persons") or {}).values())),
+        "chains": len(chains),
+        "chain_nodes": sum(len(c["nodes"]) for c in chains),
+        "year_min": years[0] if years else None,
+        "year_max": years[-1] if years else None,
+        "by_crime": dict(facet["crime"].most_common()),
+        "note": "건수는 렛츠로가 실제로 받아 구조화한 판례 전문 기준입니다. 판결문에 형량(주문)이 없는 사건(상고기각·파기환송 등)은 형량 통계에서 빠집니다.",
+    }
+    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "facets.json").write_text(json.dumps({
+        "schema": "letslaw.analysis.facets.v1", "generated_at": meta["generated_at"],
+        "grades": {g: facet["grade"].get(g, 0) for g in GRADES},
+        "crime": dict(facet["crime"].most_common()),
+        "place": dict(facet["place"].most_common()),
+        "target": dict(facet["target"].most_common()),
+        "region": dict(facet["region"].most_common()),
+        "decade": dict(sorted(facet["decade"].items())),
+        "traffic": dict(facet["traffic"].most_common()),
+        "instance": dict(facet["instance"].most_common()),
+        "suspended": dict(facet["suspended"].most_common()),
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    chain_buckets: dict[str, list] = defaultdict(list)
+    for c in chains:
+        chain_buckets[slug(c["crime"])].append(c)
+    for name, rows in chain_buckets.items():
+        (OUT / "chains" / f"{name}.json").write_text(json.dumps(
+            {"schema": "letslaw.analysis.chains.v1", "crime": name, "chains": rows},
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "chains" / "top.json").write_text(json.dumps({
+        "schema": "letslaw.analysis.chains.v1", "crime": "all",
+        "chains": chains[:160], "total": len(chains)}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
+    (OUT / "chains" / "index.json").write_text(json.dumps({
+        "schema": "letslaw.analysis.chains.index.v1", "generated_at": meta["generated_at"],
+        "total": len(chains), "counts": {k: len(v) for k, v in chain_buckets.items()}},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / "trends.json").write_text(json.dumps({
+        "schema": "letslaw.analysis.trends.v1", "generated_at": meta["generated_at"],
+        "basis": "사건별 대표 심급(1심 우선)의 선고형", "trends": trends}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    (OUT / "featured.json").write_text(json.dumps({
+        "schema": "letslaw.analysis.featured.v1", "generated_at": meta["generated_at"], **featured},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"analysed": len(records), "with_sentence": with_sentence, "chains": len(chains),
+                      "crimes": len(index_buckets), "trend_crimes": len(trends)}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

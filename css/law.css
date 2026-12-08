@@ -806,3 +806,7 @@ html[data-theme="dark"] body { background: var(--bg-page); color: var(--ink); }
 html[data-theme="dark"] .hd { color: var(--ink); }
 html[data-theme="dark"] .hd.solid { background: rgba(18, 18, 18, .94); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 html[data-theme="dark"] .dock .box { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8); }
+
+/* 조문 딥링크(statutes.html?law=..&art=..)에서 그 조문만 표시 */
+.art.focus { background: var(--blue-50); box-shadow: inset 3px 0 0 var(--blue); border-radius: 4px; }
+.art.focus h4 span { color: var(--blue-d); }

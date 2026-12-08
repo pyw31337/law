@@ -12,7 +12,7 @@
   <meta name="description" content="전세사기·보증금·상가임대차·계약사기·부당해고 같은 상황별로 근거 조문과 판례·헌재 결정·법령해석·행정심판을 한 번에 살펴봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/">
   <link rel="preconnect" href="https://commons.wikimedia.org">
-  <link rel="stylesheet" href="css/law.css?v=20261208c">
+  <link rel="stylesheet" href="css/law.css?v=20261208d">
   <link rel="stylesheet" href="css/lds-controls.css">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -89,6 +89,23 @@
     <div class="lesson" id="lessonBox"></div>
   </section>
 
+  <section class="sec wrap" id="analysis">
+    <div class="sec-h">
+      <div>
+        <div class="ey"><svg class="ic sm"><use href="#i-chart"/></svg>판례 심층 분석</div>
+        <h2>형량이 어떻게 정해졌고, 2심에서 어떻게 바뀌었나</h2>
+      </div>
+      <a class="more" href="cases.html?view=sentence">분석 전체 <svg class="ic sm"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="menu-cards" id="analysisCards">
+      <a class="menu-card" href="cases.html?view=sentence"><b>형량으로 찾기</b><span>3·5·10·15·20년 구간별 선고형</span></a>
+      <a class="menu-card" href="cases.html?view=chain"><b>심급 추적</b><span>1심 → 2심 → 3심 형량 변화</span></a>
+      <a class="menu-card" href="cases.html?view=facet"><b>분류·추이</b><span>범죄·장소·대상·지역, 연대별 형량</span></a>
+      <a class="menu-card" href="cases.html?view=global"><b>세계 범죄 사례</b><span>요약·사진·출처를 밝힌 사건들</span></a>
+    </div>
+    <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="analysisNote">판결문 전문에서 형량·심급·법조문·인물을 자동 추출했습니다</span></p>
+  </section>
+
   <section class="sec wrap" id="brief">
     <div class="sec-h">
       <div>
@@ -136,5 +153,22 @@
 <script src="js/law-common.js?v=20261208e"></script>
 <script src="js/law.js?v=20261208b"></script>
 <script src="js/lds-controls.js"></script>
+<script>
+/* 판례 분석 실측 수치 — data/analysis/meta.json 하나만 읽는다 */
+(() => {
+  fetch('data/analysis/meta.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => {
+    const note = document.getElementById('analysisNote');
+    if (!m || !note) return;
+    const n = v => Number(v || 0).toLocaleString('ko-KR');
+    note.textContent = `판결문 전문 ${n(m.analysed)}건 구조화 · 형량 확인 ${n(m.with_sentence)}건 · 심급 체인 ${n(m.chains)}개 · 법조문 연결 ${n(m.with_statutes)}건`;
+    const cards = document.getElementById('analysisCards');
+    if (cards) cards.querySelectorAll('.menu-card').forEach((el, i) => {
+      const span = el.querySelector('span');
+      if (!span) return;
+      if (i === 0 && m.by_sentence) span.textContent = `선고형이 확인된 ${n(m.with_sentence)}건`;
+    });
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+diff --git a/.github/workflows/daily_ingest.yml b/.github/workflows/daily_ingest.yml
+index 040557b..28a6cc7 100644
+--- a/.github/workflows/daily_ingest.yml
++++ b/.github/workflows/daily_ingest.yml
+@@ -65,6 +65,24 @@ jobs:
+           GITHUB_TOKEN: ${{ github.token }}
+         run: python3 scripts/build_content.py
+ 
++      # 판례 전문(판례내용)을 받아 형량·심급·법조문·인물을 구조화한다 (RULE #78)
++      - name: Precise precedent analysis (판례 전문 → 형량·심급·분류)
++        env:
++          LETSLAW_RAW_DIR: ${{ runner.temp }}/law-raw
++        run: |
++          python3 scripts/collect_precedent_details.py --limit 1200 --workers 3
++          python3 scripts/build_case_analysis.py
++
++      # 사건번호로 실제 뉴스 보도를 찾아 붙인다 (건수 제한 — 캐시가 쌓이며 늘어난다)
++      - name: Link news coverage by case number
++        run: |
++          python3 scripts/build_case_news.py --limit 200 --min-years 3 --workers 2 || true
++          python3 scripts/build_case_analysis.py
++
++      # 세계 범죄·판결 사례 (위키백과 분류 + 위키데이터, 하루 1회)
++      - name: World crime cases digest
++        run: python3 scripts/build_global_crimes.py || true
++
+       - name: Build analytics & observability
+         run: |
+           python3 scripts/build_integrated_legal_analytics.py

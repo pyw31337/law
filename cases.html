@@ -7,9 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>판례·결정·해석 — 렛츠로</title>
-  <meta name="description" content="법제처 판례·헌법재판소 결정·법령해석·행정심판 재결을 유형·분야·연도로 찾아보고, 사건명과 요지를 확인합니다.">
+  <meta name="description" content="법제처 판례·헌법재판소 결정·법령해석·행정심판 재결을 유형·분야·연도로 찾아보고, 형량(3·5·10·15·20년)·심급 추적·범죄/장소/대상/지역 분류로 다시 살펴봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/cases.html">
-  <link rel="stylesheet" href="css/law.css?v=20261208c">
+  <link rel="stylesheet" href="css/law.css?v=20261208d">
+  <link rel="stylesheet" href="css/analysis.css?v=20261208a">
   <link rel="stylesheet" href="css/lds-controls.css">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -36,6 +37,9 @@
   </div>
 
   <div class="wrap" style="padding-bottom:72px">
+    <div class="seg an-tabs-wrap" id="anTabs" role="tablist" aria-label="판례 보기 방식"></div>
+
+    <section id="viewList">
     <div class="filters" id="filters">
       <div class="seg" role="tablist" id="typeTabs"></div>
       <div class="grow">
@@ -48,6 +52,12 @@
     <div class="plist" id="list"></div>
     <div class="pager" id="pager"></div>
     <p class="src-line"><svg class="ic"><use href="#i-info"/></svg><span id="srcNote">법제처 국가법령정보센터 OPEN API · 매일 증분 수집</span></p>
+    </section>
+
+    <section id="viewSentence" hidden></section>
+    <section id="viewChain" hidden></section>
+    <section id="viewFacet" hidden></section>
+    <section id="viewGlobal" hidden></section>
   </div>
 </main>
 
@@ -56,6 +66,7 @@
 
 <script src="js/law-common.js?v=20261208e"></script>
 <script src="js/cases.js?v=20261208c"></script>
+<script src="js/case-analysis.js?v=20261208a"></script>
 <script src="js/lds-controls.js"></script>
 </body>
 </html>
