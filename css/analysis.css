@@ -200,3 +200,11 @@ html[data-theme="dark"] .an-tag.news { background: rgba(99, 102, 241, .18); colo
   .an-hl { font-size: 15px; }
   .ch-hl { font-size: 15.5px; }
 }
+
+/* 좁은 화면: 심급 막대는 가로 스크롤로 두고, 페이지 자체는 넘치지 않게 한다 */
+@media (max-width: 430px) {
+  body { overflow-x: hidden; }
+  .an-chains, .ch-card { width: 100%; max-width: 100%; }
+  .ch-node { min-width: 118px; }
+  .ch-hl, .ch-sm, .ch-raw { word-break: keep-all; overflow-wrap: anywhere; }
+}
