@@ -91,13 +91,13 @@ window.LAW = (() => {
   }</defs></svg>`;
 
   /* ------------------------------------------------------------------ 머리말 */
+  /* 메뉴는 2자 명사 하나로. 홈은 상단 로고를 눌러 이동한다(LDS v4 머리말 규칙). */
   const NAV = [
-    ['home', 'index.html', '홈'],
-    ['cases', 'cases.html', '판례·결정·해석'],
-    ['statutes', 'statutes.html', '국회 의안·법령'],
-    ['people', 'people.html', '인물·법조인맥'],
-    ['disputes', 'disputes.html', '보험·생활분쟁'],
-    ['tools', 'tools.html', '계산기'],
+    ['cases', 'cases.html', '판례'],
+    ['statutes', 'statutes.html', '법령'],
+    ['people', 'people.html', '인물'],
+    ['disputes', 'disputes.html', '분쟁'],
+    ['tools', 'tools.html', '계산'],
   ];
   function headerHTML(page) {
     const links = NAV.map(([k, href, label]) =>
