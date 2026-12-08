@@ -309,7 +309,8 @@ def main() -> int:
         detail_buckets[block][rec["seq"]] = {
             "id": rec["id"], "order": (rec.get("order_excerpt") or "")[:420],
             "appeal": rec.get("appeal") or {}, "statutes": statutes[:24],
-            "persons": rec.get("persons") or {}, "instance_sentences": (rec.get("instance_sentences") or [])[:6],
+            "persons": rec.get("persons") or {},
+            "instance_sentences": [x for x in (rec.get("instance_sentences") or []) if x.get("instance") in (1, 2)][:5],
             "facts": (rec.get("facts_excerpt") or "")[:300],
             "text_len": rec.get("text_len") or 0,
             "news": news.get(rec["seq"]) or [],

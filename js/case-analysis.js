@@ -370,7 +370,7 @@
 
       ${places.length || targets.length ? `<div class="an-tags big">${places.map(p => `<span class="an-tag">${esc(p)}</span>`).join('')}${targets.map(t => `<span class="an-tag target">${esc(t)}</span>`).join('')}</div>` : ''}
 
-      ${(d.instance_sentences || []).length ? `<div class="an-block"><h4>판결문에 나온 다른 심급의 형량</h4><ul class="an-sents">${d.instance_sentences.map(x => `<li><span>${INST[x.instance] || ''}</span><b>${x.life ? '무기' : fmtYears(x.years)}</b><em>${esc(x.evidence)}</em></li>`).join('')}</ul></div>` : ''}
+      ${(d.instance_sentences || []).length ? `<div class="an-block"><h4>판결문에 나온 다른 심급의 형량</h4><ul class="an-sents">${d.instance_sentences.map(x => `<li><span>${INST[x.instance] || ''}</span><b>${x.life ? '무기' : fmtYears(x.years)}</b><em>판결문 본문에 나온 언급</em></li>`).join('')}</ul></div>` : ''}
 
       ${s.length ? `<div class="an-block"><h4>이 사건에 적용된 법조문</h4><div class="an-laws">${s.map(x => x.law_id ? `<a href="statutes.html?law=${encodeURIComponent(x.law_id)}&art=${x.article}" target="_blank" rel="noopener">${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</a>` : `<span>${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</span>`).join('')}</div></div>` : ''}
 
