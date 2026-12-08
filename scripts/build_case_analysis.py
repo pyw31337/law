@@ -473,7 +473,8 @@ def main() -> int:
                 body = f"{core} {who or '피고인'}".strip() if core else ""
                 head = f"{body}, {nodes_line}" if body else nodes_line
             c["hl"] = head[:170]
-            c["sm"] = case_headline.summary(hl.get("facts") or "", "", nodes_line)[:300]
+            # 사실 문장이 없으면 요약은 비운다(제목·노드 막대와 겹치지 않게)
+            c["sm"] = case_headline.summary(hl.get("facts") or "", "", nodes_line)[:300] if (hl.get("facts") or "") else ""
             c["hl_src"] = "news" if head == ((news_hit[0].get("t") if news_hit else "") or "") and news_hit else "auto"
         chain_buckets[slug(c["crime"])].append(c)
     for name, rows in chain_buckets.items():

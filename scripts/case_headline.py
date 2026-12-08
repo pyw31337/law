@@ -102,6 +102,24 @@ _GOOD_END = (
 )
 
 
+_SUBJ_HEAD = re.compile(r"^(?:\[\d{4}[가-힣]{1,3}\d+\]|[\[【(]?\s*(?:범죄사실|공소사실)\s*[\]】)]?|"
+                        r"제?\s*\d{1,2}[).]|[①-⑳]|[가-하]\.|[\s,·])*(?:피고인|피해자|피해\s*아동|망인|그는|피고인들)")
+
+
+_BAD_HEAD = re.compile(r"^(?:이를|이에|이후|그 후|그러나|결국|다만|또한|한편|같은 날|그 무렵|당시|위 |등 |"
+                       r"제공받|받아|안면부|이와|이로|따라|그럼에도|비록|만약)")
+
+
+def _starts_with_subject(sent: str) -> bool:
+    t = (sent or "").strip()
+    if _BAD_HEAD.match(t):
+        return False
+    if _SUBJ_HEAD.match(t):
+        return True
+    # 날짜·장소로 시작해도 피고인/피해자를 주어로 하는 서술 문장이면 쓴다
+    return bool(re.match(r"^(?:\d{4}\.|\d{2}\.)", t)) and bool(re.search(r"피고인|피해자", t))
+
+
 def _usable_fact_sentence(sent: str) -> bool:
     t = sent.strip().rstrip(".")
     if not t.endswith(_GOOD_END):
@@ -501,6 +519,8 @@ def pick_sentence(facts: str, crime: str) -> dict | None:
             continue
         if crime_pat and not re.search(crime_pat, sent):
             continue
+        if not _starts_with_subject(sent):
+            continue
         if not _usable_fact_sentence(sent):
             continue
         return {"sentence": sent, "score": score}
@@ -725,7 +745,7 @@ def lead_sentence(facts: str, act: str = "", limit: int = 150) -> str:
             continue
         if not (_DATE_IN.search(t) or re.search(crime_pat, t)):
             continue
-        if not re.search(r"피고인|피해자|피해 아동|망인", t):
+        if not _starts_with_subject(t):
             continue
         if pats and any(re.search(p, t) for p in pats):
             return _shorten(t, limit)
