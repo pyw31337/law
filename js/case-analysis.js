@@ -286,7 +286,7 @@
     if (!host) return;
     if (!keys.length) { host.innerHTML = '<p class="empty">이 범죄는 연대별로 비교할 만큼 형량이 모이지 않았습니다.</p>'; return; }
     const max = Math.max(1, ...keys.map(k => Math.min(40, t[k].median || 0)));
-    const W = 720, H = 220, P = 34;
+    const W = Math.max(280, Math.floor((host.clientWidth || 720))), H = 210, P = 30;
     const x = i => P + (i * (W - P * 2)) / Math.max(1, keys.length - 1);
     const y = v => H - P - (Math.min(40, v) / max) * (H - P * 2);
     const pts = keys.map((k, i) => `${x(i)},${y(t[k].median || 0)}`).join(' ');
@@ -294,9 +294,9 @@
       ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/><text x="${P - 6}" y="${y(max * f) + 4}" class="ax" text-anchor="end">${Math.round(max * f)}년</text>`).join('')}
       <polyline points="${pts}" class="line"/>
       ${keys.map((k, i) => `<circle cx="${x(i)}" cy="${y(t[k].median || 0)}" r="4.5" class="dot"/>
-        <text x="${x(i)}" y="${y(t[k].median || 0) - 12}" class="val" text-anchor="middle">${t[k].median || 0}년</text>
+        ${keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(t[k].median || 0) - 11}" class="val" text-anchor="middle">${t[k].median || 0}년</text>
         <text x="${x(i)}" y="${H - 12}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text>
-        <text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${t[k].n}</text>`).join('')}
+        <text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${t[k].n}</text>`}`).join('')}
     </svg>`;
   }
 
