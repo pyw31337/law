@@ -293,6 +293,8 @@ body {
 
 /* 탭 / 칩 필터 */
 .lds-chip {
+  justify-content:center;
+  line-height:1;
   padding: var(--space-6) var(--space-12);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
@@ -320,6 +322,7 @@ body {
 
 /* 상태 뱃지 */
 .lds-badge {
+  justify-content:center;
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
@@ -327,7 +330,7 @@ body {
   font-weight: var(--fw-bold);
   padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-full);
-  line-height: var(--lh-snug);
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -437,3 +440,23 @@ body {
   background: var(--color-people);
   box-shadow: 0 0 0 2px var(--bg-surface);
 }
+
+/* ============================================================================
+   LDS §17 — 배지·칩·태그 정렬 (2026-12-08 · 절대 규칙 · docs/DESIGN_SYSTEM.md §17)
+   테두리 안에서 글자는 가로·세로 정중앙에 둔다.
+   · display:inline-flex + align-items:center + justify-content:center + line-height:1
+   · 상하 여백은 상하 같은 값, 좌우 여백은 좌우 같은 값 (예: 4px 10px)
+   · 고정 높이는 height 대신 min-height (글자가 커지거나 줄바꿈해도 잘리지 않는다)
+   · 금지: align-items:baseline, padding-bottom 으로 baseline 보정, 칩마다 margin 으로 간격 내기(컨테이너 gap 만)
+   · 숫자가 붙는 칩은 숫자에 font-variant-numeric:tabular-nums, 위첨자(sup·vertical-align)로 올리지 않는다
+   · 다크모드도 같은 규칙 — 바뀌는 것은 배경·테두리 토큰뿐
+   :where() 로 특이성을 0 으로 둔 기본값이라, 서비스가 이미 정의한 규칙이 있으면 그것이 이긴다.
+   ========================================================================== */
+:where(.lds-chip, .lds-badge, .lds-chipbar__toggle, .chip, .badge, .tag, .pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+}
+:where(.lds-chip, .lds-badge, .chip, .badge) { font-variant-numeric: tabular-nums; }

@@ -74,7 +74,7 @@ input, textarea, select { font: inherit; color: inherit; }
               linear-gradient(180deg, rgba(6,12,24,.55) 0%, rgba(6,12,24,0) 24%, rgba(6,12,24,0) 60%, rgba(6,12,24,.72) 100%); }
 .hero .in { position: relative; z-index: 2; height: 100%; max-width: none; padding-top: var(--header-h); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; padding-bottom: 132px; }
 .hero .k { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.86); }
-.hero .k .tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; }
+.hero .k .tag { justify-content:center; line-height:1; display: inline-flex; align-items: center; gap: 6px; min-height:28px; padding: 0 10px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; }
 .hero .k .live { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 .hero h1 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.22; letter-spacing: -.035em; font-weight: 700; margin: 18px 0 16px; max-width: 18em; text-wrap: balance; }
 .hero .sum { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.84); max-width: 40em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -226,7 +226,7 @@ input, textarea, select { font: inherit; color: inherit; }
 
 /* concept tags (flat labels, not pills) */
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag-c { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 4px; background: var(--blue-50); color: var(--blue-d); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tag-c { justify-content:center; line-height:1; display: inline-flex; align-items: center; gap: 4px; min-height:26px; padding: 0 8px; border-radius: 4px; background: var(--blue-50); color: var(--blue-d); font-size: 13px; font-weight: 600; white-space: nowrap; }
 button.tag-c:hover { background: var(--blue); color: #fff; }
 
 /* ------------------------------------------------------------------ 오늘의 판례 */
@@ -669,7 +669,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .filters input[type="search"]:focus { border-color: var(--blue); outline: none; }
 .filters .sel { flex: 0 0 auto; width: auto; max-width: 150px; height: 38px; padding: 0 30px 0 10px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 14px; background: var(--surface, #fff); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.chip { display:inline-flex; align-items:center; justify-content:center; line-height:1; min-height:30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .chip:hover { border-color: var(--blue); color: var(--blue-d); }
 .chip[aria-pressed="true"]:hover { color: #fff; }

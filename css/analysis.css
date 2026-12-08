@@ -4,7 +4,7 @@
 .an-filters { padding: 14px 0 6px; border-bottom: 1px solid var(--line); }
 .an-grades { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
 .an-grades::-webkit-scrollbar { display: none; }
-.an-grade { display: inline-flex; align-items: baseline; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.an-grade { justify-content:center; line-height:1; display: inline-flex; align-items: center; gap: 6px; min-height:34px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .an-grade b { font-size: 12px; font-weight: 600; color: var(--faint); }
 .an-grade:hover { border-color: var(--blue); color: var(--blue-d); }
 .an-grade[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -37,7 +37,7 @@
 .an-s .pn { color: var(--blue-d); font-weight: 700; }
 .an-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .an-tags.big { margin: 16px 0 4px; }
-.an-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: var(--blue-50); color: var(--blue-d); font-size: 11.5px; font-weight: 650; }
+.an-tag { justify-content:center; line-height:1; display: inline-flex; align-items: center; min-height:22px; padding: 0 8px; border-radius: 4px; background: var(--blue-50); color: var(--blue-d); font-size: 11.5px; font-weight: 650; }
 .an-tag.susp { background: #fff7ed; color: #b45309; }
 .an-tag.chain { background: #ecfdf5; color: #047857; }
 .an-tag.target { background: #f5f3ff; color: #6d28d9; }

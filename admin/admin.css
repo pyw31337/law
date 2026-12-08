@@ -155,7 +155,7 @@ body.locked{display:grid;place-items:center}
 .run .when{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
 .run .when b{display:block;color:var(--ink2);font-weight:600}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--ink2)}
+.chip{display:inline-flex; align-items:center; justify-content:center; line-height:1; min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--ink2)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* ---------- hub */
