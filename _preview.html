@@ -21,6 +21,10 @@
   const src = q.get('u') || 'cases.html?view=sentence';
   document.getElementById('f').src = src;
   document.getElementById('bar').textContent = w + 'px · ' + src;
+  const y = Number(q.get('y') || 0);
+  if (y) document.getElementById('f').addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('f').contentWindow.scrollTo(0, y); }, 900);
+  });
 </script>
 </body>
 </html>
