@@ -65,7 +65,7 @@
   },
   {
    "id": "db-precedents",
-   "label": "법령 원장 — 판례",
+   "label": "법령 원장 — 판례 모음(precedents, 큐레이션)",
    "paths": [
     "data/statutes_master.db"
    ],
@@ -73,9 +73,10 @@
   },
   {
    "id": "db-decisions-all",
-   "label": "법령 원장 — 판례·헌재·해석례 전체(lawgo_decisions)",
+   "label": "법령 원장 — 판례·헌재·해석례 전체(lawgo_decisions, 두 파일 합산)",
    "paths": [
-    "data/statutes_master.db"
+    "data/statutes_master.db",
+    "data/lawgo_prec.db"
    ],
    "count": "sqlite:lawgo_decisions"
   },

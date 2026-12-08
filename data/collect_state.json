@@ -12,7 +12,7 @@
     "catalog": 8979
   },
   "page_prec": {
-    "page": 320,
+    "page": 322,
     "catalog": 176078
   },
   "statutes": {
@@ -378,9 +378,9 @@
     }
   },
   "progress": {
-    "target": "detc",
-    "page": 24,
-    "at": "2026-12-08T08:34:59+09:00"
+    "target": "prec",
+    "page": 322,
+    "at": "2026-12-08T09:17:56+09:00"
   },
   "detail_done_prec": [],
   "detail_done_detc": [
@@ -420,18 +420,18 @@
     "decc:273935"
   ],
   "last_run": {
-    "at": "2026-12-08T08:34:50+09:00",
+    "at": "2026-12-08T09:17:48+09:00",
     "targets": {
-      "detc": {
-        "pages": 3,
+      "prec": {
+        "pages": 2,
         "inserted": 0,
-        "refreshed": 500,
-        "in_db": 38760,
-        "catalog": 38760,
+        "refreshed": 400,
+        "in_db": 176078,
+        "catalog": 176078,
         "details": 0
       }
     },
     "classified": 0,
-    "total_rows": 118364
+    "total_rows": 176078
   }
 }

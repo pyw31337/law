@@ -29,7 +29,9 @@ from urllib.request import Request, urlopen
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-DB = DATA / "statutes_master.db"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lawdb  # noqa: E402  (판례는 data/lawgo_prec.db, 나머지는 statutes_master.db)
 STATE_PATH = DATA / "collect_state.json"
 
 OC = os.environ.get("LETSLAW_OC", "pyw31337")
@@ -83,16 +85,7 @@ def fetch_json(url: str, timeout: int = 25, attempt: int = 3):
 
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
-    conn.execute("""CREATE TABLE IF NOT EXISTS lawgo_decisions (
-        id TEXT PRIMARY KEY, kind TEXT, case_no TEXT, title TEXT, court TEXT,
-        decided TEXT, summary TEXT, official_url TEXT)""")
-    cols = {row[1] for row in conn.execute("PRAGMA table_info(lawgo_decisions)")}
-    for name, ddl in (("cat", "TEXT"), ("src", "TEXT"), ("refs", "TEXT"), ("detail", "INTEGER DEFAULT 0")):
-        if name not in cols:
-            conn.execute(f"ALTER TABLE lawgo_decisions ADD COLUMN {name} {ddl}")
-    conn.execute("CREATE INDEX IF NOT EXISTS lawgo_decisions_kind_date ON lawgo_decisions(kind, decided)")
-    conn.execute("CREATE INDEX IF NOT EXISTS lawgo_decisions_case_no ON lawgo_decisions(case_no)")
-    conn.commit()
+    lawdb.ensure_schema(conn)
 
 
 def load_state() -> dict:
@@ -230,12 +223,13 @@ def main() -> int:
     now = datetime.now(KST).isoformat(timespec="seconds")
     state = load_state()
     report = {"at": now, "targets": {}}
-    with sqlite3.connect(DB) as conn:
-        ensure_schema(conn)
-        total_rows = conn.execute("SELECT count(*) FROM lawgo_decisions").fetchone()[0]
-        for target in [t.strip() for t in args.targets.split(",") if t.strip()]:
-            if target not in TARGETS:
-                continue
+    classified = 0
+    total_rows_all = 0
+    for target in [t.strip() for t in args.targets.split(",") if t.strip()]:
+        if target not in TARGETS:
+            continue
+        with lawdb.connect(target) as conn:      # prec → lawgo_prec.db, 나머지 → statutes_master.db
+            total_rows = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (target,)).fetchone()[0]
             st = state.setdefault(f"page_{target}", {"page": 1, "catalog": 0})
             have = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (target,)).fetchone()[0]
             added = changed = 0
@@ -292,11 +286,12 @@ def main() -> int:
                 "pages": pages_read, "inserted": added, "refreshed": changed,
                 "in_db": have_now, "catalog": st.get("catalog", 0), "details": details,
             }
-            total_rows = conn.execute("SELECT count(*) FROM lawgo_decisions").fetchone()[0]
+            total_rows = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (target,)).fetchone()[0]
             print(f"[{target}] +{added} (db {have_now:,} / catalog {st.get('catalog', 0):,}) pages={pages_read}")
-        classified = classify_pending(conn)
-        report["classified"] = classified
-        report["total_rows"] = conn.execute("SELECT count(*) FROM lawgo_decisions").fetchone()[0]
+            classified += classify_pending(conn)
+            total_rows_all += total_rows
+    report["classified"] = classified
+    report["total_rows"] = total_rows_all
     state["last_run"] = report
     save_state(state)
     (DATA / "observability").mkdir(exist_ok=True)

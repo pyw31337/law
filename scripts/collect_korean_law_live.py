@@ -341,12 +341,16 @@ def collect_lawgo_archive(db_path: Path) -> dict:
         "detc": (range(year, 1997, -1), "헌재결정례일련번호", "사건번호", "사건명", None, "종국일자", None, "detcInfoP.do?detcSeq="),
         "expc": (range(year, 2004, -1), "법령해석례일련번호", "안건번호", "안건명", "회신기관명", "회신일자", "회답", "expcInfoP.do?expcSeq="),
     }
-    with sqlite3.connect(db_path) as conn:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import lawdb  # 판례는 data/lawgo_prec.db 로 저장한다(GitHub 100MB 파일 제한)
+
+    with sqlite3.connect(db_path) as conn, lawdb.connect("prec") as prec_conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS lawgo_decisions (
             id TEXT PRIMARY KEY, kind TEXT, case_no TEXT, title TEXT, court TEXT,
             decided TEXT, summary TEXT, official_url TEXT)""")
         conn.execute("CREATE INDEX IF NOT EXISTS lawgo_decisions_kind_date ON lawgo_decisions(kind, decided)")
         for kind, (years, k_id, k_no, k_title, k_court, k_date, k_sum, path) in spec.items():
+            store = prec_conn if kind == "prec" else conn   # 유형별 저장 파일
             for yr in archive_years(kind, years):
                 try:
                     arr = archive_json(f"lawgo/{kind}/{yr}.json.gz", timeout=60)
@@ -367,7 +371,7 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                     summ = clean_html_text(sm.get(k_sum) or sm.get("판시사항") or sm.get("질의요지") or "")[:600] if k_sum else ""
                     rows.append((f"{kind}:{seq}", kind, m.get(k_no, ""), clean_html_text(m.get(k_title, "")), court,
                                  m.get(k_date, ""), summ, f"https://www.law.go.kr/LSW/{path}{seq}"))
-                conn.executemany("""
+                store.executemany("""
                     INSERT INTO lawgo_decisions VALUES (?,?,?,?,?,?,?,?)
                     ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, case_no=excluded.case_no,
                         title=excluded.title, court=excluded.court, decided=excluded.decided,
@@ -377,7 +381,8 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                                 excluded.decided, excluded.summary, excluded.official_url)
                 """, rows)
         for kind in counts:
-            counts[kind] = conn.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (kind,)).fetchone()[0]
+            store = prec_conn if kind == "prec" else conn
+            counts[kind] = store.execute("SELECT count(*) FROM lawgo_decisions WHERE kind=?", (kind,)).fetchone()[0]
     return {"counts": counts, "errors": errors[:10]}
 
 

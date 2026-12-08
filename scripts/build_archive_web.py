@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
 scripts/build_archive_web.py
-SQLite(statutes_master.db)에 쌓인 법제처 자료 전체를 화면이 바로 읽는 정적 JSON 으로 만든다.
+SQLite 원장(statutes_master.db + lawgo_prec.db)에 쌓인 법제처 자료 전체를 화면이 바로 읽는 정적 JSON 으로 만든다.
 
 만드는 것 (data/archive/)
   manifest.json          전체·유형별·분야별·연도별 실측 건수 (DB SELECT count 기준)
   t/<topic>.json         12개 상황별 목록(유형별 최근 N건 + 전체 건수)
   type/<t>/<year>.json   판례·헌재·법령해석·행정심판 연도별 전체 목록
-  search.json            전체 검색색인 [유형, 일련번호, 제목, 날짜]
+  search/index.json      검색색인 목차(유형·연도 묶음별 건수)
+  search/<t>-<year>.json 검색색인 묶음 [일련번호, 제목, 날짜] — 17.6만 건을 한 파일로 내려받지 않게 나눈다
   statutes.json          법령 목록(조문 수·시행일)
   law/<law_id>.json      법령 조문 전문
   judges.json            보도에 등장한 재판장 색인(법원별)
@@ -20,6 +21,7 @@ import argparse
 import json
 import re
 import sqlite3
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -27,10 +29,15 @@ KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = DATA / "archive"
-DB = DATA / "statutes_master.db"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lawdb  # noqa: E402  판례는 data/lawgo_prec.db 에 있다(100MB 파일 제한)
+
+DB = lawdb.MAIN_DB
 TOPIC_CAP = 600           # 상황 페이지에 바로 보여줄 유형별 최근 건수(나머지는 전체 목록에서)
 SNIP = 150
 TYPE_ORDER = ("prec", "detc", "expc", "decc")
+SHARD_DIR = OUT / "search"
 
 
 def snip_of(text: str) -> str:
@@ -39,9 +46,11 @@ def snip_of(text: str) -> str:
 
 
 def year_of(date: str, fallback: str) -> str:
+    """선고일자에서 연도를 뽑는다. 법제처 목록 API 가 날짜를 0001.01.01 로 주는 자료(약 2.9만 건)는
+    '0000'(연도 미상) 묶음으로 모은다 — 0001년 자료처럼 보이지 않게."""
     m = re.match(r"(\d{4})", date or "")
     if m:
-        return m.group(1)
+        return "0000" if m.group(1) == "0001" else m.group(1)
     return fallback
 
 
@@ -61,9 +70,7 @@ def main() -> int:
 
     with sqlite3.connect(DB) as conn:
         conn.row_factory = sqlite3.Row
-        rows = conn.execute(
-            "SELECT id, kind, case_no, title, court, decided, summary, cat FROM lawgo_decisions"
-        ).fetchall()
+        rows = conn.execute(lawdb.all_rows_sql(conn)).fetchall()   # 본체 + precdb(있으면)
         statutes = conn.execute(
             "SELECT law_id, law_name, total_articles, enforced_at, ministry, law_type FROM statutes ORDER BY law_name"
         ).fetchall()
@@ -159,15 +166,39 @@ def main() -> int:
         topic_manifest.append({"id": topic["id"], "name": topic["name"], "cat": cat,
                                "counts": counts, "loose": loose, "total": total})
 
-    # ---- 검색 색인 -------------------------------------------------------
-    search = []
+    # ---- 검색 색인(유형·연도 묶음) ---------------------------------------
+    # 17.6만 건을 한 파일(search.json)로 내려받으면 모바일에서 수십 MB 를 파싱해야 한다.
+    # 묶음을 최신 연도부터 두고, 화면은 검색어가 들어올 때 필요한 묶음만 차례로 읽는다.
+    SHARD_DIR.mkdir(parents=True, exist_ok=True)
+    shards: list[dict] = []
+    written: set[str] = set()
     for kind in TYPE_ORDER:
+        buckets: dict[str, list] = {}
         for rec in by_type[kind]:
-            search.append([kind, rec[0], (rec[1] or "")[:64], rec[3] or ""])
-    for rec in bill_recs:
-        search.append(["bill", rec[0], (rec[1] or "")[:64], rec[3] or ""])
-    (OUT / "search.json").write_text(
-        json.dumps(search, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+            buckets.setdefault(year_of(rec[3], "0000"), []).append([rec[0], (rec[1] or "")[:64], rec[3] or ""])
+        for year in sorted(buckets, reverse=True):
+            items = sorted(buckets[year], key=lambda r: r[2] or "", reverse=True)
+            name = f"{kind}-{year}.json"
+            (SHARD_DIR / name).write_text(
+                json.dumps(items, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+            written.add(name)
+            shards.append({"t": kind, "y": year, "f": name, "n": len(items)})
+    bill_items = sorted(([r[0], (r[1] or "")[:64], r[3] or ""] for r in bill_recs),
+                        key=lambda r: r[2] or "", reverse=True)
+    (SHARD_DIR / "bill-all.json").write_text(
+        json.dumps(bill_items, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    written.add("bill-all.json")
+    shards.append({"t": "bill", "y": "all", "f": "bill-all.json", "n": len(bill_items)})
+    for old in SHARD_DIR.glob("*.json"):            # 이번에 다시 만들지 않은 옛 묶음은 지운다
+        if old.name not in written and old.name != "index.json":
+            old.unlink()
+    search_total = sum(s["n"] for s in shards)
+    (SHARD_DIR / "index.json").write_text(json.dumps({
+        "schema": "letslaw.search.v2", "total": search_total, "shards": shards,
+    }, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    legacy = OUT / "search.json"                    # 예전 단일 색인은 남기지 않는다(같은 내용 25MB 중복)
+    if legacy.exists():
+        legacy.unlink()
 
     # ---- 법령 ------------------------------------------------------------
     with sqlite3.connect(DB) as conn:
@@ -222,6 +253,7 @@ def main() -> int:
         "categories": dict(sorted(all_cat.items(), key=lambda x: -x[1])),
         "topics": topic_manifest,
         "cap": args.cap,
+        "search": {"total": search_total, "shards": len(shards), "index": "data/archive/search/index.json"},
         "sources": {
             "prec": "법제처 국가법령정보센터 판례", "detc": "헌법재판소 결정례",
             "expc": "법제처 법령해석례", "decc": "행정심판 재결례",

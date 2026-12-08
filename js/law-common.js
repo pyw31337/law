@@ -23,7 +23,7 @@ window.LAW = (() => {
   function dotDate(s) {
     if (!s) return '';
     const m = /(\d{4})[-.](\d{2})[-.](\d{2})/.exec(s);
-    if (m) return `${m[1]}.${m[2]}.${m[3]}`;
+    if (m) return m[1] === '0001' ? '' : `${m[1]}.${m[2]}.${m[3]}`;   // 법제처가 0001.01.01 로 주는 미상 날짜
     const d8 = /^(\d{4})(\d{2})(\d{2})$/.exec(String(s));   // 법제처 API 는 20260102 형식도 준다
     return d8 ? `${d8[1]}.${d8[2]}.${d8[3]}` : s;
   }
@@ -211,11 +211,37 @@ window.LAW = (() => {
   }
 
   /* ------------------------------------------------------------------ 전체 검색 */
-  let searchIdx = null;
+  // 색인은 유형·연도 묶음으로 나뉘어 있다 — 목차(search/index.json) + 묶음(search/<t>-<연도>.json).
+  // 한 파일 수십 MB 를 통째로 파싱하지 않도록, 검색어가 들어오면 최신 연도 묶음부터 차례로 읽는다.
+  let searchMeta = null;
   async function loadSearchIndex() {
-    if (searchIdx) return searchIdx;
-    searchIdx = await json('data/archive/search.json');
-    return searchIdx;
+    if (searchMeta) return searchMeta;
+    searchMeta = await json('data/archive/search/index.json');
+    return searchMeta;
+  }
+  async function searchAll(raw, opts = {}) {
+    const q = (raw || '').trim().toLowerCase();
+    if (!q) return [];
+    const words = q.split(/\s+/).filter(Boolean);
+    const want = opts.type || '';
+    const limit = opts.limit || 60;
+    let meta;
+    try { meta = await loadSearchIndex(); } catch { return []; }
+    const out = [];
+    for (const shard of meta.shards || []) {
+      if (want && shard.t !== want) continue;
+      let rows;
+      try { rows = await json(`data/archive/search/${shard.f}`); } catch { continue; }
+      for (const [seq, title, date] of rows) {
+        const hay = (title || '').toLowerCase();
+        if (words.every(w => hay.includes(w))) {
+          out.push({ t: shard.t, seq, title, date });
+          if (out.length >= limit) return out;
+        }
+      }
+      if (opts.onProgress) opts.onProgress(out.length, shard);
+    }
+    return out;
   }
   function searchShell() {
     let el = $('#searchOverlay');
@@ -244,8 +270,8 @@ window.LAW = (() => {
     q.focus();
     if (preset) { q.value = preset; runSearch(preset); }
     try {
-      const [idx] = await Promise.all([loadSearchIndex(), loadTopicIndex()]);
-      $('#searchNote').textContent = `전체 ${fmtN(idx.length)}건에서 찾습니다`;
+      const [meta] = await Promise.all([loadSearchIndex(), loadTopicIndex()]);
+      $('#searchNote').textContent = `전체 ${fmtN(meta.total || 0)}건에서 찾습니다`;
     } catch {
       $('#searchNote').textContent = '검색 색인을 불러오지 못했습니다';
     }
@@ -256,20 +282,18 @@ window.LAW = (() => {
     el.classList.remove('on'); el.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
   }
-  function runSearch(raw) {
+  let searchToken = 0;
+  async function runSearch(raw) {
     const q = (raw || '').trim().toLowerCase();
     const body = $('#searchBody');
     if (!q) { body.innerHTML = '<p class="empty">검색어를 입력하세요.</p>'; return; }
-    if (!searchIdx) { body.innerHTML = '<p class="empty">색인을 불러오는 중…</p>'; return; }
-    const words = q.split(/\s+/).filter(Boolean);
-    const out = [];
-    for (const [t, seq, title, date] of searchIdx) {
-      const hay = (title || '').toLowerCase();
-      if (words.every(w => hay.includes(w))) {
-        out.push({ t, seq, title, date });
-        if (out.length >= 60) break;
-      }
-    }
+    const token = ++searchToken;
+    body.innerHTML = '<p class="empty">색인에서 찾는 중…</p>';
+    const out = await searchAll(raw, { limit: 60, onProgress: (n, shard) => {
+      if (token !== searchToken) return;
+      body.innerHTML = `<p class="empty">${shard ? `${esc(shard.y)}년 ${esc(TYPE[shard.t] || '')}까지 ${fmtN(n)}건…` : '찾는 중…'}</p>`;
+    } });
+    if (token !== searchToken) return;
     if (!out.length) {
       body.innerHTML = `<p class="empty">‘${esc(raw)}’에 맞는 자료가 없습니다. <a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(raw)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a></p>`;
       return;
@@ -346,6 +370,6 @@ window.LAW = (() => {
   return {
     $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
-    loadSearchIndex, boot, reduced,
+    loadSearchIndex, searchAll, boot, reduced,
   };
 })();

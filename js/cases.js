@@ -46,7 +46,7 @@
       return;
     }
     $('#yearSel').disabled = false;
-    $('#yearSel').innerHTML = list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}>${y}년</option>`).join('');
+    $('#yearSel').innerHTML = list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}>${y === '0000' ? '연도 미상' : `${y}년`}</option>`).join('');
     if (!list.includes(String(S.year)) && S.year !== 'latest') S.year = list[0] || 'latest';
     $('#yearSel').value = String(S.year === 'latest' ? (list[0] || 'latest') : S.year);
   }
@@ -99,7 +99,7 @@
     const year = S.year === 'latest' ? (years[0] || '0000') : String(S.year);
     const recs = await json(`data/archive/type/${type}/${year}.json`).catch(() => []);
     S.rows = recs.map(r => L.toItem(type, r));
-    S.seenNote = `${year}년 ${L.TYPE[type]} 전체`;
+    S.seenNote = `${year === '0000' ? '연도 미상' : `${year}년`} ${L.TYPE[type]} 전체`;
     renderCats(); drawList();
   }
 
@@ -130,18 +130,9 @@
   async function runSearch(q) {
     S.q = q.trim();
     if (!S.q) { S.source = S.topic ? 'topic' : S.type; loadAll(); return; }
-    if (!S.search) {
-      $('#list').innerHTML = '<p class="empty">전체 색인을 불러오는 중…</p>';
-      S.search = await L.loadSearchIndex();
-    }
-    const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const out = [];
-    for (const [t, seq, title, date] of S.search) {
-      if (S.type && t !== S.type) continue;
-      if (!words.every(w => (title || '').toLowerCase().includes(w))) continue;
-      out.push({ t, seq, title, date, no: '', org: '', cat: '', snip: '' });
-      if (out.length >= 3000) break;
-    }
+    $('#list').innerHTML = '<p class="empty">전체 색인을 불러오는 중…</p>';
+    const hits = await L.searchAll(S.q, { type: S.type, limit: 3000 });
+    const out = hits.map(h => ({ t: h.t, seq: h.seq, title: h.title, date: h.date, no: '', org: '', cat: '', snip: '' }));
     S.rows = out; S.source = 'search'; S.shown = PAGE;
     S.seenNote = out.length >= 3000 ? '앞 3,000건까지 표시' : '전체 색인 검색';
     renderCats(); drawList();
