@@ -200,6 +200,12 @@
     }
     renderTabs(); renderYears();
     await loadAll();
+    const q0 = (params.get('q') || '').trim();
+    if (q0) {
+      const qi = $('#listQ');
+      if (qi) { qi.value = q0; }
+      await runSearch(q0);
+    }
     await openDeepLink();
     L.boot();
   }
