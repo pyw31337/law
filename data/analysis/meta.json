@@ -1,6 +1,6 @@
 {
   "schema": "letslaw.analysis.meta.v1",
-  "generated_at": "2026-12-08T20:10:48+09:00",
+  "generated_at": "2026-12-08T20:15:38+09:00",
   "source": "법제처 국가법령정보센터 OPEN API 판례 전문(lawService.do)",
   "total_precedents": 176078,
   "analysed": 20185,

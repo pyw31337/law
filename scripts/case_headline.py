@@ -787,7 +787,8 @@ def compose(rec: dict, src_rec: dict | None = None, news: list | None = None,
         head = headline(core, who, verdict)
         kind = "auto"
     facts_line = hl.get("facts") or ""
-    sm = summary(facts_line, verdict, line if len(verdicts) > 1 else "")
+    # 사실 문장이 없으면 요약은 비운다 — 형량만 되풀이하면 제목과 겹친다
+    sm = summary(facts_line, verdict, line if len(verdicts) > 1 else "") if facts_line else ""
     return {
         "headline": head[:160],
         "summary": sm[:300],
