@@ -167,3 +167,5 @@ html[data-theme="dark"] .an-score b, html[data-theme="dark"] .ch-year { color: #
 .gl-foot { display: flex; gap: 12px; }
 .gl-foot a { display: inline-flex; align-items: center; gap: 3px; color: var(--blue-d); font-weight: 650; }
 .gl-foot a:hover { text-decoration: underline; }
+.an-trend-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+.an-trend-ctl select { height: 34px; padding: 0 26px 0 10px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 13px; background: var(--surface, #fff); }

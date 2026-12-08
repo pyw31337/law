@@ -1,685 +1,823 @@
 {
  "schema": "letslaw.analysis.trends.v1",
- "generated_at": "2026-12-08T17:05:13+09:00",
+ "generated_at": "2026-12-08T17:58:42+09:00",
  "basis": "사건별 대표 심급(1심 우선)의 선고형",
  "trends": {
   "사기·횡령·배임": {
    "1960년대": {
-    "n": 11,
-    "median": 0.67,
-    "mean": 1.11,
+    "n": 3,
+    "median": 0.83,
+    "mean": 1.5,
     "max": 3.0,
-    "suspended_rate": 27.3,
+    "suspended_rate": 100.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1970년대": {
-    "n": 47,
-    "median": 1.0,
-    "mean": 1.79,
+    "n": 28,
+    "median": 1.5,
+    "mean": 2.18,
     "max": 7.0,
-    "suspended_rate": 31.9,
+    "suspended_rate": 46.4,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1980년대": {
-    "n": 106,
-    "median": 2.0,
-    "mean": 3.09,
+    "n": 56,
+    "median": 1.75,
+    "mean": 2.02,
     "max": 15.0,
-    "suspended_rate": 17.9,
+    "suspended_rate": 33.9,
+    "over10_rate": 1.8,
     "life": 0
    },
    "1990년대": {
-    "n": 64,
+    "n": 32,
     "median": 1.5,
-    "mean": 3.49,
+    "mean": 1.93,
     "max": 10.0,
-    "suspended_rate": 32.8,
+    "suspended_rate": 59.4,
+    "over10_rate": 3.1,
     "life": 0
    },
    "2000년대": {
-    "n": 269,
-    "median": 1.5,
-    "mean": 2.22,
+    "n": 230,
+    "median": 1.58,
+    "mean": 2.31,
     "max": 12.0,
-    "suspended_rate": 43.9,
+    "suspended_rate": 51.3,
+    "over10_rate": 2.6,
     "life": 0
    },
    "2010년대": {
-    "n": 265,
+    "n": 203,
     "median": 2.0,
-    "mean": 2.85,
+    "mean": 2.91,
     "max": 20.0,
-    "suspended_rate": 37.7,
+    "suspended_rate": 46.8,
+    "over10_rate": 4.4,
     "life": 0
    },
    "2020년대": {
-    "n": 81,
+    "n": 43,
     "median": 2.0,
-    "mean": 2.84,
-    "max": 20.0,
-    "suspended_rate": 23.5,
+    "mean": 2.39,
+    "max": 12.0,
+    "suspended_rate": 41.9,
+    "over10_rate": 2.3,
     "life": 0
    }
   },
   "상해·폭행": {
    "1960년대": {
-    "n": 40,
+    "n": 31,
     "median": 1.5,
-    "mean": 2.53,
-    "max": 10.0,
-    "suspended_rate": 15.0,
+    "mean": 2.11,
+    "max": 7.0,
+    "suspended_rate": 25.8,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1970년대": {
-    "n": 106,
+    "n": 79,
     "median": 2.0,
-    "mean": 2.65,
-    "max": 15.0,
-    "suspended_rate": 24.5,
+    "mean": 2.42,
+    "max": 10.0,
+    "suspended_rate": 26.6,
+    "over10_rate": 1.3,
     "life": 0
    },
    "1980년대": {
-    "n": 132,
-    "median": 2.5,
-    "mean": 4.19,
+    "n": 73,
+    "median": 2.0,
+    "mean": 4.05,
     "max": 99.0,
-    "suspended_rate": 18.2,
+    "suspended_rate": 31.5,
+    "over10_rate": 8.2,
     "life": 1
    },
    "1990년대": {
-    "n": 80,
+    "n": 34,
     "median": 2.0,
-    "mean": 3.6,
+    "mean": 2.69,
     "max": 12.0,
-    "suspended_rate": 26.2,
+    "suspended_rate": 41.2,
+    "over10_rate": 5.9,
     "life": 0
    },
    "2000년대": {
-    "n": 92,
+    "n": 72,
     "median": 1.0,
-    "mean": 1.95,
+    "mean": 1.91,
     "max": 15.0,
-    "suspended_rate": 47.8,
+    "suspended_rate": 54.2,
+    "over10_rate": 1.4,
     "life": 0
    },
    "2010년대": {
-    "n": 97,
-    "median": 1.0,
-    "mean": 2.16,
-    "max": 20.0,
-    "suspended_rate": 38.1,
+    "n": 73,
+    "median": 1.17,
+    "mean": 2.67,
+    "max": 35.0,
+    "suspended_rate": 43.8,
+    "over10_rate": 2.7,
     "life": 0
    },
    "2020년대": {
-    "n": 43,
+    "n": 22,
     "median": 1.5,
-    "mean": 3.19,
-    "max": 25.0,
-    "suspended_rate": 27.9,
+    "mean": 2.4,
+    "max": 17.0,
+    "suspended_rate": 36.4,
+    "over10_rate": 4.5,
     "life": 0
    }
   },
   "절도·강도": {
    "1960년대": {
-    "n": 22,
-    "median": 1.25,
-    "mean": 1.78,
-    "max": 7.0,
+    "n": 9,
+    "median": 1.0,
+    "mean": 1.32,
+    "max": 3.0,
     "suspended_rate": 0.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1970년대": {
-    "n": 65,
+    "n": 49,
     "median": 2.0,
-    "mean": 4.03,
+    "mean": 4.6,
     "max": 99.0,
-    "suspended_rate": 15.4,
+    "suspended_rate": 18.4,
+    "over10_rate": 4.1,
     "life": 1
    },
    "1980년대": {
-    "n": 176,
+    "n": 77,
     "median": 2.0,
-    "mean": 3.71,
-    "max": 15.0,
-    "suspended_rate": 3.4,
+    "mean": 2.4,
+    "max": 10.0,
+    "suspended_rate": 7.8,
+    "over10_rate": 3.9,
     "life": 0
    },
    "1990년대": {
-    "n": 45,
-    "median": 2.5,
-    "mean": 7.92,
-    "max": 99.0,
-    "suspended_rate": 8.9,
-    "life": 1
+    "n": 14,
+    "median": 1.5,
+    "mean": 2.79,
+    "max": 10.0,
+    "suspended_rate": 28.6,
+    "over10_rate": 7.1,
+    "life": 0
    },
    "2000년대": {
-    "n": 54,
-    "median": 1.08,
-    "mean": 2.12,
+    "n": 37,
+    "median": 1.17,
+    "mean": 2.38,
     "max": 20.0,
-    "suspended_rate": 29.6,
+    "suspended_rate": 37.8,
+    "over10_rate": 5.4,
     "life": 0
    },
    "2010년대": {
-    "n": 40,
-    "median": 2.0,
-    "mean": 4.74,
+    "n": 32,
+    "median": 2.25,
+    "mean": 8.65,
     "max": 99.0,
-    "suspended_rate": 12.5,
-    "life": 1
+    "suspended_rate": 18.8,
+    "over10_rate": 6.2,
+    "life": 2
    },
    "2020년대": {
-    "n": 17,
-    "median": 1.0,
-    "mean": 1.88,
-    "max": 10.0,
+    "n": 7,
+    "median": 1.17,
+    "mean": 1.57,
+    "max": 4.0,
     "suspended_rate": 0.0,
+    "over10_rate": 0.0,
     "life": 0
    }
   },
   "뇌물·공직": {
    "1960년대": {
-    "n": 6,
-    "median": 0.83,
-    "mean": 2.28,
-    "max": 10.0,
-    "suspended_rate": 0.0,
-    "life": 0
-   },
-   "1970년대": {
-    "n": 29,
-    "median": 2.0,
-    "mean": 2.05,
-    "max": 7.0,
-    "suspended_rate": 41.4,
-    "life": 0
-   },
-   "1980년대": {
-    "n": 25,
-    "median": 1.5,
-    "mean": 2.54,
-    "max": 10.0,
-    "suspended_rate": 40.0,
-    "life": 0
-   },
-   "1990년대": {
-    "n": 26,
-    "median": 1.75,
-    "mean": 4.24,
-    "max": 15.0,
-    "suspended_rate": 50.0,
-    "life": 0
-   },
-   "2000년대": {
-    "n": 78,
-    "median": 1.25,
-    "mean": 1.96,
-    "max": 10.0,
-    "suspended_rate": 48.7,
-    "life": 0
-   },
-   "2010년대": {
-    "n": 104,
-    "median": 1.5,
-    "mean": 2.57,
-    "max": 24.0,
-    "suspended_rate": 49.0,
-    "life": 0
-   },
-   "2020년대": {
-    "n": 19,
+    "n": 1,
     "median": 1.0,
-    "mean": 3.37,
-    "max": 18.0,
-    "suspended_rate": 31.6,
+    "mean": 1.0,
+    "max": 1.0,
+    "suspended_rate": 0.0,
+    "over10_rate": 0.0,
     "life": 0
-   }
-  },
-  "살인": {
-   "1960년대": {
-    "n": 28,
-    "median": 5.0,
-    "mean": 11.96,
-    "max": 99.0,
-    "suspended_rate": 14.3,
-    "life": 2
    },
    "1970년대": {
-    "n": 48,
-    "median": 3.0,
-    "mean": 6.21,
-    "max": 99.0,
-    "suspended_rate": 4.2,
-    "life": 1
+    "n": 21,
+    "median": 2.5,
+    "mean": 2.11,
+    "max": 7.0,
+    "suspended_rate": 57.1,
+    "over10_rate": 0.0,
+    "life": 0
    },
    "1980년대": {
-    "n": 55,
-    "median": 7.0,
-    "mean": 12.52,
-    "max": 99.0,
-    "suspended_rate": 7.3,
-    "life": 3
+    "n": 17,
+    "median": 1.0,
+    "mean": 1.43,
+    "max": 5.0,
+    "suspended_rate": 58.8,
+    "over10_rate": 0.0,
+    "life": 0
    },
    "1990년대": {
-    "n": 34,
-    "median": 7.5,
-    "mean": 9.4,
-    "max": 99.0,
-    "suspended_rate": 17.6,
-    "life": 1
+    "n": 16,
+    "median": 1.0,
+    "mean": 2.35,
+    "max": 15.0,
+    "suspended_rate": 81.2,
+    "over10_rate": 6.2,
+    "life": 0
    },
    "2000년대": {
-    "n": 19,
-    "median": 6.0,
-    "mean": 20.73,
-    "max": 99.0,
-    "suspended_rate": 31.6,
-    "life": 3
+    "n": 61,
+    "median": 1.5,
+    "mean": 2.23,
+    "max": 10.0,
+    "suspended_rate": 62.3,
+    "over10_rate": 1.6,
+    "life": 0
    },
    "2010년대": {
-    "n": 38,
-    "median": 4.0,
-    "mean": 20.3,
-    "max": 99.0,
-    "suspended_rate": 28.9,
-    "life": 5
+    "n": 73,
+    "median": 2.0,
+    "mean": 2.95,
+    "max": 24.0,
+    "suspended_rate": 67.1,
+    "over10_rate": 2.7,
+    "life": 0
    },
    "2020년대": {
-    "n": 19,
-    "median": 2.5,
-    "mean": 4.18,
-    "max": 20.0,
-    "suspended_rate": 47.4,
+    "n": 7,
+    "median": 1.5,
+    "mean": 3.33,
+    "max": 8.0,
+    "suspended_rate": 85.7,
+    "over10_rate": 0.0,
     "life": 0
    }
   },
   "성폭력": {
    "1960년대": {
-    "n": 13,
+    "n": 7,
     "median": 2.5,
-    "mean": 2.73,
-    "max": 7.0,
+    "mean": 2.29,
+    "max": 3.0,
     "suspended_rate": 0.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1970년대": {
-    "n": 29,
+    "n": 26,
     "median": 2.5,
-    "mean": 2.71,
+    "mean": 2.74,
     "max": 10.0,
-    "suspended_rate": 24.1,
+    "suspended_rate": 23.1,
+    "over10_rate": 3.8,
     "life": 0
    },
    "1980년대": {
-    "n": 35,
-    "median": 2.5,
-    "mean": 3.34,
+    "n": 20,
+    "median": 2.75,
+    "mean": 3.28,
     "max": 10.0,
-    "suspended_rate": 20.0,
+    "suspended_rate": 30.0,
+    "over10_rate": 5.0,
     "life": 0
    },
    "1990년대": {
-    "n": 22,
-    "median": 3.0,
-    "mean": 3.98,
-    "max": 10.0,
-    "suspended_rate": 36.4,
+    "n": 13,
+    "median": 2.5,
+    "mean": 2.28,
+    "max": 3.0,
+    "suspended_rate": 53.8,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2000년대": {
-    "n": 44,
-    "median": 2.75,
-    "mean": 5.67,
+    "n": 37,
+    "median": 2.5,
+    "mean": 5.58,
     "max": 99.0,
-    "suspended_rate": 27.3,
+    "suspended_rate": 32.4,
+    "over10_rate": 5.4,
     "life": 1
    },
    "2010년대": {
-    "n": 104,
+    "n": 77,
     "median": 2.5,
-    "mean": 3.54,
+    "mean": 3.74,
     "max": 18.0,
-    "suspended_rate": 23.1,
+    "suspended_rate": 31.2,
+    "over10_rate": 10.4,
     "life": 0
    },
    "2020년대": {
-    "n": 55,
-    "median": 2.5,
-    "mean": 3.93,
+    "n": 29,
+    "median": 3.0,
+    "mean": 4.51,
     "max": 23.0,
-    "suspended_rate": 14.5,
+    "suspended_rate": 27.6,
+    "over10_rate": 13.8,
+    "life": 0
+   }
+  },
+  "살인": {
+   "1960년대": {
+    "n": 16,
+    "median": 5.0,
+    "mean": 17.32,
+    "max": 99.0,
+    "suspended_rate": 12.5,
+    "over10_rate": 25.0,
+    "life": 2
+   },
+   "1970년대": {
+    "n": 21,
+    "median": 3.5,
+    "mean": 10.3,
+    "max": 99.0,
+    "suspended_rate": 4.8,
+    "over10_rate": 33.3,
+    "life": 1
+   },
+   "1980년대": {
+    "n": 23,
+    "median": 7.0,
+    "mean": 18.89,
+    "max": 99.0,
+    "suspended_rate": 13.0,
+    "over10_rate": 47.8,
+    "life": 3
+   },
+   "1990년대": {
+    "n": 6,
+    "median": 8.5,
+    "mean": 23.5,
+    "max": 99.0,
+    "suspended_rate": 0.0,
+    "over10_rate": 50.0,
+    "life": 1
+   },
+   "2000년대": {
+    "n": 12,
+    "median": 6.0,
+    "mean": 28.81,
+    "max": 99.0,
+    "suspended_rate": 41.7,
+    "over10_rate": 41.7,
+    "life": 3
+   },
+   "2010년대": {
+    "n": 17,
+    "median": 20.0,
+    "mean": 34.63,
+    "max": 99.0,
+    "suspended_rate": 11.8,
+    "over10_rate": 70.6,
+    "life": 4
+   },
+   "2020년대": {
+    "n": 4,
+    "median": 6.5,
+    "mean": 7.25,
+    "max": 12.0,
+    "suspended_rate": 0.0,
+    "over10_rate": 25.0,
     "life": 0
    }
   },
   "조세·경제": {
    "1960년대": {
-    "n": 22,
-    "median": 1.25,
-    "mean": 2.61,
-    "max": 11.0,
-    "suspended_rate": 31.8,
-    "life": 0
-   },
-   "1970년대": {
-    "n": 116,
-    "median": 1.5,
-    "mean": 2.27,
-    "max": 10.0,
-    "suspended_rate": 36.2,
-    "life": 0
-   },
-   "1980년대": {
-    "n": 92,
-    "median": 2.5,
-    "mean": 3.63,
-    "max": 15.0,
-    "suspended_rate": 30.4,
-    "life": 0
-   },
-   "1990년대": {
-    "n": 43,
-    "median": 1.33,
-    "mean": 3.46,
-    "max": 20.0,
-    "suspended_rate": 46.5,
-    "life": 0
-   },
-   "2000년대": {
-    "n": 90,
-    "median": 1.08,
-    "mean": 1.68,
-    "max": 7.0,
-    "suspended_rate": 42.2,
-    "life": 0
-   },
-   "2010년대": {
-    "n": 89,
-    "median": 1.5,
-    "mean": 1.84,
-    "max": 8.0,
-    "suspended_rate": 42.7,
-    "life": 0
-   },
-   "2020년대": {
-    "n": 21,
-    "median": 1.33,
-    "mean": 3.19,
-    "max": 35.0,
-    "suspended_rate": 23.8,
-    "life": 0
-   }
-  },
-  "공안·국가": {
-   "1960년대": {
-    "n": 21,
-    "median": 5.0,
-    "mean": 11.71,
-    "max": 99.0,
-    "suspended_rate": 14.3,
-    "life": 1
-   },
-   "1970년대": {
-    "n": 42,
-    "median": 6.0,
-    "mean": 14.69,
-    "max": 99.0,
-    "suspended_rate": 7.1,
-    "life": 4
-   },
-   "1980년대": {
-    "n": 16,
-    "median": 6.5,
-    "mean": 11.84,
-    "max": 99.0,
-    "suspended_rate": 18.8,
-    "life": 1
-   },
-   "1990년대": {
-    "n": 9,
-    "median": 1.5,
-    "mean": 12.91,
-    "max": 99.0,
-    "suspended_rate": 44.4,
-    "life": 1
-   },
-   "2000년대": {
-    "n": 19,
-    "median": 2.5,
-    "mean": 3.83,
-    "max": 15.0,
-    "suspended_rate": 36.8,
-    "life": 0
-   },
-   "2010년대": {
-    "n": 9,
-    "median": 3.0,
-    "mean": 5.48,
-    "max": 12.0,
-    "suspended_rate": 44.4,
-    "life": 0
-   }
-  },
-  "마약": {
-   "1960년대": {
-    "n": 4,
-    "median": 0.92,
-    "mean": 1.08,
-    "max": 2.0,
-    "suspended_rate": 0.0,
-    "life": 0
-   },
-   "1970년대": {
-    "n": 16,
+    "n": 15,
     "median": 1.0,
     "mean": 1.93,
-    "max": 5.0,
-    "suspended_rate": 37.5,
+    "max": 6.0,
+    "suspended_rate": 46.7,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "1970년대": {
+    "n": 85,
+    "median": 1.5,
+    "mean": 1.88,
+    "max": 7.0,
+    "suspended_rate": 47.1,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1980년대": {
-    "n": 17,
-    "median": 3.5,
-    "mean": 4.18,
-    "max": 10.0,
-    "suspended_rate": 23.5,
+    "n": 42,
+    "median": 1.5,
+    "mean": 2.16,
+    "max": 15.0,
+    "suspended_rate": 64.3,
+    "over10_rate": 2.4,
     "life": 0
    },
    "1990년대": {
-    "n": 8,
-    "median": 3.5,
-    "mean": 5.69,
-    "max": 10.0,
-    "suspended_rate": 12.5,
+    "n": 24,
+    "median": 1.0,
+    "mean": 1.32,
+    "max": 5.0,
+    "suspended_rate": 79.2,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2000년대": {
-    "n": 17,
-    "median": 1.5,
-    "mean": 1.37,
-    "max": 3.0,
-    "suspended_rate": 23.5,
+    "n": 69,
+    "median": 1.17,
+    "mean": 1.79,
+    "max": 7.0,
+    "suspended_rate": 53.6,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2010년대": {
-    "n": 44,
+    "n": 65,
     "median": 1.5,
-    "mean": 1.89,
-    "max": 5.0,
-    "suspended_rate": 27.3,
+    "mean": 1.95,
+    "max": 7.0,
+    "suspended_rate": 58.5,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2020년대": {
-    "n": 31,
-    "median": 1.5,
-    "mean": 2.28,
-    "max": 15.0,
-    "suspended_rate": 16.1,
+    "n": 9,
+    "median": 1.0,
+    "mean": 1.85,
+    "max": 5.0,
+    "suspended_rate": 55.6,
+    "over10_rate": 0.0,
     "life": 0
    }
   },
   "교통사고": {
    "1970년대": {
-    "n": 15,
+    "n": 19,
     "median": 1.0,
-    "mean": 1.02,
-    "max": 2.5,
-    "suspended_rate": 46.7,
+    "mean": 1.46,
+    "max": 5.0,
+    "suspended_rate": 52.6,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1980년대": {
-    "n": 22,
-    "median": 1.25,
-    "mean": 2.58,
-    "max": 10.0,
-    "suspended_rate": 31.8,
+    "n": 26,
+    "median": 1.5,
+    "mean": 1.84,
+    "max": 5.0,
+    "suspended_rate": 34.6,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1990년대": {
-    "n": 9,
-    "median": 0.83,
-    "mean": 3.87,
-    "max": 10.0,
-    "suspended_rate": 0.0,
+    "n": 10,
+    "median": 1.25,
+    "mean": 1.63,
+    "max": 4.0,
+    "suspended_rate": 60.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2000년대": {
-    "n": 25,
-    "median": 0.83,
-    "mean": 0.89,
-    "max": 2.5,
-    "suspended_rate": 44.0,
+    "n": 20,
+    "median": 0.92,
+    "mean": 2.01,
+    "max": 11.0,
+    "suspended_rate": 50.0,
+    "over10_rate": 10.0,
     "life": 0
    },
    "2010년대": {
-    "n": 27,
+    "n": 24,
     "median": 0.67,
-    "mean": 1.18,
+    "mean": 1.45,
     "max": 13.0,
-    "suspended_rate": 18.5,
+    "suspended_rate": 33.3,
+    "over10_rate": 4.2,
     "life": 0
    },
    "2020년대": {
-    "n": 29,
-    "median": 1.0,
-    "mean": 1.43,
-    "max": 4.0,
-    "suspended_rate": 27.6,
+    "n": 17,
+    "median": 1.5,
+    "mean": 2.73,
+    "max": 12.0,
+    "suspended_rate": 52.9,
+    "over10_rate": 5.9,
     "life": 0
    }
   },
-  "사이버·명예": {
+  "마약": {
+   "1960년대": {
+    "n": 1,
+    "median": 1.0,
+    "mean": 1.0,
+    "max": 1.0,
+    "suspended_rate": 0.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "1970년대": {
+    "n": 15,
+    "median": 1.0,
+    "mean": 1.72,
+    "max": 5.0,
+    "suspended_rate": 40.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "1980년대": {
+    "n": 9,
+    "median": 3.5,
+    "mean": 3.61,
+    "max": 6.0,
+    "suspended_rate": 33.3,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "1990년대": {
+    "n": 4,
+    "median": 3.25,
+    "mean": 3.0,
+    "max": 3.5,
+    "suspended_rate": 25.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2000년대": {
+    "n": 12,
+    "median": 0.83,
+    "mean": 1.21,
+    "max": 2.5,
+    "suspended_rate": 25.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2010년대": {
+    "n": 33,
+    "median": 1.5,
+    "mean": 1.98,
+    "max": 5.0,
+    "suspended_rate": 36.4,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2020년대": {
+    "n": 12,
+    "median": 1.08,
+    "mean": 1.85,
+    "max": 5.0,
+    "suspended_rate": 16.7,
+    "over10_rate": 0.0,
+    "life": 0
+   }
+  },
+  "공안·국가": {
+   "1960년대": {
+    "n": 9,
+    "median": 5.0,
+    "mean": 14.78,
+    "max": 99.0,
+    "suspended_rate": 33.3,
+    "over10_rate": 22.2,
+    "life": 1
+   },
+   "1970년대": {
+    "n": 30,
+    "median": 7.0,
+    "mean": 18.36,
+    "max": 99.0,
+    "suspended_rate": 10.0,
+    "over10_rate": 40.0,
+    "life": 4
+   },
+   "1980년대": {
+    "n": 9,
+    "median": 6.0,
+    "mean": 15.89,
+    "max": 99.0,
+    "suspended_rate": 33.3,
+    "over10_rate": 22.2,
+    "life": 1
+   },
+   "1990년대": {
+    "n": 5,
+    "median": 0.83,
+    "mean": 20.63,
+    "max": 99.0,
+    "suspended_rate": 80.0,
+    "over10_rate": 20.0,
+    "life": 1
+   },
+   "2000년대": {
+    "n": 12,
+    "median": 1.75,
+    "mean": 2.19,
+    "max": 7.0,
+    "suspended_rate": 58.3,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2010년대": {
+    "n": 5,
+    "median": 2.0,
+    "mean": 5.1,
+    "max": 12.0,
+    "suspended_rate": 80.0,
+    "over10_rate": 20.0,
+    "life": 0
+   }
+  },
+  "과실치사상": {
    "1960년대": {
     "n": 1,
     "median": 0.5,
     "mean": 0.5,
     "max": 0.5,
     "suspended_rate": 0.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1970년대": {
-    "n": 2,
-    "median": 8.5,
-    "mean": 8.5,
-    "max": 10.0,
-    "suspended_rate": 0.0,
+    "n": 10,
+    "median": 1.0,
+    "mean": 1.77,
+    "max": 4.0,
+    "suspended_rate": 10.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1980년대": {
-    "n": 2,
-    "median": 1.33,
-    "mean": 1.33,
-    "max": 2.0,
-    "suspended_rate": 0.0,
+    "n": 3,
+    "median": 1.0,
+    "mean": 1.0,
+    "max": 1.5,
+    "suspended_rate": 66.7,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1990년대": {
-    "n": 4,
-    "median": 1.5,
-    "mean": 1.42,
-    "max": 2.0,
-    "suspended_rate": 50.0,
+    "n": 3,
+    "median": 0.83,
+    "mean": 0.83,
+    "max": 0.83,
+    "suspended_rate": 66.7,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2000년대": {
-    "n": 18,
-    "median": 0.83,
-    "mean": 0.91,
-    "max": 2.0,
-    "suspended_rate": 55.6,
+    "n": 11,
+    "median": 1.5,
+    "mean": 1.3,
+    "max": 2.5,
+    "suspended_rate": 63.6,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2010년대": {
-    "n": 33,
-    "median": 1.0,
-    "mean": 1.33,
-    "max": 6.0,
-    "suspended_rate": 42.4,
+    "n": 20,
+    "median": 1.5,
+    "mean": 1.57,
+    "max": 3.0,
+    "suspended_rate": 65.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2020년대": {
-    "n": 26,
+    "n": 11,
     "median": 1.0,
-    "mean": 1.23,
+    "mean": 1.67,
+    "max": 4.0,
+    "suspended_rate": 81.8,
+    "over10_rate": 0.0,
+    "life": 0
+   }
+  },
+  "사이버·명예": {
+   "1970년대": {
+    "n": 1,
+    "median": 7.0,
+    "mean": 7.0,
+    "max": 7.0,
+    "suspended_rate": 0.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "1980년대": {
+    "n": 1,
+    "median": 2.0,
+    "mean": 2.0,
+    "max": 2.0,
+    "suspended_rate": 0.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "1990년대": {
+    "n": 2,
+    "median": 0.83,
+    "mean": 0.83,
+    "max": 1.0,
+    "suspended_rate": 100.0,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2000년대": {
+    "n": 14,
+    "median": 0.92,
+    "mean": 0.96,
+    "max": 2.0,
+    "suspended_rate": 71.4,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2010년대": {
+    "n": 22,
+    "median": 1.0,
+    "mean": 1.41,
+    "max": 6.0,
+    "suspended_rate": 63.6,
+    "over10_rate": 0.0,
+    "life": 0
+   },
+   "2020년대": {
+    "n": 12,
+    "median": 1.0,
+    "mean": 1.15,
     "max": 3.0,
-    "suspended_rate": 26.9,
+    "suspended_rate": 50.0,
+    "over10_rate": 0.0,
     "life": 0
    }
   },
   "기타": {
    "1960년대": {
-    "n": 15,
-    "median": 0.67,
-    "mean": 1.54,
-    "max": 13.0,
-    "suspended_rate": 13.3,
+    "n": 4,
+    "median": 0.75,
+    "mean": 0.71,
+    "max": 0.83,
+    "suspended_rate": 50.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1970년대": {
-    "n": 34,
+    "n": 15,
     "median": 1.0,
-    "mean": 1.16,
-    "max": 10.0,
-    "suspended_rate": 32.4,
+    "mean": 1.05,
+    "max": 2.0,
+    "suspended_rate": 66.7,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1980년대": {
-    "n": 43,
-    "median": 1.5,
-    "mean": 3.14,
-    "max": 10.0,
-    "suspended_rate": 14.0,
+    "n": 11,
+    "median": 1.0,
+    "mean": 1.14,
+    "max": 3.0,
+    "suspended_rate": 54.5,
+    "over10_rate": 0.0,
     "life": 0
    },
    "1990년대": {
-    "n": 19,
-    "median": 3.0,
-    "mean": 4.95,
-    "max": 10.0,
-    "suspended_rate": 15.8,
+    "n": 4,
+    "median": 0.75,
+    "mean": 0.79,
+    "max": 1.0,
+    "suspended_rate": 75.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2000년대": {
-    "n": 51,
+    "n": 37,
     "median": 0.83,
-    "mean": 1.15,
-    "max": 14.0,
-    "suspended_rate": 52.9,
+    "mean": 0.91,
+    "max": 2.5,
+    "suspended_rate": 73.0,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2010년대": {
-    "n": 44,
-    "median": 0.83,
-    "mean": 1.2,
+    "n": 27,
+    "median": 1.0,
+    "mean": 1.4,
     "max": 6.0,
-    "suspended_rate": 29.5,
+    "suspended_rate": 48.1,
+    "over10_rate": 0.0,
     "life": 0
    },
    "2020년대": {
-    "n": 13,
+    "n": 5,
     "median": 1.0,
-    "mean": 1.3,
+    "mean": 2.0,
     "max": 6.0,
-    "suspended_rate": 23.1,
+    "suspended_rate": 60.0,
+    "over10_rate": 0.0,
     "life": 0
    }
   }

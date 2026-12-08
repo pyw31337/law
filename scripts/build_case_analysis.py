@@ -40,7 +40,8 @@ GRADES = ["20년 이상", "15년 이상", "10년 이상", "5년 이상", "3년 �
 def slug(name: str) -> str:
     table = {"살인": "murder", "성폭력": "sex", "상해·폭행": "assault", "절도·강도": "theft",
              "사기·횡령·배임": "fraud", "마약": "drug", "교통사고": "traffic", "뇌물·공직": "corrupt",
-             "조세·경제": "econ", "사이버·명예": "cyber", "공안·국가": "security", "기타": "etc"}
+             "조세·경제": "econ", "사이버·명예": "cyber", "공안·국가": "security",
+             "과실치사상": "negligence", "기타": "etc"}
     return table.get(name, "etc")
 
 
@@ -62,8 +63,16 @@ def load_records() -> list[dict]:
         rec["id"] = rec.get("id") or f"prec:{seq}"
         rec["year"] = int(rec.get("case_year") or (rec.get("decided") or "")[:4] or 0) or 0
         out.append(rec)
-    out.sort(key=lambda r: (r.get("decided") or ""), reverse=True)
-    return out
+    # 같은 (법원, 사건번호, 심급)은 한 건만 — 판례가 중복 등재된 경우가 있다
+    seen, deduped = {}, []
+    for rec in out:
+        key = (rec.get("court") or "", rec.get("case_no") or "", rec.get("instance") or 0)
+        cur = seen.get(key)
+        if cur is None or (rec.get("text_len") or 0) > (cur.get("text_len") or 0):
+            seen[key] = rec
+    deduped = list(seen.values())
+    deduped.sort(key=lambda r: (r.get("decided") or ""), reverse=True)
+    return deduped
 
 
 # ------------------------------------------------------------------ 심급 체인
@@ -188,7 +197,8 @@ def rep_sentences(records: list[dict], chains: list[dict]) -> list[dict]:
     for chain in chains:
         pool = [by_id[n["id"]] for n in chain["nodes"] if n["id"] in by_id]
         seen.update(n["id"] for n in chain["nodes"])
-        with_sentence = [r for r in pool if (r.get("sentence") or {}).get("years")]
+        with_sentence = [r for r in pool if (r.get("sentence") or {}).get("years")
+                         and ((r.get("sentence") or {}).get("source") or "주문") == "주문"]
         if with_sentence:
             with_sentence.sort(key=lambda r: (r.get("instance") or 9))
             out.append(with_sentence[0])
@@ -197,7 +207,7 @@ def rep_sentences(records: list[dict], chains: list[dict]) -> list[dict]:
             continue
         if not rec.get("year"):
             continue
-        if (rec.get("sentence") or {}).get("years"):
+        if (rec.get("sentence") or {}).get("years") and ((rec.get("sentence") or {}).get("source") or "주문") == "주문":
             out.append(rec)
     return out
 
@@ -210,11 +220,12 @@ def trend_table(rows: list[dict]) -> dict:
         s = rec.get("sentence") or {}
         if not dec or not s.get("years"):
             continue
-        cell = table.setdefault(crime, {}).setdefault(dec, {"n": 0, "years": [], "suspended": 0, "life": 0})
+        cell = table.setdefault(crime, {}).setdefault(dec, {"n": 0, "years": [], "suspended": 0, "life": 0, "over10": 0})
         cell["n"] += 1
         cell["years"].append(float(s["years"]))
         cell["suspended"] += 1 if s.get("suspended") else 0
         cell["life"] += 1 if s.get("life") else 0
+        cell["over10"] += 1 if float(s["years"]) >= 10 else 0
     out = {}
     for crime, decades in table.items():
         if sum(v["n"] for v in decades.values()) < 3:
@@ -227,6 +238,7 @@ def trend_table(rows: list[dict]) -> dict:
                 "mean": round(sum(v["years"]) / len(v["years"]), 2),
                 "max": max(v["years"]),
                 "suspended_rate": round(100 * v["suspended"] / v["n"], 1) if v["n"] else 0,
+                "over10_rate": round(100 * v["over10"] / v["n"], 1) if v["n"] else 0,
                 "life": v["life"],
             }
     return out

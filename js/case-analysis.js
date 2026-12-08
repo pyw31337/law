@@ -8,13 +8,14 @@
     meta: null, facets: null, trends: null, global: null,
     view: 'list', grade: 'all', crime: 'all', region: 'all', decade: 'all', place: 'all', target: 'all', q: '',
     rows: [], loadedCrime: '', chains: null, chainCrime: 'all', chainLoaded: '', trendCrime: '성폭력',
+    trendMetric: 'median',
     shown: 60, detailCache: new Map(), news: null,
   };
 
   const CRIME_SLUG = {
     '살인': 'murder', '성폭력': 'sex', '상해·폭행': 'assault', '절도·강도': 'theft',
     '사기·횡령·배임': 'fraud', '마약': 'drug', '교통사고': 'traffic', '뇌물·공직': 'corrupt',
-    '조세·경제': 'econ', '사이버·명예': 'cyber', '공안·국가': 'security', '기타': 'etc',
+    '조세·경제': 'econ', '사이버·명예': 'cyber', '공안·국가': 'security', '과실치사상': 'negligence', '기타': 'etc',
   };
   const GRADE_ORDER = ['20년 이상', '15년 이상', '10년 이상', '5년 이상', '3년 이상', '3년 미만'];
   const INST = { 1: '1심', 2: '2심', 3: '3심' };
@@ -263,7 +264,14 @@
       <div class="an-trend">
         <div class="an-trend-h">
           <h3>연대별 선고형 추이</h3>
-          <select data-trend aria-label="범죄 선택">${Object.keys((A.trends || {}).trends || {}).map(c => `<option value="${esc(c)}"${A.trendCrime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          <div class="an-trend-ctl">
+            <select data-trend aria-label="범죄 선택">${Object.keys((A.trends || {}).trends || {}).map(c => `<option value="${esc(c)}"${A.trendCrime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+            <select data-metric aria-label="지표 선택">
+              <option value="median"${A.trendMetric === 'median' ? ' selected' : ''}>중앙값(년)</option>
+              <option value="over10"${A.trendMetric === 'over10' ? ' selected' : ''}>10년 이상 비율(%)</option>
+              <option value="suspended"${A.trendMetric === 'suspended' ? ' selected' : ''}>집행유예 비율(%)</option>
+            </select>
+          </div>
         </div>
         <div id="trendChart"></div>
         <p class="an-note">${ic('info')} 1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 집행유예·무죄는 형량이 아니므로 제외했고, 상고기각처럼 주문에 형량이 없는 사건도 빠집니다. 그래서 연대별 건수(n)를 함께 보여 줍니다.</p>
@@ -272,6 +280,7 @@
     drawTrend(A.trendCrime);
     box.addEventListener('change', e => {
       if (e.target.dataset.trend !== undefined) { A.trendCrime = e.target.value; drawTrend(A.trendCrime); }
+      if (e.target.dataset.metric !== undefined) { A.trendMetric = e.target.value; drawTrend(A.trendCrime); }
     });
     box.addEventListener('click', e => {
       const g = e.target.closest('[data-goto-grade]');
@@ -285,16 +294,23 @@
     const host = $('#trendChart');
     if (!host) return;
     if (!keys.length) { host.innerHTML = '<p class="empty">이 범죄는 연대별로 비교할 만큼 형량이 모이지 않았습니다.</p>'; return; }
-    const max = Math.max(1, ...keys.map(k => Math.min(40, t[k].median || 0)));
-    const W = Math.max(280, Math.floor((host.clientWidth || 720))), H = 210, P = 30;
+    const pick = (v) => A.trendMetric === 'over10' ? (v.over10_rate || 0)
+      : A.trendMetric === 'suspended' ? (v.suspended_rate || 0) : (v.median || 0);
+    const unit = A.trendMetric === 'median' ? '년' : '%';
+    const values = keys.map(k => pick(t[k]));
+    const max = A.trendMetric === 'median'
+      ? Math.max(1, ...values.map(v => Math.min(40, v)))
+      : Math.max(10, Math.ceil(Math.max(...values) / 10) * 10);
+    const W = Math.max(280, Math.floor(host.clientWidth || 720)), H = 210, P = 30;
     const x = i => P + (i * (W - P * 2)) / Math.max(1, keys.length - 1);
-    const y = v => H - P - (Math.min(40, v) / max) * (H - P * 2);
-    const pts = keys.map((k, i) => `${x(i)},${y(t[k].median || 0)}`).join(' ');
-    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="trend-svg" role="img" aria-label="${esc(crime)} 연대별 중앙값">
-      ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/><text x="${P - 6}" y="${y(max * f) + 4}" class="ax" text-anchor="end">${Math.round(max * f)}년</text>`).join('')}
+    const y = v => H - P - ((A.trendMetric === 'median' ? Math.min(40, v) : v) / max) * (H - P * 2);
+    const pts = values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const label = A.trendMetric === 'median' ? '중앙값' : A.trendMetric === 'over10' ? '10년 이상 비율' : '집행유예 비율';
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="trend-svg" role="img" aria-label="${esc(crime)} 연대별 ${label}">
+      ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/><text x="${P - 6}" y="${y(max * f) + 4}" class="ax" text-anchor="end">${Math.round(max * f)}${unit}</text>`).join('')}
       <polyline points="${pts}" class="line"/>
-      ${keys.map((k, i) => `<circle cx="${x(i)}" cy="${y(t[k].median || 0)}" r="4.5" class="dot"/>
-        ${keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(t[k].median || 0) - 11}" class="val" text-anchor="middle">${t[k].median || 0}년</text>
+      ${keys.map((k, i) => `<circle cx="${x(i)}" cy="${y(values[i])}" r="4.5" class="dot"/>
+        ${keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(values[i]) - 11}" class="val" text-anchor="middle">${values[i]}${unit === '%' ? '%' : '년'}</text>
         <text x="${x(i)}" y="${H - 12}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text>
         <text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${t[k].n}</text>`}`).join('')}
     </svg>`;
