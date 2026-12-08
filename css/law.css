@@ -45,7 +45,7 @@ input, textarea, select { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ header */
 .hd { position: fixed; z-index: 40; inset: 0 0 auto; height: var(--header-h); transition: background .25s var(--ease), box-shadow .25s var(--ease), color .25s; color: #fff; }
 .hd.solid { background: rgba(255,255,255,.96); color: var(--ink); box-shadow: 0 1px 0 var(--line); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
-.hd .wrap { height: 100%; display: flex; align-items: center; gap: 40px; max-width: none; }
+.hd .wrap { height: 100%; display: flex; align-items: center; gap: 40px; max-width: var(--max); margin: 0 auto; }
 .logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
 .logo .mk { width: 32px; height: 32px; border-radius: 8px; background: var(--blue); color: #fff; display: grid; place-items: center; }
 .logo .mk .ic { width: 20px; height: 20px; stroke-width: 1.8; }
