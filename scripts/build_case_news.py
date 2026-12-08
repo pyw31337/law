@@ -42,13 +42,24 @@ def load_json(path: Path, default):
 
 
 def rss(query: str, timeout: int = 20) -> list[dict]:
+    """구글 뉴스 RSS 한 번. 차단(429/503)이면 20초 쉬고 한 번만 다시 본다.
+
+    같은 IP가 짧은 간격으로 몰아치면 429/503이 오기 때문에 호출 간격은 3.5초 이상을 지킨다
+    (2026-12-08 실측: 4초 간격 12회 중 1회 429, 0.9초 간격에서는 50회 부근에서 차단).
+    """
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
         {"q": query, "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
-    try:
-        raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
-        root = ET.fromstring(raw)
-    except Exception:
-        return []
+    for attempt in range(2):
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+            root = ET.fromstring(raw)
+            break
+        except Exception as exc:  # noqa: BLE001 — 차단·일시 오류는 결과 없음으로 남긴다
+            code = getattr(exc, "code", None)
+            if attempt == 0 and code in (429, 500, 502, 503, 504):
+                time.sleep(20)
+                continue
+            return []
     out = []
     for item in root.findall(".//item")[:8]:
         title = (item.findtext("title") or "").strip()
@@ -88,7 +99,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=400)
     ap.add_argument("--min-years", type=float, default=3)
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--interval", type=float, default=3.5, help="요청 사이 간격(초). 3.5초 미만은 차단 위험")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -103,7 +115,7 @@ def main() -> int:
         ident, case_no, decided, years = row
         hits = rss(f'"{case_no}"')
         if not hits:
-            hits = rss(f'"{case_no}" 판결')
+            hits = rss(f'"{case_no}" 판결')  # 사건번호만으로 안 걸릴 때 한 번 더
         # 판결일 ±18개월 밖의 기사는 다른 사건일 수 있으니 버린다
         year = int((decided or "0")[:4] or 0)
         filtered = []
@@ -113,7 +125,7 @@ def main() -> int:
                 if abs(gy - year) > 2:
                     continue
             filtered.append(h)
-        time.sleep(0.9)
+        time.sleep(max(3.5, args.interval))
         lock_holder["n"] += 1
         if lock_holder["n"] % 40 == 0:
             print(f"[news] {lock_holder['n']}/{len(todo)}", flush=True)

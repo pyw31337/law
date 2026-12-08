@@ -140,8 +140,9 @@ def run_case_analysis_pipeline() -> None:
     # 뉴스·세계 사례는 하루 걸러 한 번(외부 요청이 많은 단계)
     day_of_year = datetime.now(KST).timetuple().tm_yday
     if os.environ.get("LETSLAW_ANALYSIS_EXTRAS", "1") == "1" and day_of_year % 2 == 0:
+        # 요청 간격 3.5초·동시 1개 — 구글 뉴스 RSS 가 짧은 간격에 429/503 을 준다(2026-12-08 실측)
         steps.insert(1, [sys.executable, str(here / "build_case_news.py"),
-                         "--limit", "80", "--min-years", "5", "--workers", "2"])
+                         "--limit", "120", "--min-years", "5", "--workers", "1", "--interval", "3.5"])
         steps.insert(1, [sys.executable, str(here / "build_global_crimes.py")])
     for cmd in steps:
         print(f"[analysis] {' '.join(cmd[1:])}", flush=True)

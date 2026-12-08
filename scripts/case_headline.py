@@ -90,6 +90,29 @@ def _clean(text: str) -> str:
     return s.strip(" ,·.")
 
 
+_GOOD_END = (
+    "하였다", "했다", "되었다", "받았다", "주었다", "마셨다", "먹었다", "갔다", "왔다", "이르렀다",
+    "들어갔다", "나갔다", "입었다", "저질렀다", "죽었다", "죽였다", "썼다", "날렸다", "태웠다",
+    "던졌다", "훔쳤다", "보냈다", "말했다", "가하였다", "행사하였다", "취득하였다", "편취하였다",
+    "횡령하였다", "배임하였다", "강간하였다", "추행하였다", "살해하였다", "폭행하였다",
+    "투약하였다", "매수하였다", "매도하였다", "소지하였다", "운반하였다", "제조하였다",
+    "판매하였다", "유포하였다", "촬영하였다", "녹음하였다", "수수하였다", "공여하였다",
+    "제공하였다", "교부하였다", "가로챘다", "부쉈다", "태웠다", "협박하였다", "감금하였다",
+    "유인하였다", "약취하였다", "방화하였다", "도주하였다",
+)
+
+
+def _usable_fact_sentence(sent: str) -> bool:
+    t = sent.strip().rstrip(".")
+    if not t.endswith(_GOOD_END):
+        return False
+    if _LEGAL_NOISE.search(t) or _RECORD.search(t):
+        return False
+    if re.search(r"[」\"“”]|\([^)]*\d", t):
+        return False
+    return True
+
+
 def _sentences(text: str) -> list[str]:
     flat = _clean(text)
     parts = re.split(r"(?<=다\.)\s+|(?<=요\.)\s+|(?<=음\.)\s+", flat)
@@ -119,8 +142,10 @@ def facts_block(text: str) -> tuple[str, str]:
 # ------------------------------------------------------------------ 슬롯: 행위
 _ACT = {
     "살인": [(r"살해|죽게|살인", "살해")],
-    "성폭력": [(r"강간|성폭행|성폭력", "성폭행"), (r"강제추행|성추행|추행", "성추행"),
-             (r"카메라|불법촬영|몰카|촬영", "불법 촬영"), (r"성매매", "성매매")],
+    # 법령명('성폭력범죄의 처벌…')이 아니라 서술어로 판별한다
+    "성폭력": [(r"강간하였|강간했다|강간한|성폭행하였|성폭행했다|성폭행한", "성폭행"),
+             (r"강제추행하였|성추행하였|추행하였|추행했다", "성추행"),
+             (r"촬영하였|불법촬영|몰카", "불법 촬영"), (r"성매매알선|성매수|성매매하였", "성매매")],
     "상해·폭행": [(r"학대|가혹행위", "학대"), (r"폭행|때리|구타", "폭행"),
               (r"상해|다치게", "상해"), (r"협박", "협박"), (r"감금", "감금")],
     "절도·강도": [(r"강도|강취|강탈", "강도"), (r"절취|훔|점유이탈", "절도")],
@@ -152,14 +177,14 @@ _TITLE_ACT = [
     (r"마약|향정|대마|필로폰", "마약"),
     (r"도로교통|교통사고", "교통사고"), (r"음주운전|위험운전", "음주운전"),
     (r"뇌물|청탁금지|금품", "뇌물"), (r"공직선거|정치자금", "선거법 위반"),
-    (r"조세|관세", "탈세"), (r"자본시장|증권", "주가조작"), (r"위조|변조", "서류 위조"),
+    (r"조세|관세", "탈세"), (r"자본시장|증권거래|주가조작|미공개중요정보", "주가조작"), (r"위조|변조", "서류 위조"),
     (r"명예훼손|모욕", "명예훼손"), (r"정보통신망|개인정보", "개인정보 침해"),
     (r"국가보안|간첩|내란", "국가보안"),
     (r"업무상과실|중대재해|산업안전", "업무상 과실"),
     (r"영업비밀|부정경쟁", "영업비밀 빼돌린"), (r"산업기술", "산업기술 빼돌린"),
     (r"외국환", "외환거래법 위반"), (r"농협|협동조합", "조합 자금"), (r"건강기능식품|식품위생", "식품위생법 위반"),
     (r"의료법|약사법", "의료법 위반"), (r"근로기준|퇴직금|임금", "임금 체불"), (r"산업재해보상", "보험사기"),
-    (r"보험사기", "보험사기"), (r"도로교통|도주", "교통사고"), (r"성폭력|성보호", "성폭행"),
+    (r"보험사기", "보험사기"), (r"도로교통|도주", "교통사고"), (r"성폭행", "성폭행"),
     (r"전자금융|금융실명", "금융거래법 위반"), (r"국민체육|국민체육진흥", "국민체육진흥법 위반"),
     (r"방화", "방화"), (r"재물손괴|손괴", "재물손괴"), (r"수뢰|증뢰", "뇌물"),
     (r"반공법|국가보안법", "반국가 행위"),
@@ -199,12 +224,13 @@ _PLACE_NOUN = (
 _PLACE = re.compile(r"(?P<place>" + _PLACE_NOUN + r")(?=[^가-힣]|에서|에|로|로써|안|내)")
 
 _VICTIM_ROLE = [
-    ("아내", r"아내|처(?:\s|를|와|의)"), ("남편", r"남편"),
+    ("아내", r"아내|그의 처|피해자 처"), ("남편", r"남편"),
     ("동거녀", r"동거녀|동거하던|함께 살던"), ("연인", r"여자친구|남자친구|연인|교제"),
     ("직원", r"직원|종업원|아르바이트|알바생"), ("손님", r"손님|고객"),
     ("이웃", r"이웃|옆집"), ("제자", r"제자|수강생"),
-    ("아동", r"아동|어린이|초등학생|유치원생|어린이집"),
-    ("노인", r"노인|어르신|고령"),
+    # '아동·청소년의 성보호에 관한 법률' 같은 법령명이 대상으로 둔갑하지 않도록 좁게 본다
+    ("아동", r"피해\s*아동|아동을|어린이를|초등학생을|유치원생을"),
+    ("노인", r"노인을|어르신을|고령의"),
 ]
 
 
@@ -213,6 +239,10 @@ def victim_label(facts: str) -> str:
     m = re.search(r"피해자[^.]{0,20}?\(\s*(?:여|남)\s*,\s*(\d{1,2})\s*세", facts)
     if not m:
         m = re.search(r"피해자(?:인)?\s*(?:여|남)\s*,\s*(\d{1,2})\s*세", facts)
+    m2 = re.search(r"피해자[^.]{0,20}?\(\s*(\d{1,2})\s*세", facts)
+    if not m and m2:
+        age = int(m2.group(1))
+        return f"{age}세 아동" if age < 16 else f"{age // 10 * 10}대"
     if m:
         span = facts[m.start(): m.end() + 6]
         sex = "여" if re.search(r"여\s*,", span) else "남"
@@ -228,6 +258,17 @@ def victim_label(facts: str) -> str:
 
 
 _CRIME_HIT = re.compile(r"강간|추행|성폭|폭행|살해|절취|훔|횡령|편취|가로채|강취|감금|협박|투약|매수|방화|태우|운전|충격|들이받|역과|치어|유인|약취|모욕|촬영")
+
+
+_VICTIM_VERB = re.compile(
+    r"(아내|남편|동거녀|연인|여자친구|남자친구|직원|종업원|손님|고객|이웃|제자|아동|어린이|노인)"
+    r"[를을이가]?\s*(?:살해|강간|성폭행|성추행|추행|폭행|때려|감금|협박|유인|약취|학대)")
+
+
+def victim_near_verb(facts: str) -> str:
+    """범행 동사 바로 앞에 붙은 대상 — 문장이 길어도 이 조합은 믿을 수 있다."""
+    m = _VICTIM_VERB.search(facts or "")
+    return m.group(1) if m else ""
 
 
 def place_label(facts: str) -> str:
@@ -303,15 +344,21 @@ _ROLE = [
     ("버스기사", r"버스\s*기사|버스운전"),
     ("화물차 기사", r"화물차|덤프트럭|트럭\s*기사"),
     ("건설업자", r"건설업자|건설회사"),
-    ("직원", r"직원으로|종업원으로"),
+    ("직원", r"직원으로\s|종업원으로\s"),
 ]
 
 
 def subject_label(facts: str) -> str:
-    """피고인을 가리키는 문장 안에서만 직업·신분을 쓴다(다른 사람 신분을 끌어오지 않는다)."""
+    """피고인 자신의 신분일 때만 쓴다 — '피고인은 … 대표이사로서/이다' 꼴.
+
+    '… 대부업체 직원들에게' 처럼 문장 안에 스친 다른 사람의 직업을 끌어오지 않는다.
+    """
     facts = facts or ""
+    # 피고인이 여럿인 사건은 신분이 누구 것인지 화면에 담기지 않는다 → 쓰지 않는다
+    if re.search(r"피고인\s*\d", facts):
+        return ""
     for label, pat in _ROLE:
-        if re.search(r"피고인[^.]{0,40}(?:" + pat + r")", facts):
+        if re.search(r"피고인[^.]{0,25}(?:" + pat + r")[^.]{0,6}?(?:로서|으로서|이며|이고|이다|인\s|으로\s)", facts):
             return label
     return ""
 
@@ -321,8 +368,8 @@ _LEGAL_NOISE = re.compile(
     r"항소이유|상고이유|법리|채증|증거능력|판례|해석|양형|원심이|원심은|주장|다툼|논지|"
     r"인용한다|기재와 같|고치는 외에는|증거의 요지|법정진술|공소장|별지|몰수|추징|압수|"
     r"형사소송법|소송법|제\s*\d+\s*조|파기하고|판결한다|선고한다|처한다|기각한다|"
-    r"공소사실의 증명|무죄를 선고|직권으로|변론을 거쳐")
-_RECORD = re.compile(r"범죄전력|전과|선고받고|형이 확정")
+    r"공소사실의 증명|무죄를 선고|직권으로|변론을 거쳐|추정대로|인정된다|볼 수 있|판단된다|보이는바")
+_RECORD = re.compile(r"범죄전력|전과|선고받|형이 확정|확정되었|재판계속|불구속|공소제기|기소되어")
 _INTENT = re.compile(r"마음먹|생각하였|결심|작정")
 _DATE_IN = re.compile(r"\d{2,4}\.\s*\d{1,2}\.\s*\d{1,2}\.")
 _CRIME_VERB = {
@@ -376,6 +423,8 @@ def _strip_lead(clause: str) -> str:
 
 
 _ENDING = [
+    ("계속 중이다", "계속 중인"), ("중이다", "중인"), ("이었다", "인"), ("이다", "인"),
+    ("사실이 있다", "있는"), ("자가 있다", "있는"), ("있다", "있는"),
     ("하였다", "한"), ("했다", "한"), ("한다", "하는"), ("하여", "한"), ("하고", "한"),
     ("되었다", "된"), ("됐다", "된"), ("주었다", "준"), ("받았다", "받은"),
     ("마셨다", "마신"), ("먹었다", "먹은"), ("갔다", "간"), ("이르렀다", "이른"),
@@ -444,10 +493,15 @@ def pick_sentence(facts: str, crime: str) -> dict | None:
     if not sents:
         return None
     scored = sorted(((_sentence_score(s, crime), -i, s) for i, s in enumerate(sents[:30])), reverse=True)
+    crime_pat = _CRIME_VERB.get(crime) or ""
     for score, _neg, sent in scored:
         if score < 6:
             continue
-        if sent.startswith(("등 ", "위 ", "그 ")):
+        if sent.startswith(("등 ", "위 ", "그 ", "피고인 ")):
+            continue
+        if crime_pat and not re.search(crime_pat, sent):
+            continue
+        if not _usable_fact_sentence(sent):
             continue
         return {"sentence": sent, "score": score}
     return None
@@ -460,7 +514,7 @@ def core_phrase(facts: str, crime: str, title: str, with_act: bool = False):
     best = pick_sentence(fact_all, crime)
     scene = best["sentence"] if best else fact_all      # 범행 문장을 우선 창고로 쓴다
     act = pick_act(scene, crime, title)
-    victim = victim_label(scene) or victim_label(fact_all)
+    victim = victim_label(scene) or victim_near_verb(scene)   # 범행 문장·동사 옆에 있을 때만
     place = place_label(scene)
     money = money_label(scene) or money_label(fact_all)
     drug = drug_label(scene) or drug_label(fact_all)
@@ -478,6 +532,8 @@ def core_phrase(facts: str, crime: str, title: str, with_act: bool = False):
         core = f"{where}{tgt}성추행한"
     elif act == "불법 촬영":
         core = f"{tgt}불법 촬영한" if victim else "불법 촬영물을 제작·유포한"
+    elif act == "성착취물 유포":
+        core = "아동 성착취물을 제작·판매한"
     elif act == "학대":
         core = f"{tgt}학대한"
     elif act == "폭행":
@@ -664,6 +720,8 @@ def lead_sentence(facts: str, act: str = "", limit: int = 150) -> str:
         if len(t) < 20 or t.startswith(("다.", "라.", "마.", "위 ", "등 ")):
             continue
         if _LEGAL_NOISE.search(t) or _RECORD.search(t):
+            continue
+        if re.search(r"[」\"“”]|\([^)]*\d", t):
             continue
         if not (_DATE_IN.search(t) or re.search(crime_pat, t)):
             continue
