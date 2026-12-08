@@ -36,14 +36,16 @@
     [/(?:성폭력범죄의|아동·청소년의성보호에관한)처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
     [/[가-힣·]*(?:처벌법|특례법)위반\s*\(([^)]+)\)/g, '$1'],
     [/[가-힣·]*법위반\s*\(([^)]+)\)/g, '$1'],
-    [/피고인\s*\d*\s*에\s*대하여\s*인정된\s*죄명/g, ''],
+    [/\{[^}]*\}/g, ''],
+    [/\([^)]*(?:인정된|일부)[^)]*\)/g, ''],
+    [/피고인\s*\d*\s*(?:외\s*\d*)?\s*에\s*대하여\s*인정된\s*죄명/g, ''],
     [/배상명령신청/g, ''],
   ];
   function cleanTitle(raw) {
-    let t = String(raw || '').replace(/\[[^\]]*\]/g, ' ');
+    let t = String(raw || '').replace(/\[[^\]]*\]/g, ' ').replace(/ㆍ/g, '·');
     for (const [re, rep] of LAW_WRAP) t = t.replace(re, rep);
     t = t.replace(/\s+/g, ' ').replace(/^[·.,\s]+/, '').trim();
-    const parts = t.split(/[·.,]/).map(x => x.trim()).filter(Boolean);
+    const parts = t.split(/[.,]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
     return [...new Set(parts)];
   }
   function shortTitle(raw) {
