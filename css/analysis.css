@@ -169,3 +169,8 @@ html[data-theme="dark"] .an-score b, html[data-theme="dark"] .ch-year { color: #
 .gl-foot a:hover { text-decoration: underline; }
 .an-trend-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
 .an-trend-ctl select { height: 34px; padding: 0 26px 0 10px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 13px; background: var(--surface, #fff); }
+
+/* 심급 카드: 사람이 읽는 제목 + 원문 죄명 보조줄 */
+.ch-head h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.ch-raw { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12px; line-height: 1.4; color: var(--muted, #6b7280); }
