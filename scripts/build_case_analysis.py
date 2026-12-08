@@ -27,6 +27,7 @@ from pathlib import Path
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import case_headline  # noqa: E402
 DATA = ROOT / "data"
 OUT = DATA / "analysis"
 SOURCE_DB = DATA / "lawgo_prec.db"
@@ -244,6 +245,31 @@ def trend_table(rows: list[dict]) -> dict:
     return out
 
 
+def facts_source(records: list[dict], chains: list[dict]) -> dict[str, dict]:
+    """레코드 id → 사실(범죄사실)을 담은 레코드. 같은 체인 안에서 가장 낮은 심급을 쓴다."""
+    by_id = {r["id"]: r for r in records}
+    out: dict[str, dict] = {}
+    for chain in chains:
+        pool = [by_id[n["id"]] for n in chain["nodes"] if n["id"] in by_id]
+        pool.sort(key=lambda r: (r.get("instance") or 9))
+        src = next((r for r in pool if (r.get("hl") or {}).get("core")), None)
+        if src is None:
+            src = next((r for r in pool if (r.get("hl") or {}).get("facts")), pool[0] if pool else None)
+        for r in pool:
+            if src is not None:
+                out[r["id"]] = src
+    for r in records:
+        out.setdefault(r["id"], r)
+    return out
+
+
+def chain_nodes_for(chain: dict | None) -> list[dict]:
+    """헤드라인 꼬리에 쓸 심급별 형량([{instance, label}])."""
+    if not chain:
+        return []
+    return [{"instance": n.get("instance") or 0, "label": case_headline.node_label(n)} for n in chain["nodes"]]
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for sub in ("index", "detail", "chains"):
@@ -258,6 +284,9 @@ def main() -> int:
     records = load_records()
     chains, chain_of = build_chains(records)
     chain_by_id = {c["id"]: c for c in chains}
+    # 사건 헤드라인·요약의 사실 근거 — 같은 사건(심급 체인)에서 가장 낮은 심급의 판결문이
+    # 범죄사실을 담고 있다. 상고심 판결문에는 사실이 거의 없기 때문에 이어 붙인다.
+    facts_src = facts_source(records, chains)
 
     # 법조문 이름 정규화(자체 조문 DB 와 맞추기)
     laws = {}
@@ -272,6 +301,7 @@ def main() -> int:
     index_buckets: dict[str, list] = defaultdict(list)
     detail_buckets: dict[str, dict] = defaultdict(dict)
     all_rows: list[list] = []
+    head_by_year: dict[str, dict[str, list]] = defaultdict(dict)
     facet = {"crime": Counter(), "grade": Counter(), "place": Counter(), "target": Counter(),
              "region": Counter(), "decade": Counter(), "traffic": Counter(), "instance": Counter(),
              "suspended": Counter()}
@@ -305,6 +335,8 @@ def main() -> int:
             statutes.append({"law": st["law"], "article": st["article"], "sub": st["sub"],
                              "law_id": hit[0] if hit else ""})
         chain = chain_by_id.get(chain_of.get(rec["id"], ""))
+        story = case_headline.compose(rec, facts_src.get(rec["id"]), news.get(rec["seq"]),
+                                      chain_nodes_for(chain))
         row = [
             rec["seq"], rec["case_no"], (rec.get("title") or "")[:70], (rec.get("court") or "")[:20],
             (rec.get("decided") or "")[:10], rec.get("instance") or 0, crime,
@@ -314,9 +346,13 @@ def main() -> int:
             ",".join(t["name"] if isinstance(t, dict) else str(t) for t in rec.get("targets") or []),
             len(statutes), sum(len(v) for v in (rec.get("persons") or {}).values()),
             1 if chain else 0, (chain["id"] if chain else ""),
+            story["headline"], story["summary"][:120], 1 if story["source"] == "news" else 0,
         ]
         index_buckets[slug(crime)].append(row)
         all_rows.append(row)
+        if story["headline"]:
+            head_by_year[(rec.get("decided") or "")[:4] or "0000"][str(rec["seq"])] = [
+                story["headline"], 1 if story["source"] == "news" else 0]
         block = str(int(rec["seq"]) // 1000) if str(rec["seq"]).isdigit() else "x"
         detail_buckets[block][rec["seq"]] = {
             "id": rec["id"], "order": (rec.get("order_excerpt") or "")[:420],
@@ -332,6 +368,7 @@ def main() -> int:
             "grade": grade, "crime": crime, "region": rec.get("region") or "",
             "places": [p["name"] if isinstance(p, dict) else str(p) for p in rec.get("places") or []],
             "targets": [t["name"] if isinstance(t, dict) else str(t) for t in rec.get("targets") or []],
+            "hl": story["headline"], "sm": story["summary"], "hl_src": story["source"],
         }
 
     def dedupe(rows: list[list]) -> list[list]:
@@ -393,6 +430,14 @@ def main() -> int:
         "by_crime": dict(facet["crime"].most_common()),
         "note": "건수는 렛츠로가 실제로 받아 구조화한 판례 전문 기준입니다. 판결문에 형량(주문)이 없는 사건(상고기각·파기환송 등)은 형량 통계에서 빠집니다.",
     }
+    # 전체 목록(cases.html)이 연도별로 같이 읽는 사건 헤드라인 — seq → [헤드라인, 보도 여부]
+    head_dir = OUT / "head"
+    head_dir.mkdir(exist_ok=True)
+    for year, rows_map in head_by_year.items():
+        (head_dir / f"{year}.json").write_text(json.dumps(
+            {"schema": "letslaw.analysis.head.v1", "year": year, "items": rows_map},
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    meta["with_headline"] = sum(len(v) for v in head_by_year.values())
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "facets.json").write_text(json.dumps({
         "schema": "letslaw.analysis.facets.v1", "generated_at": meta["generated_at"],
@@ -407,7 +452,29 @@ def main() -> int:
         "suspended": dict(facet["suspended"].most_common()),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     chain_buckets: dict[str, list] = defaultdict(list)
+    by_id = {r["id"]: r for r in records}
     for c in chains:
+        base = by_id.get(c["nodes"][0]["id"]) if c["nodes"] else None
+        for n in c["nodes"]:
+            node_rec = by_id.get(n["id"])
+            if node_rec is None:
+                continue
+            n["hl"] = case_headline.compose(node_rec, facts_src.get(node_rec["id"]),
+                                             news.get(node_rec["seq"]), None)["headline"]
+        first = by_id.get(c["nodes"][0]["id"]) if c["nodes"] else None
+        if first is not None:
+            src = facts_src.get(first["id"], first)
+            hl = src.get("hl") or {}
+            core, who = hl.get("core") or "", hl.get("who") or ""
+            nodes_line = case_headline.chain_line(chain_nodes_for(c))
+            news_hit = news.get(first["seq"])
+            head = (news_hit[0].get("t") if news_hit else "") or ""
+            if not head:
+                body = f"{core} {who or '피고인'}".strip() if core else ""
+                head = f"{body}, {nodes_line}" if body else nodes_line
+            c["hl"] = head[:170]
+            c["sm"] = case_headline.summary(hl.get("facts") or "", "", nodes_line)[:300]
+            c["hl_src"] = "news" if head == ((news_hit[0].get("t") if news_hit else "") or "") and news_hit else "auto"
         chain_buckets[slug(c["crime"])].append(c)
     for name, rows in chain_buckets.items():
         (OUT / "chains" / f"{name}.json").write_text(json.dumps(

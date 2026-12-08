@@ -174,3 +174,27 @@ html[data-theme="dark"] .an-score b, html[data-theme="dark"] .ch-year { color: #
 .ch-head h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .ch-raw { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
   font-size: 12px; line-height: 1.4; color: var(--muted, #6b7280); }
+
+/* 사건 헤드라인 · 한 줄 요약 (원문 죄명은 작은 줄로) */
+.an-hl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 15.5px; font-weight: 720; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+.an-sm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12.5px; line-height: 1.6; color: var(--mute); margin-top: 3px; }
+.an-raw { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 11.5px; line-height: 1.5; color: var(--faint); margin-top: 3px; }
+.an-tag.auto { background: #f1f5f9; color: #475569; }
+.an-tag.news { background: #eef2ff; color: #3730a3; }
+.ch-hl { margin: 6px 0 0; font-size: 16px; font-weight: 720; line-height: 1.45; letter-spacing: -.015em; }
+.ch-sm { font-size: 12.5px; line-height: 1.65; color: var(--mute); margin-top: 4px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-head + .ch-hl { margin-top: 2px; }
+.an-modal .an-sm { margin-top: 8px; }
+.an-modal .an-raw { margin-top: 6px; }
+.row .rraw { display: block; font-size: 11.5px; color: var(--faint); margin-top: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme="dark"] .an-tag.auto { background: rgba(148, 163, 184, .16); color: #cbd5e1; }
+html[data-theme="dark"] .an-tag.news { background: rgba(99, 102, 241, .18); color: #c7d2fe; }
+@media (max-width: 640px) {
+  .an-hl { font-size: 15px; }
+  .ch-hl { font-size: 15.5px; }
+}

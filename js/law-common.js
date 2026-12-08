@@ -184,7 +184,8 @@ window.LAW = (() => {
     const url = it.url || itemUrl(it.t, it.seq);
     return `<div class="mb-in">
       <div class="mk"><span>${esc(TYPE[it.t] || '')}</span>${it.cat ? `<span style="color:var(--mute);font-weight:500">${esc(it.cat)}</span>` : ''}</div>
-      <h3 id="mTitle">${esc(it.title)}</h3>
+      <h3 id="mTitle">${esc(it.hl || it.title)}</h3>
+      ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:11.5px;color:var(--faint)">원문 죄명 · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
@@ -194,6 +195,31 @@ window.LAW = (() => {
   function openItem(it) { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); }
 
   /* ------------------------------------------------------------------ 목록 렌더 */
+  /* 원문 죄명 나열 → 사람이 읽는 제목 (분석 화면과 같은 규칙) */
+  const LAW_WRAP = [
+    [/특정경제범죄가중처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
+    [/특정범죄가중처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
+    [/폭력행위등처벌에관한법률위반\s*\(([^)]+)\)/g, '$1'],
+    [/(?:성폭력범죄의|아동·청소년의성보호에관한)처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
+    [/[가-힣·]*(?:처벌법|특례법)위반\s*\(([^)]+)\)/g, '$1'],
+    [/[가-힣·]*법위반\s*\(([^)]+)\)/g, '$1'],
+    [/\{[^}]*\}/g, ''],
+    [/\([^)]*(?:인정된|일부)[^)]*\)/g, ''],
+    [/피고인\s*\d*\s*(?:외\s*\d*)?\s*에\s*대하여\s*인정된\s*죄명/g, ''],
+    [/배상명령신청/g, ''],
+  ];
+  function cleanCaseTitle(raw) {
+    let t = String(raw || '').replace(/\[[^\]]*\]/g, ' ').replace(/ㆍ/g, '·');
+    for (const [re, rep] of LAW_WRAP) t = t.replace(re, rep);
+    t = t.replace(/\s+/g, ' ').replace(/^[·.,\s]+/, '').trim();
+    return [...new Set(t.split(/[.,]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean))];
+  }
+  function shortCaseTitle(raw) {
+    const parts = cleanCaseTitle(raw);
+    if (!parts.length) return '';
+    return parts.length > 2 ? `${parts.slice(0, 2).join(' · ')} 외 ${parts.length - 2}` : parts.join(' · ');
+  }
+
   function toItem(t, rec) {
     if (t === 'bill') {
       return { t, seq: rec[0], title: rec[1], no: rec[2] || '', date: rec[3] || '', org: rec[4] || '',
@@ -203,11 +229,15 @@ window.LAW = (() => {
       cat: rec[5] || '', snip: rec[6] || '' };
   }
   function rowHTML(it) {
+    // 사건 헤드라인이 있으면 제목으로, 원문 죄명은 작은 줄로 내린다
+    const head = it.hl || it.title;
+    const raw = it.hl ? shortCaseTitle(it.title) : '';
     return `<button class="row" type="button" data-item='${esc(JSON.stringify(it))}'>
       <span class="ri">${ic(TYPE_IC[it.t] || 'scroll')}</span>
-      <span class="rm"><span class="rt">${esc(it.title)}</span>
+      <span class="rm"><span class="rt">${esc(head)}</span>
         <span class="rs"><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}<span class="num">${esc(dotDate(it.date))}</span></span>
-        ${it.snip ? `<span class="snip">${esc(it.snip)}</span>` : ''}</span>
+        ${it.snip ? `<span class="snip">${esc(it.snip)}</span>` : ''}
+        ${raw ? `<span class="rraw">${esc(raw)}</span>` : ''}</span>
       <span class="rx">${ic('arrow', 'sm')}</span></button>`;
   }
 
@@ -371,6 +401,6 @@ window.LAW = (() => {
   return {
     $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
-    loadSearchIndex, searchAll, boot, reduced,
+    loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,
   };
 })();

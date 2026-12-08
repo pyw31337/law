@@ -42,6 +42,7 @@ HEADERS = {
 }
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_extract  # noqa: E402
+import case_headline  # noqa: E402
 import case_store  # noqa: E402
 
 CRIM_SQL = (
@@ -130,6 +131,7 @@ def work(row: tuple) -> tuple[str, dict] | None:
     )
     rec["id"] = ident
     if text:
+        rec["hl"] = case_headline.record_parts(text, rec)
         save_raw(seq, text)
     return seq, rec
 
@@ -155,6 +157,7 @@ def reparse() -> int:
                                    refs=rec.get("refs") or "", ctype=rec.get("ctype") or "",
                                    jtype=rec.get("jtype") or "")
         new["id"] = rec.get("id") or f"prec:{seq}"
+        new["hl"] = case_headline.record_parts(text, new)
         writer.add(seq, new)
         changed += 1
     writer.flush()

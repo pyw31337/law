@@ -98,7 +98,15 @@
     const years = Object.keys(S.manifest?.years?.[type] || {}).filter(y => /^\d{4}$/.test(y)).sort().reverse();
     const year = S.year === 'latest' ? (years[0] || '0000') : String(S.year);
     const recs = await json(`data/archive/type/${type}/${year}.json`).catch(() => []);
-    S.rows = recs.map(r => L.toItem(type, r));
+    // 사건 헤드라인(자동 요약) — 연도별로 같은 이름의 파일을 읽는다(없으면 원문 죄명 그대로)
+    const heads = type === 'prec' ? await json(`data/analysis/head/${year}.json`).catch(() => null) : null;
+    const hm = (heads && heads.items) || {};
+    S.rows = recs.map(r => {
+      const it = L.toItem(type, r);
+      const h = hm[String(it.seq)];
+      if (h && h.length) { it.hl = h[0]; it.hn = h[1] ? 1 : 0; }
+      return it;
+    });
     S.seenNote = `${year === '0000' ? '연도 미상' : `${year}년`} ${L.TYPE[type]} 전체`;
     renderCats(); drawList();
   }

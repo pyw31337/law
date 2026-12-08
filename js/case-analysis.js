@@ -28,31 +28,9 @@
     return n && m ? `${n}년 ${m}개월` : n ? `${n}년` : `${m}개월`;
   };
   const gradeClass = g => `g-${(GRADE_ORDER.indexOf(g) + 1) || 0}`;
-  /* 원문 죄명 나열을 사람이 읽는 제목으로 정리 */
-  const LAW_WRAP = [
-    [/특정경제범죄가중처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
-    [/특정범죄가중처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
-    [/폭력행위등처벌에관한법률위반\s*\(([^)]+)\)/g, '$1'],
-    [/(?:성폭력범죄의|아동·청소년의성보호에관한)처벌등에관한법률위반\s*\(([^)]+)\)/g, '$1'],
-    [/[가-힣·]*(?:처벌법|특례법)위반\s*\(([^)]+)\)/g, '$1'],
-    [/[가-힣·]*법위반\s*\(([^)]+)\)/g, '$1'],
-    [/\{[^}]*\}/g, ''],
-    [/\([^)]*(?:인정된|일부)[^)]*\)/g, ''],
-    [/피고인\s*\d*\s*(?:외\s*\d*)?\s*에\s*대하여\s*인정된\s*죄명/g, ''],
-    [/배상명령신청/g, ''],
-  ];
-  function cleanTitle(raw) {
-    let t = String(raw || '').replace(/\[[^\]]*\]/g, ' ').replace(/ㆍ/g, '·');
-    for (const [re, rep] of LAW_WRAP) t = t.replace(re, rep);
-    t = t.replace(/\s+/g, ' ').replace(/^[·.,\s]+/, '').trim();
-    const parts = t.split(/[.,]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    return [...new Set(parts)];
-  }
-  function shortTitle(raw) {
-    const parts = cleanTitle(raw);
-    if (!parts.length) return '';
-    return parts.length > 2 ? `${parts.slice(0, 2).join(' · ')} 외 ${parts.length - 2}` : parts.join(' · ');
-  }
+  /* 원문 죄명 나열을 사람이 읽는 제목으로 정리 — 규칙은 law-common 의 것 하나만 쓴다 */
+  const cleanTitle = raw => (L.cleanCaseTitle ? L.cleanCaseTitle(raw) : [String(raw || '')]);
+  const shortTitle = raw => (L.shortCaseTitle ? L.shortCaseTitle(raw) : String(raw || ''));
 
   const crimeCls = c => `c-${CRIME_SLUG[c] || 'etc'}`;
 
@@ -175,12 +153,17 @@
     const vis = rows.slice(0, A.shown);
     const html = vis.map(r => {
       const [, caseNo, title, court, date, inst, crime, cats, grade, years, susp] = r;
+      const head = r[18] || shortTitle(title) || title;
+      const sm = r[19] || '';
+      const raw = shortTitle(title);
       return `<button class="an-row" type="button" data-seq="${esc(r[0])}">
         <span class="an-score ${gradeClass(grade)}"><b>${years >= 99 ? '무기' : years ? years : '—'}</b><i>${years >= 99 ? '' : years ? '년' : ''}</i></span>
         <span class="an-main">
-          <span class="an-t">${esc(shortTitle(title) || title)}</span>
+          <span class="an-hl">${esc(head)}</span>
+          ${sm && sm !== head ? `<span class="an-sm">${esc(sm)}</span>` : ''}
           <span class="an-s"><span class="pn">${INST[inst] || ''}</span><span>${esc(court)}</span><span class="num">${esc(caseNo)}</span><span class="num">${esc(dotDate(date))}</span></span>
-          <span class="an-tags">${crime ? `<span class="an-tag ${crimeCls(crime)}">${esc(crime)}</span>` : ''}${susp ? '<span class="an-tag susp">집행유예</span>' : ''}${r[16] ? '<span class="an-tag chain">심급 연결</span>' : ''}</span>
+          ${raw && raw !== head ? `<span class="an-raw">${esc(raw)}</span>` : ''}
+          <span class="an-tags">${r[20] ? '<span class="an-tag news">당시 보도</span>' : '<span class="an-tag auto">자동 요약</span>'}${crime ? `<span class="an-tag ${crimeCls(crime)}">${esc(crime)}</span>` : ''}${susp ? '<span class="an-tag susp">집행유예</span>' : ''}${r[16] ? '<span class="an-tag chain">심급 연결</span>' : ''}</span>
         </span>
         <span class="an-x">${ic('arrow', 'sm')}</span>
       </button>`;
@@ -259,8 +242,12 @@
           <span class="ch-year">${n.years >= 99 ? '무기' : n.years ? fmtYears(n.years) : '형량 미기재'}${n.suspended ? ' · 집행유예' : ''}</span>
           <span class="ch-disp">${(n.disposition || []).slice(0, 2).join(' · ')}</span>
         </button>`).join('<span class="ch-arrow">→</span>');
+      const chHead = c.hl || `${c.region ? c.region + ' ' : ''}${c.crime} 사건`;
       return `<article class="ch-card">
-        <div class="ch-head"><span class="an-tag ${crimeCls(c.crime)}">${esc(c.crime)}</span><h3>${esc(`${c.region ? c.region + ' ' : ''}${c.crime} 사건`)}</h3><span class="ch-raw">${esc(shortTitle(c.title))}</span></div>
+        <div class="ch-head"><span class="an-tag ${crimeCls(c.crime)}">${esc(c.crime)}</span></div>
+        <h3 class="ch-hl">${esc(chHead)}</h3>
+        ${c.sm ? `<p class="ch-sm">${esc(c.sm)}</p>` : ''}
+        <span class="ch-raw">원문 죄명 · ${esc(shortTitle(c.title))}</span>
         <div class="ch-nodes">${nodes}</div>
         <p class="ch-foot"><span class="num">${esc(c.case_no)}</span><span>${esc(c.start_year || '')}년 시작</span>${c.delta ? `<span class="ch-delta ${c.delta < 0 ? 'down' : 'up'}">${c.delta > 0 ? '+' : ''}${c.delta}년</span>` : ''}${c.region ? `<span>${esc(c.region)}</span>` : ''}</p>
       </article>`;
@@ -402,7 +389,9 @@
     const searchUrl = (base) => base + encodeURIComponent(newsQ);
     L.openModal(`<div class="mb-in an-modal">
       <div class="mk"><span>${crime || '판례 분석'}</span><span>${INST[inst] || ''}</span>${region ? `<span>${esc(region)}</span>` : ''}</div>
-      <h3 id="mTitle">${esc(title)}</h3>
+      <h3 id="mTitle">${esc(d.hl || shortTitle(title) || title)}</h3>
+      ${d.sm ? `<p class="an-sm">${esc(d.sm)}</p>` : ''}
+      <p class="an-raw">원문 죄명 · ${esc(shortTitle(title) || title)}</p>
       <div class="mm">${court ? `<span>${esc(court)}</span>` : ''}${caseNo ? `<span class="num">${esc(caseNo)}</span>` : ''}${date ? `<span class="num">${esc(dotDate(date))}</span>` : ''}</div>
 
       <div class="an-sentence ${gradeClass(grade)}">
