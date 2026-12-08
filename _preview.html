@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>렛츠로 화면 미리보기</title>
+<style>
+  body { margin: 0; background: #0f172a; font-family: system-ui, sans-serif; color: #cbd5e1; }
+  .bar { padding: 8px 12px; font-size: 12px; }
+  iframe { display: block; background: #fff; border: 0; }
+  body.w390 iframe { width: 390px; height: 844px; margin: 0 auto; }
+  body.w1440 iframe { width: 1440px; height: 900px; margin: 0 auto; }
+</style>
+</head>
+<body class="w1440">
+<div class="bar" id="bar"></div>
+<iframe id="f" src="cases.html?view=sentence" title="미리보기"></iframe>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = q.get('w') || '1440';
+  document.body.className = 'w' + w;
+  const src = q.get('u') || 'cases.html?view=sentence';
+  document.getElementById('f').src = src;
+  document.getElementById('bar').textContent = w + 'px · ' + src;
+</script>
+</body>
+</html>
