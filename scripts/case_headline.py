@@ -469,6 +469,16 @@ def _to_modifier(clause: str) -> str:
     return s
 
 
+def _clip(text: str, limit: int) -> str:
+    """요약 문장은 뒤만 자른다 — 앞을 떼면 문장이 조각이 된다."""
+    t = (text or "").strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    sp = cut.rfind(" ")
+    return (cut[:sp] if sp > 40 else cut).rstrip(" ,·") + "…"
+
+
 def _shorten(clause: str, limit: int = 46) -> str:
     s = clause
     if len(s) <= limit:
@@ -737,6 +747,14 @@ def lead_sentence(facts: str, act: str = "", limit: int = 150) -> str:
     picked = ""
     for s in _sentences(facts)[:16]:
         t = s.strip()
+        # 머리글·번호가 붙은 문장은 주어부터 시작하게 다듬는다
+        t = re.sub(r"^(?:\[[^\]]{1,20}\]|[\[【(]?\s*(?:범죄사실|공소사실)\s*[\]】)]?|"
+                   r"제?\s*\d{1,2}[).]|[①-⑳]|[가-하]\.)\s*", "", t)
+        i = t.find("피고인")
+        if i < 0:
+            i = t.find("피해자")
+        if 0 < i <= 30:
+            t = t[i:]
         if len(t) < 20 or t.startswith(("다.", "라.", "마.", "위 ", "등 ")):
             continue
         if _LEGAL_NOISE.search(t) or _RECORD.search(t):
@@ -748,10 +766,10 @@ def lead_sentence(facts: str, act: str = "", limit: int = 150) -> str:
         if not _starts_with_subject(t):
             continue
         if pats and any(re.search(p, t) for p in pats):
-            return _shorten(t, limit)
+            return _clip(t, limit)
         if not picked:
             picked = t
-    return _shorten(picked, limit) if picked else ""
+    return _clip(picked, limit) if picked else ""
 
 
 def record_parts(text: str, rec: dict) -> dict:
