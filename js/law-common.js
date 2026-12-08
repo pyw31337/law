@@ -108,7 +108,7 @@ window.LAW = (() => {
     return `
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="렛츠로 홈"><span class="mk">${ic('scale')}</span>렛츠로</a>
+    <a class="logo" href="index.html" aria-label="렛츠로 홈"><img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">렛츠로</a>
     <nav class="nav" aria-label="주요 메뉴">${links}</nav>
     <div class="act">
       <button type="button" id="hdSearch" aria-label="판례·법령 검색">${ic('search')}<span class="lbl">검색</span></button>
