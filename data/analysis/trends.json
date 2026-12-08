@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.analysis.trends.v1",
- "generated_at": "2026-12-08T18:06:41+09:00",
+ "generated_at": "2026-12-08T18:15:48+09:00",
  "basis": "사건별 대표 심급(1심 우선)의 선고형",
  "trends": {
   "사기·횡령·배임": {

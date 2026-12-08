@@ -97,6 +97,12 @@ def candidates(limit: int, scope: str, skip: set[str]) -> list[tuple]:
     rows = src.execute(sql).fetchall()
     src.close()
     out = [r for r in rows if r[0] not in skip]
+    if not out and scope == "auto":
+        for fallback in ("recent", "all"):
+            out = candidates(limit, fallback, skip)
+            if out:
+                print(f"[prec-detail] scope auto → {fallback}")
+                break
     return out[:limit]
 
 
@@ -159,7 +165,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=700)
     ap.add_argument("--workers", type=int, default=3)
-    ap.add_argument("--scope", default="criminal", choices=["criminal", "old", "recent", "all"])
+    ap.add_argument("--scope", default="criminal", choices=["criminal", "old", "recent", "all", "auto"])
     ap.add_argument("--reparse", action="store_true", help="저장된 원문으로 추출만 다시 실행")
     args = ap.parse_args()
 
@@ -168,7 +174,9 @@ def main() -> int:
         print(f"[prec-detail] reparse {n}건")
         return 0
 
-    skip = case_store.seen_ids()
+    state0 = load_state()
+    missing_marks = set(state0.get("detail_missing") or [])
+    skip = case_store.seen_ids() | missing_marks
     rows = candidates(args.limit, args.scope, skip)
     if not rows:
         print("[prec-detail] 처리할 후보가 없습니다.")
@@ -179,6 +187,7 @@ def main() -> int:
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futures = [pool.submit(work, row) for row in rows]
+        futures_row_id = {f: row[0] for f, row in zip(futures, rows)}
         for fut in as_completed(futures):
             try:
                 item = fut.result()
@@ -188,6 +197,9 @@ def main() -> int:
             done += 1
             if item is None:
                 missing += 1
+                ident = futures_row_id.get(fut)
+                if ident:
+                    missing_marks.add(ident)
                 continue
             writer.add(*item)
             saved += 1
@@ -201,6 +213,7 @@ def main() -> int:
     state = load_state()
     st = state.setdefault("detail_analysis", {})
     total = len(case_store.seen_ids())
+    state.setdefault("detail_missing", sorted(missing_marks)[-5000:])
     st.update({"at": now, "last_scope": args.scope, "last_rows": len(rows), "last_saved": saved,
                "last_missing": missing, "blocks_written": blocks, "total_analysed": total})
     state["detail_analysis"] = st

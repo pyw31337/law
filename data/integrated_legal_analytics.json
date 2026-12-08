@@ -1,6 +1,6 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-08T15:26:55.885535+09:00",
+  "generated_at": "2026-12-08T18:15:49.299155+09:00",
   "sources": {
     "bills_count": 434,
     "bills_catalog_total": 21612,

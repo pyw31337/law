@@ -519,11 +519,17 @@
     "total_rows": 259170
   },
   "detail_analysis": {
-    "at": "2026-12-08T14:39:42+09:00",
-    "last_scope": "criminal",
-    "last_rows": 120,
-    "last_saved": 120,
-    "last_missing": 0,
-    "total_analysed": 120
-  }
+    "at": "2026-12-08T18:15:37+09:00",
+    "last_scope": "auto",
+    "last_rows": 3,
+    "last_saved": 0,
+    "last_missing": 3,
+    "total_analysed": 20783,
+    "blocks_written": 0
+  },
+  "detail_missing": [
+    "prec:342364",
+    "prec:342768",
+    "prec:350264"
+  ]
 }

@@ -133,7 +133,8 @@ def run_case_analysis_pipeline() -> None:
     here = Path(__file__).resolve().parent
     steps = [
         [sys.executable, str(here / "collect_precedent_details.py"),
-         "--limit", os.environ.get("LETSLAW_DETAIL_LIMIT", "700"), "--workers", "3"],
+         "--limit", os.environ.get("LETSLAW_DETAIL_LIMIT", "700"), "--workers", "3",
+         "--scope", os.environ.get("LETSLAW_DETAIL_SCOPE", "auto")],
         [sys.executable, str(here / "build_case_analysis.py")],
     ]
     # 뉴스·세계 사례는 하루 걸러 한 번(외부 요청이 많은 단계)
