@@ -1,5 +1,7 @@
 /* 렛츠로 — 판례 심층 분석 뷰 (LDS v5.2: 박스 대신 구분선·여백, 단일 블루, 제목 한 줄) */
 #anTabs { margin-top: 22px; }
+/* 심급 목록이 좁은 화면에서 가로로 밀려 나가지 않게 한다 */
+#viewChain, #viewSentence { min-width: 0; }
 .an-tabs-wrap { display: flex; align-items: center; gap: 18px; }
 .an-filters { padding: 14px 0 6px; border-bottom: 1px solid var(--line); }
 .an-grades { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
@@ -49,11 +51,11 @@
 .an-row:hover .an-x { color: var(--blue); }
 
 /* 심급 체인 */
-.an-chains { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.an-chains { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); min-width: 0; }
 .ch-card { padding: 20px 4px 18px; border-bottom: 1px solid var(--line); min-width: 0; }
 .ch-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .ch-head h3 { font-size: 15px; font-weight: 650; line-height: 1.45; letter-spacing: -.01em; }
-.ch-nodes { display: flex; align-items: stretch; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; max-width: 100%; }
+.ch-nodes { display: flex; align-items: stretch; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; max-width: 100%; min-width: 0; }
 .ch-nodes::-webkit-scrollbar { display: none; }
 .ch-node { flex: 1 1 0; min-width: 148px; display: grid; gap: 4px; padding: 12px 12px 10px; border-left: 2px solid var(--line-2); text-align: left; }
 .ch-node:hover { border-left-color: var(--blue); background: var(--blue-50); }
