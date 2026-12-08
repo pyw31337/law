@@ -19,6 +19,8 @@
 .an-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--mute); padding: 14px 2px 8px; }
 .an-list { border-top: 1px solid var(--line); }
 .an-row { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 15px 4px; border-bottom: 1px solid var(--line); }
+.an-row, .an-row * { text-align: left; }
+.an-score { text-align: right; }
 .an-row:hover { background: var(--blue-50); }
 .an-score { flex: none; width: 62px; text-align: right; line-height: 1.1; }
 .an-score b { display: block; font-size: 22px; font-weight: 750; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
