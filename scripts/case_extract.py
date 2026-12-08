@@ -319,6 +319,7 @@ CRIME_RULES: list[tuple[str, str, str]] = [
     ("조세·경제", r"조세|관세|자본시장|증권|사문서|공문서|위조|변조|불법\s*사채|대부업|금융실명", ""),
     ("사이버·명예", r"정보통신망|개인정보|명예훼손|모욕|스토킹|데이트폭력|통신매체|불법촬영|"
                      r"전기통신|인터넷|해킹|랜섬", ""),
+    ("공안·국가", r"국가보안법|간첩|반공법|내란|외환|이적|북한|보안관찰|남북교류", ""),
 ]
 
 TRAFFIC_SUBCATS: list[tuple[str, str]] = [
@@ -441,12 +442,16 @@ def _hits(text: str, rules: Iterable[tuple[str, str, str]]) -> dict[str, int]:
 
 
 def classify_crime(title: str, body: str, refs: str = "") -> dict[str, Any]:
-    """사건명(가중치 3) > 참조조문(2) > 본문(1). 여러 범죄가 겹치면 상위 3개까지."""
+    """사건명(6) > 참조조문(3) > 본문(1, 최대 2점).
+
+    본문은 거의 모든 형사 판결문에 '살인'·'사기' 같은 단어가 스쳐 지나가므로 낮게 묶는다.
+    그래야 '위증' 사건이 본문에 나온 살인 때문에 살인 사건이 되지 않는다.
+    """
     scores: dict[str, int] = {}
     for label, pat, _ in CRIME_RULES:
-        s = 3 * min(len(re.findall(pat, title or "")), 3)
-        s += 2 * min(len(re.findall(pat, refs or "")), 3)
-        s += 1 * min(len(re.findall(pat, (body or "")[:6000])), 5)
+        s = 6 * min(len(re.findall(pat, title or "")), 2)
+        s += 3 * min(len(re.findall(pat, refs or "")), 2)
+        s += 1 * min(len(re.findall(pat, (body or "")[:6000])), 2)
         if s:
             scores[label] = s
     if not scores:

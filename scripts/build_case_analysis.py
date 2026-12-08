@@ -33,14 +33,14 @@ SOURCE_DB = DATA / "lawgo_prec.db"
 STATUTE_DB = DATA / "statutes_master.db"
 
 CRIME_ORDER = ["살인", "성폭력", "상해·폭행", "절도·강도", "사기·횡령·배임", "마약",
-               "교통사고", "뇌물·공직", "조세·경제", "사이버·명예", "기타"]
+               "교통사고", "뇌물·공직", "조세·경제", "사이버·명예", "공안·국가", "기타"]
 GRADES = ["20년 이상", "15년 이상", "10년 이상", "5년 이상", "3년 이상", "3년 미만"]
 
 
 def slug(name: str) -> str:
     table = {"살인": "murder", "성폭력": "sex", "상해·폭행": "assault", "절도·강도": "theft",
              "사기·횡령·배임": "fraud", "마약": "drug", "교통사고": "traffic", "뇌물·공직": "corrupt",
-             "조세·경제": "econ", "사이버·명예": "cyber", "기타": "etc"}
+             "조세·경제": "econ", "사이버·명예": "cyber", "공안·국가": "security", "기타": "etc"}
     return table.get(name, "etc")
 
 
@@ -321,6 +321,18 @@ def main() -> int:
             "targets": [t["name"] if isinstance(t, dict) else str(t) for t in rec.get("targets") or []],
         }
 
+    def dedupe(rows: list[list]) -> list[list]:
+        seen, out = set(), []
+        for r in rows:
+            key = (str(r[3]), str(r[1]), r[5])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(r)
+        return out
+
+    index_buckets = {k: dedupe(v) for k, v in index_buckets.items()}
+    all_rows = dedupe(all_rows)
     for name, rows in index_buckets.items():
         (OUT / "index" / f"{name}.json").write_text(
             json.dumps({"schema": "letslaw.analysis.index.v1", "crime": name, "rows": rows},

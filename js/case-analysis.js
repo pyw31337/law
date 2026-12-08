@@ -14,7 +14,7 @@
   const CRIME_SLUG = {
     '살인': 'murder', '성폭력': 'sex', '상해·폭행': 'assault', '절도·강도': 'theft',
     '사기·횡령·배임': 'fraud', '마약': 'drug', '교통사고': 'traffic', '뇌물·공직': 'corrupt',
-    '조세·경제': 'econ', '사이버·명예': 'cyber', '기타': 'etc',
+    '조세·경제': 'econ', '사이버·명예': 'cyber', '공안·국가': 'security', '기타': 'etc',
   };
   const GRADE_ORDER = ['20년 이상', '15년 이상', '10년 이상', '5년 이상', '3년 이상', '3년 미만'];
   const INST = { 1: '1심', 2: '2심', 3: '3심' };
@@ -83,7 +83,7 @@
     return `<div class="an-filters">
       <div class="an-grades">${
         [['all', '전체']].concat(GRADE_ORDER.map(g => [g, g])).map(([v, label]) =>
-          `<button type="button" class="an-grade ${gradeClass(v === 'all' ? '' : v)}" data-grade="${esc(v)}" aria-pressed="${A.grade === v}">${esc(label)}<b class="num">${v === 'all' ? fmtN(Object.values(f.grade || {}).reduce((a, b) => a + b, 0)) : fmtN((f.grade || {})[v] || 0)}</b></button>`).join('')
+          `<button type="button" class="an-grade ${gradeClass(v === 'all' ? '' : v)}" data-grade="${esc(v)}" aria-pressed="${A.grade === v}">${esc(label)}<b class="num">${v === 'all' ? fmtN(Object.values(f.grades || {}).reduce((a, b) => a + b, 0)) : fmtN((f.grades || {})[v] || 0)}</b></button>`).join('')
       }</div>
       <div class="an-selects">
         <select data-filter="crime" aria-label="범죄"><option value="all">범죄 전체</option>${crimes.map(c => `<option value="${esc(c)}"${A.crime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
