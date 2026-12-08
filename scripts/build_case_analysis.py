@@ -252,7 +252,12 @@ def facts_source(records: list[dict], chains: list[dict]) -> dict[str, dict]:
     for chain in chains:
         pool = [by_id[n["id"]] for n in chain["nodes"] if n["id"] in by_id]
         pool.sort(key=lambda r: (r.get("instance") or 9))
-        src = next((r for r in pool if (r.get("hl") or {}).get("core")), None)
+        # 같은 사건으로 이어 붙였어도 죄명이 다르면 다른 사건의 사실을 가져오지 않는다
+        def same_crime(a: dict, b: dict) -> bool:
+            ca = (a.get("crime") or {}).get("primary") or ""
+            cb = (b.get("crime") or {}).get("primary") or ""
+            return not ca or not cb or ca == cb
+        src = next((r for r in pool if (r.get("hl") or {}).get("core") and same_crime(r, pool[0])), None)
         if src is None:
             src = next((r for r in pool if (r.get("hl") or {}).get("facts")), pool[0] if pool else None)
         for r in pool:
