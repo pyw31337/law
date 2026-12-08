@@ -1,18 +1,18 @@
 {
   "page_decc": {
-    "page": 21,
+    "page": 41,
     "catalog": 35352
   },
   "page_detc": {
-    "page": 24,
+    "page": 44,
     "catalog": 38760
   },
   "page_expc": {
-    "page": 21,
+    "page": 41,
     "catalog": 8979
   },
   "page_prec": {
-    "page": 322,
+    "page": 342,
     "catalog": 176078
   },
   "statutes": {
@@ -378,9 +378,9 @@
     }
   },
   "progress": {
-    "target": "prec",
-    "page": 322,
-    "at": "2026-12-08T09:17:56+09:00"
+    "target": "decc",
+    "page": 41,
+    "at": "2026-12-08T09:33:56+09:00"
   },
   "detail_done_prec": [],
   "detail_done_detc": [
@@ -393,7 +393,17 @@
     "detc:209533",
     "detc:209569",
     "detc:209575",
-    "detc:209521"
+    "detc:209521",
+    "detc:209571",
+    "detc:209579",
+    "detc:209563",
+    "detc:209535",
+    "detc:209523",
+    "detc:209573",
+    "detc:209565",
+    "detc:209567",
+    "detc:209531",
+    "detc:209529"
   ],
   "detail_done_expc": [
     "expc:344467",
@@ -405,7 +415,17 @@
     "expc:344443",
     "expc:344435",
     "expc:344465",
-    "expc:344459"
+    "expc:344459",
+    "expc:344457",
+    "expc:344455",
+    "expc:344453",
+    "expc:344451",
+    "expc:344441",
+    "expc:344439",
+    "expc:344437",
+    "expc:344371",
+    "expc:344349",
+    "expc:344399"
   ],
   "detail_done_decc": [
     "decc:274101",
@@ -417,21 +437,55 @@
     "decc:274091",
     "decc:273933",
     "decc:274087",
-    "decc:273935"
+    "decc:273935",
+    "decc:273931",
+    "decc:273937",
+    "decc:274081",
+    "decc:274077",
+    "decc:274073",
+    "decc:273929",
+    "decc:273881",
+    "decc:274079",
+    "decc:274075",
+    "decc:273883"
   ],
   "last_run": {
-    "at": "2026-12-08T09:17:48+09:00",
+    "at": "2026-12-08T09:26:31+09:00",
     "targets": {
       "prec": {
-        "pages": 2,
+        "pages": 20,
         "inserted": 0,
-        "refreshed": 400,
+        "refreshed": 2200,
         "in_db": 176078,
         "catalog": 176078,
         "details": 0
+      },
+      "detc": {
+        "pages": 20,
+        "inserted": 0,
+        "refreshed": 2200,
+        "in_db": 38760,
+        "catalog": 38760,
+        "details": 10
+      },
+      "expc": {
+        "pages": 20,
+        "inserted": 0,
+        "refreshed": 2200,
+        "in_db": 8980,
+        "catalog": 8979,
+        "details": 10
+      },
+      "decc": {
+        "pages": 20,
+        "inserted": 0,
+        "refreshed": 2200,
+        "in_db": 35352,
+        "catalog": 35352,
+        "details": 10
       }
     },
     "classified": 0,
-    "total_rows": 176078
+    "total_rows": 259170
   }
 }

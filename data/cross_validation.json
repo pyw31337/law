@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-07T09:48:23+09:00",
+ "generated_at": "2026-12-08T09:38:04+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
@@ -8,8 +8,8 @@
  },
  "summary": {
   "checks": 13,
-  "records": 5032,
-  "passed": 2430,
+  "records": 5042,
+  "passed": 2440,
   "flagged": 32,
   "unverified": 2570
  },
@@ -1026,8 +1026,8 @@
     "뉴스보드"
    ],
    "method": "렛츠인슈가 연결한 판례의 사건번호·선고일·법원을 아카이브 원장과 필드 단위로 대조",
-   "total": 28,
-   "passed": 28,
+   "total": 29,
+   "passed": 29,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1134,6 +1134,13 @@
      "id": "prec:624307",
      "case_no": "2026다201337",
      "case_name": "건물인도·손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:624231",
+     "case_no": "2025도18361",
+     "case_name": "도로교통법위반(음주운전)·도로교통법위반(무면허운전)",
      "status": "ok",
      "note": ""
     },
@@ -1510,8 +1517,8 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 11,
-   "passed": 11,
+   "total": 12,
+   "passed": 12,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1577,6 +1584,12 @@
      "role": "정치인, 변호사"
     },
     {
+     "id": "wd-Q119433619",
+     "name": "송승용",
+     "status": "ok",
+     "role": "정치인"
+    },
+    {
      "id": "wd-Q41103379",
      "name": "박지원",
      "status": "ok",
@@ -1592,37 +1605,72 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 24,
-   "passed": 24,
+   "total": 28,
+   "passed": 28,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:조희대탄핵발의앞두고연쇄판사회의입법",
-     "title": "‘조희대 탄핵 발의’ 앞두고 연쇄 판사회의…입법·사법 긴장 고조",
+     "id": "news:icf24c0b9",
+     "title": "서울중앙지법 단독판사회의 “탄핵 반대…재판독립 흔드는 정치적 시도”",
      "press": "한겨레",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i3382e4b5",
-     "title": "확산하는 '조희대 탄핵 규탄'…오늘 중앙지법도 판사회의",
-     "press": "연합뉴스TV",
+     "id": "news:iaf53a29d",
+     "title": "조진웅, 오늘 TV 복귀… 정의로운 형사로 ‘두번째 시그널’ 시청자 만난다",
+     "press": "서울신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i141d1442",
-     "title": "[속보] ‘전국 최대’ 서울중앙지법, 오늘 연쇄 판사회의…‘曺 탄핵 반대’ 입장 낼 듯",
+     "id": "news:서울중앙지법단독부장판사도조희대탄핵",
+     "title": "서울중앙지법 단독·부장판사도 ‘조희대 탄핵 반대’…일선 법원 확산",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ibc368c32",
+     "title": "조희대 탄핵, 민주당과 법원 누가 먼저 선 넘을까",
+     "press": "시사IN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i83ad24a8",
+     "title": "‘제자 성폭행’ 남경주, 징역 1년6개월 선고에 항소",
      "press": "국제신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:제자성폭행혐의남경주항소심간다탄원철",
-     "title": "[잇슈 컬처] ‘제자 성폭행 혐의’ 남경주, 항소심 간다…탄원 철회도 이어져",
+     "id": "news:if06fb784",
+     "title": "[단독] 공소청, 김세의 '쯔양 명예훼손' 재판부에 구속영장 발부 요청",
+     "press": "더팩트",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:대전도심강도살인피의자신상공개결정",
+     "title": "대전 도심 강도 살인 피의자 신상 공개 결정",
      "press": "KBS 뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:남경주제자성폭행징역1년6개월1심에",
+     "title": "남경주, ’제자 성폭행’ 징역 1년 6개월 1심에 불복",
+     "press": "연합뉴스TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:공소청김세의보석석방당일쯔양명예훼손",
+     "title": "공소청, 김세의 보석 석방 당일 ‘쯔양 명예훼손’ 사건으로 구속영장 발부 요청",
+     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
@@ -1756,13 +1804,6 @@
      "id": "news:icc07c9bf",
      "title": "대법원, ‘내란 중요 임무 종사’ 혐의 한덕수 사건 일부 파기환송",
      "press": "한겨레",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:if00e8c45",
-     "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
-     "press": "연합뉴스",
      "status": "ok",
      "note": ""
     }
@@ -2368,8 +2409,8 @@
     "뉴스보드"
    ],
    "method": "수치 필드에 측정 시각·출처·근거 링크가 함께 있는지 점검 (RULE #75 실측 원칙)",
-   "total": 27,
-   "passed": 27,
+   "total": 31,
+   "passed": 31,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -2379,7 +2420,16 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q12616083",
-     "value": "정청래 106건",
+     "value": "정청래 120건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q267037",
+     "value": "전도연 101건",
      "status": "ok",
      "note": ""
     },
@@ -2388,16 +2438,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 80건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
-     "id": "wd-Q305177",
-     "value": "젠슨 황 6건",
+     "value": "조희대 111건",
      "status": "ok",
      "note": ""
     },
@@ -2405,7 +2446,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:조희대탄핵발의앞두고연쇄판사회의입법",
+     "id": "news:icf24c0b9",
+     "value": "35건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:iaf53a29d",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:서울중앙지법단독부장판사도조희대탄핵",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2414,8 +2473,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i3382e4b5",
-     "value": "16건",
+     "id": "news:ibc368c32",
+     "value": "11건",
      "status": "ok",
      "note": ""
     },
@@ -2423,8 +2482,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i141d1442",
-     "value": "9건",
+     "id": "news:i83ad24a8",
+     "value": "8건",
      "status": "ok",
      "note": ""
     },
@@ -2432,7 +2491,34 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:제자성폭행혐의남경주항소심간다탄원철",
+     "id": "news:if06fb784",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:대전도심강도살인피의자신상공개결정",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:남경주제자성폭행징역1년6개월1심에",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:공소청김세의보석석방당일쯔양명예훼손",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2596,24 +2682,6 @@
      "field": "mentions",
      "id": "news:i776f048d",
      "value": "25건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:icc07c9bf",
-     "value": "15건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:if00e8c45",
-     "value": "16건",
      "status": "ok",
      "note": ""
     }
@@ -3213,6 +3281,13 @@
    "date": "2026-12-07",
    "records": 5032,
    "passed": 2430,
+   "flagged": 32,
+   "unverified": 2570
+  },
+  {
+   "date": "2026-12-08",
+   "records": 5042,
+   "passed": 2440,
    "flagged": 32,
    "unverified": 2570
   }

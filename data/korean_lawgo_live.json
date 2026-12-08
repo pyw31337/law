@@ -1,15 +1,15 @@
 {
   "schema": "letslaw.lawgo_sync.v1",
-  "updated_at": "2026-12-07T09:48:00.469232+09:00",
+  "updated_at": "2026-12-08T09:26:25.311071+09:00",
   "source": "law.go.kr (synced via pyw31337/law:legal)",
-  "archive_updated_at": "2026-12-07T05:58+09:00",
-  "archive_revision": "e7983fb449fbf73e513d4814e02ccbf7436960fb",
+  "archive_updated_at": "2026-12-07T23:17+09:00",
+  "archive_revision": "74d055c43a01b1cc11031acbc5d490b194420a66",
   "archive_totals": {
-    "court_precedent": 15419,
-    "constitutional": 34918,
+    "court_precedent": 15553,
+    "constitutional": 34923,
     "interpretation": 8997,
     "administrative_appeal": 6251,
-    "total": 65585
+    "total": 65724
   },
   "recent_synced_counts": {
     "prec": 1646,

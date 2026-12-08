@@ -1,24 +1,78 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-07T09:48:14+09:00",
+ "generated_at": "2026-12-08T09:37:47+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-07T09:13:02.853004+09:00",
+  "updated_at": "2026-12-08T03:42:51.183746+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 24,
+  "count": 28,
   "items": [
    {
-    "id": "news:조희대탄핵발의앞두고연쇄판사회의입법",
-    "date": "2026-12-07",
-    "time": "2026-12-06T22:17:00+09:00",
-    "title": "‘조희대 탄핵 발의’ 앞두고 연쇄 판사회의…입법·사법 긴장 고조",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1YSUFrRTZvUzhrM2JiMHAwWXdRbURSYkJNelItQUl1SlY1c05Sal82a2ZuLU15R3F4Tml4UlQ2TERNZ0pyc0FfUzF2NEh1YnhxVk1kUXpxc2s3bl9YSTBfUW1qcjBZVTZwZl9ISjVFM2hkdw?oc=5",
+    "id": "news:icf24c0b9",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "서울중앙지법 단독판사회의 “탄핵 반대…재판독립 흔드는 정치적 시도”",
+    "summary": "더불어민주당이 조희대 대법원장 탄핵을 추진하고 있는 가운데 전국 최대법원인 서울중앙지법에서 사법권 독립 등을 논의하는 단독판사회의를 열고 탄핵에 반대하는 입장을 모았다.",
+    "url": "https://n.news.naver.com/article/028/0002835707",
     "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/48/a1d1cfb0bf9f6379.webp",
-    "section": "정치",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/ef/4d482c8053998dc9.webp",
+    "section": "issue",
+    "score": 600.9,
+    "mentions": 35,
+    "entities": [
+     "서울중앙지법",
+     "조희대",
+     "송승용"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q119433619"
+    ]
+   },
+   {
+    "id": "news:iaf53a29d",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "조진웅, 오늘 TV 복귀… 정의로운 형사로 ‘두번째 시그널’ 시청자 만난다",
+    "summary": "소년범 의혹으로 은퇴한 지 1년만 주요 분량 편집 없이 방영될 예정 10대 시절 강도강간 등 강력범죄를 저질렀다는 의혹을 받는 등 소년범 전력이 알려진 후 연예계를 은퇴한 배우 조진웅(본명 조원준·50)이 7일 정의…",
+    "url": "https://n.news.naver.com/article/081/0003706570",
+    "press": "서울신문",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/31/0c6298d1a0663cde.webp",
+    "section": "issue",
+    "score": 118.0,
+    "mentions": 11,
+    "entities": [
+     "조진웅",
+     "TV",
+     "시그널",
+     "소년범"
+    ],
+    "concepts": [
+     "sexual"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623713",
+     "prec:622245"
+    ]
+   },
+   {
+    "id": "news:서울중앙지법단독부장판사도조희대탄핵",
+    "date": "2026-12-08",
+    "time": "2026-12-07T22:12:00+09:00",
+    "title": "서울중앙지법 단독·부장판사도 ‘조희대 탄핵 반대’…일선 법원 확산",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBYNHZWSHBtN1M4Rm82MWgyWU5jTEpoSmFqUU9acnROdUtBZXROaV9zSGRNaXBnZjhERmFuTEtqWkMyRDlvN1JnYkRVc3I2X2Y2N1h2VlpQenAtOElaOXFSUWVzME4tdG9WQmRXSmpnYVlSdw?oc=5",
+    "press": "한겨레",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/5c/7671ba571f9af3bc.webp",
+    "section": "주요",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
@@ -29,17 +83,17 @@
     "related": []
    },
    {
-    "id": "news:i3382e4b5",
-    "date": "2026-12-07",
+    "id": "news:ibc368c32",
+    "date": "2026-12-08",
     "time": "",
-    "title": "확산하는 '조희대 탄핵 규탄'…오늘 중앙지법도 판사회의",
+    "title": "조희대 탄핵, 민주당과 법원 누가 먼저 선 넘을까",
     "summary": "",
-    "url": "https://n.news.naver.com/article/422/0000933624",
-    "press": "연합뉴스TV",
+    "url": "https://n.news.naver.com/article/308/0000039068",
+    "press": "시사IN",
     "image": "",
     "section": "more",
-    "score": 164.7,
-    "mentions": 16,
+    "score": 99.1,
+    "mentions": 11,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -48,39 +102,21 @@
     "related": []
    },
    {
-    "id": "news:i141d1442",
-    "date": "2026-12-07",
+    "id": "news:i83ad24a8",
+    "date": "2026-12-08",
     "time": "",
-    "title": "[속보] ‘전국 최대’ 서울중앙지법, 오늘 연쇄 판사회의…‘曺 탄핵 반대’ 입장 낼 듯",
+    "title": "‘제자 성폭행’ 남경주, 징역 1년6개월 선고에 항소",
     "summary": "",
-    "url": "https://n.news.naver.com/article/658/0000163231",
+    "url": "https://n.news.naver.com/article/658/0000163340",
     "press": "국제신문",
     "image": "",
     "section": "more",
-    "score": 61.9,
-    "mentions": 9,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:제자성폭행혐의남경주항소심간다탄원철",
-    "date": "2026-12-07",
-    "time": "2026-12-07T06:52:00+09:00",
-    "title": "[잇슈 컬처] ‘제자 성폭행 혐의’ 남경주, 항소심 간다…탄원 철회도 이어져",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0WFFsbmVYVDNSUUZpSFVMaEVNdHNfY3A4Wk5TcGJDRXJsSHo0aDVyTFhXTS1CV2ItUm50Nkh5ckhRc081aEswekJTRmJyMnNWbzNTVDVQdEZ3aEwwREZPaEpuREttQQ?oc=5",
-    "press": "KBS 뉴스",
-    "image": "",
-    "section": "연예",
-    "score": 0.0,
-    "mentions": 5,
+    "score": 59.4,
+    "mentions": 8,
     "entities": [],
     "concepts": [
      "appeal",
+     "sentence",
      "sexual"
     ],
     "topics": [],
@@ -89,6 +125,109 @@
      "prec:624961",
      "prec:623839",
      "prec:623713"
+    ]
+   },
+   {
+    "id": "news:if06fb784",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "[단독] 공소청, 김세의 '쯔양 명예훼손' 재판부에 구속영장 발부 요청",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/629/0000559179",
+    "press": "더팩트",
+    "image": "",
+    "section": "more",
+    "score": 36.0,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "indictment",
+     "arrest",
+     "defamation"
+    ],
+    "topics": [
+     "defamation"
+    ],
+    "related": [
+     "prec:622251",
+     "prec:623017",
+     "prec:624315",
+     "detc:209433"
+    ]
+   },
+   {
+    "id": "news:대전도심강도살인피의자신상공개결정",
+    "date": "2026-12-08",
+    "time": "2026-12-07T16:26:00+09:00",
+    "title": "대전 도심 강도 살인 피의자 신상 공개 결정",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90b0szcHRldVY4SEd2Z1Q0THFGenNzRW05OXFTb0pFdDE5Q3pIajk0MFJDNGgwcExRdC1vVHpDSEc3cEgyTmZwaGdhNUZkcW02ZTZxeFpNZUtsSEk?oc=5",
+    "press": "KBS 뉴스",
+    "image": "",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "disclosure",
+     "homicide"
+    ],
+    "topics": [],
+    "related": [
+     "bill:2223435"
+    ]
+   },
+   {
+    "id": "news:남경주제자성폭행징역1년6개월1심에",
+    "date": "2026-12-08",
+    "time": "2026-12-07T22:51:00+09:00",
+    "title": "남경주, ’제자 성폭행’ 징역 1년 6개월 1심에 불복",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBUQUx2LVFhdDg4S3lsdE9LelZkZVBjb0p2OS1oYmpaWXNpZlZyXy1kQzVOZWt0M21zS1ptTW5ZMGRFMUZyQnUybENkQWJDbzZia01zRlVjT2lPdmZkWTdCVFJsN0dHdUU?oc=5",
+    "press": "연합뉴스TV",
+    "image": "",
+    "section": "연예",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "sentence",
+     "sexual"
+    ],
+    "topics": [],
+    "related": [
+     "prec:623713",
+     "prec:624315",
+     "prec:623069",
+     "prec:622245"
+    ]
+   },
+   {
+    "id": "news:공소청김세의보석석방당일쯔양명예훼손",
+    "date": "2026-12-08",
+    "time": "2026-12-07T17:15:00+09:00",
+    "title": "공소청, 김세의 보석 석방 당일 ‘쯔양 명예훼손’ 사건으로 구속영장 발부 요청",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1wNG1HbkFLb1lIRVhDOEpKcm1GNUlLYzQ2Y2RwWG10eEQ3TGVrcFRzNGJZYzdhdjJoMkltRWU0WDByNmhLOEFVY0k2al90U1ZKYkRpY1c4MURyd9IBX0FVX3lxTE5OcGplQjBLMkhXS1ZuZFFyMlp3b1Q5QXFwMW1ndHozbGtnbjVodVYwSldkLW5KMGNNUi11NUZZR3cwMldYeUI2SVJWVW1GWTlUSjZNYlcya0ViejBLS09v?oc=5",
+    "press": "경향신문",
+    "image": "",
+    "section": "연예",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "indictment",
+     "arrest",
+     "defamation"
+    ],
+    "topics": [
+     "defamation"
+    ],
+    "related": [
+     "prec:622251",
+     "prec:623017",
+     "prec:624315",
+     "detc:209433"
     ]
    },
    {
@@ -645,32 +784,6 @@
     "people": [
      "wd-Q356666"
     ]
-   },
-   {
-    "id": "news:if00e8c45",
-    "date": "2026-11-17",
-    "time": "",
-    "title": "\"AI 부정행위 우려\" 수험생, 헌재에 19일 수능 효력정지 신청",
-    "summary": "\"실효적 방지 체계 확보된 뒤 시험 실시해야\" 헌법소원 인공지능(AI) 기술을 이용한 부정행위 우려에도 2027학년도 대학수학능력시험(수능)을 예정대로 치르는 것은 위헌이라며 \"오는 19일 수능 시험일 지정의 효력을…",
-    "url": "https://n.news.naver.com/article/001/0016447425",
-    "press": "연합뉴스",
-    "image": "https://imgnews.pstatic.net/image/001/2026/11/17/PYH2026111710510001300_P4_20261117200911413.jpg?type=w800",
-    "section": "issue",
-    "score": 197.8,
-    "mentions": 16,
-    "entities": [
-     "AI"
-    ],
-    "concepts": [
-     "constitutional"
-    ],
-    "topics": [],
-    "related": [
-     "detc:209461",
-     "detc:209459",
-     "detc:209397",
-     "detc:209377"
-    ]
    }
   ]
  },
@@ -678,7 +791,7 @@
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
   "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
-  "count": 11,
+  "count": 12,
   "items": [
    {
     "id": "wd-Q18733656",
@@ -689,6 +802,7 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
+     "news:icf24c0b9",
      "news:id596bf6b",
      "news:i2a2a305c",
      "news:ia50bd266",
@@ -791,7 +905,7 @@
     "id": "wd-Q12587958",
     "name": "김어준",
     "role": "언론인",
-    "org": "",
+    "org": "더불어민주당",
     "category": "문화·예술",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%96%B4%EC%A4%80_%EB%B2%99%EC%BB%A41.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12587958",
@@ -847,6 +961,21 @@
     "concepts": [
      "appeal",
      "sentence",
+     "impeachment"
+    ]
+   },
+   {
+    "id": "wd-Q119433619",
+    "name": "송승용",
+    "role": "정치인",
+    "org": "더불어민주당",
+    "category": "정치·행정",
+    "photo": "",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q119433619",
+    "news": [
+     "news:icf24c0b9"
+    ],
+    "concepts": [
      "impeachment"
     ]
    },
@@ -1250,6 +1379,14 @@
     "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624307"
    },
    {
+    "id": "prec:624231",
+    "case_name": "도로교통법위반(음주운전)·도로교통법위반(무면허운전)",
+    "case_number": "2025도18361",
+    "judgment_date": "2026.07.16",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624231"
+   },
+   {
     "id": "prec:624233",
     "case_name": "보험금",
     "case_number": "2026다201325",
@@ -1432,7 +1569,7 @@
    "detc": 0,
    "expc": 0,
    "bill": 0,
-   "news": 1
+   "news": 3
   },
   "insurance": {
    "prec": 7,
