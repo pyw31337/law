@@ -1,8 +1,8 @@
 {
   "schema": "letslaw.api_sync.v1",
-  "updated_at": "2026-12-08T09:26:31+09:00",
+  "updated_at": "2026-12-08T15:18:28+09:00",
   "last": {
-    "at": "2026-12-08T09:26:31+09:00",
+    "at": "2026-12-08T15:18:28+09:00",
     "targets": {
       "prec": {
         "pages": 20,
@@ -165,6 +165,45 @@
     },
     {
       "at": "2026-12-08T09:26:31+09:00",
+      "targets": {
+        "prec": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 176078,
+          "catalog": 176078,
+          "details": 0
+        },
+        "detc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 38760,
+          "catalog": 38760,
+          "details": 10
+        },
+        "expc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 8980,
+          "catalog": 8979,
+          "details": 10
+        },
+        "decc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 35352,
+          "catalog": 35352,
+          "details": 10
+        }
+      },
+      "classified": 0,
+      "total_rows": 259170
+    },
+    {
+      "at": "2026-12-08T15:18:28+09:00",
       "targets": {
         "prec": {
           "pages": 20,

@@ -1,18 +1,18 @@
 {
   "page_decc": {
-    "page": 41,
+    "page": 61,
     "catalog": 35352
   },
   "page_detc": {
-    "page": 44,
+    "page": 64,
     "catalog": 38760
   },
   "page_expc": {
-    "page": 41,
+    "page": 61,
     "catalog": 8979
   },
   "page_prec": {
-    "page": 342,
+    "page": 362,
     "catalog": 176078
   },
   "statutes": {
@@ -379,8 +379,8 @@
   },
   "progress": {
     "target": "decc",
-    "page": 41,
-    "at": "2026-12-08T09:33:56+09:00"
+    "page": 61,
+    "at": "2026-12-08T15:24:42+09:00"
   },
   "detail_done_prec": [],
   "detail_done_detc": [
@@ -403,7 +403,17 @@
     "detc:209565",
     "detc:209567",
     "detc:209531",
-    "detc:209529"
+    "detc:209529",
+    "detc:209527",
+    "detc:209459",
+    "detc:209461",
+    "detc:209489",
+    "detc:209485",
+    "detc:209483",
+    "detc:209431",
+    "detc:209387",
+    "detc:209379",
+    "detc:209451"
   ],
   "detail_done_expc": [
     "expc:344467",
@@ -425,7 +435,17 @@
     "expc:344437",
     "expc:344371",
     "expc:344349",
-    "expc:344399"
+    "expc:344399",
+    "expc:344369",
+    "expc:344387",
+    "expc:344381",
+    "expc:344347",
+    "expc:344345",
+    "expc:344365",
+    "expc:344385",
+    "expc:344373",
+    "expc:344351",
+    "expc:344383"
   ],
   "detail_done_decc": [
     "decc:274101",
@@ -447,10 +467,20 @@
     "decc:273881",
     "decc:274079",
     "decc:274075",
-    "decc:273883"
+    "decc:273883",
+    "decc:273793",
+    "decc:273879",
+    "decc:273875",
+    "decc:274071",
+    "decc:273877",
+    "decc:274069",
+    "decc:273871",
+    "decc:273833",
+    "decc:273873",
+    "decc:274067"
   ],
   "last_run": {
-    "at": "2026-12-08T09:26:31+09:00",
+    "at": "2026-12-08T15:18:28+09:00",
     "targets": {
       "prec": {
         "pages": 20,

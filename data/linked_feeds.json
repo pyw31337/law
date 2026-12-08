@@ -1,77 +1,157 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-08T09:37:47+09:00",
+ "generated_at": "2026-12-08T15:26:45+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-08T03:42:51.183746+09:00",
+  "updated_at": "2026-12-08T14:31:58.450452+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 28,
+  "count": 35,
   "items": [
    {
-    "id": "news:icf24c0b9",
+    "id": "news:ie9f6a08a",
     "date": "2026-12-08",
     "time": "",
-    "title": "서울중앙지법 단독판사회의 “탄핵 반대…재판독립 흔드는 정치적 시도”",
-    "summary": "더불어민주당이 조희대 대법원장 탄핵을 추진하고 있는 가운데 전국 최대법원인 서울중앙지법에서 사법권 독립 등을 논의하는 단독판사회의를 열고 탄핵에 반대하는 입장을 모았다.",
-    "url": "https://n.news.naver.com/article/028/0002835707",
-    "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/ef/4d482c8053998dc9.webp",
+    "title": "대전 '30대 여성 강도살인' 피의자 신상공개…32세 지성오",
+    "summary": "▲ 대전 '30대 여성 강도살인' 피의자 32세 지성오 대전에서 30대 여성을 흉기로 위협해 돈을 빼앗고 살해한 피의자의 신상정보가 공개됐습니다.",
+    "url": "https://n.news.naver.com/article/055/0001408839",
+    "press": "SBS",
+    "image": "https://imgnews.pstatic.net/image/055/2026/12/08/0001408839_001_20261208135032179.jpg?type=w800",
     "section": "issue",
-    "score": 600.9,
-    "mentions": 35,
+    "score": 376.2,
+    "mentions": 27,
     "entities": [
-     "서울중앙지법",
-     "조희대",
-     "송승용"
+     "대전",
+     "지성오",
+     "지성"
     ],
+    "concepts": [
+     "disclosure",
+     "homicide"
+    ],
+    "topics": [],
+    "related": [
+     "bill:2223435"
+    ]
+   },
+   {
+    "id": "news:i6dd7e86f",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "與 '조희대 탄핵' 의총 생중계에…한동훈 \"실시간으로 반박하겠다\"",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/586/0000143847",
+    "press": "시사저널",
+    "image": "",
+    "section": "more",
+    "score": 387.0,
+    "mentions": 25,
+    "entities": [],
     "concepts": [
      "impeachment"
     ],
     "topics": [],
-    "related": [],
-    "people": [
-     "wd-Q18733656",
-     "wd-Q119433619"
-    ]
+    "related": []
    },
    {
-    "id": "news:iaf53a29d",
+    "id": "news:i733f40a7",
     "date": "2026-12-08",
     "time": "",
-    "title": "조진웅, 오늘 TV 복귀… 정의로운 형사로 ‘두번째 시그널’ 시청자 만난다",
-    "summary": "소년범 의혹으로 은퇴한 지 1년만 주요 분량 편집 없이 방영될 예정 10대 시절 강도강간 등 강력범죄를 저질렀다는 의혹을 받는 등 소년범 전력이 알려진 후 연예계를 은퇴한 배우 조진웅(본명 조원준·50)이 7일 정의…",
-    "url": "https://n.news.naver.com/article/081/0003706570",
-    "press": "서울신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/31/0c6298d1a0663cde.webp",
-    "section": "issue",
-    "score": 118.0,
-    "mentions": 11,
-    "entities": [
-     "조진웅",
-     "TV",
-     "시그널",
-     "소년범"
-    ],
+    "title": "현직 부장판사, 조희대 탄핵 정국 \"1971년 유신 전야\" 빗대 비판",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/469/0000970123",
+    "press": "한국일보",
+    "image": "",
+    "section": "more",
+    "score": 163.0,
+    "mentions": 16,
+    "entities": [],
     "concepts": [
-     "sexual"
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i5b6ba809",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "[속보] “직장 내 괴롭힘에 불만”…부산 도시철도서 방화 시도한 20대 구속",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/087/0001236251",
+    "press": "강원일보",
+    "image": "",
+    "section": "more",
+    "score": 53.3,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
+     "arrest"
     ],
     "topics": [],
     "related": [
-     "prec:623713",
-     "prec:622245"
+     "prec:622977",
+     "prec:623029"
     ]
    },
    {
-    "id": "news:서울중앙지법단독부장판사도조희대탄핵",
+    "id": "news:i120df121",
     "date": "2026-12-08",
-    "time": "2026-12-07T22:12:00+09:00",
-    "title": "서울중앙지법 단독·부장판사도 ‘조희대 탄핵 반대’…일선 법원 확산",
+    "time": "",
+    "title": "'6명 숨진 반얀트리 리조트 화재' 시공사 경영진 징역 7년 선고",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBYNHZWSHBtN1M4Rm82MWgyWU5jTEpoSmFqUU9acnROdUtBZXROaV9zSGRNaXBnZjhERmFuTEtqWkMyRDlvN1JnYkRVc3I2X2Y2N1h2VlpQenAtOElaOXFSUWVzME4tdG9WQmRXSmpnYVlSdw?oc=5",
-    "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/5c/7671ba571f9af3bc.webp",
+    "url": "https://v.daum.net/v/20261208140300195",
+    "press": "노컷뉴스",
+    "image": "",
+    "section": "more",
+    "score": 49.0,
+    "mentions": 10,
+    "entities": [],
+    "concepts": [
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624315",
+     "prec:623069",
+     "expc:344367",
+     "expc:344347"
+    ]
+   },
+   {
+    "id": "news:ie6fd07f0",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "[속보]술자리서 한 번 보고 1290여회 스토킹에 협박까지…2000만 원 손해배상금 지급 판결",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/658/0000163352",
+    "press": "국제신문",
+    "image": "",
+    "section": "more",
+    "score": 41.9,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "damages"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624317",
+     "prec:624907",
+     "prec:624943",
+     "prec:623955"
+    ]
+   },
+   {
+    "id": "news:법사위조희대탄핵공방與법관집단행위野",
+    "date": "2026-12-08",
+    "time": "2026-12-08T12:51:00+09:00",
+    "title": "법사위 ‘조희대 탄핵’ 공방…與 “법관 집단행위” 野 “시간 끌겠다는 것”",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBfUzFlUnRfRnE5elNBek9objFjQ3J5R0xyaFRtM1R1MFhuZHlWNnRDbXplV3VPeDNRTGZCTXNQWFp0MFd6NDBhMnozUVl4WFgtdFRvUlA3SUR3aC01c1ZJa1ZhUUYtcjRzRXc5MDlqempRS2IySGU40gFmQVVfeXFMT0JxYm0zOUd6NHFTM1hDeWxVVHJlQndZLUtCWXlYTnNGSG4wTUhLVldaLWhPWTQwaklGRlk4dE4xeHN0Y0ZEUDA4dVVBSV90T05yTXk1Z3hLOTB2TG5IUmsxckxfdE9B?oc=5",
+    "press": "동아일보",
+    "image": "",
     "section": "주요",
     "score": 0.0,
     "mentions": 5,
@@ -83,17 +163,55 @@
     "related": []
    },
    {
-    "id": "news:ibc368c32",
+    "id": "news:대전도심강도살인피의자는32세지성오",
     "date": "2026-12-08",
-    "time": "",
-    "title": "조희대 탄핵, 민주당과 법원 누가 먼저 선 넘을까",
+    "time": "2026-12-08T09:05:00+09:00",
+    "title": "대전 도심 강도살인 피의자는 32세 지성오",
     "summary": "",
-    "url": "https://n.news.naver.com/article/308/0000039068",
-    "press": "시사IN",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVHBtVDFPZDd2RGVYbXNtc3czWE85eEJYSmFtaHdBaDROUjkxdkZOQjdxdVVtUi1WbGNRaTR3X2ozYmRDY0hRUUhDRGUzLXBud2F5UVBGNF9fb1NvUVY3dWRSMnk2bXdPRzlYZ3dJbnRoVXl0aDd3YnVhcmhZWnBIMXpsNEd3bFdmYzVpVU1nb2hLbTBJV0E?oc=5",
+    "press": "조선일보",
     "image": "",
-    "section": "more",
-    "score": 99.1,
-    "mentions": 11,
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "homicide"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:원광보건대학력누락한준호고발사건서울",
+    "date": "2026-12-08",
+    "time": "2026-12-08T11:42:00+09:00",
+    "title": "[단독] '원광보건대 학력 누락' 한준호 고발사건 서울중수청 반부패국 배당",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE43NDZ6OGlYRFYtdVBRZ2U2bW10eHRnTVdYVEVEekVEeVAwbUFXVlloTkNLZlM2cS0tWHJCRHRKZTIzbEdOcktEYmowWV80MUQtM0VhT0xQeXNiakJwNDFVT0ZmbHhLRGlNLXVOOTVrMkFPQXdnS2130gF3QVVfeXFMTXdpOVNJWTdOZUt3aW9sS2phdXZaRmNPSzlSaV96RWU0dndNbmxXb25wRlhRcWFOSUd3ckFOTFYxZUVwNlQtbXdnRTlYcGRvVlFSX1hjNEVlR0RaOGNOOHMtNE54bjJHS1U4VXVfSUttVXpveUMzSTg?oc=5",
+    "press": "MBC 뉴스",
+    "image": "",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "accusation"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:조희대탄핵반대결의에쓴소리낸현직부장",
+    "date": "2026-12-08",
+    "time": "2026-12-07T18:51:00+09:00",
+    "title": "[단독] ‘조희대 탄핵 반대 결의’에 쓴소리 낸 현직 부장판사 “‘법관동일체’처럼 움직이는 건 정치적 중립의무 위반”",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9mV2kwQ2o1bnMwcjM5RnE3UWZmbFMxTDVOdG1FU1g5V0NZNnZXNWVkbnFjYmhSTEpIZWdWQmI5OFBkLV9FRmVjdURDeUZ0WllFVnBNZEZ0TmJuZw?oc=5",
+    "press": "경향신문",
+    "image": "",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -102,67 +220,13 @@
     "related": []
    },
    {
-    "id": "news:i83ad24a8",
+    "id": "news:길거리서61만원빼앗고여성살해지성오",
     "date": "2026-12-08",
-    "time": "",
-    "title": "‘제자 성폭행’ 남경주, 징역 1년6개월 선고에 항소",
+    "time": "2026-12-08T09:12:00+09:00",
+    "title": "길거리서 61만원 빼앗고 여성 살해…지성오 신상공개",
     "summary": "",
-    "url": "https://n.news.naver.com/article/658/0000163340",
-    "press": "국제신문",
-    "image": "",
-    "section": "more",
-    "score": 59.4,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "appeal",
-     "sentence",
-     "sexual"
-    ],
-    "topics": [],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623839",
-     "prec:623713"
-    ]
-   },
-   {
-    "id": "news:if06fb784",
-    "date": "2026-12-08",
-    "time": "",
-    "title": "[단독] 공소청, 김세의 '쯔양 명예훼손' 재판부에 구속영장 발부 요청",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/629/0000559179",
-    "press": "더팩트",
-    "image": "",
-    "section": "more",
-    "score": 36.0,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "indictment",
-     "arrest",
-     "defamation"
-    ],
-    "topics": [
-     "defamation"
-    ],
-    "related": [
-     "prec:622251",
-     "prec:623017",
-     "prec:624315",
-     "detc:209433"
-    ]
-   },
-   {
-    "id": "news:대전도심강도살인피의자신상공개결정",
-    "date": "2026-12-08",
-    "time": "2026-12-07T16:26:00+09:00",
-    "title": "대전 도심 강도 살인 피의자 신상 공개 결정",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90b0szcHRldVY4SEd2Z1Q0THFGenNzRW05OXFTb0pFdDE5Q3pIajk0MFJDNGgwcExRdC1vVHpDSEc3cEgyTmZwaGdhNUZkcW02ZTZxeFpNZUtsSEk?oc=5",
-    "press": "KBS 뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9fSVdtVVQ3clpwSkoyS3hoNWdYdDdIQWZFYnlNV285eUFOWUVqZUFEWWlvLU9fb2JDUEpzb0tvWXBmdVhhTDJQUVlXMHAzR0ZnUnoxQ2llekVlcFg0cHhmdWlndDBLRTdX?oc=5",
+    "press": "한겨레",
     "image": "",
     "section": "정치",
     "score": 0.0,
@@ -178,43 +242,114 @@
     ]
    },
    {
-    "id": "news:남경주제자성폭행징역1년6개월1심에",
+    "id": "news:보안관리보고서허위작성의혹중앙선관위",
     "date": "2026-12-08",
-    "time": "2026-12-07T22:51:00+09:00",
-    "title": "남경주, ’제자 성폭행’ 징역 1년 6개월 1심에 불복",
+    "time": "2026-12-08T11:40:28+09:00",
+    "title": "'보안관리 보고서 허위 작성' 의혹 중앙선관위 추가 압수수색",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBUQUx2LVFhdDg4S3lsdE9LelZkZVBjb0p2OS1oYmpaWXNpZlZyXy1kQzVOZWt0M21zS1ptTW5ZMGRFMUZyQnUybENkQWJDbzZia01zRlVjT2lPdmZkWTdCVFJsN0dHdUU?oc=5",
-    "press": "연합뉴스TV",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9OdWtvN2dqOXdHSDRSN3hwQlRmSWIzOUpEXzdwdVlHOUVOSjFTWWg5TjJKR3hZLTVNYXpnREpmdHNqZlVqSW5pa19qUmZseXVKZDI2aE9PNHlIMVRVcXlQeVFWNzh1SERoN1F3R1dWZDY4N1M5WVVj0gF3QVVfeXFMTVJpUzVYekVFSl9KTjNhOTBhM25tcU5JbUtMQTZVOVl6ZnpPanV2dnZhTnpiWjZsZFlsT0NEdld0aVc5MEhqaG0zVFNBZVFRMGp3em9SeExiQ3N6RTVsUVRheXhTd1IxNFVTZ2trRGk0YTlZQWUtY2s?oc=5",
+    "press": "MBC 뉴스",
+    "image": "",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "search-seizure"
+    ],
+    "topics": [],
+    "related": [
+     "prec:622921"
+    ]
+   },
+   {
+    "id": "news:뉴욕지하철서중국계이민자사망이르게한",
+    "date": "2026-12-08",
+    "time": "2026-12-08T11:40:00+09:00",
+    "title": "뉴욕 지하철서 중국계 이민자 사망 이르게 한 10대 살인 혐의 적용",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBIZWlfbW95emdXbFhvMzRMNmo0TjdRUEZ5dTViNG80VFBSdzBBM2V6dUlLYnFRdHNETzY5eVZDOElzSjQ4OFBNTVlBZ2VKZ1VuVTA3Z0NaUHFDdw?oc=5",
+    "press": "경향신문",
+    "image": "",
+    "section": "세계",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "homicide"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:윤석열김용현징역23년무인기사건상고",
+    "date": "2026-12-08",
+    "time": "2026-12-08T11:51:07+09:00",
+    "title": "윤석열·김용현 '징역 23년' 무인기 사건 상고‥대법 판단 받는다",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5odUZPLVM0SG9PVW9EZ3pMbmFQY3dvUU45WG9TMjJfWFhIOENvTE00LU8ybEZ5N1NWUUdaeURhZ3B3MnlWT0x0ZGh3RVpGaG1rcEVLbHlLbE1ydnpoejZFVDJvT2xhX0lncTU2cGZjb0RQNEFtRnln0gF3QVVfeXFMUGZLODRUSzh5bGxsVVNCSW8zTGc2dEhsaHNfV2VxcVJzNTlGdWhOWmZpS3FxNm1QVlJ1eGJDaTduUnJDMEEtWXVnRzFaU2NjSXpHY2tjY0J1cENvUHBQU0pHQzd4eTU5a2RPRjRHemtCZ2J0cGxNWXc?oc=5",
+    "press": "MBC 뉴스",
+    "image": "",
+    "section": "IT·과학",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "final-appeal",
+     "sentence"
+    ],
+    "topics": [],
+    "related": [
+     "prec:624315",
+     "prec:624007",
+     "prec:623069",
+     "expc:344367"
+    ]
+   },
+   {
+    "id": "news:제자성폭행혐의남경주1심징역1년6개",
+    "date": "2026-12-08",
+    "time": "2026-12-08T07:42:30+09:00",
+    "title": "‘제자 성폭행 혐의’ 남경주, 1심 징역 1년6개월에 불복 항소",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tSUQ1YUpOTkc3ckt1ZnF6YWhSZDdjUWxFeTV3YXE0bVRVUDRSZVAxQm5KaDJTVFJ6MGtQdUdraXZGc1g2Wlp5SXNnNy1kTEF4ZXUzbDdYWDlmSE0?oc=5",
+    "press": "경기일보",
     "image": "",
     "section": "연예",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
     "concepts": [
+     "appeal",
      "sentence",
      "sexual"
     ],
     "topics": [],
     "related": [
-     "prec:623713",
-     "prec:624315",
-     "prec:623069",
-     "prec:622245"
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:623713"
     ]
    },
    {
-    "id": "news:공소청김세의보석석방당일쯔양명예훼손",
-    "date": "2026-12-08",
-    "time": "2026-12-07T17:15:00+09:00",
+    "id": "news:i148dea41",
+    "date": "2026-12-07",
+    "time": "",
     "title": "공소청, 김세의 보석 석방 당일 ‘쯔양 명예훼손’ 사건으로 구속영장 발부 요청",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1wNG1HbkFLb1lIRVhDOEpKcm1GNUlLYzQ2Y2RwWG10eEQ3TGVrcFRzNGJZYzdhdjJoMkltRWU0WDByNmhLOEFVY0k2al90U1ZKYkRpY1c4MURyd9IBX0FVX3lxTE5OcGplQjBLMkhXS1ZuZFFyMlp3b1Q5QXFwMW1ndHozbGtnbjVodVYwSldkLW5KMGNNUi11NUZZR3cwMldYeUI2SVJWVW1GWTlUSjZNYlcya0ViejBLS09v?oc=5",
+    "summary": "공소청이 배우 김수현씨에 대한 명예훼손 등 혐의로 구속 기소됐다가 보석으로 풀려난 유튜브 채널 ‘가로세로연구소’(가세연) 대표 김세의씨에 대해 구속영장 발부를 요청했다.",
+    "url": "https://n.news.naver.com/article/032/0003487492",
     "press": "경향신문",
-    "image": "",
-    "section": "연예",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
+    "image": "https://imgnews.pstatic.net/image/032/2026/12/07/0003487492_001_20261207171608753.jpg?type=w800",
+    "section": "issue",
+    "score": 82.0,
+    "mentions": 10,
+    "entities": [
+     "공소청",
+     "김세",
+     "김세의",
+     "쯔양"
+    ],
     "concepts": [
      "indictment",
      "arrest",
@@ -791,7 +926,7 @@
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
   "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
-  "count": 12,
+  "count": 11,
   "items": [
    {
     "id": "wd-Q18733656",
@@ -802,7 +937,6 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
-     "news:icf24c0b9",
      "news:id596bf6b",
      "news:i2a2a305c",
      "news:ia50bd266",
@@ -961,21 +1095,6 @@
     "concepts": [
      "appeal",
      "sentence",
-     "impeachment"
-    ]
-   },
-   {
-    "id": "wd-Q119433619",
-    "name": "송승용",
-    "role": "정치인",
-    "org": "더불어민주당",
-    "category": "정치·행정",
-    "photo": "",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q119433619",
-    "news": [
-     "news:icf24c0b9"
-    ],
-    "concepts": [
      "impeachment"
     ]
    },
@@ -1519,21 +1638,21 @@
    "prec": 20,
    "detc": 1,
    "expc": 6,
-   "bill": 27,
+   "bill": 28,
    "news": 0
   },
   "phishing": {
    "prec": 1,
    "detc": 0,
    "expc": 0,
-   "bill": 0,
+   "bill": 1,
    "news": 0
   },
   "dismissal": {
    "prec": 4,
    "detc": 1,
    "expc": 4,
-   "bill": 2,
+   "bill": 3,
    "news": 1
   },
   "wages": {
@@ -1569,7 +1688,7 @@
    "detc": 0,
    "expc": 0,
    "bill": 0,
-   "news": 3
+   "news": 2
   },
   "insurance": {
    "prec": 7,

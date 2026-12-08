@@ -1,6 +1,6 @@
 {
   "schema": "letslaw.archive_sync.v2",
-  "updated_at": "2026-12-08T09:26:31+09:00",
+  "updated_at": "2026-12-08T15:18:27+09:00",
   "decisions_in_db": {
     "prec": 0,
     "detc": 38760,
@@ -9,8 +9,8 @@
   },
   "decc": {
     "inserted": 0,
-    "updated": 6251,
+    "updated": 6346,
     "in_db": 35352,
-    "archive_rows": 6251
+    "archive_rows": 6346
   }
 }
