@@ -8,7 +8,7 @@
   const PAGE = 40;
   const S = {
     manifest: null, topics: [], type: 'prec', year: 'latest', cat: 'all', q: '',
-    rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false,
+    rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false, searchToken: 0,
   };
   const params = new URLSearchParams(location.search);
 
@@ -129,12 +129,26 @@
 
   async function runSearch(q) {
     S.q = q.trim();
-    if (!S.q) { S.source = S.topic ? 'topic' : S.type; loadAll(); return; }
-    $('#list').innerHTML = '<p class="empty">전체 색인을 불러오는 중…</p>';
-    const hits = await L.searchAll(S.q, { type: S.type, limit: 3000 });
-    const out = hits.map(h => ({ t: h.t, seq: h.seq, title: h.title, date: h.date, no: '', org: '', cat: '', snip: '' }));
-    S.rows = out; S.source = 'search'; S.shown = PAGE;
-    S.seenNote = out.length >= 3000 ? '앞 3,000건까지 표시' : '전체 색인 검색';
+    S.shown = PAGE;
+    if (!S.q) { S.source = S.topic ? 'topic' : S.type; S.seenNote = ''; loadAll(); return; }
+    // 1) 지금 보고 있는 목록 안에서 먼저 찾는다 — 네트워크 없이 바로 걸러진다(입력창 이름 그대로 '이 목록에서 찾기').
+    S.source = 'local';
+    S.seenNote = '지금 목록에서 찾기 · 다른 연도는 상단 검색';
+    renderCats(); drawList();
+    if (filtered().length) return;
+    // 2) 이 목록에 없을 때만 전체 색인(유형·연도 묶음)을 최신 연도부터 읽는다.
+    const token = ++S.searchToken;
+    S.source = 'search';
+    S.seenNote = '목록에 없어 전체 색인에서 찾는 중…';
+    drawList();
+    const hits = await L.searchAll(S.q, { type: S.type, limit: 600, onProgress: (n, shard) => {
+      if (token !== S.searchToken) return;
+      S.seenNote = `전체 색인 ${shard ? `${shard.y === '0000' ? '연도 미상' : shard.y + '년'}까지 ` : ''}${fmtN(n)}건… 찾는 중`;
+      drawList();
+    } });
+    if (token !== S.searchToken) return;
+    S.rows = hits.map(h => ({ t: h.t, seq: h.seq, title: h.title, date: h.date, no: '', org: '', cat: '', snip: '' }));
+    S.seenNote = hits.length >= 600 ? '전체 색인 — 앞 600건 표시' : '전체 색인 검색';
     renderCats(); drawList();
   }
 
