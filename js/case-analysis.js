@@ -313,18 +313,20 @@
     const d = A.global;
     if (!d || !d.items) { box.innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>'; return; }
     box.innerHTML = `<div class="an-meta"><span><b class="num" style="color:var(--ink)">${fmtN(d.count)}</b>건</span><span>${esc(d.source || '')}</span></div>
-      <div class="gl-grid">${d.items.map(it => `
-        <a class="gl-card" href="${esc(it.wikipedia)}" target="_blank" rel="noopener">
-          <span class="gl-img">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="gl-ph">${ic('gavel', 'lg')}</span>`}</span>
-          <span class="gl-body">
+      <div class="gl-grid">${d.items.map(it => {
+        const q = encodeURIComponent(`${it.title} 판결`);
+        return `<article class="gl-card">
+          <a class="gl-img" href="${esc(it.wikipedia)}" target="_blank" rel="noopener">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="gl-ph">${ic('gavel', 'lg')}</span>`}</a>
+          <div class="gl-body">
             <span class="gl-k">${esc(it.year || '연도 미상')}${it.country ? ` · ${esc(it.country)}` : ''}</span>
-            <b class="gl-t">${esc(it.title)}</b>
+            <a class="gl-t" href="${esc(it.wikipedia)}" target="_blank" rel="noopener">${esc(it.title)}</a>
             ${it.ko_label && it.ko_label !== it.title ? `<span class="gl-ko">${esc(it.ko_label)}</span>` : ''}
             <span class="gl-sum">${esc(it.summary)}</span>
-            <span class="gl-foot">위키백과 ${ic('ext', 'sm')}</span>
-          </span>
-        </a>`).join('')}</div>
-      <p class="an-note">${ic('info')} ${esc(d.license_note || '')} · 각 카드를 누르면 원문 문서로 이동합니다.</p>`;
+            <span class="gl-foot"><a href="${esc(it.wikipedia)}" target="_blank" rel="noopener">위키백과 ${ic('ext', 'sm')}</a><a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener">뉴스 찾기</a></span>
+          </div>
+        </article>`;
+      }).join('')}</div>
+      <p class="an-note">${ic('info')} ${esc(d.license_note || '')} · 카드를 누르면 원문 문서로, '뉴스 찾기'는 그 사건의 보도를 검색합니다.</p>`;
   }
 
   /* ------------------------------------------------------------ 사건 상세 */

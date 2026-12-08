@@ -139,6 +139,8 @@ def main() -> int:
             title = ko_link
         if not extract or len(extract) < 80:
             return
+        if lang == "ko" and "사건" not in title:
+            return          # 분류에 딸려 온 인물·종교 단체 문서는 사건이 아니다
         ko_label = ((ent.get("labels", {}).get("ko") or {}).get("value") or "").strip()
         image = ""
         p18 = claim_value(ent, "P18")
@@ -150,9 +152,9 @@ def main() -> int:
             if "/wikipedia/commons/" in thumb:      # 공용(자유 라이선스) 파일만
                 image = thumb
         date = claim_value(ent, "P585")
-        year = date[1:5] if date else ""
+        year = date[1:5] if date else ""      # 없으면 첫 문장에서만 찾는다(생년을 사건 연도로 쓰지 않는다)
         if not year:
-            m = re.search(r"(1[89]\d{2}|20\d{2})", extract)
+            m = re.search(r"(1[89]\d{2}|20\d{2})", extract[:160])
             year = m.group(1) if m else ""
         country = label(claim_value(ent, "P17"))
         if not country and "대한민국" in title:
@@ -181,7 +183,7 @@ def main() -> int:
     for title, page in en_info.items():
         add(title, page, "en")
 
-    rows = sorted(items.values(), key=lambda r: (r["year"] or "9999"))
+    rows = sorted(items.values(), key=lambda r: (r["year"] or "0000"), reverse=True)
     (OUT.parent).mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "schema": "letslaw.global_crimes.v1",

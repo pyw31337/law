@@ -157,3 +157,11 @@ html[data-theme="dark"] .an-score b, html[data-theme="dark"] .ch-year { color: #
   .gl-t { font-size: 14px; }
   .an-cards { gap: 22px; }
 }
+
+/* 세계 사례 카드 — 카드 전체가 링크가 아니라 제목·이미지·뉴스 링크로 나뉜다 */
+.gl-card { display: grid; gap: 10px; align-content: start; }
+.gl-t { color: var(--ink); }
+.gl-t:hover { color: var(--blue-d); text-decoration: underline; }
+.gl-foot { display: flex; gap: 12px; }
+.gl-foot a { display: inline-flex; align-items: center; gap: 3px; color: var(--blue-d); font-weight: 650; }
+.gl-foot a:hover { text-decoration: underline; }
