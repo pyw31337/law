@@ -77,8 +77,14 @@
     const box = $('#list');
     const html = visible.map(L.rowHTML).join('');
     if (append) box.insertAdjacentHTML('beforeend', html);
+    else if (!html && S.searching) box.innerHTML = `<p class="empty" role="status">‘${esc(S.q)}’을(를) 전체 색인에서 찾는 중입니다…</p>`;
+    else if (!html && S.searchError) box.innerHTML = `<p class="empty" role="alert">검색 색인을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-search>다시 시도</button></p>`;
+    else if (!html && S.q) box.innerHTML = `<p class="empty">‘${esc(S.q)}’에 맞는 판례·결정이 없습니다. 단어를 줄이거나 다른 표현으로 찾아보세요(예: 전세금 → 보증금).<br><button type="button" class="btn-retry" data-clear-search>검색어 지우기</button></p>`;
     else box.innerHTML = html || `<p class="empty">조건에 맞는 자료가 없습니다. 검색어를 줄이거나 유형·연도를 바꿔 보세요.</p>`;
     const demo = S.topic ? `‘${esc(S.topic.name)}’ 상황에서 ` : '';
+    // 찾는 동안에는 '0건 중 0건'을 보이지 않는다 — 결과가 없는 것처럼 읽힌다.
+    if (!S.searching && !rows.length && S.q) { $('#listMeta').innerHTML = `<span>${S.source === 'search' ? '전체 색인에서도' : '이 목록에서'} 찾지 못했습니다</span>`; $('#pager').innerHTML = ''; return; }
+    if (S.searching && !rows.length) { $('#listMeta').innerHTML = `<span>${S.seenNote || '찾는 중…'}</span>`; $('#pager').innerHTML = ''; return; }
     $('#listMeta').innerHTML = `<span>${demo}${S.source === 'search' ? '전체 색인에서 ' : ''}<b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>건 표시</span>
       <span>${S.seenNote || ''}</span>`;
     $('#pager').innerHTML = rows.length > S.shown
@@ -138,6 +144,7 @@
   async function runSearch(q) {
     S.q = q.trim();
     S.shown = PAGE;
+    S.searching = false; S.searchError = false;
     if (!S.q) { S.source = S.topic ? 'topic' : S.type; S.seenNote = ''; loadAll(); return; }
     // 1) 지금 보고 있는 목록 안에서 먼저 찾는다 — 네트워크 없이 바로 걸러진다(입력창 이름 그대로 '이 목록에서 찾기').
     S.source = 'local';
@@ -148,13 +155,22 @@
     const token = ++S.searchToken;
     S.source = 'search';
     S.seenNote = '목록에 없어 전체 색인에서 찾는 중…';
+    S.searching = true; S.searchError = false;
     drawList();
-    const hits = await L.searchAll(S.q, { type: S.type, limit: 600, onProgress: (n, shard) => {
+    let hits;
+    try {
+      hits = await L.searchAll(S.q, { type: S.type, limit: 600, onProgress: (n, shard) => {
+        if (token !== S.searchToken) return;
+        S.seenNote = `전체 색인 ${shard ? `${shard.y === '0000' ? '연도 미상' : shard.y + '년'}까지 ` : ''}살펴보는 중${n ? ` · ${fmtN(n)}건 찾음` : '…'}`;
+        drawList();
+      } });
+    } catch (e) {
       if (token !== S.searchToken) return;
-      S.seenNote = `전체 색인 ${shard ? `${shard.y === '0000' ? '연도 미상' : shard.y + '년'}까지 ` : ''}${fmtN(n)}건… 찾는 중`;
-      drawList();
-    } });
+      S.searching = false; S.searchError = true; S.rows = []; S.seenNote = '';
+      drawList(); return;
+    }
     if (token !== S.searchToken) return;
+    S.searching = false;
     S.rows = hits.map(h => ({ t: h.t, seq: h.seq, title: h.title, date: h.date, no: '', org: '', cat: '', snip: '' }));
     S.seenNote = hits.length >= 600 ? '전체 색인 — 앞 600건 표시' : '전체 색인 검색';
     renderCats(); drawList();
@@ -177,6 +193,8 @@
       if (e.target.closest('[data-more]')) { S.shown += PAGE; drawList(true); }
       const c = e.target.closest('[data-cat]');
       if (c) { S.cat = c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }
+      if (e.target.closest('[data-retry-search]')) runSearch(S.q);
+      if (e.target.closest('[data-clear-search]')) { const i = $('#listQ'); if (i) { i.value = ''; i.focus(); } runSearch(''); }
     });
     let timer = 0;
     $('#listQ').addEventListener('input', e => {

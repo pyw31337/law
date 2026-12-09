@@ -834,3 +834,6 @@ html[data-theme="dark"] .dock .box { box-shadow: 0 24px 48px -24px rgba(0, 0, 0,
 /* 다크 테마 — 같은 이유로 밝은 판 */
 html[data-theme="dark"] .lds-brand__sym { background: #F4F4F5; padding: 1px; border-radius: 3px; box-sizing: content-box; }
 .lds-brand + .num { margin-left: 2px; }
+
+/* 1단계: 검색 오류·빈 결과의 다시 시도/지우기 버튼 (2026-12-09) */
+.btn-retry{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 16px;border:1px solid var(--line,#d0d5dd);border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}

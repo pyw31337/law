@@ -319,11 +319,21 @@ window.LAW = (() => {
     const body = $('#searchBody');
     if (!q) { body.innerHTML = '<p class="empty">검색어를 입력하세요.</p>'; return; }
     const token = ++searchToken;
-    body.innerHTML = '<p class="empty">색인에서 찾는 중…</p>';
-    const out = await searchAll(raw, { limit: 60, onProgress: (n, shard) => {
+    body.innerHTML = `<p class="empty" role="status">‘${esc(raw)}’을(를) 색인에서 찾는 중입니다…</p>`;
+    let out;
+    try {
+      out = await searchAll(raw, { limit: 60, onProgress: (n, shard) => {
+        if (token !== searchToken) return;
+        // 진행 중 '0건'은 결과 없음처럼 읽히므로, 찾은 것이 생긴 뒤에만 숫자를 보인다.
+        const where = shard ? `${esc(shard.y)}년 ${esc(TYPE[shard.t] || '')}까지 살펴보는 중` : '찾는 중';
+        body.innerHTML = `<p class="empty" role="status">${where}${n ? ` · ${fmtN(n)}건 찾음` : '…'}</p>`;
+      } });
+    } catch (e) {
       if (token !== searchToken) return;
-      body.innerHTML = `<p class="empty">${shard ? `${esc(shard.y)}년 ${esc(TYPE[shard.t] || '')}까지 ${fmtN(n)}건…` : '찾는 중…'}</p>`;
-    } });
+      body.innerHTML = `<p class="empty" role="alert">검색 색인을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" id="searchRetry">다시 시도</button></p>`;
+      const b = $('#searchRetry'); if (b) b.addEventListener('click', () => runSearch(raw));
+      return;
+    }
     if (token !== searchToken) return;
     if (!out.length) {
       body.innerHTML = `<p class="empty">‘${esc(raw)}’에 맞는 자료가 없습니다. <a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(raw)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a></p>`;
