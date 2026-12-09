@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-08T15:26:54+09:00",
+ "generated_at": "2026-12-09T13:10:30+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
@@ -8,8 +8,8 @@
  },
  "summary": {
   "checks": 13,
-  "records": 5050,
-  "passed": 2448,
+  "records": 5047,
+  "passed": 2445,
   "flagged": 32,
   "unverified": 2570
  },
@@ -1599,100 +1599,51 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 35,
-   "passed": 35,
+   "total": 32,
+   "passed": 32,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:ie9f6a08a",
-     "title": "대전 '30대 여성 강도살인' 피의자 신상공개…32세 지성오",
-     "press": "SBS",
+     "id": "news:i3438dea0",
+     "title": "[속보] 범여권 5당, 조희대 대법원장 '탄핵소추안' 발의…헌정 사상 두 번째",
+     "press": "kbc광주방송",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i6dd7e86f",
-     "title": "與 '조희대 탄핵' 의총 생중계에…한동훈 \"실시간으로 반박하겠다\"",
-     "press": "시사저널",
+     "id": "news:i595658e5",
+     "title": "[속보] 법무부, 가석방 없는 무기징역 도입 추진",
+     "press": "머니투데이",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i733f40a7",
-     "title": "현직 부장판사, 조희대 탄핵 정국 \"1971년 유신 전야\" 빗대 비판",
-     "press": "한국일보",
+     "id": "news:i0967eee8",
+     "title": "'조희대 탄핵안' 오늘 발의...\"이번 주 처리 방침\"",
+     "press": "YTN",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i5b6ba809",
-     "title": "[속보] “직장 내 괴롭힘에 불만”…부산 도시철도서 방화 시도한 20대 구속",
-     "press": "강원일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i120df121",
-     "title": "'6명 숨진 반얀트리 리조트 화재' 시공사 경영진 징역 7년 선고",
-     "press": "노컷뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ie6fd07f0",
-     "title": "[속보]술자리서 한 번 보고 1290여회 스토킹에 협박까지…2000만 원 손해배상금 지급 판결",
-     "press": "국제신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:법사위조희대탄핵공방與법관집단행위野",
-     "title": "법사위 ‘조희대 탄핵’ 공방…與 “법관 집단행위” 野 “시간 끌겠다는 것”",
-     "press": "동아일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:대전도심강도살인피의자는32세지성오",
-     "title": "대전 도심 강도살인 피의자는 32세 지성오",
+     "id": "news:민주당조대법원장탄핵안발의야4당과함",
+     "title": "[속보] 민주당, 조 대법원장 탄핵안 발의…야4당과 함께 제출",
      "press": "조선일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:원광보건대학력누락한준호고발사건서울",
-     "title": "[단독] '원광보건대 학력 누락' 한준호 고발사건 서울중수청 반부패국 배당",
+     "id": "news:범여권조희대대법원장탄핵소추안발의‥",
+     "title": "[속보] 범여권, 조희대 대법원장 탄핵소추안 발의‥오후 본회의 보고",
      "press": "MBC 뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:조희대탄핵반대결의에쓴소리낸현직부장",
-     "title": "[단독] ‘조희대 탄핵 반대 결의’에 쓴소리 낸 현직 부장판사 “‘법관동일체’처럼 움직이는 건 정치적 중립의",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:길거리서61만원빼앗고여성살해지성오",
-     "title": "길거리서 61만원 빼앗고 여성 살해…지성오 신상공개",
-     "press": "한겨레",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:보안관리보고서허위작성의혹중앙선관위",
-     "title": "'보안관리 보고서 허위 작성' 의혹 중앙선관위 추가 압수수색",
-     "press": "MBC 뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:뉴욕지하철서중국계이민자사망이르게한",
-     "title": "뉴욕 지하철서 중국계 이민자 사망 이르게 한 10대 살인 혐의 적용",
-     "press": "경향신문",
+     "id": "news:메가스피드엔비디아칩유출창구美법무부",
+     "title": "\"메가스피드, 엔비디아 칩 '유출창구'\"…美 법무부, 中 사업가 추가 기소",
+     "press": "머니투데이",
      "status": "ok",
      "note": ""
     },
@@ -1704,9 +1655,37 @@
      "note": ""
     },
     {
+     "id": "news:잠정조치기간황정민또스토킹혐의40대",
+     "title": "'잠정조치 기간 황정민 또 스토킹' 혐의 40대 여성 구속",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
      "id": "news:제자성폭행혐의남경주1심징역1년6개",
      "title": "‘제자 성폭행 혐의’ 남경주, 1심 징역 1년6개월에 불복 항소",
      "press": "경기일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i1dc87e77",
+     "title": "[속보] 민주, 이번주 조희대 탄핵소추안 처리하기로",
+     "press": "연합뉴스TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i44cf8b82",
+     "title": "'중학교 흉기난동 살인' 김건학 구속적부심 청구…\"병원 가야\"",
+     "press": "kbc광주방송",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:idb0f0ac9",
+     "title": "“노소영, 칡 캐고 아프리카 가”…건강상 불출석에 공소청 반발",
+     "press": "중앙일보",
      "status": "ok",
      "note": ""
     },
@@ -1812,6 +1791,27 @@
      "id": "news:ia50bd266",
      "title": "조희대 탄핵 추진에 판사들 ‘부글부글’… 30일 법관회의 촉각",
      "press": "국민일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:icfe147e1",
+     "title": "한덕수 '파기환송' 후폭풍...'탄핵 추진'에 조희대 묵묵부답",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ifb5b3124",
+     "title": "박지윤 ‘이혼 악플러’ 잡고 보니 전남편 최동석…명예훼손 혐의 송치",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie24a6ac2",
+     "title": "[속보] 김민석 \"조희대 탄핵해야겠다 판단\"… 한덕수 파기환송에 \"역사적 반역\"",
+     "press": "한국일보",
      "status": "ok",
      "note": ""
     }
@@ -2427,8 +2427,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q22686",
-     "value": "도널드 트럼프 141건",
+     "id": "wd-Q18733656",
+     "value": "조희대 150건",
      "status": "ok",
      "note": ""
     },
@@ -2436,8 +2436,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q18733656",
-     "value": "조희대 129건",
+     "id": "wd-Q22686",
+     "value": "도널드 트럼프 112건",
      "status": "ok",
      "note": ""
     },
@@ -2446,7 +2446,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q239656",
-     "value": "이창동 26건",
+     "value": "이창동 25건",
      "status": "ok",
      "note": ""
     },
@@ -2454,8 +2454,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ie9f6a08a",
-     "value": "27건",
+     "id": "news:i3438dea0",
+     "value": "57건",
      "status": "ok",
      "note": ""
     },
@@ -2463,8 +2463,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i6dd7e86f",
-     "value": "25건",
+     "id": "news:i595658e5",
+     "value": "22건",
      "status": "ok",
      "note": ""
     },
@@ -2472,8 +2472,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i733f40a7",
-     "value": "16건",
+     "id": "news:i0967eee8",
+     "value": "11건",
      "status": "ok",
      "note": ""
     },
@@ -2481,34 +2481,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i5b6ba809",
-     "value": "8건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i120df121",
-     "value": "10건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ie6fd07f0",
-     "value": "6건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:법사위조희대탄핵공방與법관집단행위野",
+     "id": "news:민주당조대법원장탄핵안발의야4당과함",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2517,7 +2490,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:대전도심강도살인피의자는32세지성오",
+     "id": "news:범여권조희대대법원장탄핵소추안발의‥",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2526,43 +2499,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:원광보건대학력누락한준호고발사건서울",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:조희대탄핵반대결의에쓴소리낸현직부장",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:길거리서61만원빼앗고여성살해지성오",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:보안관리보고서허위작성의혹중앙선관위",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:뉴욕지하철서중국계이민자사망이르게한",
+     "id": "news:메가스피드엔비디아칩유출창구美법무부",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2580,8 +2517,44 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
+     "id": "news:잠정조치기간황정민또스토킹혐의40대",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
      "id": "news:제자성폭행혐의남경주1심징역1년6개",
      "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i1dc87e77",
+     "value": "47건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i44cf8b82",
+     "value": "15건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:idb0f0ac9",
+     "value": "6건",
      "status": "ok",
      "note": ""
     },
@@ -2690,6 +2663,33 @@
      "field": "mentions",
      "id": "news:i2a2a305c",
      "value": "14건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i01d40a48",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i06c710c5",
+     "value": "8건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ia50bd266",
+     "value": "20건",
      "status": "ok",
      "note": ""
     }
@@ -3296,6 +3296,13 @@
    "date": "2026-12-08",
    "records": 5050,
    "passed": 2448,
+   "flagged": 32,
+   "unverified": 2570
+  },
+  {
+   "date": "2026-12-09",
+   "records": 5047,
+   "passed": 2445,
    "flagged": 32,
    "unverified": 2570
   }

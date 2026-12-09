@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.analysis.trends.v1",
- "generated_at": "2026-12-08T20:52:21+09:00",
+ "generated_at": "2026-12-09T13:26:17+09:00",
  "basis": "사건별 대표 심급(1심 우선)의 선고형",
  "trends": {
   "사기·횡령·배임": {
@@ -740,7 +740,7 @@
    "2010년대": {
     "n": 22,
     "median": 1.0,
-    "mean": 1.41,
+    "mean": 1.4,
     "max": 6.0,
     "suspended_rate": 31.8,
     "over10_rate": 0.0,

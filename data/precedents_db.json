@@ -1,14 +1,14 @@
 {
   "status": "LIVE_AND_CURATED",
   "crawling_mode": "KOREAN_LAWGO_PLUS_ASSEMBLY_MIRROR",
-  "updated_at": "2026-12-08T15:26:37+09:00",
+  "updated_at": "2026-12-09T13:10:04+09:00",
   "counts": {
     "curated_seed": 6,
     "external_precedents_synced": 1646,
     "external_constitutional_synced": 300,
     "external_interpretations_synced": 513,
     "assembly_bills_retained": 434,
-    "lawgo_archive_total": 66063
+    "lawgo_archive_total": 66362
   },
   "total_cases": 66,
   "cases": [
