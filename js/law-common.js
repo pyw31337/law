@@ -307,9 +307,21 @@ window.LAW = (() => {
       $('#searchNote').textContent = '검색 색인을 불러오지 못했습니다';
     }
   }
+  // 2단계: 검색어를 주소(?q=)에 남겨 결과를 공유하거나 새로고침해도 같은 검색을 다시 연다.
+  // 판례 목록(cases.html)은 ?q=를 목록 검색에 이미 쓰므로 건드리지 않는다.
+  function syncQueryParam(v) {
+    if (document.getElementById('listQ')) return;
+    try {
+      const u = new URL(location.href);
+      const t = (v || '').trim();
+      if (t) u.searchParams.set('q', t); else u.searchParams.delete('q');
+      if (u.href !== location.href) history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch { /* 주소 갱신 실패는 검색 동작에 영향을 주지 않는다 */ }
+  }
   function closeSearch() {
     const el = $('#searchOverlay');
     if (!el) return;
+    syncQueryParam('');
     el.classList.remove('on'); el.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
   }
@@ -317,6 +329,7 @@ window.LAW = (() => {
   async function runSearch(raw) {
     const q = (raw || '').trim().toLowerCase();
     const body = $('#searchBody');
+    syncQueryParam(raw);
     if (!q) { body.innerHTML = '<p class="empty">검색어를 입력하세요.</p>'; return; }
     const token = ++searchToken;
     body.innerHTML = `<p class="empty" role="status">‘${esc(raw)}’을(를) 색인에서 찾는 중입니다…</p>`;
@@ -403,6 +416,8 @@ window.LAW = (() => {
   // 이미 열려 있는 링크(#item=)로 들어오면 그 항목을 연다
   const hashItem = /^#item=([a-z]+):(.+)$/.exec(location.hash);
   const boot = () => {
+    const sharedQ = new URLSearchParams(location.search).get('q');
+    if (sharedQ && sharedQ.trim() && !document.getElementById('listQ')) { openSearch(sharedQ.trim()); return; }
     if (hashItem) {
       openItem({ t: hashItem[1], seq: decodeURIComponent(hashItem[2]), title: '자료 보기', url: itemUrl(hashItem[1], hashItem[2]) });
     }
