@@ -63,7 +63,7 @@
     $('#heroBgs').innerHTML = heroItems.map((n, i) => `<div class="bg${i ? '' : ' on'}"><img src="${esc(safeUrl(n.image))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;></div>'"></div>`).join('');
     $('#heroRail').innerHTML = heroItems.map((n, i) => `<button type="button" role="tab" aria-current="${i === 0}" data-i="${i}" style="--dur:${HERO_MS}ms">
       <div class="im"><img src="${esc(safeUrl(n.image))}" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div>
-      <span class="t">${esc(n.title)}</span><small>${esc(n.press || '')}</small></button>`).join('');
+      <span class="t">${esc(n.title)}</span><small>${L.brand(n.press, { size: 'sm' })}</small></button>`).join('');
     $('#heroTotal').textContent = String(heroItems.length).padStart(2, '0');
     $('#heroRail').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) showHero(+b.dataset.i, true); });
     $('#heroToggle').addEventListener('click', () => { heroPaused = !heroPaused; syncHeroToggle(); heroPaused ? clearTimeout(heroTimer) : schedHero(); });
@@ -84,12 +84,12 @@
     $('#heroIdx').textContent = String(i + 1).padStart(2, '0');
     const cname = n.concepts && S.concepts ? (n.concepts[0] && S.concepts.find(c => c.id === n.concepts[0])) : null;
     $('#heroText').innerHTML = `
-      <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span>${esc(n.press || '')}</span><span>${esc(n.time ? relTime(n.time) : dotDate(n.date))}</span></div>
+      <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span>${L.brand(n.press, { size: 'sm' })}</span><span>${esc(n.time ? relTime(n.time) : dotDate(n.date))}</span></div>
       <h1>${esc(n.title)}</h1>
       ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : ''}
       ${cname ? `<div class="issues"><em>법률 쟁점</em><button type="button" data-topic="${esc(cname.topic || '')}">${esc(cname.name)}</button></div>` : ''}
       <div class="cta"><a class="btn wht" href="cases.html">판례·결정 찾아보기 ${ic('arrow', 'sm')}</a>${n.url ? `<a class="btn ghost" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">기사 원문 ${ic('ext', 'sm')}</a>` : ''}</div>`;
-    $('#heroCredit').innerHTML = `사진·기사 ${esc(n.press || '')} · 뉴스보드 수집 ${esc(relTime(S.linked.generated_at))}`;
+    $('#heroCredit').innerHTML = `사진·기사 ${L.brand(n.press, { size: 'sm' })} · 뉴스보드 수집 ${esc(relTime(S.linked.generated_at))}`;
     if (user) { heroPaused = false; syncHeroToggle(); }
     schedHero();
   }
@@ -111,7 +111,7 @@
       const leg = (c.prec || 0) + (c.detc || 0) + (c.expc || 0) + (c.decc || 0);
       return `<button class="tile" type="button" data-topic="${esc(t.id)}" aria-pressed="false">
         <span class="ico">${ic(t.icon, 'lg')}</span><b>${esc(t.name)}</b><span class="q">${esc(t.q)}</span>
-        <span class="cnt">법제처 자료 <b class="num">${fmtN(leg)}</b> · 의안 <b class="num">${fmtN(c.bill || 0)}</b></span></button>`;
+        <span class="cnt"><span class="ci">${L.brand('법제처', { size: 'chip' })} 자료 <b class="num">${fmtN(leg)}</b></span><span class="ci">${L.brand('국회', { size: 'chip' })} 의안 <b class="num">${fmtN(c.bill || 0)}</b></span></span></button>`;
     }).join('');
     $('#exStamp').textContent = S.manifest ? `자료 동기화 ${dotDate((S.manifest.generated_at || '').slice(0, 10))}` : '';
   }
@@ -151,7 +151,7 @@
       </div>
       <aside class="side">
         <div><h4 class="h4">렛츠로에 모인 자료</h4><div class="mini-bars">${bar('판례', c.prec)}${bar('헌재 결정', c.detc)}${bar('법령해석', c.expc)}${bar('행정심판', c.decc)}${bar('국회 의안', c.bill)}</div>
-          <p class="src-line">${ic('info')}제목·요지에 이 상황의 단어가 2개 이상 겹치거나 같은 법률 분야인 자료를 셉니다(넓게 잡으면 ${fmtN((data.loose_counts?.prec || 0) + (data.loose_counts?.detc || 0) + (data.loose_counts?.expc || 0) + (data.loose_counts?.decc || 0))}건) · 법제처 국가법령정보센터·열린국회정보</p></div>
+          <p class="src-line">${ic('info')}제목·요지에 이 상황의 단어가 2개 이상 겹치거나 같은 법률 분야인 자료를 셉니다(넓게 잡으면 ${fmtN((data.loose_counts?.prec || 0) + (data.loose_counts?.detc || 0) + (data.loose_counts?.expc || 0) + (data.loose_counts?.decc || 0))}건) · ${L.brand('법제처 국가법령정보센터', { size: 'chip' })}·${L.brand('열린국회정보', { size: 'chip' })}</p></div>
         <div><h4 class="h4">도움받을 곳</h4>${t.agencies.map(a => `<div class="agency"><div><b>${esc(a.name)}</b>${a.url ? `<a class="web" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ${ic('ext', 'sm')}</a>` : ''}</div>${a.tel ? `<a class="tel" href="tel:${esc(a.tel.replace(/-/g, ''))}">${ic('phone', 'sm')}${esc(a.tel)}</a>` : ''}</div>`).join('')}</div>
         ${t.tool ? `<div><h4 class="h4">직접 따져 보기</h4><a class="btn pri" href="tools.html#${esc(t.tool)}">${ic('calc', 'sm')}${t.tool === 'traffic' ? '과실비율 계산기' : '계산기 열기'}</a></div>` : ''}
         ${t.related.length ? `<div><h4 class="h4">함께 보는 상황</h4><div class="rel-topics">${t.related.map(r => S.topics.find(x => x.id === r)).filter(Boolean).map(r => `<button type="button" data-topic="${esc(r.id)}">${ic(r.icon, 'sm')}${esc(r.name)}</button>`).join('')}</div></div>` : ''}
@@ -210,9 +210,9 @@
     const c = S.manifest; if (!c) return;
     const t = c.totals;
     $('#statsTop').innerHTML = [
-      ['scale', '법제처 자료', c.sum_lawgo, '판례·헌재·해석·행정심판'],
+      ['scale', `${L.brand('법제처', { size: 'sm' })} 자료`, c.sum_lawgo, '판례·헌재·해석·행정심판'],
       ['gavel', '판례', t.prec, '법원 판결'],
-      ['landmark', '헌재 결정', t.detc, '헌법재판소'],
+      ['landmark', `${L.brand('헌법재판소', { size: 'sm' })} 결정`, t.detc, '헌법재판소'],
       ['scroll', '법령해석', t.expc, '법제처 회답'],
       ['bill', '행정심판', t.decc, '재결례'],
     ].map(([i, l, n, s]) => `<div><div class="k">${l}</div><div class="n">${fmtN(n)}<small>건</small></div><div class="s">${esc(s)}</div></div>`).join('');
@@ -232,7 +232,7 @@
     if (!items.length) { $('#newsStripSection').hidden = true; return; }
     $('#newsStrip').innerHTML = items.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
       <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(n.title)}</span>
-      <span class="rs"><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
+      <span class="rs"><span class="tp">${L.brand(n.press, { size: 'chip' })}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
     $('#newsNotice').textContent = `뉴스보드가 모은 기사 ${fmtN(S.linked.news.pool_size)}건 중 법률 쟁점이 있는 ${fmtN((S.linked.news.items || []).length)}건 · 갱신 ${relTime(S.linked.generated_at)}`;
   }
 
@@ -251,6 +251,7 @@
       json('data/linked_feeds.json').catch(() => null),
       json('data/content.json').catch(() => null),
       json('data/legal_concepts.json').catch(() => null),
+      L.loadBrands(),   // 언론사 심볼 표(LDS §18) — 없으면 모노그램으로 그린다
     ]);
     S.topics = topics?.topics || [];
     S.manifest = manifest;

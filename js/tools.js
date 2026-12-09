@@ -48,7 +48,7 @@
     $('#sentenceText').textContent = `징역 ${fmtRange(t[zone], zone === 'aggravated' ? t.aggravated_note : null)}`;
     $('#suspendedText').textContent = `감경요소 ${mit}개 · 가중요소 ${agg}개 → ${mit === agg ? '같거나 없어 기본영역' : mit > agg ? '감경요소가 많아 감경영역' : '가중요소가 많아 가중영역'}`;
     $('#rangeTable').innerHTML = `<tr><th>감경</th><th>기본</th><th>가중</th></tr><tr>${['reduced', 'base', 'aggravated'].map(z => `<td class="${z === zone ? 'on' : ''}">${esc(fmtRange(t[z], z === 'aggravated' ? t.aggravated_note : null))}</td>`).join('')}</tr>`;
-    $('#sentenceSource').innerHTML = `<a href="${esc(safeUrl(c.official_url))}" target="_blank" rel="noopener">대법원 양형위원회 ${esc(c.name)} 양형기준</a> · 시행 ${esc(c.effective_date)} · 확인 ${esc(S.sentencing.verified_at)}`;
+    $('#sentenceSource').innerHTML = `<a href="${esc(safeUrl(c.official_url))}" target="_blank" rel="noopener">${L.brand('대법원 양형위원회', { size: 'chip' })} ${esc(c.name)} 양형기준</a> · 시행 ${esc(c.effective_date)} · 확인 ${esc(S.sentencing.verified_at)}`;
   }
 
   /* ---------------------------------------------------------------- 과실비율 */

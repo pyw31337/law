@@ -150,7 +150,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .tile:hover .ico, .tile[aria-pressed="true"] .ico { background: var(--surface, #fff); }
 .tile b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
 .tile .q { font-size: 13px; color: var(--mute); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tile .cnt { margin-top: auto; font-size: 12px; color: var(--faint); }
+.tile .cnt { margin-top: auto; font-size: 12px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+.tile .cnt .ci { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; min-width: 0; }
 .tile .cnt b { font-size: 12px; color: var(--ink-2); font-weight: 600; }
 
 /* topic explorer */
@@ -810,3 +811,26 @@ html[data-theme="dark"] .dock .box { box-shadow: 0 24px 48px -24px rgba(0, 0, 0,
 /* 조문 딥링크(statutes.html?law=..&art=..)에서 그 조문만 표시 */
 .art.focus { background: var(--blue-50); box-shadow: inset 3px 0 0 var(--blue); border-radius: 4px; }
 .art.focus h4 span { color: var(--blue-d); }
+
+/* ══ LDS §18 외부 브랜드는 [심볼 + 텍스트] ══════════════════════════════════
+   언론사·기관(법제처·국회·대법원·헌재 등) 이름은 글자만 두지 않는다.
+   왼쪽 심볼 + 오른쪽 텍스트를 한 덩어리로 읽히게 하고, 자리별 크기만 바꾼다. */
+.lds-brand { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; vertical-align: middle; line-height: 1; }
+.lds-brand__sym { width: var(--lds-brand-sym, 16px); height: var(--lds-brand-sym, 16px); flex: none; object-fit: contain; display: block; border-radius: 3px; }
+.lds-brand__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; }
+.lds-brand__mono {
+  width: var(--lds-brand-sym, 16px); height: var(--lds-brand-sym, 16px); flex: none;
+  display: inline-grid; place-items: center; border-radius: 3px;
+  background: var(--surface, #fff); color: var(--ink-2, #555); box-shadow: inset 0 0 0 1px var(--line, #e6e6ea);
+  font-size: 8px; font-weight: 700; letter-spacing: -.03em;
+}
+.lds-brand--sm { --lds-brand-sym: 14px; gap: 5px; }
+.lds-brand--chip { --lds-brand-sym: 14px; gap: 4px; }
+.lds-brand--head { --lds-brand-sym: 18px; gap: 7px; }
+/* 어두운 배경(히어로 이미지 위) — 흰 심볼이 사라지지 않게 밝은 판을 깐다(반전 금지) */
+.on-dark .lds-brand__sym,
+.hero .lds-brand__sym { background: #fff; padding: 1px; border-radius: 3px; box-sizing: content-box; }
+.on-dark .lds-brand__mono { background: rgba(255, 255, 255, .18); color: #fff; box-shadow: none; }
+/* 다크 테마 — 같은 이유로 밝은 판 */
+html[data-theme="dark"] .lds-brand__sym { background: #F4F4F5; padding: 1px; border-radius: 3px; box-sizing: content-box; }
+.lds-brand + .num { margin-left: 2px; }

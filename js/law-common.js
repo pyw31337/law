@@ -126,7 +126,7 @@ window.LAW = (() => {
 <footer class="ft">
   <div class="wrap">
     <div><b>렛츠로는 법률 자문을 제공하지 않습니다</b><p>판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단(☎ 132)</a>이나 변호사와 상담하세요.</p></div>
-    <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">대법원 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">손해보험협회 과실비율정보포털</a></li></ul></div>
+    <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">${brand('법제처', { size: 'chip' })} 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">${brand('국회', { size: 'chip' })} 열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">${brand('대법원', { size: 'chip' })} 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">${brand('손해보험협회', { size: 'chip' })} 과실비율정보포털</a></li></ul></div>
     <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li id="ftStamp"></li></ul></div>
   </div>
 </footer>`;
@@ -398,9 +398,77 @@ window.LAW = (() => {
     }
   };
 
+  /* ------------------------------------------------------- 외부 브랜드 (LDS §18)
+     언론사·기관 이름은 글자만 두지 않고 [심볼 + 텍스트]로 쓴다.
+     심볼은 공용 풀(pyw31337/lets)에서 온다 — 언론사는 press_index.json(566개 이름)으로 풀고,
+     기관은 아래 표에 있는 것만. 없거나 로드가 실패하면 모노그램 타일로 폴백한다(로고를 지어내지 않는다). */
+  const POOL = 'https://pyw31337.github.io/lets';
+  const AGENCIES = {
+    '법제처': 'org-lawgo', '국가법령정보센터': 'org-lawgo', '법제처 국가법령정보센터': 'org-lawgo',
+    '국회': 'org-assembly', '열린국회정보': 'org-assembly', '대한민국 국회': 'org-assembly', '22대 국회': 'org-assembly',
+    '대법원': 'org-scourt', '법원': 'org-scourt', '대법원 양형위원회': 'org-scourt', '양형위원회': 'org-scourt',
+    '헌법재판소': 'org-ccourt', '헌재': 'org-ccourt',
+    '금융감독원': 'org-fss', '금감원': 'org-fss',
+    'DART': 'org-dart', '전자공시': 'org-dart', 'DART 전자공시': 'org-dart',
+    '한국은행': 'org-bok',
+    '보험다모아': 'org-insmarket', '온라인보험슈퍼마켓': 'org-insmarket',
+    '생명보험협회': 'org-klia', '손해보험협회': 'org-knia',
+  };
+  const bnorm = v => String(v ?? '').replace(/\s+/g, '').replace(/㈜|\(주\)/g, '').toLowerCase();
+  const AGENCY_BY_KEY = (() => {
+    const m = new Map();
+    Object.entries(AGENCIES).forEach(([name, id]) => m.set(bnorm(name), id));
+    return m;
+  })();
+  const PRESS = { names: null, promise: null };
+  function loadBrands() {
+    if (PRESS.names) return Promise.resolve(PRESS);
+    if (!PRESS.promise) {
+      PRESS.promise = fetch(`${POOL}/data/press_index.json`, { cache: 'force-cache' })
+        .then(r => { if (!r.ok) throw new Error('press ' + r.status); return r.json(); })
+        .then(j => {
+          const m = new Map();
+          Object.entries(j.names || {}).forEach(([name, file]) => m.set(bnorm(name), file));
+          PRESS.names = m;
+          return PRESS;
+        })
+        .catch(() => { PRESS.promise = null; return PRESS; });
+    }
+    return PRESS.promise;
+  }
+  function brandSrc(name) {
+    const raw = String(name ?? '').trim();
+    if (!raw) return '';
+    const id = AGENCY_BY_KEY.get(bnorm(raw));
+    if (id) return `${POOL}/assets/shared/brands/${id}/symbol.png`;
+    if (PRESS.names) {
+      const file = PRESS.names.get(bnorm(raw)) || PRESS.names.get(bnorm(raw).replace(/(뉴스|신문|일보|방송|경제|미디어|TV)$/, ''));
+      if (file) return `${POOL}/assets/shared/brands/press/${file}`;
+    }
+    return '';
+  }
+  /* 이름 하나 → 록업 HTML. opts { size: 'sm'|'chip'|'head', cls, mono } */
+  function brand(name, opts = {}) {
+    const raw = String(name ?? '').trim();
+    if (!raw) return '';
+    const src = brandSrc(raw);
+    const cls = ['lds-brand', opts.size && opts.size !== 'md' ? `lds-brand--${opts.size}` : '', opts.cls || '']
+      .filter(Boolean).join(' ');
+    const monoLen = opts.mono || 1;
+    const mono = esc([...raw].slice(0, monoLen).join(''));
+    if (!src) {
+      return `<span class="${cls}"><span class="lds-brand__mono" aria-hidden="true">${mono}</span><span class="lds-brand__name">${esc(raw)}</span></span>`;
+    }
+    return `<span class="${cls}"><img class="lds-brand__sym" src="${esc(src)}" alt="" loading="lazy" decoding="async"`
+      + ` onerror="this.style.display='none';var m=this.nextElementSibling;if(m)m.style.display='inline-grid'">`
+      + `<span class="lds-brand__mono" aria-hidden="true" style="display:none">${mono}</span>`
+      + `<span class="lds-brand__name">${esc(raw)}</span></span>`;
+  }
+
   return {
     $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,
+    brand, loadBrands, brandSrc,
   };
 })();
