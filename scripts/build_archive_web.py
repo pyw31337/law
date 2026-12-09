@@ -38,6 +38,13 @@ TOPIC_CAP = 600           # 상황 페이지에 바로 보여줄 유형별 최�
 SNIP = 150
 TYPE_ORDER = ("prec", "detc", "expc", "decc")
 SHARD_DIR = OUT / "search"
+TITLE_MAX = 120   # 검색 색인 제목 길이. 예전 64자 절단은 해석례 80%·판례 5%의 제목을 말없이 잘랐다.
+
+
+def short_title(t: str | None) -> str:
+    """색인용 제목. 너무 길면 자르되, 잘렸다는 걸 화면에서 알 수 있게 말줄임표를 붙인다."""
+    t = " ".join((t or "").split())
+    return t if len(t) <= TITLE_MAX else t[:TITLE_MAX - 1].rstrip() + "…"
 
 
 def snip_of(text: str) -> str:
@@ -175,7 +182,7 @@ def main() -> int:
     for kind in TYPE_ORDER:
         buckets: dict[str, list] = {}
         for rec in by_type[kind]:
-            buckets.setdefault(year_of(rec[3], "0000"), []).append([rec[0], (rec[1] or "")[:64], rec[3] or ""])
+            buckets.setdefault(year_of(rec[3], "0000"), []).append([rec[0], short_title(rec[1]), rec[3] or ""])
         for year in sorted(buckets, reverse=True):
             items = sorted(buckets[year], key=lambda r: r[2] or "", reverse=True)
             name = f"{kind}-{year}.json"
@@ -183,7 +190,7 @@ def main() -> int:
                 json.dumps(items, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
             written.add(name)
             shards.append({"t": kind, "y": year, "f": name, "n": len(items)})
-    bill_items = sorted(([r[0], (r[1] or "")[:64], r[3] or ""] for r in bill_recs),
+    bill_items = sorted(([r[0], short_title(r[1]), r[3] or ""] for r in bill_recs),
                         key=lambda r: r[2] or "", reverse=True)
     (SHARD_DIR / "bill-all.json").write_text(
         json.dumps(bill_items, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
