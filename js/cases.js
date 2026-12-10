@@ -137,7 +137,7 @@
       }
     } catch (e) {
       console.error(e);
-      $('#list').innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>';
+      $('#list').innerHTML = '<p class="empty" role="alert">자료를 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-load>다시 시도</button></p>';
     } finally { S.loading = false; }
   }
 
@@ -191,6 +191,7 @@
     L.mountChrome('cases');
     document.addEventListener('click', e => {
       if (e.target.closest('[data-more]')) { S.shown += PAGE; drawList(true); }
+      if (e.target.closest('[data-retry-load]')) { loadAll(); return; }
       const c = e.target.closest('[data-cat]');
       if (c) { S.cat = c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }
       if (e.target.closest('[data-retry-search]')) runSearch(S.q);
@@ -212,6 +213,7 @@
     ]);
     S.manifest = manifest;
     S.topics = topics?.topics || [];
+    L.showFreshness(S.manifest);
     headCounts();
 
     const topicId = params.get('topic');

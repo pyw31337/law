@@ -11,11 +11,25 @@
 
   /* ------------------------------------------------------------ 법령 */
   function drawLawList() {
+    if (S.statutesFailed) {
+      $('#lawList').innerHTML = '<p class="empty" role="alert">법령 목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-boot>다시 시도</button></p>';
+      return;
+    }
     const q = $('#lawQ').value.trim().toLowerCase();
     const rows = S.statutes.filter(s => !q || s[1].toLowerCase().includes(q));
-    $('#lawList').innerHTML = rows.map(([id, name, n]) =>
-      `<button role="option" type="button" data-law="${esc(id)}" aria-current="${id === S.lawId}"><b>${esc(name)}</b><span>${fmtN(n)}조</span></button>`).join('')
-      || '<p class="empty">맞는 법령이 없습니다.</p>';
+    if (rows.length) {
+      $('#lawList').innerHTML = rows.map(([id, name, n]) =>
+        `<button role="option" type="button" data-law="${esc(id)}" aria-current="${id === S.lawId}"><b>${esc(name)}</b><span>${fmtN(n)}조</span></button>`).join('');
+      return;
+    }
+    $('#lawList').innerHTML = q
+      ? `<p class="empty">‘${esc(q)}’에 맞는 법령이 렛츠로가 받아 둔 59개 생활법령에는 없어요.</p>
+        <ol class="msteps">
+          <li><b>원문으로 가기</b> — <a href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(q)}" target="_blank" rel="noopener">국가법령정보센터에서 ‘${esc(q)}’ 찾기</a></li>
+          <li><b>관련 법령 보기</b> — 검색어를 지우고 59개 법령 목록에서 비슷한 법령을 찾습니다</li>
+          <li><b>판례·의안에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(q)}">판례·결정·해석에서 ‘${esc(q)}’ 찾기</a></li>
+        </ol>`
+      : '<p class="empty">맞는 법령이 없습니다.</p>';
   }
 
   function artHTML(a, q) {
@@ -66,7 +80,7 @@
       }
       if (push) history.replaceState(null, '', `statutes.html?law=${encodeURIComponent(id)}${S.artFocus ? `&art=${S.artFocus}` : ''}`);
     } catch {
-      $('#lawBody').innerHTML = '<p class="empty">조문을 불러오지 못했습니다.</p>';
+      $('#lawBody').innerHTML = '<p class="empty" role="alert">조문을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-law>다시 시도</button></p>';
     }
   }
 
@@ -99,10 +113,11 @@
     L.mountChrome('statutes');
     const [manifest, statutes, bills] = await Promise.all([
       json('data/archive/manifest.json').catch(() => null),
-      json('data/archive/statutes.json').catch(() => []),
+      json('data/archive/statutes.json').catch(() => null),
       json('data/archive/bills.json').catch(() => []),
     ]);
-    S.manifest = manifest; S.statutes = statutes || []; S.bills = bills || [];
+    S.manifest = manifest; S.statutes = statutes || []; S.statutesFailed = !statutes; S.bills = bills || [];
+    L.showFreshness(S.manifest);
     if (S.manifest) {
       const t = S.manifest.totals;
       $('#pageCounts').innerHTML = `<span><b class="num">${fmtN(t.statutes)}</b>개 법령</span><span><b class="num">${fmtN(t.articles)}</b>개 조문</span><span><b class="num">${fmtN(t.bill)}</b>건 ${L.brand('국회', { size: 'chip' })} 의안</span><span style="color:var(--faint)">동기화 ${esc(dotDate((S.manifest.generated_at || '').slice(0, 10)))}</span>`;
@@ -114,6 +129,8 @@
     document.addEventListener('click', e => {
       const lb = e.target.closest('[data-law]');
       if (lb) { selectLaw(lb.dataset.law); return; }
+      if (e.target.closest('[data-retry-law]')) { selectLaw(S.lawId, false); return; }
+      if (e.target.closest('[data-retry-boot]')) { location.reload(); return; }
       if (e.target.closest('[data-more-arts]')) { S.artShown += 80; drawLaw(); return; }
       if (e.target.closest('[data-more-bills]')) { S.billShown += 40; drawBills(true); return; }
       const v = e.target.closest('[data-view]');

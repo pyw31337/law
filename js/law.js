@@ -15,6 +15,23 @@
     '통신사기피해환급법': '전기통신사기 피해 방지 및 피해자산 환급에 관한 특별법',
     '금융소비자보호법': '금융소비자 보호에 관한 법률',
   };
+  /* 상황 → 계산기 연결. 계산기가 있는 상황만 연결한다(없는 상황에는 링크를 달지 않는다). */
+  const TOPIC_TOOLS = {
+    'jeonse-fraud': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기' },
+    'contract-fraud': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기' },
+    'phishing': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기' },
+    'deposit': { tool: 'contract', label: '계약서 점검' },
+    'commercial-lease': { tool: 'contract', label: '계약서 점검' },
+    'dismissal': { tool: 'contract', label: '계약서 점검' },
+    'wages': { tool: 'contract', label: '계약서 점검' },
+    'traffic': { tool: 'traffic', label: '과실비율 계산기' },
+  };
+  function toolLink(t) {
+    const m = TOPIC_TOOLS[t.id] || (t.tool ? { tool: t.tool, label: t.tool === 'traffic' ? '과실비율 계산기' : '계산기 열기' } : null);
+    if (!m) return '';
+    const href = m.crime ? `tools.html?crime=${encodeURIComponent(m.crime)}#${m.tool}` : `tools.html#${m.tool}`;
+    return `<div><h4 class="h4">직접 따져 보기</h4><a class="btn pri" href="${esc(href)}">${ic('calc', 'sm')}${esc(m.label)}</a></div>`;
+  }
   async function lawFile(lawName) {
     const name = LAW_ALIAS[lawName] || lawName;
     if (!S.statutes) S.statutes = await json('data/archive/statutes.json');
@@ -30,8 +47,12 @@
       const law = await lawFile(lawName);
       if (!law) {
         L.openModal(`<div class="mb-in"><div class="mk"><span>근거 조문</span></div><h3 id="mTitle">${esc(lawName)} ${esc(artLabel || '')}</h3>
-          <p class="mbody">조문 본문을 아직 받지 못한 법령입니다. 국가법령정보센터 원문에서 확인하세요.</p>
-          <div class="mact"><a class="btn pri" href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(lawName)}" target="_blank" rel="noopener">국가법령정보센터 ${ic('ext', 'sm')}</a></div></div>`);
+          <p class="mbody">이 법령은 렛츠로가 현행 조문을 받아 둔 59개 생활법령에 아직 없어요. 원문에서 확인하거나, 관련 법령·판례에서 이어서 찾아보세요.</p>
+          <ol class="msteps">
+            <li><b>원문으로 가기</b> — <a href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(lawName)}" target="_blank" rel="noopener">국가법령정보센터에서 ‘${esc(lawName)}’ 찾기</a></li>
+            <li><b>관련 법령 보기</b> — <a href="statutes.html">렛츠로가 가진 59개 법령 목록</a>에서 비슷한 법령을 찾습니다</li>
+            <li><b>판례·의안에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(lawName)}">판례·결정·해석에서 ‘${esc(lawName)}’ 찾기</a></li>
+          </ol></div>`);
         return;
       }
       const key = String(artLabel || '').replace(/\s/g, '');
@@ -44,7 +65,12 @@
           : `<p class="mbody">이 조문을 찾지 못했습니다. 법령 원문에서 확인하세요.</p>`}
         <div class="mact"><a class="btn pri" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}${artLabel ? '/' + encodeURIComponent(artLabel) : ''}" target="_blank" rel="noopener">국가법령정보센터 원문 ${ic('ext', 'sm')}</a><a class="btn line" href="statutes.html?law=${encodeURIComponent(law.id)}">법령 전체 보기</a></div>
         <p class="mfoot">${ic('info')}법제처 현행 조문을 그대로 받아 표시합니다 · 시행일 ${esc(dotDate(law.enforced))}</p></div>`);
-    } catch (e) { console.error(e); }
+    } catch (e) {
+      console.error(e);
+      L.openModal(`<div class="mb-in"><div class="mk"><span>근거 조문</span></div><h3 id="mTitle">${esc(lawName)} ${esc(artLabel || '')}</h3>
+        <p class="mbody" role="alert">조문을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.</p>
+        <div class="mact"><button class="btn pri" type="button" data-retry-statute data-law="${esc(lawName)}" data-art="${esc(artLabel || '')}">다시 시도</button><a class="btn line" href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(lawName)}" target="_blank" rel="noopener">국가법령정보센터 ${ic('ext', 'sm')}</a></div></div>`);
+    }
   }
   window.openStatute = openStatute;
 
@@ -106,6 +132,10 @@
   /* ---------------------------------------------------------------- 상황 타일 */
   const topicCount = id => (S.manifest?.topics || []).find(t => t.id === id)?.counts || {};
   function renderTiles() {
+    if (!S.topics.length) {
+      $('#tiles').innerHTML = '<p class="empty" role="alert">상황 목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-boot>다시 시도</button></p>';
+      return;
+    }
     $('#tiles').innerHTML = S.topics.map(t => {
       const c = topicCount(t.id);
       const leg = (c.prec || 0) + (c.detc || 0) + (c.expc || 0) + (c.decc || 0);
@@ -153,7 +183,7 @@
         <div><h4 class="h4">렛츠로에 모인 자료</h4><div class="mini-bars">${bar('판례', c.prec)}${bar('헌재 결정', c.detc)}${bar('법령해석', c.expc)}${bar('행정심판', c.decc)}${bar('국회 의안', c.bill)}</div>
           <p class="src-line">${ic('info')}제목·요지에 이 상황의 단어가 2개 이상 겹치거나 같은 법률 분야인 자료를 셉니다(넓게 잡으면 ${fmtN((data.loose_counts?.prec || 0) + (data.loose_counts?.detc || 0) + (data.loose_counts?.expc || 0) + (data.loose_counts?.decc || 0))}건) · ${L.brand('법제처 국가법령정보센터', { size: 'chip' })}·${L.brand('열린국회정보', { size: 'chip' })}</p></div>
         <div><h4 class="h4">도움받을 곳</h4>${t.agencies.map(a => `<div class="agency"><div><b>${esc(a.name)}</b>${a.url ? `<a class="web" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ${ic('ext', 'sm')}</a>` : ''}</div>${a.tel ? `<a class="tel" href="tel:${esc(a.tel.replace(/-/g, ''))}">${ic('phone', 'sm')}${esc(a.tel)}</a>` : ''}</div>`).join('')}</div>
-        ${t.tool ? `<div><h4 class="h4">직접 따져 보기</h4><a class="btn pri" href="tools.html#${esc(t.tool)}">${ic('calc', 'sm')}${t.tool === 'traffic' ? '과실비율 계산기' : '계산기 열기'}</a></div>` : ''}
+        ${toolLink(t)}
         ${t.related.length ? `<div><h4 class="h4">함께 보는 상황</h4><div class="rel-topics">${t.related.map(r => S.topics.find(x => x.id === r)).filter(Boolean).map(r => `<button type="button" data-topic="${esc(r.id)}">${ic(r.icon, 'sm')}${esc(r.name)}</button>`).join('')}</div></div>` : ''}
       </aside>`;
     if (scroll) $('#explorer').scrollIntoView({ behavior: L.reduced ? 'auto' : 'smooth', block: 'start' });
@@ -244,6 +274,9 @@
       if (tl) { const id = tl.dataset.topic; if (id) openTopic(id); return; }
       const lw = e.target.closest('[data-law]');
       if (lw) { openStatute(lw.dataset.law, lw.dataset.art || ''); return; }
+      const rs = e.target.closest('[data-retry-statute]');
+      if (rs) { L.closeModal(); openStatute(rs.dataset.law, rs.dataset.art || ''); return; }
+      if (e.target.closest('[data-retry-boot]')) { location.reload(); return; }
     });
     const [topics, manifest, linked, content, concepts] = await Promise.all([
       json('data/topics.json').catch(() => null),
@@ -255,6 +288,7 @@
     ]);
     S.topics = topics?.topics || [];
     S.manifest = manifest;
+    L.showFreshness(S.manifest);
     S.linked = linked || S.linked;
     S.content = content || {};
     S.concepts = concepts?.concepts || [];

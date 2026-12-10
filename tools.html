@@ -41,7 +41,7 @@
     <div class="tool on" id="tool-sentencing" role="tabpanel" style="padding-top:28px">
       <div>
         <div class="field"><label for="crimeSelect">범죄 유형</label><select id="crimeSelect" class="sel"></select><div class="hint" id="crimeLaw"></div></div>
-        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" value="70000" min="0" step="100"><div class="hint" id="amountHuman"></div></div>
+        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" min="0" step="100" placeholder="만원 단위로 입력"><div class="hint" id="amountHuman"></div></div>
         <div class="field"><span class="lb">특별양형인자</span>
           <div class="fcols">
             <div><div class="fh"><i style="background:var(--green)"></i>감경요소</div><div class="checks" id="factorsMit"></div></div>
@@ -52,7 +52,8 @@
       <div class="out">
         <div class="k" id="sentenceType">권고 형량범위</div>
         <div class="big" id="sentenceText">-</div>
-        <div class="why" id="suspendedText"></div>
+        <p class="calc-disclaimer">법률 자문이 아닙니다 · 참고값입니다</p>
+        <div class="why" id="zoneText"></div>
         <table class="rtable" id="rangeTable" aria-label="감경·기본·가중 형량범위"></table>
         <p class="note"><svg class="ic"><use href="#i-info"/></svg><span id="sentenceSource"></span></p>
         <p class="note"><svg class="ic"><use href="#i-info"/></svg>법률 자문이 아닙니다. 집행유예 여부, 다른 죄와의 경합, 일반양형인자는 반영하지 않았습니다.</p>

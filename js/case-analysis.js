@@ -34,6 +34,22 @@
 
   const crimeCls = c => `c-${CRIME_SLUG[c] || 'etc'}`;
 
+  /* 표본 안내 — 전체 판례 중 구조화·형량 확인한 건수만 기준임을 매번 밝힌다.
+     meta.json 값을 쓰되, 파일을 못 받으면 현재 확인된 값을 그대로 쓴다. */
+  function sampleNoteHTML() {
+    const m = A.meta || {};
+    const total = m.total_precedents || 176078;
+    const analysed = m.analysed || 20268;
+    const withSentence = m.with_sentence || 4936;
+    return `<p class="sample-note">${ic('info')}<span>전체 <b class="num">${fmtN(total)}</b>건 중 판결문 전문을 받아 구조화한 <b class="num">${fmtN(analysed)}</b>건, 그중 형량을 확인한 <b class="num">${fmtN(withSentence)}</b>건 기준의 표본입니다. 판결문에 형량이 없는 사건은 빠집니다.</span></p>`;
+  }
+  /* 판례 상세 다음 행동 — 범죄에 맞는 계산기가 있을 때만 연결하고, 132는 항상 둔다. */
+  const CRIME_TOOL = { '사기·횡령·배임': ['tools.html?crime=fraud_general#sentencing', '사기 양형기준 계산기'], '교통사고': ['tools.html#traffic', '과실비율 계산기'] };
+  function nextActionsHTML(crime) {
+    const m = CRIME_TOOL[crime || ''];
+    return `<div class="an-next"><span>다음 행동</span>${m ? `<a href="${m[0]}">${esc(m[1])}</a>` : ''}<a href="tel:132">무료 법률상담 132</a><a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단</a></div>`;
+  }
+
   /* ------------------------------------------------------------ 뷰 전환 */
   const VIEWS = [['list', '목록'], ['sentence', '형량'], ['chain', '심급'], ['facet', '분류·추이'], ['global', '세계']];
   function drawTabs() {
@@ -105,7 +121,7 @@
     await ensureMeta();
     const box = $('#viewSentence');
     if (!box.dataset.shell) {
-      box.innerHTML = `<div id="anFilters"></div>
+      box.innerHTML = `${sampleNoteHTML()}<div id="anFilters"></div>
         <div class="an-meta" id="anMeta"></div>
         <div class="an-list" id="anList"></div>
         <div class="pager" id="anPager"></div>
@@ -203,7 +219,7 @@
     await ensureMeta();
     const box = $('#viewChain');
     if (!box.dataset.shell) {
-      box.innerHTML = `<div class="an-selects only">
+      box.innerHTML = `${sampleNoteHTML()}<div class="an-selects only">
         <select data-chain-filter aria-label="범죄"><option value="all">범죄 전체</option>${Object.keys((A.facets || {}).crime || {}).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
       </div>
       <div class="an-meta" id="chMeta"></div>
@@ -368,7 +384,7 @@
       A.detailCache.set(block, detail);
     }
     const d = detail && detail[seq];
-    if (!d) { L.openModal(`<div class="mb-in"><h3 id="mTitle">상세 분석이 없습니다</h3><p class="mbody">이 사건은 아직 판결문 전문을 받아 구조화하지 못했습니다. 국가법령정보센터 원문에서 확인하세요.</p><div class="mact"><a class="btn pri" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=${esc(seq)}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a></div></div>`); return; }
+    if (!d) { L.openModal(`<div class="mb-in"><h3 id="mTitle">상세 분석이 없습니다</h3><p class="mbody">이 사건은 아직 판결문 전문을 받아 구조화하지 못했습니다. 국가법령정보센터 원문에서 확인하세요.</p><div class="mact"><a class="btn pri" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=${esc(seq)}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a></div>${nextActionsHTML('')}</div>`); return; }
     const title = d.title || '사건';
     const court = d.court || '';
     const caseNo = d.case_no || '';
@@ -417,6 +433,7 @@
 
       <div class="mact"><a class="btn pri" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=${esc(seq)}" target="_blank" rel="noopener">판결문 원문 ${ic('ext', 'sm')}</a>
       <button class="btn line" type="button" data-copy="#item=prec:${esc(seq)}">${ic('link', 'sm')}링크 복사</button></div>
+      ${nextActionsHTML(crime)}
       <p class="mfoot">${ic('info')} 주문·인물·법조문은 판결문 전문에서 자동 추출했습니다 · 법률 자문이 아닙니다</p>
     </div>`);
   }
