@@ -115,7 +115,7 @@
       ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : ''}
       ${cname ? `<div class="issues"><em>법률 쟁점</em><button type="button" data-topic="${esc(cname.topic || '')}">${esc(cname.name)}</button></div>` : ''}
       <div class="cta"><a class="btn wht" href="cases.html">판례·결정 찾아보기 ${ic('arrow', 'sm')}</a>${n.url ? `<a class="btn ghost" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">기사 원문 ${ic('ext', 'sm')}</a>` : ''}</div>`;
-    $('#heroCredit').innerHTML = `사진·기사 ${L.brand(n.press, { size: 'sm' })} · 뉴스보드 수집 ${esc(relTime(S.linked.generated_at))}`;
+    $('#heroCredit').innerHTML = `${L.brand(n.press, { size: 'sm' })} ${L.tip(`사진·기사 출처: ${n.press || '언론사'} · 뉴스보드가 ${relTime(S.linked.generated_at)}에 모은 기사`, 'tip-d', '기사 출처와 수집 시각')}`;
     if (user) { heroPaused = false; syncHeroToggle(); }
     schedHero();
   }
