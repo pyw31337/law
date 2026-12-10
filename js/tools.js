@@ -70,6 +70,7 @@
     $('#trafficFind').addEventListener('click', findTraffic);
     $('#trafficInput').addEventListener('keydown', e => { if (e.key === 'Enter') findTraffic(); });
     $('#trafficPlay').addEventListener('click', playT);
+    bindFaultTip();
     $('#simSlider').addEventListener('input', e => renderTrafficFrame(+e.target.value));
     if (sc.length) loadPreset(sc[0].id);
   }
@@ -92,6 +93,45 @@
     $('#factorGroup').innerHTML = (c.modification_factors || []).map((f, i) => `<label class="chk"><input type="checkbox" data-mf="${i}"><span>${esc(f.factor)} <b class="num" style="color:var(--blue-d)">${f.fault_delta_a ? `A +${f.fault_delta_a}%` : `B +${f.fault_delta_b}%`}</b></span></label>`).join('');
     recalc(); renderTrafficFrame(100);
   }
+
+  /* 과실 막대 호버 설명: 막대에 올리거나 탭·포커스하면 A·B 과실 비율과 수정 요소 안내를 보여준다.
+     툴팁 CSS는 이 파일에서 함께 넣어 tools 페이지가 어떤 CSS를 쓰든 동작하게 한다. */
+  let faultTipEl = null;
+  function faultTipShow() {
+    if (!faultTipEl) {
+      faultTipEl = document.createElement('div');
+      faultTipEl.className = 'fault-tip'; faultTipEl.setAttribute('role', 'status'); faultTipEl.hidden = true;
+      document.body.appendChild(faultTipEl);
+      const st = document.createElement('style');
+      st.textContent = '.fault-tip{position:fixed;z-index:60;left:0;top:0;max-width:min(280px,calc(100vw - 16px));padding:8px 11px;background:rgba(25,23,18,.94);color:#f8fafc;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:12px;line-height:1.5;pointer-events:none;transform:translate(-50%,calc(-100% - 8px));animation:fault-tip-in .16s ease-out both}.fault-tip b{font-weight:700}.fault-tip span{display:block;color:#d8d2c2}@keyframes fault-tip-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fault-tip{animation:none}}';
+      document.head.appendChild(st);
+    }
+    const bar = $('.fault .bar'); if (!bar) return;
+    const a = $('#txtFaultA')?.textContent || '-', b = $('#txtFaultB')?.textContent || '-';
+    const la = $('#lblA')?.textContent || '차량 A', lb = $('#lblB')?.textContent || '차량 B';
+    faultTipEl.innerHTML = `<b>${esc(la)} 과실 ${esc(a)} · ${esc(lb)} 과실 ${esc(b)}</b><span>수정 요소를 체크하면 비율이 바뀝니다</span>`;
+    faultTipEl.hidden = false;
+    const r = bar.getBoundingClientRect();
+    const w = faultTipEl.offsetWidth, h = faultTipEl.offsetHeight;
+    let left = r.left + r.width / 2, top = r.top - 8;
+    if (top - h < 8) top = r.bottom + 8;
+    if (left - w / 2 < 8) left = 8;
+    else if (left + w / 2 > innerWidth - 8) left = innerWidth - 8;
+    faultTipEl.style.left = left + 'px'; faultTipEl.style.top = top + 'px';
+  }
+  function faultTipHide() { if (faultTipEl) faultTipEl.hidden = true; }
+  function bindFaultTip() {
+    const bar = $('.fault .bar'); if (!bar || bar._faultTipBound) return;
+    bar._faultTipBound = true;
+    bar.setAttribute('tabindex', '0');
+    bar.setAttribute('role', 'img');
+    bar.addEventListener('pointerenter', faultTipShow);
+    bar.addEventListener('pointerleave', faultTipHide);
+    bar.addEventListener('focus', faultTipShow);
+    bar.addEventListener('blur', faultTipHide);
+    bar.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') faultTipShow(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') faultTipHide(); });
+  }
   function recalc() {
     if (!curT) return;
     const v = Object.values(curT.base_fault || {});
@@ -102,6 +142,8 @@
     $('#txtFaultA').textContent = `${a}%`; $('#txtFaultB').textContent = `${100 - a}%`;
     $('#lblA').textContent = sim.car_a?.label || '차량 A'; $('#lblB').textContent = sim.car_b?.label || '차량 B';
     $('#barFaultA').style.width = a + '%';
+    const fbar = $('.fault .bar');
+    if (fbar) fbar.setAttribute('aria-label', `과실 비율: ${$('#lblA')?.textContent || '차량 A'} ${a}%, ${$('#lblB')?.textContent || '차량 B'} ${100 - a}%`);
   }
   function findTraffic() {
     const text = $('#trafficInput').value.trim();
