@@ -143,12 +143,12 @@
 .an-search a { font-size: 12.5px; font-weight: 650; color: var(--blue-d); }
 .an-search a:hover { text-decoration: underline; }
 
-html[data-theme="dark"] .an-grade { border-color: #2c333d; color: #cbd5e1; }
-html[data-theme="dark"] .an-tag { background: rgba(37, 99, 235, .16); color: #93c5fd; }
-html[data-theme="dark"] .an-tag.susp { background: rgba(217, 119, 6, .16); color: #fbbf24; }
-html[data-theme="dark"] .an-row:hover { background: rgba(37, 99, 235, .1); }
-html[data-theme="dark"] .trend-svg .dot { fill: #121212; }
-html[data-theme="dark"] .an-score b, html[data-theme="dark"] .ch-year { color: #e2e8f0; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-grade { border-color: #2c333d; color: #cbd5e1; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-tag { background: rgba(37, 99, 235, .16); color: #93c5fd; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-tag.susp { background: rgba(217, 119, 6, .16); color: #fbbf24; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-row:hover { background: rgba(37, 99, 235, .1); }
+html[data-theme="dark"], html[data-lets-theme="dark"] .trend-svg .dot { fill: #121212; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-score b, html[data-theme="dark"], html[data-lets-theme="dark"] .ch-year { color: #e2e8f0; }
 
 @media (max-width: 640px) {
   .an-row { gap: 10px; padding: 13px 0; }
@@ -194,8 +194,8 @@ html[data-theme="dark"] .an-score b, html[data-theme="dark"] .ch-year { color: #
 .an-modal .an-raw { margin-top: 6px; }
 .row .rraw { display: block; font-size: 11.5px; color: var(--faint); margin-top: 3px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html[data-theme="dark"] .an-tag.auto { background: rgba(148, 163, 184, .16); color: #cbd5e1; }
-html[data-theme="dark"] .an-tag.news { background: rgba(99, 102, 241, .18); color: #c7d2fe; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-tag.auto { background: rgba(148, 163, 184, .16); color: #cbd5e1; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .an-tag.news { background: rgba(99, 102, 241, .18); color: #c7d2fe; }
 @media (max-width: 640px) {
   .an-hl { font-size: 15px; }
   .ch-hl { font-size: 15.5px; }

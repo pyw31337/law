@@ -791,7 +791,7 @@ body.no-scroll { overflow: hidden; }
 
 /* ---------- 다크 모드 (피클 앱 기준: 바탕 #121212 · 서피스 #1C1C1E · 본문 #F4F4F5) ----------
    히어로는 원래 어두운 사진 위 흰 글씨라 그대로 두고, 페이지 바탕·카드·입력만 토큰으로 바꾼다. */
-html[data-theme="dark"] {
+html[data-theme="dark"], html[data-lets-theme="dark"] {
   color-scheme: dark;
   --bg-page: #121212;
   --surface: #1C1C1E;
@@ -803,10 +803,10 @@ html[data-theme="dark"] {
   --red: #FF7B72; --amber: #E6B45C; --green: #4FCE9E;
   --shadow-float: 0 24px 48px -20px rgba(0, 0, 0, .75), 0 2px 6px rgba(0, 0, 0, .5);
 }
-html[data-theme="dark"] body { background: var(--bg-page); color: var(--ink); }
-html[data-theme="dark"] .hd { color: var(--ink); }
-html[data-theme="dark"] .hd.solid { background: rgba(18, 18, 18, .94); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-html[data-theme="dark"] .dock .box { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8); }
+html[data-theme="dark"], html[data-lets-theme="dark"] body { background: var(--bg-page); color: var(--ink); }
+html[data-theme="dark"], html[data-lets-theme="dark"] .hd { color: var(--ink); }
+html[data-theme="dark"], html[data-lets-theme="dark"] .hd.solid { background: rgba(18, 18, 18, .94); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+html[data-theme="dark"], html[data-lets-theme="dark"] .dock .box { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8); }
 
 /* 조문 딥링크(statutes.html?law=..&art=..)에서 그 조문만 표시 */
 .art.focus { background: var(--blue-50); box-shadow: inset 3px 0 0 var(--blue); border-radius: 4px; }
@@ -832,7 +832,7 @@ html[data-theme="dark"] .dock .box { box-shadow: 0 24px 48px -24px rgba(0, 0, 0,
 .hero .lds-brand__sym { background: #fff; padding: 1px; border-radius: 3px; box-sizing: content-box; }
 .on-dark .lds-brand__mono { background: rgba(255, 255, 255, .18); color: #fff; box-shadow: none; }
 /* 다크 테마 — 같은 이유로 밝은 판 */
-html[data-theme="dark"] .lds-brand__sym { background: #F4F4F5; padding: 1px; border-radius: 3px; box-sizing: content-box; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .lds-brand__sym { background: #F4F4F5; padding: 1px; border-radius: 3px; box-sizing: content-box; }
 .lds-brand + .num { margin-left: 2px; }
 
 /* 1단계: 검색 오류·빈 결과의 다시 시도/지우기 버튼 (2026-12-09) */
@@ -840,7 +840,7 @@ html[data-theme="dark"] .lds-brand__sym { background: #F4F4F5; padding: 1px; bor
 
 /* 2단계: 신선도 배너·계산기 면책·없는 법령 안내 (2026-12-10) */
 .fresh-banner{margin-top:20px;padding:12px 16px;border:1px solid #ecd27f;background:#fdf6e3;color:#7c4a03;border-radius:10px;font-size:14px;font-weight:600;line-height:1.6}
-html[data-theme="dark"] .fresh-banner{background:#2e250c;border-color:#6b5312;color:#fcd34d}
+html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#2e250c;border-color:#6b5312;color:#fcd34d}
 .calc-disclaimer{margin:2px 0 8px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .msteps{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .msteps a{color:var(--blue-d);text-decoration:underline;text-underline-offset:2px;font-weight:600}

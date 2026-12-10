@@ -324,18 +324,23 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
   --lds-negative: var(--red, #dc2626);
 }
 
-/* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·탭·키보드 포커스) ---------- */
-.lds-i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 auto;
-  color:var(--sub2,#5F5F58);cursor:help;vertical-align:-4px;border-radius:50%;-webkit-tap-highlight-color:transparent}
-.lds-i:hover{color:var(--ink,#0D0D0D)}
-.lds-i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.lds-i::after{content:attr(data-tip);position:absolute;z-index:80;left:50%;transform:translate(-50%,2px);bottom:calc(100% + 9px);
-  width:max-content;max-width:min(290px,calc(100vw - 32px));padding:9px 11px;background:var(--ink,#0D0D0D);color:var(--on-ink,#fff);
-  font-size:12px;font-weight:500;line-height:1.55;letter-spacing:-0.005em;white-space:pre-line;text-align:left;border-radius:8px;
-  box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .14s ease,transform .14s ease,visibility .14s}
-.lds-i:hover::after,.lds-i:focus-visible::after,.lds-i.open::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.lds-i.tip-r::after{left:auto;right:0;transform:translate(0,2px)}
-.lds-i.tip-r:hover::after,.lds-i.tip-r:focus-visible::after,.lds-i.tip-r.open::after{transform:translate(0,0)}
-.lds-i.tip-d::after{bottom:auto;top:calc(100% + 9px)}
-.lds-i.tip-d:hover::after,.lds-i.tip-d:focus-visible::after,.lds-i.tip-d.open::after{transform:translate(-50%,0)}
+/* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·포커스·탭) ----------
+   말풍선은 body 에 붙는 position:fixed(.lds-tip-bubble)이고, 위치는 js/lds-tip.js가
+   잡는다. 고정 헤더·하단 메뉴보다 위(z 2147483000)에 뜨고, 아래 공간이 모자라면
+   위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다. */
+.lds-i { position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; flex: 0 0 auto; padding: 0; border: 0; background: none;
+  color: var(--sub2, #5F5F58); cursor: help; vertical-align: -4px; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent; }
+.lds-i:hover, .lds-i.open { color: var(--ink, #0D0D0D); }
+.lds-i svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+/* JS 없이도 보이도록 남기는 최소 폴백(같은 문구를 CSS로도 그린다). JS가 붙으면 숨긴다. */
+.lds-i::after { content: none; }
+.lds-tip-bubble { position: fixed; z-index: 2147483000; box-sizing: border-box;
+  padding: 9px 11px; background: #0D0D0D; color: #fff; font-size: 12px; font-weight: 500;
+  line-height: 1.55; letter-spacing: -0.005em; white-space: pre-line; text-align: left;
+  border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .12s ease, visibility .12s ease; }
+.lds-tip-bubble.on { opacity: 1; visibility: visible; }
