@@ -215,3 +215,43 @@ html[data-theme="dark"] .an-tag.news { background: rgba(99, 102, 241, .18); colo
 .an-next{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 .an-next>span{font-size:13px;font-weight:700;color:var(--mute)}
 .an-next a{color:var(--blue-d);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* ---- 차트 툴팁·애니메이션 (2026-12-10) ---- */
+#trendChart{position:relative}
+.trend-tip{position:absolute;z-index:5;left:0;top:0;display:grid;gap:2px;max-width:min(260px,calc(100vw - 16px));padding:8px 11px;background:rgba(25,23,18,.94);color:#f8fafc;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:12px;line-height:1.5;pointer-events:none;white-space:nowrap;transform:var(--tt,translate(-50%,calc(-100% - 10px)));animation:trend-tip-in .16s ease-out both}
+.trend-tip.is-left{--tt:translate(0,calc(-100% - 10px))}
+.trend-tip.is-right{--tt:translate(-100%,calc(-100% - 10px))}
+.trend-tip.is-below{--tt:translate(-50%,12px)}
+.trend-tip.is-below.is-left{--tt:translate(0,12px)}
+.trend-tip.is-below.is-right{--tt:translate(-100%,12px)}
+.trend-tip b{font-weight:700}
+.trend-tip span{color:#d8d2c2}
+@keyframes trend-tip-in{from{opacity:0}to{opacity:1}}
+/* 추세선 그리기: dash는 키프레임 안에서만 걸어 애니메이션이 꺼져도 선이 그대로 보이게 한다 */
+.trend-svg .line{animation:trend-draw .8s ease-out both}
+@keyframes trend-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.trend-svg .dot{animation:trend-dot-in .4s ease-out both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes trend-dot-in{from{opacity:0}to{opacity:1}}
+.trend-svg .dot.on{fill:var(--blue)}
+.trend-svg .dot:focus-visible{outline:none;stroke-width:3.5}
+.trend-svg .dot-hit{fill:transparent;pointer-events:all}
+.trend-svg .trend-cross{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 3;opacity:0;transition:opacity .15s;pointer-events:none}
+.trend-svg .trend-cross.on{opacity:1}
+.trend-svg .trend-hover-dot{fill:var(--blue);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .15s;pointer-events:none}
+.trend-svg .trend-hover-dot.on{opacity:1}
+/* 분포 막대: 왼쪽에서 자라기 */
+.fb-bar i,.ch-bar i{transform-origin:left;animation:law-bar-grow .6s cubic-bezier(.22,.8,.28,1) both}
+@keyframes law-bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fb li.is-active{background:var(--surface-2,#f1f5f9);border-radius:6px}
+.fb li.is-active .fb-k{font-weight:800}
+.fb-tip{position:fixed;z-index:60;left:0;top:0;display:grid;gap:2px;max-width:min(260px,calc(100vw - 16px));padding:8px 11px;background:rgba(25,23,18,.94);color:#f8fafc;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:12px;line-height:1.5;pointer-events:none;white-space:nowrap;transform:var(--tt,translate(-50%,calc(-100% - 8px)));animation:trend-tip-in .16s ease-out both}
+.fb-tip.is-left{--tt:translate(0,calc(-100% - 8px))}
+.fb-tip.is-right{--tt:translate(-100%,calc(-100% - 8px))}
+.fb-tip.is-below{--tt:translate(-50%,8px)}
+.fb-tip.is-below.is-left{--tt:translate(0,8px)}
+.fb-tip.is-below.is-right{--tt:translate(-100%,8px)}
+.fb-tip strong{font-weight:700}
+.fb-tip span{color:#d8d2c2}
+@media (prefers-reduced-motion:reduce){
+  .trend-svg .line,.trend-svg .dot,.fb-bar i,.ch-bar i,.trend-tip,.fb-tip{animation:none!important}
+}

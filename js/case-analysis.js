@@ -276,14 +276,15 @@
     const box = $('#viewFacet');
     if (!A.facets) { box.innerHTML = '<p class="empty">분석 자료를 불러오지 못했습니다.</p>'; return; }
     const f = A.facets;
+    const shareOf = (v, obj) => (100 * v / Math.max(1, Object.values(obj).reduce((a, b) => a + b, 0))).toFixed(1) + '%';
     const bars = (obj, total, cls = '') => {
       const max = Math.max(1, ...Object.values(obj));
       return Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) =>
-        `<li><span class="fb-k">${esc(k)}</span><span class="fb-bar ${cls}"><i style="width:${(v / max) * 100}%"></i></span><b class="num">${fmtN(v)}</b></li>`).join('');
+        `<li tabindex="0" data-label="${esc(k)}" data-val="${fmtN(v)}" data-share="${shareOf(v, obj)}"><span class="fb-k">${esc(k)}</span><span class="fb-bar ${cls}"><i style="width:${(v / max) * 100}%"></i></span><b class="num">${fmtN(v)}</b></li>`).join('');
     };
     box.innerHTML = `
       <div class="an-cards">
-        <div class="an-card"><h3>선고형 구간</h3><ul class="fb">${GRADE_ORDER.map(g => `<li><span class="fb-k">${g}</span><span class="fb-bar g"><i style="width:${(100 * (f.grades[g] || 0)) / Math.max(1, ...Object.values(f.grades))}%"></i></span><b class="num">${fmtN(f.grades[g] || 0)}</b></li>`).join('')}</ul></div>
+        <div class="an-card"><h3>선고형 구간</h3><ul class="fb">${GRADE_ORDER.map(g => `<li tabindex="0" data-label="${g}" data-val="${fmtN(f.grades[g] || 0)}" data-share="${shareOf(f.grades[g] || 0, f.grades)}"><span class="fb-k">${g}</span><span class="fb-bar g"><i style="width:${(100 * (f.grades[g] || 0)) / Math.max(1, ...Object.values(f.grades))}%"></i></span><b class="num">${fmtN(f.grades[g] || 0)}</b></li>`).join('')}</ul></div>
         <div class="an-card"><h3>범죄</h3><ul class="fb">${bars(f.crime)}</ul></div>
         <div class="an-card"><h3>장소</h3><ul class="fb">${bars(f.place)}</ul></div>
         <div class="an-card"><h3>대상</h3><ul class="fb">${bars(f.target)}</ul></div>
@@ -317,6 +318,111 @@
     });
   }
 
+
+  /* 추세 차트 툴팁: 최근접 지점 찾기 + 크로스헤어 + 호버 점 (meat 패턴).
+     포인터 이동·터치 탭·키보드 포커스에서 연대·지표값·n= 을 보여준다. */
+  function bindTrendTip(host, svg, tip, keys, values, t, x, y, W, H, label, unit) {
+    const showIdx = (i) => {
+      if (i < 0 || i >= keys.length) return;
+      const k = keys[i], v = values[i], n = t[k].n;
+      tip.innerHTML = `<b>${esc(k)}</b><span>${label} ${v}${unit} · n=${fmtN(n)}</span>`;
+      tip.hidden = false;
+      const r = svg.getBoundingClientRect(), hr = host.getBoundingClientRect();
+      const px = (r.left - hr.left) + x(i) * (r.width / W);
+      const py = (r.top - hr.top) + y(v) * (r.height / H);
+      tip.style.left = px + 'px'; tip.style.top = py + 'px';
+      tip.classList.toggle('is-left', px < 90);
+      tip.classList.toggle('is-right', px > hr.width - 90);
+      tip.classList.toggle('is-below', py < 56);
+      const cross = svg.querySelector('.trend-cross');
+      if (cross) { cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.classList.add('on'); }
+      const hd = svg.querySelector('.trend-hover-dot');
+      if (hd) { hd.setAttribute('cx', x(i)); hd.setAttribute('cy', y(v)); hd.classList.add('on'); }
+      svg.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
+    };
+    const hideTip = () => {
+      tip.hidden = true;
+      svg.querySelector('.trend-cross')?.classList.remove('on');
+      svg.querySelector('.trend-hover-dot')?.classList.remove('on');
+      svg.querySelectorAll('.dot').forEach(d => d.classList.remove('on'));
+    };
+    const idxFromEvent = (e) => {
+      const r = svg.getBoundingClientRect();
+      const sx = (e.clientX - r.left) / r.width * W;
+      let best = 0, bd = Infinity;
+      keys.forEach((_, i) => { const d = Math.abs(x(i) - sx); if (d < bd) { bd = d; best = i; } });
+      return best;
+    };
+    svg.addEventListener('pointermove', (e) => showIdx(idxFromEvent(e)));
+    svg.addEventListener('pointerdown', (e) => showIdx(idxFromEvent(e)));
+    svg.addEventListener('pointerleave', hideTip);
+    svg.addEventListener('focusin', (e) => { const d = e.target.closest('.dot'); if (d) showIdx(+d.dataset.i); });
+    svg.addEventListener('focusout', hideTip);
+    if (!host._trendTipBound) {
+      host._trendTipBound = true;
+      const clearAll = () => {
+        const curTip = host.querySelector('.trend-tip');
+        if (curTip) curTip.hidden = true;
+        const curSvg = host.querySelector('.trend-svg');
+        if (curSvg) {
+          curSvg.querySelector('.trend-cross')?.classList.remove('on');
+          curSvg.querySelector('.trend-hover-dot')?.classList.remove('on');
+          curSvg.querySelectorAll('.dot').forEach(d => d.classList.remove('on'));
+        }
+      };
+      document.addEventListener('pointerdown', (e) => { if (!host.contains(e.target)) clearAll(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clearAll(); });
+    }
+  }
+
+  /* 분포 막대(.fb li) 툴팁: 호버/포커스/터치 탭에서 항목·건수·비중을 보여준다.
+     relatedTarget 검사로 막대 안에서 움직일 때 깜빡이지 않게 한다. */
+  let fbTipEl = null, fbTipRow = null;
+  function fbTipShow(row) {
+    if (!fbTipEl) {
+      fbTipEl = document.createElement('div');
+      fbTipEl.className = 'fb-tip'; fbTipEl.setAttribute('role', 'status'); fbTipEl.hidden = true;
+      document.body.appendChild(fbTipEl);
+    }
+    if (fbTipRow === row && !fbTipEl.hidden) return;
+    fbTipEl.innerHTML = `<strong>${esc(row.dataset.label || '')}</strong><span>${esc(row.dataset.val || '')}건 · 전체의 ${esc(row.dataset.share || '')}</span>`;
+    fbTipEl.hidden = false;
+    const r = row.getBoundingClientRect();
+    const w = fbTipEl.offsetWidth, h = fbTipEl.offsetHeight;
+    let left = r.left + r.width / 2, top = r.top - 8;
+    fbTipEl.classList.remove('is-left', 'is-right', 'is-below');
+    if (top - h < 8) { fbTipEl.classList.add('is-below'); top = r.bottom + 8; }
+    if (left - w / 2 < 8) { fbTipEl.classList.add('is-left'); left = 8; }
+    else if (left + w / 2 > innerWidth - 8) { fbTipEl.classList.add('is-right'); left = innerWidth - 8; }
+    fbTipEl.style.left = left + 'px'; fbTipEl.style.top = top + 'px';
+    row.classList.add('is-active'); fbTipRow = row;
+  }
+  function fbTipHide() {
+    if (!fbTipRow) return;
+    fbTipRow.classList.remove('is-active'); fbTipRow = null;
+    if (fbTipEl) fbTipEl.hidden = true;
+  }
+  document.addEventListener('pointerover', (e) => {
+    const li = e.target.closest?.('.fb li[data-label]');
+    if (li) fbTipShow(li);
+  });
+  document.addEventListener('pointerout', (e) => {
+    const li = e.target.closest?.('.fb li[data-label]');
+    if (li && !li.contains(e.relatedTarget)) fbTipHide();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const li = e.target.closest?.('.fb li[data-label]');
+    if (li) fbTipShow(li);
+    else if (fbTipRow && !fbTipRow.contains(e.target)) fbTipHide();
+  });
+  document.addEventListener('focusin', (e) => {
+    const li = e.target.closest?.('.fb li[data-label]');
+    if (li) fbTipShow(li);
+  });
+  document.addEventListener('focusout', (e) => {
+    if (fbTipRow && !fbTipRow.contains(e.relatedTarget)) fbTipHide();
+  });
+
   function drawTrend(crime) {
     const t = ((A.trends || {}).trends || {})[crime] || {};
     const keys = Object.keys(t).sort();
@@ -337,12 +443,13 @@
     const label = A.trendMetric === 'median' ? '중앙값' : A.trendMetric === 'over10' ? '10년 이상 비율' : '집행유예 비율';
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="trend-svg" role="img" aria-label="${esc(crime)} 연대별 ${label}">
       ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/><text x="${P - 6}" y="${y(max * f) + 4}" class="ax" text-anchor="end">${Math.round(max * f)}${unit}</text>`).join('')}
-      <polyline points="${pts}" class="line"/>
-      ${keys.map((k, i) => `<circle cx="${x(i)}" cy="${y(values[i])}" r="4.5" class="dot"/>
+      <polyline points="${pts}" class="line" pathLength="1"/><line class="trend-cross" x1="0" y1="${P}" x2="0" y2="${H - P}"/><circle class="trend-hover-dot" r="6" cx="0" cy="0"/>
+      ${keys.map((k, i) => `<circle cx="${x(i)}" cy="${y(values[i])}" r="4.5" class="dot" tabindex="0" data-i="${i}" style="--i:${i}"><title>${esc(k)} · ${label} ${values[i]}${unit} · n=${t[k].n}</title></circle><circle cx="${x(i)}" cy="${y(values[i])}" r="12" class="dot-hit" data-i="${i}"/>
         ${keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(values[i]) - 11}" class="val" text-anchor="middle">${values[i]}${unit === '%' ? '%' : '년'}</text>
         <text x="${x(i)}" y="${H - 12}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text>
         <text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${t[k].n}</text>`}`).join('')}
-    </svg>`;
+    </svg><div class="trend-tip" hidden></div>`;
+    bindTrendTip(host, host.querySelector('.trend-svg'), host.querySelector('.trend-tip'), keys, values, t, x, y, W, H, label, unit);
   }
 
   /* ------------------------------------------------------------ 세계 범죄 */
