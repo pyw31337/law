@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, fmtN, dotDate, json, safeUrl } = L;
+  const { $, esc, ic, tip, fmtN, dotDate, json, safeUrl } = L;
 
   const S = { linked: { people: { items: [] }, news: { items: [] } }, concepts: [], judges: [], q: '', shown: 40 };
 
@@ -31,10 +31,10 @@
         <span class="person" style="padding:0;border:0;display:block;width:auto"><span class="ph" style="width:88px;height:88px">${p.photo ? `<img src="${esc(safeUrl(p.photo))}" alt="" referrerpolicy="no-referrer">` : esc(Array.from(p.name)[0])}</span></span>
         <div><div class="mk">인물·법조인맥</div><h3 id="mTitle" style="margin:4px 0">${esc(p.name)}</h3><div class="mm"><span>${esc(p.role)}</span>${p.category ? `<span>${esc(p.category)}</span>` : ''}</div></div>
       </div>
-      <div class="issue-block"><h4>${ic('news')}관련 기사 ${ns.length}건</h4><div class="rows" style="margin-top:10px">${ns.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener"><span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(n.title)}</span><span class="rs"><span class="tp">${L.brand(n.press, { size: 'chip' })}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
+      <div class="issue-block"><h4>${ic('news')}관련 기사 ${ns.length}건</h4><div class="rows" style="margin-top:10px">${ns.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener"><span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(n.title)}</span><span class="rs"><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
       ${cs.length ? `<div class="issue-block"><h4>${ic('scale')}기사 속 법률 쟁점</h4>${cs.map(c => `<p><b style="color:var(--blue-d)">${esc(c.name)}</b> ${esc(c.plain)}</p>`).join('')}</div>` : ''}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(p.profile_url))}" target="_blank" rel="noopener">렛츠피플 프로필 ${ic('ext', 'sm')}</a></div>
-      <p class="mfoot">${ic('info')}수사·재판 중인 사안은 판결 확정 전까지 무죄로 추정됩니다 · 인물 정보 렛츠피플(위키데이터)</p></div>`, '#person=' + p.id);
+      <p class="mfoot">${ic('info')}수사·재판 중인 사안은 판결 확정 전까지 무죄로 추정됩니다 ${tip('인물 정보 출처: 렛츠피플(위키데이터)', 'tip-d', '인물 정보 출처')}</p></div>`, '#person=' + p.id);
   }
 
   function drawJudges(append = false) {
@@ -44,11 +44,11 @@
     const html = shown.map(j => `<button class="row" type="button" data-judge="${esc(j[0])}|${esc(j[1])}">
       <span class="ri">${ic('gavel')}</span>
       <span class="rm"><span class="rt">${esc(j[0])} <span style="font-weight:500;color:var(--mute);font-size:13px">${esc(j[1])}</span></span>
-        <span class="rs"><span class="tp">재판장</span><span>보도 ${fmtN(j[2])}건</span><span>보도자료·언론 기사</span></span></span>
+        <span class="rs"><span class="tp">재판장</span><span>보도 ${fmtN(j[2])}건</span></span></span>
       <span class="rx">${ic('arrow', 'sm')}</span></button>`).join('');
     if (append) $('#judgeList').insertAdjacentHTML('beforeend', html);
     else $('#judgeList').innerHTML = html || '<p class="empty">맞는 법조인이 없습니다.</p>';
-    $('#judgeMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>명 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>명 표시</span><span>이름·법원이 함께 일치하는 보도만</span>`;
+    $('#judgeMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>명 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>명 표시</span><span>${tip('이름·법원이 함께 일치하는 보도만 색인합니다', 'tip-d', '색인 기준')}</span>`;
     $('#judgePager').innerHTML = rows.length > S.shown ? `<button type="button" data-more>${fmtN(Math.min(40, rows.length - S.shown))}명 더 보기</button>` : '';
     $('#judgeCount').textContent = `법조인 ${fmtN(S.judges.length)}명 색인`;
   }
@@ -77,7 +77,7 @@
     S.linked = linked || S.linked;
     S.concepts = concepts?.concepts || [];
     S.judges = judges || [];
-    $('#pageCounts').innerHTML = `<span><b class="num">${fmtN((S.linked.people.items || []).length)}</b>명 뉴스 인물</span><span><b class="num">${fmtN(S.judges.length)}</b>명 재판장 색인</span><span style="color:var(--faint)">공개 보도·공식 프로필 기준</span>`;
+    $('#pageCounts').innerHTML = `<span><b class="num">${fmtN((S.linked.people.items || []).length)}</b>명 뉴스 인물</span><span><b class="num">${fmtN(S.judges.length)}</b>명 재판장 색인</span><span>${tip('기준: 공개 보도·공식 프로필', 'tip-d', '인물 기준')}</span>`;
     drawPeople(); drawJudges();
     let t = 0;
     $('#judgeQ').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value; S.shown = 40; drawJudges(); }, 180); });

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, fmtN, dotDate, json } = L;
+  const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
   const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['bill', '국회 의안']];
   const PAGE = 40;
@@ -17,8 +17,7 @@
     const t = m.totals;
     $('#pageCounts').innerHTML = [
       ['판례', t.prec], ['헌재 결정', t.detc], ['법령해석', t.expc], ['행정심판', t.decc], ['국회 의안', t.bill],
-    ].map(([k, n]) => `<span><b class="num">${fmtN(n)}</b>${k}</span>`).join('') +
-      `<span style="color:var(--faint)">동기화 ${esc(dotDate((m.generated_at || '').slice(0, 10)))}</span>`;
+    ].map(([k, n]) => `<span><b class="num">${fmtN(n)}</b>${k}</span>`).join('');
   }
 
   function renderTabs() {
@@ -98,7 +97,7 @@
     if (type === 'bill') {
       const b = await json('data/archive/bills.json').catch(() => null);
       S.rows = (b || []).map(r => L.toItem('bill', r));
-      S.seenNote = '열린국회정보 22대 국회 의안';
+      S.seenNote = '22대 국회 의안 ' + tip('출처: 열린국회정보', 'tip-d', '의안 출처');
       renderCats(); drawList(); return;
     }
     const years = Object.keys(S.manifest?.years?.[type] || {}).filter(y => /^\d{4}$/.test(y)).sort().reverse();
@@ -220,7 +219,6 @@
     if (topicId) {
       S.topic = S.topics.find(t => t.id === topicId) || { id: topicId, name: topicId };
       $('#pageTitle').textContent = `${S.topic.name} — 판례·결정·해석`;
-      $('#pageDesc').textContent = '이 상황의 핵심어가 사건명·요지에 들어 있는 법제처 자료를 모아 보여 드립니다. 목록은 최신순입니다.';
       S.type = '';
     } else {
       S.type = TABS.some(([k]) => k === params.get('t')) ? params.get('t') : 'prec';

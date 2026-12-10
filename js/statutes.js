@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, fmtN, dotDate, json } = L;
+  const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
   const S = {
     manifest: null, statutes: [], law: null, lawId: '', laws: {}, artShown: 80, artQ: '',
@@ -53,7 +53,7 @@
       <div class="lm"><span>${esc(law.type || '법률')}</span>${law.ministry ? `<span>소관 ${esc(law.ministry)}</span>` : ''}<span>시행 ${esc(law.enforced ? dotDate(law.enforced) : '')}</span><span class="num">조문 ${fmtN(law.count)}개</span></div>
       <div class="filters" style="position:static;margin-top:16px;border-bottom:1px solid var(--line)">
         <div class="grow"><input type="search" id="artQ" placeholder="이 법령의 조문에서 찾기 — 보증금, 해고" value="${esc(S.artQ)}" aria-label="조문 검색"></div>
-        <a class="btn line sm" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}" target="_blank" rel="noopener">${L.brand('법제처', { size: 'chip' })} 원문 ${ic('ext', 'sm')}</a>
+        <a class="btn line sm" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}" target="_blank" rel="noopener">원문 ${ic('ext', 'sm')}</a>
       </div>
       <div class="list-meta"><span><b class="num" style="color:var(--ink)">${fmtN(arts.length)}</b>개 조문 중 <b class="num" style="color:var(--ink)">${fmtN(shown.length)}</b>개 표시</span><span>${q ? `‘${esc(q)}’ 검색` : '현행 조문 순서'}</span></div>
       <div class="arts">${shown.map(a => artHTML(a, q)).join('') || '<p class="empty">맞는 조문이 없습니다.</p>'}</div>
@@ -104,7 +104,7 @@
     const html = shown.map(r => L.rowHTML(L.toItem('bill', r))).join('');
     if (append) $('#billList').insertAdjacentHTML('beforeend', html);
     else $('#billList').innerHTML = html || '<p class="empty">조건에 맞는 의안이 없습니다.</p>';
-    $('#billMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.billShown, rows.length))}</b>건 표시</span><span>${L.brand('열린국회정보', { size: 'chip' })} 22대 국회</span>`;
+    $('#billMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.billShown, rows.length))}</b>건 표시</span><span>22대 국회 ${tip('출처: 열린국회정보', 'tip-d', '의안 출처')}</span>`;
     $('#billPager').innerHTML = rows.length > S.billShown ? `<button type="button" data-more-bills>${fmtN(Math.min(40, rows.length - S.billShown))}건 더 보기</button>` : '';
   }
 
@@ -120,7 +120,7 @@
     L.showFreshness(S.manifest);
     if (S.manifest) {
       const t = S.manifest.totals;
-      $('#pageCounts').innerHTML = `<span><b class="num">${fmtN(t.statutes)}</b>개 법령</span><span><b class="num">${fmtN(t.articles)}</b>개 조문</span><span><b class="num">${fmtN(t.bill)}</b>건 ${L.brand('국회', { size: 'chip' })} 의안</span><span style="color:var(--faint)">동기화 ${esc(dotDate((S.manifest.generated_at || '').slice(0, 10)))}</span>`;
+      $('#pageCounts').innerHTML = `<span><b class="num">${fmtN(t.statutes)}</b>개 법령</span><span><b class="num">${fmtN(t.articles)}</b>개 조문</span><span><b class="num">${fmtN(t.bill)}</b>건 의안</span>`;
     }
     drawLawList();
     setupBillFilters();
