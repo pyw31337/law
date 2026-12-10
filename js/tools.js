@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, $$, esc, ic, fmtN, json, safeUrl, reduced } = L;
+  const { $, $$, esc, ic, tip, fmtN, json, safeUrl, reduced } = L;
 
   const S = { sentencing: { crimes: [] }, traffic: { scenarios: [] }, rules: { rules: [] } };
 
@@ -57,7 +57,7 @@
     $('#sentenceText').textContent = `징역 ${fmtRange(t[zone], zone === 'aggravated' ? t.aggravated_note : null)}`;
     $('#zoneText').textContent = `양형영역 판단 — 감경요소 ${mit}개 · 가중요소 ${agg}개 → ${zn} (집행유예 여부와는 별개입니다)`;
     $('#rangeTable').innerHTML = `<tr><th>감경</th><th>기본</th><th>가중</th></tr><tr>${['reduced', 'base', 'aggravated'].map(z => `<td class="${z === zone ? 'on' : ''}">${esc(fmtRange(t[z], z === 'aggravated' ? t.aggravated_note : null))}</td>`).join('')}</tr>`;
-    $('#sentenceSource').innerHTML = `<a href="${esc(safeUrl(c.official_url))}" target="_blank" rel="noopener">${L.brand('대법원 양형위원회', { size: 'chip' })} ${esc(c.name)} 양형기준</a> · 시행 ${esc(c.effective_date)} · 확인 ${esc(S.sentencing.verified_at)}`;
+    $('#sentenceSource').innerHTML = tip(`출처: 대법원 양형위원회 ${c.name} 양형기준 · 시행 ${c.effective_date} · 확인 ${S.sentencing.verified_at}`, 'tip-d', '양형기준 출처');
   }
 
   /* ---------------------------------------------------------------- 과실비율 */

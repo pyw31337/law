@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl } = L;
+  const { $, $$, esc, ic, tip, fmtN, dotDate, relTime, json, safeUrl } = L;
 
   const S = { topics: [], manifest: null, linked: { news: { items: [] } }, content: {}, statutes: null, lawCache: new Map(), topic: null, topicData: new Map() };
 
@@ -64,7 +64,7 @@
         ${list.length ? list.map(a => `<div class="issue-block"><h4>${esc(a[0])} ${esc(a[1])}</h4><p style="white-space:pre-line;font-size:14px;line-height:1.85;color:var(--ink-2)">${esc(a[2])}</p></div>`).join('')
           : `<p class="mbody">이 조문을 찾지 못했습니다. 법령 원문에서 확인하세요.</p>`}
         <div class="mact"><a class="btn pri" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}${artLabel ? '/' + encodeURIComponent(artLabel) : ''}" target="_blank" rel="noopener">국가법령정보센터 원문 ${ic('ext', 'sm')}</a><a class="btn line" href="statutes.html?law=${encodeURIComponent(law.id)}">법령 전체 보기</a></div>
-        <p class="mfoot">${ic('info')}법제처 현행 조문을 그대로 받아 표시합니다 · 시행일 ${esc(dotDate(law.enforced))}</p></div>`);
+        <p class="mfoot">${tip('출처: 법제처 국가법령정보센터 현행 조문 · 시행일 ' + dotDate(law.enforced), 'tip-d', '조문 출처')}</p></div>`);
     } catch (e) {
       console.error(e);
       L.openModal(`<div class="mb-in"><div class="mk"><span>근거 조문</span></div><h3 id="mTitle">${esc(lawName)} ${esc(artLabel || '')}</h3>
@@ -81,7 +81,7 @@
     const news = (S.linked.news.items || []).filter(n => n.image);
     heroItems = news.slice(0, 5);
     if (!heroItems.length) {
-      $('#heroText').innerHTML = `<div class="k"><span class="tag"><i class="live"></i>렛츠로</span></div><h1>판례로 미리 보는 내 상황</h1><p class="sum">전세사기·보증금·상가임대차·계약사기처럼 상황을 고르면 법조문과 판례, 대응 순서를 한 번에 보여 드립니다.</p>`;
+      $('#heroText').innerHTML = `<div class="k"><span class="tag"><i class="live"></i>렛츠로</span></div><h1>판례로 미리 보는 내 상황</h1>`;
       $('#heroBgs').innerHTML = `<div class="bg on"><div class="ph">${ic('scale')}</div></div>`;
       const m = document.querySelector('.hero .meta'); if (m) m.hidden = true;
       return;
@@ -89,7 +89,7 @@
     $('#heroBgs').innerHTML = heroItems.map((n, i) => `<div class="bg${i ? '' : ' on'}"><img src="${esc(safeUrl(n.image))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;></div>'"></div>`).join('');
     $('#heroRail').innerHTML = heroItems.map((n, i) => `<button type="button" role="tab" aria-current="${i === 0}" data-i="${i}" style="--dur:${HERO_MS}ms">
       <div class="im"><img src="${esc(safeUrl(n.image))}" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div>
-      <span class="t">${esc(n.title)}</span><small>${L.brand(n.press, { size: 'sm' })}</small></button>`).join('');
+      <span class="t">${esc(n.title)}</span><small>${esc(n.press || '')}</small></button>`).join('');
     $('#heroTotal').textContent = String(heroItems.length).padStart(2, '0');
     $('#heroRail').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) showHero(+b.dataset.i, true); });
     $('#heroToggle').addEventListener('click', () => { heroPaused = !heroPaused; syncHeroToggle(); heroPaused ? clearTimeout(heroTimer) : schedHero(); });
@@ -110,12 +110,12 @@
     $('#heroIdx').textContent = String(i + 1).padStart(2, '0');
     const cname = n.concepts && S.concepts ? (n.concepts[0] && S.concepts.find(c => c.id === n.concepts[0])) : null;
     $('#heroText').innerHTML = `
-      <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span>${L.brand(n.press, { size: 'sm' })}</span><span>${esc(n.time ? relTime(n.time) : dotDate(n.date))}</span></div>
+      <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span>${esc(n.time ? relTime(n.time) : dotDate(n.date))}</span></div>
       <h1>${esc(n.title)}</h1>
       ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : ''}
       ${cname ? `<div class="issues"><em>법률 쟁점</em><button type="button" data-topic="${esc(cname.topic || '')}">${esc(cname.name)}</button></div>` : ''}
       <div class="cta"><a class="btn wht" href="cases.html">판례·결정 찾아보기 ${ic('arrow', 'sm')}</a>${n.url ? `<a class="btn ghost" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">기사 원문 ${ic('ext', 'sm')}</a>` : ''}</div>`;
-    $('#heroCredit').innerHTML = `${L.brand(n.press, { size: 'sm' })} ${L.tip(`사진·기사 출처: ${n.press || '언론사'} · 뉴스보드가 ${relTime(S.linked.generated_at)}에 모은 기사`, 'tip-d', '기사 출처와 수집 시각')}`;
+    $('#heroCredit').innerHTML = tip(`사진·기사 출처: ${n.press || '언론사'} · 뉴스보드가 ${relTime(S.linked.generated_at)}에 모은 기사`, 'tip-d', '기사 출처와 수집 시각');
     if (user) { heroPaused = false; syncHeroToggle(); }
     schedHero();
   }
@@ -141,9 +141,8 @@
       const leg = (c.prec || 0) + (c.detc || 0) + (c.expc || 0) + (c.decc || 0);
       return `<button class="tile" type="button" data-topic="${esc(t.id)}" aria-pressed="false">
         <span class="ico">${ic(t.icon, 'lg')}</span><b>${esc(t.name)}</b><span class="q">${esc(t.q)}</span>
-        <span class="cnt"><span class="ci">${L.brand('법제처', { size: 'chip' })} 자료 <b class="num">${fmtN(leg)}</b></span><span class="ci">${L.brand('국회', { size: 'chip' })} 의안 <b class="num">${fmtN(c.bill || 0)}</b></span></span></button>`;
+        <span class="cnt"><span class="ci">자료 <b class="num">${fmtN(leg)}</b></span><span class="ci">의안 <b class="num">${fmtN(c.bill || 0)}</b></span></span></button>`;
     }).join('');
-    $('#exStamp').textContent = '';
   }
 
   async function openTopic(id, scroll = true) {
@@ -227,12 +226,11 @@
     const t = c.totals;
     const billsWeek = (S.content.week?.bills || 0);
     $('#briefBox').innerHTML = `<div class="home-brief">
-      <div><span class="k">보유 법제처 자료</span><div class="n num">${fmtN(c.sum_lawgo)}</div><span class="s">판례·헌재·해석·행정심판</span></div>
+      <div><span class="k">보유 자료</span><div class="n num">${fmtN(c.sum_lawgo)}</div><span class="s">판례·헌재·해석·행정심판</span></div>
       <div><span class="k">법령 조문</span><div class="n num">${fmtN(t.articles)}</div><span class="s">${fmtN(t.statutes)}개 법령 현행 조문</span></div>
       <div><span class="k">국회 의안</span><div class="n num">${fmtN(t.bill)}</div><span class="s">22대 국회 생활법안</span></div>
       <div><span class="k">상황별 안내</span><div class="n num">${fmtN((S.topics || []).length)}</div><span class="s">법조문·판례·대응 순서</span></div>
     </div>`;
-    $('#briefRange').textContent = `동기화 ${dotDate((c.generated_at || '').slice(0, 10))}`;
   }
 
   /* ---------------------------------------------------------------- 숫자 띠 + 메뉴 */
@@ -240,21 +238,20 @@
     const c = S.manifest; if (!c) return;
     const t = c.totals;
     $('#statsTop').innerHTML = [
-      ['scale', `${L.brand('법제처', { size: 'sm' })} 자료`, c.sum_lawgo, '판례·헌재·해석·행정심판'],
+      ['scale', '전체 자료', c.sum_lawgo, '판례·헌재·해석·행정심판'],
       ['gavel', '판례', t.prec, '법원 판결'],
-      ['landmark', `${L.brand('헌법재판소', { size: 'sm' })} 결정`, t.detc, '헌법재판소'],
+      ['landmark', '헌법재판소 결정', t.detc, '헌법재판소'],
       ['scroll', '법령해석', t.expc, '법제처 회답'],
       ['bill', '행정심판', t.decc, '재결례'],
     ].map(([i, l, n, s]) => `<div><div class="k">${l}</div><div class="n">${fmtN(n)}<small>건</small></div><div class="s">${esc(s)}</div></div>`).join('');
-    $('#statStamp').textContent = '';
     const tcount = k => (c.topics || []).reduce((a, x) => a + (x.counts[k] || 0), 0);
     $('#menuCards').innerHTML = [
-      ['cases.html', 'gavel', '판례·결정·해석', '법제처 판례·헌재 결정·법령해석·행정심판 전체를 유형·분야·연도로 찾습니다.', c.sum_lawgo],
-      ['statutes.html', 'scroll', '국회 의안·법령', `${fmtN(t.statutes)}개 생활법령의 현행 조문 전문과 22대 국회 의안을 함께 봅니다.`, t.articles],
-      ['people.html', 'users', '인물·법조인맥', '뉴스 속 인물의 법적 쟁점과 보도에 등장한 재판장을 확인합니다.', (S.linked.people.items || []).length],
-      ['disputes.html', 'shield', '보험·생활분쟁', '보험금 부지급 분쟁 사례와 대법원 판단을 연결해 봅니다.', (S.linked.insu.scenarios || []).length],
-      ['tools.html', 'calc', '계산기', '양형기준·과실비율·계약서 위험 문구를 공식 기준으로 따져 봅니다.', 3],
-    ].map(([href, icon, title, desc, n]) => `<a href="${href}"><span class="ico">${ic(icon, 'lg')}</span><b>${title}</b><span>${desc}</span><span class="n">자료 <b class="num">${fmtN(n)}</b></span></a>`).join('');
+      ['cases.html', 'gavel', '판례·결정·해석', c.sum_lawgo],
+      ['statutes.html', 'scroll', '국회 의안·법령', t.articles],
+      ['people.html', 'users', '인물·법조인맥', (S.linked.people.items || []).length],
+      ['disputes.html', 'shield', '보험·생활분쟁', (S.linked.insu.scenarios || []).length],
+      ['tools.html', 'calc', '계산기', 3],
+    ].map(([href, icon, title, n]) => `<a href="${href}"><span class="ico">${ic(icon, 'lg')}</span><b>${title}</b><span class="n">자료 <b class="num">${fmtN(n)}</b></span></a>`).join('');
   }
 
   function renderNewsStrip() {
@@ -262,7 +259,7 @@
     if (!items.length) { $('#newsStripSection').hidden = true; return; }
     $('#newsStrip').innerHTML = items.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
       <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(n.title)}</span>
-      <span class="rs"><span class="tp">${L.brand(n.press, { size: 'chip' })}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
+      <span class="rs"><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
     $('#newsNotice').textContent = `뉴스보드가 모은 기사 ${fmtN(S.linked.news.pool_size)}건 중 법률 쟁점이 있는 ${fmtN((S.linked.news.items || []).length)}건 · 갱신 ${relTime(S.linked.generated_at)}`;
   }
 
