@@ -35,6 +35,25 @@ window.LAW = (() => {
     if (m < 1440) return `${Math.round(m / 60)}시간 전`;
     return `${Math.round(m / 1440)}일 전`;
   }
+  /* 신선도 배너 — manifest generated_at이 24시간을 넘었거나 수집 상태를 확인하지
+     못하면 상단에 '자료가 N일 전입니다' 배너를 보여 준다. 신선하면 ''을 돌려준다. */
+  function freshnessHTML(manifest) {
+    const bad = () => '자료 동기화를 확인하지 못했습니다. 최신 자료가 아닐 수 있어요. 잠시 뒤 새로고침해 주세요.';
+    if (!manifest || !manifest.generated_at) return bad();
+    const t = new Date(manifest.generated_at).getTime();
+    if (isNaN(t)) return bad();
+    const days = Math.floor((Date.now() - t) / 86400000);
+    if (days < 1) return '';
+    return `자료가 ${days}일 전입니다. 마지막 동기화 ${dotDate(String(manifest.generated_at).slice(0, 10))} — 최신 판례·의안이 아직 반영되지 않았을 수 있어요.`;
+  }
+  function showFreshness(manifest) {
+    const el = $('#freshBanner');
+    if (!el) return;
+    const html = freshnessHTML(manifest);
+    if (!html) return;
+    el.innerHTML = html;
+    el.hidden = false;
+  }
   const cache = new Map();
   async function json(path) {
     if (cache.has(path)) return cache.get(path);
@@ -189,6 +208,7 @@ window.LAW = (() => {
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
+      ${it.t !== 'bill' ? `<div class="mact" style="margin-top:12px"><a class="btn line" href="tel:132">${ic('phone', 'sm')}무료 법률상담 132</a><a class="btn line" href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단 ${ic('ext', 'sm')}</a></div>` : ''}
       <p class="mfoot">${ic('info')}${it.t === 'bill' ? '열린국회정보' : '법제처 국가법령정보센터'} 원문 요약 · 법률 자문이 아닙니다</p>
     </div>`;
   }
@@ -493,6 +513,7 @@ window.LAW = (() => {
   return {
     $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
+    showFreshness,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,
     brand, loadBrands, brandSrc,
   };

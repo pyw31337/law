@@ -18,14 +18,14 @@
   <main class="gate" id="gate">
     <section class="gate-card" aria-labelledby="gateTitle">
       <p class="gate-eyebrow">렛츠로 · 관리</p>
-      <h1 id="gateTitle">관리 화면에<br>들어가려면 비밀번호가 필요해요</h1>
+      <h1 id="gateTitle">이 기기에 화면 잠금이<br>설정되어 있어요</h1>
       <form id="gateForm" autocomplete="off">
         <label class="sr" for="gatePw">비밀번호</label>
         <input id="gatePw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" required autofocus>
         <button class="btn primary" type="submit" id="gateBtn">들어가기</button>
         <p class="gate-msg" id="gateMsg" role="alert" aria-live="polite"></p>
       </form>
-      <p class="gate-note">이 화면은 읽기 전용이에요. 비밀번호는 같은 주소를 쓰는 방문자가 화면을 잘못 열지 않도록 하는 <b>화면 잠금</b>이고, 서버 인증은 아니에요. 그래서 이 화면에는 집계 수치만 있고 비공개 등급 자료는 없어요.</p>
+      <p class="gate-note">이 대시보드는 <b>서버 인증이 없는 공개 읽기 전용 화면</b>이에요. 비밀번호는 이 기기의 브라우저에서만 동작하는 선택적 <b>화면 잠금</b>이고, 잠금을 설정하지 않으면 누구나 볼 수 있어요. 그래서 이 화면에는 집계 수치만 있고 비공개 등급 자료는 없어요.</p>
       <a class="gate-back" href="../">← 렛츠로로 돌아가기</a>
     </section>
   </main>
@@ -37,7 +37,7 @@
       <div class="top-meta" id="topMeta"></div>
       <div class="top-act">
         <button class="link" id="btnRefresh" type="button">새로고침</button>
-        <button class="link" id="btnPw" type="button">비밀번호 변경</button>
+        <button class="link" id="btnPw" type="button">화면 잠금</button>
         <button class="link" id="btnOut" type="button">나가기</button>
       </div>
     </header>
@@ -51,7 +51,7 @@
   <dialog class="dlg" id="pwDlg">
     <form method="dialog" id="pwForm" autocomplete="off">
       <h2>비밀번호 변경</h2>
-      <p class="dlg-note">새 비밀번호는 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 기기·브라우저에서는 기본 비밀번호가 그대로 쓰여요.</p>
+      <p class="dlg-note">새 비밀번호는 <b>이 기기의 브라우저에만</b> 저장돼요. 잠금을 설정하지 않으면 누구나 이 공개 대시보드를 볼 수 있어요. 서버 인증이 아니에요.</p>
       <label>현재 비밀번호<input type="password" id="pwOld" autocomplete="current-password" required></label>
       <label>새 비밀번호 <small>4자 이상</small><input type="password" id="pwNew" autocomplete="new-password" required minlength="4"></label>
       <p class="gate-msg" id="pwMsg" role="alert"></p>
@@ -59,7 +59,7 @@
         <button class="btn" value="cancel" type="button" id="pwCancel">닫기</button>
         <button class="btn primary" type="submit">변경</button>
       </div>
-      <button class="link tiny" type="button" id="pwReset" hidden>이 기기의 변경 지우고 기본값으로</button>
+      <button class="link tiny" type="button" id="pwReset" hidden>이 기기의 화면 잠금 지우기</button>
     </form>
   </dialog>
 

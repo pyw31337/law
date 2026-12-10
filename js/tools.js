@@ -37,7 +37,16 @@
   }
   function updSent() {
     const c = crime(); if (!c) return;
-    const mw = Math.max(0, parseFloat($('#crimeAmount').value) || 0);
+    const raw = $('#crimeAmount').value.trim();
+    const hasAmount = raw !== '';
+    /* 입력 전에는 결과를 보여 주지 않는다 — 미리 채워진 기본값으로 나온 권고 형량을 사실로 읽히는 것을 막는다. */
+    ['sentenceText', 'zoneText', 'rangeTable'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
+    if (!hasAmount) {
+      $('#amountHuman').textContent = '';
+      $('#sentenceType').textContent = '이득액을 입력하세요';
+      return;
+    }
+    const mw = Math.max(0, parseFloat(raw) || 0);
     $('#amountHuman').textContent = `= ${fmtWon(mw)}`;
     const won = mw * 1e4;
     const t = c.types.find(x => x.max === null || won < x.max) || c.types[c.types.length - 1];
@@ -46,7 +55,7 @@
     const zn = { reduced: '감경영역', base: '기본영역', aggravated: '가중영역' }[zone];
     $('#sentenceType').textContent = `제${t.type}유형 ${t.label} · ${zn}`;
     $('#sentenceText').textContent = `징역 ${fmtRange(t[zone], zone === 'aggravated' ? t.aggravated_note : null)}`;
-    $('#suspendedText').textContent = `감경요소 ${mit}개 · 가중요소 ${agg}개 → ${mit === agg ? '같거나 없어 기본영역' : mit > agg ? '감경요소가 많아 감경영역' : '가중요소가 많아 가중영역'}`;
+    $('#zoneText').textContent = `양형영역 판단 — 감경요소 ${mit}개 · 가중요소 ${agg}개 → ${zn} (집행유예 여부와는 별개입니다)`;
     $('#rangeTable').innerHTML = `<tr><th>감경</th><th>기본</th><th>가중</th></tr><tr>${['reduced', 'base', 'aggravated'].map(z => `<td class="${z === zone ? 'on' : ''}">${esc(fmtRange(t[z], z === 'aggravated' ? t.aggravated_note : null))}</td>`).join('')}</tr>`;
     $('#sentenceSource').innerHTML = `<a href="${esc(safeUrl(c.official_url))}" target="_blank" rel="noopener">${L.brand('대법원 양형위원회', { size: 'chip' })} ${esc(c.name)} 양형기준</a> · 시행 ${esc(c.effective_date)} · 확인 ${esc(S.sentencing.verified_at)}`;
   }
@@ -71,8 +80,11 @@
     $('#faultTitle').textContent = c.title || '과실비율';
     const laws = Array.isArray(c.governing_laws) ? c.governing_laws.join(' · ') : (c.governing_laws || '도로교통법');
     $('#txtGoverningLaw').innerHTML = `${esc(laws)}${c.statutory_note ? `<br><span style="color:var(--mute)">${esc(c.statutory_note)}</span>` : ''}`;
-    const pc = c.precedent?.case_number || '', ps = c.precedent?.summary || (typeof c.precedent === 'string' ? c.precedent : '');
-    $('#txtPrecedent').innerHTML = pc ? `${esc(pc)} <span style="color:var(--amber);font-size:12px;font-weight:700">사건번호 확인 전</span><br><span style="color:var(--mute)">${esc(ps)}</span>` : esc(ps || '등록된 참고 판례 없음');
+    /* 참고 판례의 사건번호는 원문 대조를 마치지 않아 화면에 내놓지 않는다. 요약만 보여 주고 원문 확인으로 안내한다. */
+    const ps = c.precedent?.summary || (typeof c.precedent === 'string' ? c.precedent : '');
+    $('#txtPrecedent').innerHTML = ps
+      ? `<span style="color:var(--mute)">${esc(ps)}</span><br><a href="https://www.law.go.kr/LSW/precSc.do" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">사건번호·원문은 국가법령정보센터에서 확인</a>`
+      : '등록된 참고 판례 없음';
     const inj = c.insurance_guide?.bodily_injury_strategy || c.insurance_action || '대인배상과 치료비에 과실상계가 적용됩니다.';
     const prop = c.insurance_guide?.property_damage || c.insurance_guide?.settlement_formula || '대물배상과 자기차량손해로 처리합니다.';
     $('#txtInsuranceGuide').innerHTML = `대인·치료비 ${esc(inj)}<br>대물·자차 ${esc(prop)}`;
@@ -177,6 +189,9 @@
       if (b) showTool(b.dataset.tool);
     });
     initSentencing(); initTraffic(); initContract();
+    /* 상황·판례에서 넘어온 범죄 유형을 미리 고른다 (?crime=fraud_general). */
+    const cq = new URLSearchParams(location.search).get('crime');
+    if (cq && [...$('#crimeSelect').options].some(o => o.value === cq)) { $('#crimeSelect').value = cq; onCrime(); }
     const h = location.hash.slice(1);
     if (['sentencing', 'traffic', 'contract'].includes(h)) showTool(h);
     L.boot();
