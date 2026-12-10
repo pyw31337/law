@@ -309,8 +309,8 @@
   }
   function start() {
     document.body.classList.remove("locked");
-    $("#gate").hidden = true;
-    $("#app").hidden = false;
+    var __gate = $("#gate"); if (__gate) __gate.hidden = true;
+    var __app = $("#app"); if (__app) __app.hidden = false;
     loadAll(false).then(render).catch(() => { $("#main").innerHTML = head("오류", "상태 파일을 불러오지 못했어요", "data/admin/status.json 이 아직 만들어지지 않았을 수 있어요. 잠시 뒤 새로고침해 주세요."); });
     window.scrollTo(0, 0);
   }
