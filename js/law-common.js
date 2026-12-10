@@ -144,7 +144,7 @@ window.LAW = (() => {
     return `
 <footer class="ft">
   <div class="wrap">
-    <div><b>렛츠로는 법률 자문을 제공하지 않습니다</b><p>판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단(☎ 132)</a>이나 변호사와 상담하세요.</p></div>
+    <div><b>렛츠로</b> ${tip('렛츠로는 법률 자문을 제공하지 않습니다. 판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 대한법률구조공단(☎ 132)이나 변호사와 상담하세요.', 'tip-d', '법률 자문 아님')} <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">무료 상담 132</a></div>
     <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">${brand('법제처', { size: 'chip' })} 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">${brand('국회', { size: 'chip' })} 열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">${brand('대법원', { size: 'chip' })} 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">${brand('손해보험협회', { size: 'chip' })} 과실비율정보포털</a></li></ul></div>
     <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li id="ftStamp"></li></ul></div>
   </div>
@@ -436,6 +436,12 @@ window.LAW = (() => {
   // 이미 열려 있는 링크(#item=)로 들어오면 그 항목을 연다
   const hashItem = /^#item=([a-z]+):(.+)$/.exec(location.hash);
   const boot = () => {
+    srcLinesToTips();
+    let srcTimer = 0;
+    new MutationObserver(() => {
+      clearTimeout(srcTimer);
+      srcTimer = setTimeout(srcLinesToTips, 120);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
     const sharedQ = new URLSearchParams(location.search).get('q');
     if (sharedQ && sharedQ.trim() && !document.getElementById('listQ')) { openSearch(sharedQ.trim()); return; }
     if (hashItem) {
@@ -443,6 +449,19 @@ window.LAW = (() => {
     }
   };
 
+
+  /* .src-line — 화면 맨 아래 상시로 붙던 '출처·기준' 한 줄을 ⓘ 하나로 바꾼다.
+     문장은 그대로 두되 보이지 않게 하고, 눌러야 열린다. 내용이 나중에 채워지는
+     자리(뉴스·KLIA·동기화 안내)도 있으므로 DOM 변화를 보고 다시 적용한다. */
+  function srcLinesToTips() {
+    document.querySelectorAll('p.src-line').forEach((el) => {
+      if (el.dataset.keep === '1' || el.querySelector('button.lds-i')) return;
+      const text = (el.getAttribute('data-tip') || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      el.innerHTML = tip(text, 'tip-d', '출처와 기준');
+      el.removeAttribute('data-tip');
+    });
+  }
   /* ------------------------------------------------------- 외부 브랜드 (LDS §18)
      언론사·기관 이름은 글자만 두지 않고 [심볼 + 텍스트]로 쓴다.
      심볼은 공용 풀(pyw31337/lets)에서 온다 — 언론사는 press_index.json(566개 이름)으로 풀고,
@@ -510,8 +529,15 @@ window.LAW = (() => {
       + `<span class="lds-brand__name">${esc(raw)}</span></span>`;
   }
 
+
+  /* ⓘ — 상시 출처·설명·동기화 일자 문구 대신, 눌렀을 때만 보이는 정보.
+     데스크톱 롤오버 · 키보드 포커스 · 손가락 탭 모두 동작한다(js/lds-tip.js). */
+  function tip(text, cls = '', label = '자세히 보기') {
+    return `<button class="lds-i${cls ? ' ' + cls : ''}" type="button" aria-label="${esc(label)}" aria-expanded="false" data-tip="${esc(text)}">${ic('info')}</button>`;
+  }
+
   return {
-    $, $$, esc, ic, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
+    $, $$, esc, ic, tip, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
     showFreshness,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,

@@ -143,7 +143,7 @@
         <span class="ico">${ic(t.icon, 'lg')}</span><b>${esc(t.name)}</b><span class="q">${esc(t.q)}</span>
         <span class="cnt"><span class="ci">${L.brand('법제처', { size: 'chip' })} 자료 <b class="num">${fmtN(leg)}</b></span><span class="ci">${L.brand('국회', { size: 'chip' })} 의안 <b class="num">${fmtN(c.bill || 0)}</b></span></span></button>`;
     }).join('');
-    $('#exStamp').textContent = S.manifest ? `자료 동기화 ${dotDate((S.manifest.generated_at || '').slice(0, 10))}` : '';
+    $('#exStamp').textContent = '';
   }
 
   async function openTopic(id, scroll = true) {
@@ -246,7 +246,7 @@
       ['scroll', '법령해석', t.expc, '법제처 회답'],
       ['bill', '행정심판', t.decc, '재결례'],
     ].map(([i, l, n, s]) => `<div><div class="k">${l}</div><div class="n">${fmtN(n)}<small>건</small></div><div class="s">${esc(s)}</div></div>`).join('');
-    $('#statStamp').textContent = `동기화 ${dotDate((c.generated_at || '').slice(0, 10))}`;
+    $('#statStamp').textContent = '';
     const tcount = k => (c.topics || []).reduce((a, x) => a + (x.counts[k] || 0), 0);
     $('#menuCards').innerHTML = [
       ['cases.html', 'gavel', '판례·결정·해석', '법제처 판례·헌재 결정·법령해석·행정심판 전체를 유형·분야·연도로 찾습니다.', c.sum_lawgo],
@@ -302,7 +302,7 @@
   }
   function renderFooter() {
     const el = $('#ftStamp');
-    if (el) el.textContent = `데이터 갱신 ${S.manifest ? dotDate((S.manifest.generated_at || '').slice(0, 10)) : ''}`;
+    if (el) el.innerHTML = L.tip(`소스: 법제처 국가법령정보센터·열린국회정보 OPEN API · 법원·헌재 공개 판례 · 매일 증분 수집 · 데이터 갱신 ${S.manifest ? dotDate((S.manifest.generated_at || '').slice(0, 10)) : '—'}`, 'tip-d', '자료 출처와 갱신일');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();

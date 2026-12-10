@@ -323,3 +323,19 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
   --lds-surface-inverse: var(--ink, #0f172a); --lds-ink-inverse: #ffffff;
   --lds-negative: var(--red, #dc2626);
 }
+
+/* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·탭·키보드 포커스) ---------- */
+.lds-i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 auto;
+  color:var(--sub2,#5F5F58);cursor:help;vertical-align:-4px;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.lds-i:hover{color:var(--ink,#0D0D0D)}
+.lds-i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lds-i::after{content:attr(data-tip);position:absolute;z-index:80;left:50%;transform:translate(-50%,2px);bottom:calc(100% + 9px);
+  width:max-content;max-width:min(290px,calc(100vw - 32px));padding:9px 11px;background:var(--ink,#0D0D0D);color:var(--on-ink,#fff);
+  font-size:12px;font-weight:500;line-height:1.55;letter-spacing:-0.005em;white-space:pre-line;text-align:left;border-radius:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .14s ease,transform .14s ease,visibility .14s}
+.lds-i:hover::after,.lds-i:focus-visible::after,.lds-i.open::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.lds-i.tip-r::after{left:auto;right:0;transform:translate(0,2px)}
+.lds-i.tip-r:hover::after,.lds-i.tip-r:focus-visible::after,.lds-i.tip-r.open::after{transform:translate(0,0)}
+.lds-i.tip-d::after{bottom:auto;top:calc(100% + 9px)}
+.lds-i.tip-d:hover::after,.lds-i.tip-d:focus-visible::after,.lds-i.tip-d.open::after{transform:translate(-50%,0)}
