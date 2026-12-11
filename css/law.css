@@ -364,6 +364,9 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
 .amt-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: var(--mute); pointer-events: none; }
 /* 상황 카드 본문 하단 계산기 바로가기 */
 .tool-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+/* 양형 계산기 결과 아래 다음 행동 — 무료 상담 132 + 실제 판례 보기. 이득액이 없을 때는
+   결과와 함께 숨긴다(tools.js updSent가 sentNext의 display를 함께 토글한다). */
+.sent-next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .inp, .sel, .ta { width: 100%; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface, #fff); padding: 0 14px; height: 46px; font-size: 15px; }
 .ta { height: auto; padding: 12px 14px; line-height: 1.6; resize: vertical; }
 .inp:focus, .sel:focus, .ta:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-100); }
