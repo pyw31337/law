@@ -524,7 +524,7 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
 }
 
 /* ---- 교차검증 배지 (LDS 점 상태 배지) ---- */
-.vb { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--green); vertical-align: 2px; margin-left: 4px; white-space: nowrap; letter-spacing: 0; }
+.vb { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--green); vertical-align: 2px; margin-left: 4px; white-space: nowrap; letter-spacing: 0; }
 .vb i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .vb.warn { color: var(--amber); }
 .vnote { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: var(--mute); margin: 2px 0 8px; line-height: 1.5; }
@@ -661,7 +661,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
   .mobile-menu .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px var(--gutter) 16px; }
   .mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--line); }
   .mobile-menu a.on { color: var(--blue-d); }
-  .mobile-menu a span { font-size: 11px; color: var(--faint); font-weight: 500; }
+  .mobile-menu a span { font-size: 12px; color: var(--faint); font-weight: 500; }
 }
 
 /* 서브페이지 머리 */
@@ -730,7 +730,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .search-bar { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
 .search-bar .ic { color: var(--blue); width: 20px; height: 20px; }
 .search-bar input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 17px; font-weight: 500; }
-.search-bar kbd { font-size: 11px; color: var(--mute); border: 1px solid var(--line-2); border-radius: 4px; padding: 2px 6px; }
+.search-bar kbd { font-size: 12px; color: var(--mute); border: 1px solid var(--line-2); border-radius: 4px; padding: 2px 6px; }
 .search-body { overflow: auto; padding: 8px 18px 18px; }
 .search-count { font-size: 14px; color: var(--mute); padding: 10px 0; }
 .search-count b { color: var(--ink); }
