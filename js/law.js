@@ -212,7 +212,7 @@
   }
 
   /* ---------------------------------------------------------------- 오늘의 판례 */
-  function renderLesson() {
+  function renderLesson(show) {
     const lessons = S.content.lessons || [];
     const box = $('#lessonBox');
     if (!lessons.length) {
@@ -222,9 +222,10 @@
     }
     const day = new Date();
     const idx = Math.floor((day - new Date(day.getFullYear(), 0, 0)) / 864e5) % lessons.length;
-    const l = lessons[idx];
+    const l = show || lessons[idx];
     const week = [];
     for (let k = 0; k < 7; k += 1) { const d = new Date(); d.setDate(d.getDate() - k); week.push({ d, l: lessons[(idx - k + lessons.length * 2) % lessons.length] }); }
+    S.lessonWeek = week;
     box.innerHTML = `<div class="lesson">
       <div class="card">
         <div class="court"><span class="ico">${ic('gavel', 'lg')}</span><div><b>${esc(l.court || '대법원')} · ${esc(l.topic_name || '오늘의 판례')}</b><span>${esc(l.case_no || '')} · 선고 ${esc(dotDate(l.decided || l.date))}</span></div></div>
@@ -237,7 +238,7 @@
       </div>
       <div>
         <h4 class="h4" style="margin-top:0">이번 주 판례 <small>날짜를 누르면 그날의 판례</small></h4>
-        <div class="week">${week.map(w => `<button type="button"><b>${w.d.getDate()}</b>${['일', '월', '화', '수', '목', '금', '토'][w.d.getDay()]}<span>${esc(w.l.topic_name || '')}</span></button>`).join('')}</div>
+        <div class="week">${week.map((w, k) => `<button type="button" data-lesson-day="${k}" aria-current="${w.l === l}"><b>${w.d.getDate()}</b>${['일', '월', '화', '수', '목', '금', '토'][w.d.getDay()]}<span>${esc(w.l.topic_name || '')}</span></button>`).join('')}</div>
         <p class="src-line">${ic('info')}상황 탐색 12개 주제에 대법원 판례를 하루 한 건씩 배정합니다 · 법제처 판결요지</p>
       </div></div>`;
   }
@@ -290,6 +291,8 @@
   async function boot() {
     L.mountChrome('home');
     document.addEventListener('click', e => {
+      const ld = e.target.closest('[data-lesson-day]');
+      if (ld) { const w = S.lessonWeek && S.lessonWeek[+ld.dataset.lessonDay]; if (w) renderLesson(w.l); return; }
       const tl = e.target.closest('[data-topic]');
       if (tl) { const id = tl.dataset.topic; if (id) openTopic(id); return; }
       const lw = e.target.closest('[data-law]');

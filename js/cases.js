@@ -25,13 +25,23 @@
       `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}">${label}</button>`).join('');
     $('#typeTabs').addEventListener('click', e => {
       const b = e.target.closest('[data-type]'); if (!b) return;
+      /* 상황별 목록(?topic=)에서 유형 탭을 누르면 상황 필터를 풀고 그 유형 목록으로 간다.
+         예전에는 S.topic이 남아 있어 탭의 선택 표시만 바뀌고 목록은 그대로였다. */
+      if (S.topic) { S.topic = null; $('#pageTitle').textContent = '판례·결정·해석'; }
       S.type = b.dataset.type; S.cat = 'all'; S.shown = PAGE; S.q = ''; $('#listQ').value = '';
       history.replaceState(null, '', `cases.html?t=${S.type}${S.year !== 'latest' ? `&y=${S.year}` : ''}`);
-      renderTabs(); loadAll();
+      renderTabs(); renderYears(); loadAll();
     });
   }
 
   function renderYears() {
+    /* 상황별 목록(?topic=)은 전 연도를 아우르는 묶음이라 연도 선택이 없다.
+       예전에는 연도를 고르면 loadType()이 빈 유형('')으로 읽어 목록이 통째로 사라졌다. */
+    if (S.topic) {
+      $('#yearSel').innerHTML = `<option value="latest">전체 연도</option>`;
+      $('#yearSel').disabled = true;
+      return;
+    }
     const years = new Set();
     const t = S.type === 'all' ? null : S.type;
     Object.entries(S.manifest?.years || {}).forEach(([kind, map]) => {
@@ -203,6 +213,7 @@
       timer = setTimeout(() => runSearch(v), 220);
     });
     $('#yearSel').addEventListener('change', e => {
+      if (S.topic) return;
       S.year = e.target.value; S.shown = PAGE; history.replaceState(null, '', `cases.html?t=${S.type}&y=${S.year}`); loadType();
     });
 
