@@ -35,6 +35,9 @@
     $('#factorsAgg').innerHTML = box(c.special_factors.aggravating, 'fac-agg');
     updSent();
   }
+  /* 만원 기준 100억 원. 이보다 큰 입력은 원 단위 금액을 그대로 친 경우(예: 50,000,000)와
+     겹치기 시작한다. 경고만 띄우고 값을 바꾸지는 않는다 — 진짜 큰 만원 금액일 수도 있다. */
+  const AMOUNT_WARN_AT = 1000000;
   function updSent() {
     const c = crime(); if (!c) return;
     const raw = $('#crimeAmount').value.trim();
@@ -43,11 +46,19 @@
     ['sentenceText', 'zoneText', 'rangeTable'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
     if (!hasAmount) {
       $('#amountHuman').textContent = '';
+      const warn0 = $('#amountWarn'); if (warn0) { warn0.hidden = true; warn0.textContent = ''; }
       $('#sentenceType').textContent = '이득액을 입력하세요';
       return;
     }
     const mw = Math.max(0, parseFloat(raw) || 0);
     $('#amountHuman').textContent = `= ${fmtWon(mw)}`;
+    const warn = $('#amountWarn');
+    if (warn) {
+      if (mw >= AMOUNT_WARN_AT) {
+        warn.hidden = false;
+        warn.textContent = `입력한 금액이 ${fmtWon(mw)}입니다. 만 원 단위로 입력한 값이 맞는지 확인해 주세요. 원 단위 금액을 그대로 입력했다면 10,000으로 나눈 값을 입력하세요.`;
+      } else { warn.hidden = true; warn.textContent = ''; }
+    }
     const won = mw * 1e4;
     const t = c.types.find(x => x.max === null || won < x.max) || c.types[c.types.length - 1];
     const mit = $$('.fac-mit:checked').length, agg = $$('.fac-agg:checked').length;
@@ -234,6 +245,12 @@
     /* 상황·판례에서 넘어온 범죄 유형을 미리 고른다 (?crime=fraud_general). */
     const cq = new URLSearchParams(location.search).get('crime');
     if (cq && [...$('#crimeSelect').options].some(o => o.value === cq)) { $('#crimeSelect').value = cq; onCrime(); }
+    /* 상황 카드에서 넘어온 이득액(만원)을 미리 채운다 (?amount=50000).
+       숫자만 허용하고, 없거나 0 이하면 비워 둔다. 사용자가 상황 카드에서 골라 온
+       기본값이라, 채워진 뒤에는 결과가 바로 보인다(직접 입력 즉시 계산과 같은 경로). */
+    const aq = new URLSearchParams(location.search).get('amount');
+    const aqv = aq === null ? NaN : Math.floor(Number(aq));
+    if (Number.isFinite(aqv) && aqv > 0) { $('#crimeAmount').value = String(aqv); updSent(); }
     const h = location.hash.slice(1);
     if (['sentencing', 'traffic', 'contract'].includes(h)) showTool(h);
     L.boot();

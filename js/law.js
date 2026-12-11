@@ -15,22 +15,38 @@
     '통신사기피해환급법': '전기통신사기 피해 방지 및 피해자산 환급에 관한 특별법',
     '금융소비자보호법': '금융소비자 보호에 관한 법률',
   };
-  /* 상황 → 계산기 연결. 계산기가 있는 상황만 연결한다(없는 상황에는 링크를 달지 않는다). */
+  /* 상황 → 계산기 연결. 계산기가 있는 상황만 연결한다(없는 상황에는 링크를 달지 않는다).
+     amount는 만원 단위 기본 이득액. 상황 카드 본문에 있는 숫자(전세사기 피해자 인정 보증금
+     기준 5억)에서만 가져오고, 그런 숫자가 없는 상황은 비워 둔다(사용자가 직접 입력).
+     cta는 상황 카드 본문 하단 바로가기 문구, amountNote는 기본 금액의 근거를 (i) 뒤에 두는 문구. */
   const TOPIC_TOOLS = {
-    'jeonse-fraud': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기' },
-    'contract-fraud': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기' },
-    'phishing': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기' },
-    'deposit': { tool: 'contract', label: '계약서 점검' },
-    'commercial-lease': { tool: 'contract', label: '계약서 점검' },
-    'dismissal': { tool: 'contract', label: '계약서 점검' },
-    'wages': { tool: 'contract', label: '계약서 점검' },
-    'traffic': { tool: 'traffic', label: '과실비율 계산기' },
+    'jeonse-fraud': { tool: 'sentencing', crime: 'fraud_general', amount: 50000, label: '사기 양형기준 계산기', cta: '전세사기 피해액으로 양형 계산하기', amountNote: '5억 원은 전세사기 피해자 인정 보증금 기준입니다. 계산기에서 실제 피해액으로 바꿀 수 있습니다.' },
+    'contract-fraud': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기', cta: '계약사기 피해액으로 양형 계산하기' },
+    'phishing': { tool: 'sentencing', crime: 'fraud_general', label: '사기 양형기준 계산기', cta: '보이스피싱 피해액으로 양형 계산하기' },
+    'deposit': { tool: 'contract', label: '계약서 점검', cta: '보증금 계약서 문구 점검하기' },
+    'commercial-lease': { tool: 'contract', label: '계약서 점검', cta: '상가임대차 계약서 문구 점검하기' },
+    'dismissal': { tool: 'contract', label: '계약서 점검', cta: '부당해고 관련 문구 점검하기' },
+    'wages': { tool: 'contract', label: '계약서 점검', cta: '임금체불 관련 문구 점검하기' },
+    'traffic': { tool: 'traffic', label: '과실비율 계산기', cta: '교통사고 과실비율 계산하기' },
   };
+  function toolHref(m) {
+    const q = new URLSearchParams();
+    if (m.crime) q.set('crime', m.crime);
+    if (m.amount) q.set('amount', String(m.amount));
+    const qs = q.toString();
+    return `tools.html${qs ? '?' + qs : ''}#${m.tool}`;
+  }
   function toolLink(t) {
     const m = TOPIC_TOOLS[t.id] || (t.tool ? { tool: t.tool, label: t.tool === 'traffic' ? '과실비율 계산기' : '계산기 열기' } : null);
     if (!m) return '';
-    const href = m.crime ? `tools.html?crime=${encodeURIComponent(m.crime)}#${m.tool}` : `tools.html#${m.tool}`;
-    return `<div><h4 class="h4">직접 따져 보기</h4><a class="btn pri" href="${esc(href)}">${ic('calc', 'sm')}${esc(m.label)}</a></div>`;
+    return `<div><h4 class="h4">직접 따져 보기</h4><a class="btn pri" href="${esc(toolHref(m))}">${ic('calc', 'sm')}${esc(m.label)}</a></div>`;
+  }
+  /* 상황 카드 본문 하단 바로가기. 사이드바 '직접 따져 보기'와 같은 곳으로 가되, 문구는
+     상황 맞춤이고 양형 계산기는 범죄 유형·기본 이득액을 함께 넘긴다. */
+  function toolCta(t) {
+    const m = TOPIC_TOOLS[t.id] || (t.tool ? { tool: t.tool, cta: t.tool === 'traffic' ? '과실비율 계산하기' : '계산기 열기' } : null);
+    if (!m || !m.cta) return '';
+    return `<div class="tool-cta"><a class="btn pri" href="${esc(toolHref(m))}">${ic('calc', 'sm')}${esc(m.cta)}</a>${m.amountNote ? tip(m.amountNote, 'tip-d', '기본 금액 안내') : ''}</div>`;
   }
   async function lawFile(lawName) {
     const name = LAW_ALIAS[lawName] || lawName;
@@ -177,6 +193,7 @@
         <div class="plist">${precs.map(L.rowHTML).join('') || `<p class="empty">맞는 판례를 찾지 못했습니다. 전체 목록에서 이어서 찾아보세요.</p>`}</div>
         ${others.length ? `<h4 class="h4">헌재 결정·법령해석·행정심판</h4><div class="plist">${others.map(L.rowHTML).join('')}</div>` : ''}
         ${bills.length ? `<h4 class="h4">국회에서 논의 중인 법안</h4><div class="plist">${bills.map(L.rowHTML).join('')}</div>` : ''}
+        ${toolCta(t)}
       </div>
       <aside class="side">
         <div><h4 class="h4">렛츠로에 모인 자료</h4><div class="mini-bars">${bar('판례', c.prec)}${bar('헌재 결정', c.detc)}${bar('법령해석', c.expc)}${bar('행정심판', c.decc)}${bar('국회 의안', c.bill)}</div>
