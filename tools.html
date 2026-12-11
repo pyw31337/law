@@ -2,14 +2,14 @@
 <html lang="ko" data-lets-app="law">
 <head>
 <script>window.LETS_SEARCH={trigger:'#hdSearch',hide:'#hdSearch'};</script>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>계산기 — 렛츠로</title>
   <meta name="description" content="대법원 양형위원회 양형기준, 손해보험협회 과실비율, 계약서 위험 문구 점검을 공식 기준으로 직접 따져 봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/tools.html">
-  <link rel="stylesheet" href="css/law.css?v=20261211b">
+  <link rel="stylesheet" href="css/law.css?v=20261211d">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
   <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
   <link rel="stylesheet" href="css/lds-controls.css">
@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+  <link rel="stylesheet" href="css/mobile-320-p1p2.css">
 </head>
 <body data-page="tools">
 <div id="site-header"></div>
@@ -27,8 +28,8 @@
 <main id="main">
   <div class="wrap page-head">
     <div class="ey"><svg class="ic sm"><use href="#i-calc"/></svg>계산기</div>
-    <h1>공식 기준으로 직접 따져 보기</h1>
-    <p>양형기준·과실비율·계약서 문구를 공식 자료에 맞춰 계산합니다. 결과는 참고값이며 법률 자문이 아닙니다.</p>
+    <h1>직접 따져 보기</h1>
+    <p>결과는 참고값이며 법률 자문이 아닙니다.</p>
   </div>
 
   <div class="wrap" style="padding-bottom:72px">
@@ -43,7 +44,7 @@
     <div class="tool on" id="tool-sentencing" role="tabpanel" style="padding-top:28px">
       <div>
         <div class="field"><label for="crimeSelect">범죄 유형</label><select id="crimeSelect" class="sel"></select><div class="hint" id="crimeLaw"></div></div>
-        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" min="0" step="100" placeholder="만원 단위로 입력"><div class="hint" id="amountHuman"></div></div>
+        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><div class="amt-wrap"><input type="number" id="crimeAmount" class="inp num" min="0" step="100" placeholder="예: 50000"><span class="amt-unit" aria-hidden="true">만원</span></div><div class="hint" id="amountHuman"></div><p class="hint warn" id="amountWarn" role="status" hidden></p></div>
         <div class="field"><span class="lb">특별양형인자</span>
           <div class="fcols">
             <div><div class="fh"><i style="background:var(--green)"></i>감경요소</div><div class="checks" id="factorsMit"></div></div>
@@ -57,7 +58,11 @@
         <p class="calc-disclaimer">법률 자문이 아닙니다 · 참고값입니다</p>
         <div class="why" id="zoneText"></div>
         <table class="rtable" id="rangeTable" aria-label="감경·기본·가중 형량범위"></table>
-        <p class="note"><svg class="ic"><use href="#i-info"/></svg><span id="sentenceSource"></span></p>
+        <div class="sent-next" id="sentNext">
+          <a class="btn pri" href="tel:132" aria-label="대한법률구조공단 무료 상담 132로 전화"><svg class="ic sm"><use href="#i-phone"/></svg>무료 상담 132</a>
+          <a class="btn line" id="sentenceCases" href="cases.html?view=sentence">이 형량에 해당하는 실제 판례 보기</a>
+        </div>
+        <p class="note"><span id="sentenceSource"></span></p>
         <p class="note"><svg class="ic"><use href="#i-info"/></svg>법률 자문이 아닙니다. 집행유예 여부, 다른 죄와의 경합, 일반양형인자는 반영하지 않았습니다.</p>
       </div>
     </div>
@@ -78,7 +83,7 @@
         <div style="margin-top:12px;" id="badge12Gross" hidden><span class="flag"><i></i>12대 중과실 해당</span></div>
         <div class="field" style="margin-top:24px;"><span class="lb">수정요소</span><div class="checks" id="factorGroup"></div></div>
         <div class="kv"><div><b>관련 법조</b><span id="txtGoverningLaw"></span></div><div><b>참고 판례</b><span id="txtPrecedent"></span></div><div><b>보험 처리</b><span id="txtInsuranceGuide"></span></div></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;"><a class="btn line sm" href="https://accident.knia.or.kr/" target="_blank" rel="noopener"><span class="lds-brand lds-brand--chip"><img class="lds-brand__sym" src="https://pyw31337.github.io/lets/assets/shared/brands/org-knia/symbol.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'"><span class="lds-brand__mono" aria-hidden="true" style="display:none">손</span><span class="lds-brand__name">과실비율정보포털</span></span> 공식 기준 <svg class="ic sm"><use href="#i-ext"/></svg></a><a class="btn line sm" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 자동차보험 <svg class="ic sm"><use href="#i-ext"/></svg></a></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;"><a class="btn line sm" href="https://accident.knia.or.kr/" target="_blank" rel="noopener">과실비율정보포털 공식 기준 <svg class="ic sm"><use href="#i-ext"/></svg></a><a class="btn line sm" href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈 자동차보험 <svg class="ic sm"><use href="#i-ext"/></svg></a></div>
         <p class="note"><svg class="ic"><use href="#i-info"/></svg>대표 유형을 단순화한 참고값입니다. 공식 과실비율은 「자동차사고 과실비율 인정기준」과 법원 판단에 따릅니다.</p>
       </div>
     </div>
@@ -100,8 +105,8 @@
 <div id="site-footer"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-common.js?v=20261211a"></script>
-<script src="js/tools.js?v=20261209f"></script>
+<script src="js/law-common.js?v=20261211c"></script>
+<script src="js/tools.js?v=20261211b"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>

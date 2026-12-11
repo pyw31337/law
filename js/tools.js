@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, $$, esc, ic, fmtN, json, safeUrl, reduced } = L;
+  const { $, $$, esc, ic, tip, fmtN, json, safeUrl, reduced } = L;
 
-  const S = { sentencing: { crimes: [] }, traffic: { scenarios: [] }, rules: { rules: [] } };
+  const S = { sentencing: { crimes: [] }, traffic: { scenarios: [] }, rules: { rules: [] }, topicId: '' };
 
   function showTool(id) {
     $$('[data-tool]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tool === id)));
@@ -35,21 +35,39 @@
     $('#factorsAgg').innerHTML = box(c.special_factors.aggravating, 'fac-agg');
     updSent();
   }
+  /* 만원 기준 100억 원. 이보다 큰 입력은 원 단위 금액을 그대로 친 경우(예: 50,000,000)와
+     겹치기 시작한다. 경고만 띄우고 값을 바꾸지는 않는다 — 진짜 큰 만원 금액일 수도 있다. */
+  const AMOUNT_WARN_AT = 1000000;
   function updSent() {
     const c = crime(); if (!c) return;
     const raw = $('#crimeAmount').value.trim();
     const hasAmount = raw !== '';
-    /* 입력 전에는 결과를 보여 주지 않는다 — 미리 채워진 기본값으로 나온 권고 형량을 사실로 읽히는 것을 막는다. */
-    ['sentenceText', 'zoneText', 'rangeTable'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
+    /* 입력 전에는 결과를 보여 주지 않는다 — 미리 채워진 기본값으로 나온 권고 형량을 사실로 읽히는 것을 막는다.
+       결과 아래 다음 행동(#sentNext: 실제 판례 보기 + 무료 상담 132)도 결과와 함께 보였다가 숨긴다. */
+    ['sentenceText', 'zoneText', 'rangeTable', 'sentNext'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
     if (!hasAmount) {
       $('#amountHuman').textContent = '';
+      const warn0 = $('#amountWarn'); if (warn0) { warn0.hidden = true; warn0.textContent = ''; }
       $('#sentenceType').textContent = '이득액을 입력하세요';
       return;
     }
     const mw = Math.max(0, parseFloat(raw) || 0);
     $('#amountHuman').textContent = `= ${fmtWon(mw)}`;
+    const warn = $('#amountWarn');
+    if (warn) {
+      if (mw >= AMOUNT_WARN_AT) {
+        warn.hidden = false;
+        warn.textContent = `입력한 금액이 ${fmtWon(mw)}입니다. 만 원 단위로 입력한 값이 맞는지 확인해 주세요. 원 단위 금액을 그대로 입력했다면 10,000으로 나눈 값을 입력하세요.`;
+      } else { warn.hidden = true; warn.textContent = ''; }
+    }
     const won = mw * 1e4;
     const t = c.types.find(x => x.max === null || won < x.max) || c.types[c.types.length - 1];
+    /* '이 형량에 해당하는 실제 판례 보기' — 상황 카드에서 넘어온 경우(?topic=)에는
+       그 상황의 판례 목록(cases.html?topic=…)으로, 직접 들어온 경우에는 형량 순
+       목록(cases.html?view=sentence)으로 간다. cases.html에는 범죄유형·금액 구간으로
+       거는 URL 필터가 없어서 이 둘보다 가까운 연결이 없다. */
+    const casesLink = $('#sentenceCases');
+    if (casesLink) casesLink.href = S.topicId ? `cases.html?topic=${encodeURIComponent(S.topicId)}` : 'cases.html?view=sentence';
     const mit = $$('.fac-mit:checked').length, agg = $$('.fac-agg:checked').length;
     const zone = mit > agg ? 'reduced' : agg > mit ? 'aggravated' : 'base';
     const zn = { reduced: '감경영역', base: '기본영역', aggravated: '가중영역' }[zone];
@@ -57,7 +75,7 @@
     $('#sentenceText').textContent = `징역 ${fmtRange(t[zone], zone === 'aggravated' ? t.aggravated_note : null)}`;
     $('#zoneText').textContent = `양형영역 판단 — 감경요소 ${mit}개 · 가중요소 ${agg}개 → ${zn} (집행유예 여부와는 별개입니다)`;
     $('#rangeTable').innerHTML = `<tr><th>감경</th><th>기본</th><th>가중</th></tr><tr>${['reduced', 'base', 'aggravated'].map(z => `<td class="${z === zone ? 'on' : ''}">${esc(fmtRange(t[z], z === 'aggravated' ? t.aggravated_note : null))}</td>`).join('')}</tr>`;
-    $('#sentenceSource').innerHTML = `<a href="${esc(safeUrl(c.official_url))}" target="_blank" rel="noopener">${L.brand('대법원 양형위원회', { size: 'chip' })} ${esc(c.name)} 양형기준</a> · 시행 ${esc(c.effective_date)} · 확인 ${esc(S.sentencing.verified_at)}`;
+    $('#sentenceSource').innerHTML = tip(`출처: 대법원 양형위원회 ${c.name} 양형기준 · 시행 ${c.effective_date} · 확인 ${S.sentencing.verified_at}`, 'tip-d', '양형기준 출처');
   }
 
   /* ---------------------------------------------------------------- 과실비율 */
@@ -234,6 +252,17 @@
     /* 상황·판례에서 넘어온 범죄 유형을 미리 고른다 (?crime=fraud_general). */
     const cq = new URLSearchParams(location.search).get('crime');
     if (cq && [...$('#crimeSelect').options].some(o => o.value === cq)) { $('#crimeSelect').value = cq; onCrime(); }
+    /* 상황 카드에서 넘어온 이득액(만원)을 미리 채운다 (?amount=50000).
+       숫자만 허용하고, 없거나 0 이하면 비워 둔다. 사용자가 상황 카드에서 골라 온
+       기본값이라, 채워진 뒤에는 결과가 바로 보인다(직접 입력 즉시 계산과 같은 경로). */
+    const aq = new URLSearchParams(location.search).get('amount');
+    const aqv = aq === null ? NaN : Math.floor(Number(aq));
+    if (Number.isFinite(aqv) && aqv > 0) { $('#crimeAmount').value = String(aqv); updSent(); }
+    /* 상황 카드에서 넘어온 상황 id (?topic=jeonse-fraud). 결과 아래 '실제 판례 보기'
+       링크를 이 상황의 판례 목록으로 연결한다. data/topics.json의 12개 id만 허용한다. */
+    const TOPIC_IDS = ['jeonse-fraud', 'deposit', 'commercial-lease', 'contract-fraud', 'phishing', 'dismissal', 'wages', 'traffic', 'noise', 'inheritance', 'defamation', 'insurance'];
+    const tq = new URLSearchParams(location.search).get('topic');
+    if (tq && TOPIC_IDS.includes(tq)) { S.topicId = tq; updSent(); }
     const h = location.hash.slice(1);
     if (['sentencing', 'traffic', 'contract'].includes(h)) showTool(h);
     L.boot();

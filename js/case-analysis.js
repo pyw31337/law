@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, fmtN, dotDate, json } = L;
+  const { $, esc, ic, tip, fmtN, dotDate, json } = L;
   const A = {
     meta: null, facets: null, trends: null, global: null,
     view: 'list', grade: 'all', crime: 'all', region: 'all', decade: 'all', place: 'all', target: 'all', q: '',
@@ -41,7 +41,7 @@
     const total = m.total_precedents || 176078;
     const analysed = m.analysed || 20268;
     const withSentence = m.with_sentence || 4936;
-    return `<p class="sample-note">${ic('info')}<span>전체 <b class="num">${fmtN(total)}</b>건 중 판결문 전문을 받아 구조화한 <b class="num">${fmtN(analysed)}</b>건, 그중 형량을 확인한 <b class="num">${fmtN(withSentence)}</b>건 기준의 표본입니다. 판결문에 형량이 없는 사건은 빠집니다.</span></p>`;
+    return `<p class="src-line">${tip(`전체 ${fmtN(total)}건 중 판결문 전문을 받아 구조화한 ${fmtN(analysed)}건, 그중 형량을 확인한 ${fmtN(withSentence)}건 기준의 표본입니다. 판결문에 형량이 없는 사건은 빠집니다.`, 'tip-d', '표본 기준')}</p>`;
   }
   /* 판례 상세 다음 행동 — 범죄에 맞는 계산기가 있을 때만 연결하고, 132는 항상 둔다. */
   const CRIME_TOOL = { '사기·횡령·배임': ['tools.html?crime=fraud_general#sentencing', '사기 양형기준 계산기'], '교통사고': ['tools.html#traffic', '과실비율 계산기'] };
@@ -65,12 +65,17 @@
       if (el) el.hidden = k !== v;
     });
     const head = $('#pageTitle'), desc = $('#pageDesc');
-    if (head && desc) {
-      if (v === 'list') { head.textContent = '법제처에 있는 판례·결정·해석을 그대로'; desc.textContent = '법원 판례, 헌법재판소 결정, 법제처 법령해석, 행정심판 재결을 한 곳에서 유형·분야·연도로 찾습니다. 건수는 렛츠로가 실제로 받아 둔 원장 기준입니다.'; }
-      if (v === 'sentence') { head.textContent = '형량으로 사건을 찾습니다'; desc.textContent = '판결문 주문에서 뽑은 선고형을 구간(3·5·10·15·20년)으로 나눠 봅니다. 범죄·장소·대상·지역으로 다시 좁힐 수 있습니다.'; }
-      if (v === 'chain') { head.textContent = '1심에서 3심까지 형량이 어떻게 바뀌었나'; desc.textContent = '원심판결 사건번호로 심급을 이어 붙였습니다. 파기·환송·기각까지 함께 보여 줍니다.'; }
-      if (v === 'facet') { head.textContent = '범죄·장소·대상·지역, 그리고 연대별 형량'; desc.textContent = '같은 범죄라도 1970년대와 2020년대의 선고형은 다릅니다. 판결문에서 확인되는 만큼만 세었습니다.'; }
-      if (v === 'global') { head.textContent = '세계의 범죄와 판결'; desc.textContent = '위키백과·위키데이터에서 모은 사건입니다. 요약과 사진은 출처(CC BY-SA)를 밝혀 실었습니다.'; }
+    if (head) {
+      if (v === 'list') { head.textContent = '판례·결정·해석'; }
+      if (v === 'sentence') { head.textContent = '형량으로 사건을 찾습니다'; }
+      if (v === 'chain') { head.textContent = '1심에서 3심까지 형량이 어떻게 바뀌었나'; }
+      if (v === 'facet') { head.textContent = '범죄·장소·대상·지역, 그리고 연대별 형량'; }
+      if (v === 'global') { head.textContent = '세계의 범죄와 판결'; }
+    }
+    if (desc) {
+      if (v === 'global') desc.innerHTML = tip('출처: 한국어·영어 위키백과 분류 + 위키데이터 · 요약은 위키백과 CC BY-SA 4.0, 이미지는 위키미디어 공용 파일만 사용', 'tip-d', '세계 사례 출처');
+      else desc.textContent = '';
+      desc.hidden = !desc.innerHTML.trim();
     }
     if (push !== false && !(v === 'list' && !new URLSearchParams(location.search).get('view'))) {
       const qs = new URLSearchParams(location.search);
@@ -464,7 +469,7 @@
     const box = $('#viewGlobal');
     const d = A.global;
     if (!d || !d.items) { box.innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>'; return; }
-    box.innerHTML = `<div class="an-meta"><span><b class="num" style="color:var(--ink)">${fmtN(d.count)}</b>건</span><span>${esc(d.source || '')}</span></div>
+    box.innerHTML = `<div class="an-meta"><span><b class="num" style="color:var(--ink)">${fmtN(d.count)}</b>건</span></div>
       <div class="gl-grid">${d.items.map(it => {
         const q = encodeURIComponent(`${it.title} 판결`);
         return `<article class="gl-card">
@@ -477,8 +482,7 @@
             <span class="gl-foot"><a href="${esc(it.wikipedia)}" target="_blank" rel="noopener">위키백과 ${ic('ext', 'sm')}</a><a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener">뉴스 찾기</a></span>
           </div>
         </article>`;
-      }).join('')}</div>
-      <p class="an-note">${ic('info')} ${esc(d.license_note || '')} · 카드를 누르면 원문 문서로, '뉴스 찾기'는 그 사건의 보도를 검색합니다.</p>`;
+      }).join('')}</div>`;
   }
 
   /* ------------------------------------------------------------ 사건 상세 */
@@ -541,7 +545,7 @@
       <div class="mact"><a class="btn pri" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=${esc(seq)}" target="_blank" rel="noopener">판결문 원문 ${ic('ext', 'sm')}</a>
       <button class="btn line" type="button" data-copy="#item=prec:${esc(seq)}">${ic('link', 'sm')}링크 복사</button></div>
       ${nextActionsHTML(crime)}
-      <p class="mfoot">${ic('info')} 주문·인물·법조문은 판결문 전문에서 자동 추출했습니다 · 법률 자문이 아닙니다</p>
+      <p class="mfoot">${ic('info')}법률 자문이 아닙니다 ${tip('주문·인물·법조문은 판결문 전문에서 자동 추출했습니다', 'tip-d', '분석 방법')}</p>
     </div>`);
   }
 

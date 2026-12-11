@@ -2,14 +2,14 @@
 <html lang="ko" data-lets-app="law">
 <head>
 <script>window.LETS_SEARCH={trigger:'#hdSearch',hide:'#hdSearch'};</script>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>판례·결정·해석 — 렛츠로</title>
   <meta name="description" content="법제처 판례·헌법재판소 결정·법령해석·행정심판 재결을 유형·분야·연도로 찾아보고, 형량(3·5·10·15·20년)·심급 추적·범죄/장소/대상/지역 분류로 다시 살펴봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/cases.html">
-  <link rel="stylesheet" href="css/law.css?v=20261211b">
+  <link rel="stylesheet" href="css/law.css?v=20261211d">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
   <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
   <link rel="stylesheet" href="css/analysis.css?v=20261209d">
@@ -25,6 +25,7 @@
 <meta property="og:image" content="https://pyw31337.github.io/law/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+  <link rel="stylesheet" href="css/mobile-320-p1p2.css">
 </head>
 <body data-page="cases">
 <div id="site-header"></div>
@@ -33,8 +34,8 @@
 <main id="main">
   <div class="wrap page-head">
     <div class="ey"><svg class="ic sm"><use href="#i-gavel"/></svg>판례·결정·해석</div>
-    <h1 id="pageTitle">법제처에 있는 판례·결정·해석을 그대로</h1>
-    <p id="pageDesc">법원 판례, 헌법재판소 결정, 법제처 법령해석, 행정심판 재결을 한 곳에서 유형·분야·연도로 찾습니다. 건수는 렛츠로가 실제로 받아 둔 원장 기준입니다.</p>
+    <h1 id="pageTitle">판례·결정·해석</h1>
+    <p id="pageDesc" hidden></p>
     <div class="counts" id="pageCounts"></div>
     <div class="fresh-banner" id="freshBanner" hidden role="status"></div>
   </div>
@@ -54,7 +55,6 @@
     <div class="list-meta" id="listMeta"></div>
     <div class="plist" id="list"></div>
     <div class="pager" id="pager"></div>
-    <p class="src-line" id="srcNote"></p>
     </section>
 
     <section id="viewSentence" hidden></section>
@@ -67,7 +67,7 @@
 <div id="site-footer"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-common.js?v=20261211a"></script>
+<script src="js/law-common.js?v=20261211c"></script>
 <script src="js/cases.js?v=20261209s"></script>
 <script src="js/case-analysis.js?v=20261209d"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>

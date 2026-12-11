@@ -35,8 +35,8 @@ window.LAW = (() => {
     if (m < 1440) return `${Math.round(m / 60)}시간 전`;
     return `${Math.round(m / 1440)}일 전`;
   }
-  /* 신선도 배너 — manifest generated_at이 24시간을 넘었거나 수집 상태를 확인하지
-     못하면 상단에 '자료가 N일 전입니다' 배너를 보여 준다. 신선하면 ''을 돌려준다. */
+  /* 신선도 — manifest generated_at이 24시간을 넘었거나 수집 상태를 확인하지
+     못하면 최소 (i) 한 줄만 보여 준다(본문은 툴팁 안). 신선하면 ''을 돌려준다. */
   function freshnessHTML(manifest) {
     const bad = () => '자료 동기화를 확인하지 못했습니다. 최신 자료가 아닐 수 있어요. 잠시 뒤 새로고침해 주세요.';
     if (!manifest || !manifest.generated_at) return bad();
@@ -51,7 +51,8 @@ window.LAW = (() => {
     if (!el) return;
     const html = freshnessHTML(manifest);
     if (!html) return;
-    el.innerHTML = html;
+    el.innerHTML = tip(html, 'tip-d', '자료 신선도');
+    el.classList.add('is-mini');
     el.hidden = false;
   }
   const cache = new Map();
@@ -145,8 +146,8 @@ window.LAW = (() => {
 <footer class="ft">
   <div class="wrap">
     <div><b>렛츠로</b> ${tip('렛츠로는 법률 자문을 제공하지 않습니다. 판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 대한법률구조공단(☎ 132)이나 변호사와 상담하세요.', 'tip-d', '법률 자문 아님')} <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">무료 상담 132</a></div>
-    <div><b>공식 출처</b><ul><li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">${brand('법제처', { size: 'chip' })} 국가법령정보센터</a></li><li><a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">${brand('국회', { size: 'chip' })} 열린국회정보</a></li><li><a href="https://sc.scourt.go.kr/" target="_blank" rel="noopener">${brand('대법원', { size: 'chip' })} 양형위원회</a></li><li><a href="https://accident.knia.or.kr/" target="_blank" rel="noopener">${brand('손해보험협회', { size: 'chip' })} 과실비율정보포털</a></li></ul></div>
-    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li id="ftStamp"></li></ul></div>
+    <div id="ftStamp"></div>
+    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></li><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li></ul></div>
   </div>
 </footer>`;
   }
@@ -209,7 +210,7 @@ window.LAW = (() => {
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
       ${it.t !== 'bill' ? `<div class="mact" style="margin-top:12px"><a class="btn line" href="tel:132">${ic('phone', 'sm')}무료 법률상담 132</a><a class="btn line" href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단 ${ic('ext', 'sm')}</a></div>` : ''}
-      <p class="mfoot">${ic('info')}${it.t === 'bill' ? '열린국회정보' : '법제처 국가법령정보센터'} 원문 요약 · 법률 자문이 아닙니다</p>
+      <p class="mfoot">${ic('info')}법률 자문이 아닙니다</p>
     </div>`;
   }
   function openItem(it) { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); }
@@ -304,7 +305,7 @@ window.LAW = (() => {
             <input type="search" id="searchQ" placeholder="사건명·키워드로 찾기 — 전세사기, 보증금, 부당해고" aria-label="검색어">
             <kbd>ESC</kbd>
           </div>
-          <div class="search-body" id="searchBody"><p class="empty">법제처 판례·헌재 결정·법령해석·행정심판·국회 의안 전체에서 찾습니다.</p></div>
+          <div class="search-body" id="searchBody"></div>
           <div class="search-foot"><span id="searchNote">검색 색인을 불러오는 중…</span><a href="cases.html">전체 목록</a></div>
         </div>
       </div>`);
