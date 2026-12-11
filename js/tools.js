@@ -10,7 +10,7 @@
     $$('[data-tool]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tool === id)));
     $$('.tool').forEach(t => t.classList.toggle('on', t.id === 'tool-' + id));
     if (id === 'traffic') renderTrafficFrame(+$('#simSlider').value);
-    if (id) history.replaceState(null, '', location.pathname + '#' + id);
+    if (id) history.replaceState(null, '', location.pathname + location.search + '#' + id);
   }
 
   /* ---------------------------------------------------------------- 양형기준 */
