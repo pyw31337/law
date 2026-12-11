@@ -355,6 +355,15 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
 .field { margin-bottom: 22px; }
 .field > label, .field > .lb { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
 .field .hint { font-size: 13px; color: var(--mute); margin-top: 6px; }
+.field .hint.warn { color: var(--red); }
+/* 양형 계산기 이득액 입력란 안의 단위 표시. 숫자 입력 스피너는 단위와 겹치므로 이 입력란에서만 숨긴다. */
+.amt-wrap { position: relative; }
+.amt-wrap .inp { padding-right: 52px; }
+.amt-wrap .inp::-webkit-outer-spin-button, .amt-wrap .inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.amt-wrap .inp { -moz-appearance: textfield; appearance: textfield; }
+.amt-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: var(--mute); pointer-events: none; }
+/* 상황 카드 본문 하단 계산기 바로가기 */
+.tool-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
 .inp, .sel, .ta { width: 100%; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface, #fff); padding: 0 14px; height: 46px; font-size: 15px; }
 .ta { height: auto; padding: 12px 14px; line-height: 1.6; resize: vertical; }
 .inp:focus, .sel:focus, .ta:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-100); }
