@@ -4,7 +4,7 @@
   const L = window.LAW;
   const { $, $$, esc, ic, tip, fmtN, json, safeUrl, reduced } = L;
 
-  const S = { sentencing: { crimes: [] }, traffic: { scenarios: [] }, rules: { rules: [] } };
+  const S = { sentencing: { crimes: [] }, traffic: { scenarios: [] }, rules: { rules: [] }, topicId: '' };
 
   function showTool(id) {
     $$('[data-tool]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tool === id)));
@@ -42,8 +42,9 @@
     const c = crime(); if (!c) return;
     const raw = $('#crimeAmount').value.trim();
     const hasAmount = raw !== '';
-    /* 입력 전에는 결과를 보여 주지 않는다 — 미리 채워진 기본값으로 나온 권고 형량을 사실로 읽히는 것을 막는다. */
-    ['sentenceText', 'zoneText', 'rangeTable'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
+    /* 입력 전에는 결과를 보여 주지 않는다 — 미리 채워진 기본값으로 나온 권고 형량을 사실로 읽히는 것을 막는다.
+       결과 아래 다음 행동(#sentNext: 실제 판례 보기 + 무료 상담 132)도 결과와 함께 보였다가 숨긴다. */
+    ['sentenceText', 'zoneText', 'rangeTable', 'sentNext'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
     if (!hasAmount) {
       $('#amountHuman').textContent = '';
       const warn0 = $('#amountWarn'); if (warn0) { warn0.hidden = true; warn0.textContent = ''; }
@@ -61,6 +62,12 @@
     }
     const won = mw * 1e4;
     const t = c.types.find(x => x.max === null || won < x.max) || c.types[c.types.length - 1];
+    /* '이 형량에 해당하는 실제 판례 보기' — 상황 카드에서 넘어온 경우(?topic=)에는
+       그 상황의 판례 목록(cases.html?topic=…)으로, 직접 들어온 경우에는 형량 순
+       목록(cases.html?view=sentence)으로 간다. cases.html에는 범죄유형·금액 구간으로
+       거는 URL 필터가 없어서 이 둘보다 가까운 연결이 없다. */
+    const casesLink = $('#sentenceCases');
+    if (casesLink) casesLink.href = S.topicId ? `cases.html?topic=${encodeURIComponent(S.topicId)}` : 'cases.html?view=sentence';
     const mit = $$('.fac-mit:checked').length, agg = $$('.fac-agg:checked').length;
     const zone = mit > agg ? 'reduced' : agg > mit ? 'aggravated' : 'base';
     const zn = { reduced: '감경영역', base: '기본영역', aggravated: '가중영역' }[zone];
@@ -251,6 +258,11 @@
     const aq = new URLSearchParams(location.search).get('amount');
     const aqv = aq === null ? NaN : Math.floor(Number(aq));
     if (Number.isFinite(aqv) && aqv > 0) { $('#crimeAmount').value = String(aqv); updSent(); }
+    /* 상황 카드에서 넘어온 상황 id (?topic=jeonse-fraud). 결과 아래 '실제 판례 보기'
+       링크를 이 상황의 판례 목록으로 연결한다. data/topics.json의 12개 id만 허용한다. */
+    const TOPIC_IDS = ['jeonse-fraud', 'deposit', 'commercial-lease', 'contract-fraud', 'phishing', 'dismissal', 'wages', 'traffic', 'noise', 'inheritance', 'defamation', 'insurance'];
+    const tq = new URLSearchParams(location.search).get('topic');
+    if (tq && TOPIC_IDS.includes(tq)) { S.topicId = tq; updSent(); }
     const h = location.hash.slice(1);
     if (['sentencing', 'traffic', 'contract'].includes(h)) showTool(h);
     L.boot();
