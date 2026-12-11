@@ -147,7 +147,7 @@ window.LAW = (() => {
   <div class="wrap">
     <div><b>렛츠로</b> ${tip('렛츠로는 법률 자문을 제공하지 않습니다. 판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 대한법률구조공단(☎ 132)이나 변호사와 상담하세요.', 'tip-d', '법률 자문 아님')} <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">무료 상담 132</a></div>
     <div id="ftStamp"></div>
-    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li></ul></div>
+    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></li><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li></ul></div>
   </div>
 </footer>`;
   }
