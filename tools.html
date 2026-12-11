@@ -9,7 +9,7 @@
   <title>계산기 — 렛츠로</title>
   <meta name="description" content="대법원 양형위원회 양형기준, 손해보험협회 과실비율, 계약서 위험 문구 점검을 공식 기준으로 직접 따져 봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/tools.html">
-  <link rel="stylesheet" href="css/law.css?v=20261211a">
+  <link rel="stylesheet" href="css/law.css?v=20261211b">
   <link rel="stylesheet" href="css/lds-controls.css">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
     <div class="tool on" id="tool-sentencing" role="tabpanel" style="padding-top:28px">
       <div>
         <div class="field"><label for="crimeSelect">범죄 유형</label><select id="crimeSelect" class="sel"></select><div class="hint" id="crimeLaw"></div></div>
-        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><input type="number" id="crimeAmount" class="inp num" min="0" step="100" placeholder="만원 단위로 입력"><div class="hint" id="amountHuman"></div></div>
+        <div class="field"><label for="crimeAmount" id="amountLabel">이득액 (만원)</label><div class="amt-wrap"><input type="number" id="crimeAmount" class="inp num" min="0" step="100" placeholder="예: 50000"><span class="amt-unit" aria-hidden="true">만원</span></div><div class="hint" id="amountHuman"></div><p class="hint warn" id="amountWarn" role="status" hidden></p></div>
         <div class="field"><span class="lb">특별양형인자</span>
           <div class="fcols">
             <div><div class="fh"><i style="background:var(--green)"></i>감경요소</div><div class="checks" id="factorsMit"></div></div>
@@ -99,7 +99,7 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
 <script src="js/law-common.js?v=20261211a"></script>
-<script src="js/tools.js?v=20261209f"></script>
+<script src="js/tools.js?v=20261211a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>
