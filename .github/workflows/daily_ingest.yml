@@ -75,7 +75,21 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(auto-ingest): 24/7 daily law update $(date -u +'%Y-%m-%d')" && git push origin main)
+          if git diff --quiet && git diff --staged --quiet; then echo "변경 없음 — 커밋 생략"; exit 0; fi
+          git commit -m "chore(auto-ingest): 24/7 daily law update $(date -u +'%Y-%m-%d')"
+          # 수집이 오래 걸리는 동안 main 이 앞서 나가면 push 가 'fetch first' 로 거부되어 하루치 수집이 버려진다
+          # (law 2026-12-10 실패 원인). 재기반 후 최대 5회 재시도하고, 충돌 시에는 방금 수집한 결과를 우선한다.
+          for i in 1 2 3 4 5; do
+            if git push origin main; then exit 0; fi
+            echo "::warning::push 거부 ($i/5) — 원격이 앞서 있어 재기반 후 재시도"
+            if ! git pull --rebase origin main; then
+              git rebase --abort 2>/dev/null || true
+              git pull --rebase -X theirs origin main || { git rebase --abort 2>/dev/null || true; }
+            fi
+            sleep $((i * 4))
+          done
+          echo "::error::push 5회 모두 실패 — 수집 결과가 반영되지 않았습니다"
+          exit 1
 
       # 새 불일치·조문 개정이 생기면 이슈로 알린다 (열린 알림 이슈가 있으면 댓글)
       - name: Open or update validation alert issue

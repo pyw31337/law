@@ -524,7 +524,7 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
 }
 
 /* ---- 교차검증 배지 (LDS 점 상태 배지) ---- */
-.vb { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--green); vertical-align: 2px; margin-left: 4px; white-space: nowrap; letter-spacing: 0; }
+.vb { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--green); vertical-align: 2px; margin-left: 4px; white-space: nowrap; letter-spacing: 0; }
 .vb i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .vb.warn { color: var(--amber); }
 .vnote { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: var(--mute); margin: 2px 0 8px; line-height: 1.5; }
@@ -661,7 +661,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
   .mobile-menu .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px var(--gutter) 16px; }
   .mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--line); }
   .mobile-menu a.on { color: var(--blue-d); }
-  .mobile-menu a span { font-size: 11px; color: var(--faint); font-weight: 500; }
+  .mobile-menu a span { font-size: 12px; color: var(--faint); font-weight: 500; }
 }
 
 /* 서브페이지 머리 */
@@ -730,7 +730,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .search-bar { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
 .search-bar .ic { color: var(--blue); width: 20px; height: 20px; }
 .search-bar input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 17px; font-weight: 500; }
-.search-bar kbd { font-size: 11px; color: var(--mute); border: 1px solid var(--line-2); border-radius: 4px; padding: 2px 6px; }
+.search-bar kbd { font-size: 12px; color: var(--mute); border: 1px solid var(--line-2); border-radius: 4px; padding: 2px 6px; }
 .search-body { overflow: auto; padding: 8px 18px 18px; }
 .search-count { font-size: 14px; color: var(--mute); padding: 10px 0; }
 .search-count b { color: var(--ink); }
@@ -857,3 +857,20 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#
 .calc-disclaimer{margin:2px 0 8px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .msteps{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .msteps a{color:var(--blue-d);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+
+/* ===== LDS v5.6 터치 타깃 보정 (2026-12-11) ===================================
+   정본 §6: 눌러야 하는 것은 44px(칩은 40px). 모양은 두고 눌리는 영역만 키운다. */
+@media (pointer: coarse), (max-width: 900px) {
+  .quick button, .issues button, .rel-topics button { min-height: 40px; }
+  .act button, .act a, .nav-toggle { min-height: 44px; min-width: 44px; }
+  #q { min-height: 44px; }
+  .sec-h .more { display: inline-flex; align-items: center; min-height: 44px; }
+  .fact .b { min-height: 32px; }
+  .lds-i.tip-d { position: relative; }
+  .lds-i.tip-d::after { content: ""; position: absolute; inset: -13px; }
+}
+
+/* 판례·결정 필터 탭: 좁은 화면에서 가로로 밀어내지 않고 줄바꿈한다(정본 §4 가로 스크롤 금지, 320px 넘침 31px 해소) */
+@media (max-width: 600px) {
+  .filters .seg { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 18px; overflow-x: visible; }
+}
