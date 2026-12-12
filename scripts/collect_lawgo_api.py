@@ -71,16 +71,34 @@ def clean(value: str, limit: int | None = None) -> str:
     return s[:limit] if limit else s
 
 
-def fetch_json(url: str, timeout: int = 25, attempt: int = 3):
+# 외부 API가 느려지면 재시도가 곱해져 실행 전체가 6시간 한도에 닿는다
+# (2026-12-12 daily_ingest #30 취소). 호출당 상한을 줄이고, 연속 실패가
+# 쌓이면 서킷 브레이커로 그날 증분을 접는다. 커서·상태는 이미 저장돼 있어
+# 다음 실행이 이어받는다.
+DEADLINE = None            # time.monotonic() 기준 종료 시각 (main에서 설정)
+FAIL_STREAK = 0            # 연속 fetch 실패 수
+FAIL_LIMIT = 4             # 이만큼 연속 실패하면 이후 호출을 하지 않는다
+
+
+def fetch_json(url: str, timeout: int = 15, attempt: int = 2):
+    global FAIL_STREAK
+    if FAIL_STREAK >= FAIL_LIMIT:
+        return None
+    if DEADLINE is not None and time.monotonic() > DEADLINE:
+        return None
     last = None
     for k in range(attempt):
         try:
             with urlopen(Request(url, headers=HEADERS), timeout=timeout) as resp:
+                FAIL_STREAK = 0
                 return json.loads(resp.read().decode("utf-8", "replace"))
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
             last = exc
-            time.sleep(2 + 3 * k)
-    print(f"[warn] fetch failed {url.split('?')[0]}: {type(last).__name__}: {last}", file=sys.stderr)
+            if k + 1 < attempt:
+                time.sleep(2)
+    FAIL_STREAK += 1
+    print(f"[warn] fetch failed {url.split('?')[0]}: {type(last).__name__}: {last} "
+          f"(연속 실패 {FAIL_STREAK}/{FAIL_LIMIT})", file=sys.stderr)
     return None
 
 
@@ -171,15 +189,18 @@ def enrich_details(conn: sqlite3.Connection, target: str, limit: int, state: dic
         " ORDER BY decided DESC LIMIT ?", (target, limit * 4),
     ).fetchall()
     filled = 0
+    misses = 0
     for ident, case_no in rows:
-        if filled >= limit:
+        if filled >= limit or misses >= 3:
             break
         if ident in marks:
             continue
         seq = ident.split(":", 1)[1]
         payload = fetch_json(f"https://www.law.go.kr/DRF/lawService.do?OC={quote(OC)}&target={target}&ID={seq}&type=JSON")
         if not payload:
+            misses += 1
             continue
+        misses = 0
         body = next((v for v in payload.values() if isinstance(v, dict)), {})
         if not body:
             continue
@@ -218,7 +239,11 @@ def main() -> int:
     ap.add_argument("--detail", type=int, default=0, help="상세(판결요지)를 채울 최근 항목 수(대상별)")
     ap.add_argument("--targets", default="prec,detc,expc,decc")
     ap.add_argument("--max-total", type=int, default=400000, help="DB에 이만큼 있으면 목록 수집을 멈춘다")
+    ap.add_argument("--deadline-minutes", type=float, default=35,
+                    help="이 시간이 지나면 남은 대상·페이지를 접고 상태를 저장한 뒤 종료한다")
     args = ap.parse_args()
+    global DEADLINE
+    DEADLINE = time.monotonic() + args.deadline_minutes * 60
 
     now = datetime.now(KST).isoformat(timespec="seconds")
     state = load_state()
@@ -291,6 +316,10 @@ def main() -> int:
             classified += classify_pending(conn)
             total_rows_all += total_rows
     report["classified"] = classified
+    if FAIL_STREAK >= FAIL_LIMIT:
+        report["stopped"] = "circuit_breaker"
+    elif DEADLINE is not None and time.monotonic() > DEADLINE:
+        report["stopped"] = "deadline"
     report["total_rows"] = total_rows_all
     state["last_run"] = report
     save_state(state)
