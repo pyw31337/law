@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.global_crimes.v1",
- "generated_at": "2026-12-08T17:07:33+09:00",
+ "generated_at": "2026-12-12T17:28:19+09:00",
  "source": "한국어·영어 위키백과 분류 + 위키데이터(국가·발생일·공용 이미지)",
  "license_note": "요약은 위키백과 CC BY-SA 4.0, 이미지는 위키미디어 공용 파일만 사용",
  "count": 178,
@@ -17,20 +17,6 @@
    "image": "",
    "image_credit": "",
    "wikipedia": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%82%B0_%EC%A4%91%EA%B5%AD%EC%9D%B8_%EC%9C%A0%ED%95%99%EC%83%9D_%EC%82%B4%EC%9D%B8%EC%82%AC%EA%B1%B4",
-   "license": "CC BY-SA 4.0 (위키백과)"
-  },
-  {
-   "id": "Q16180888",
-   "title": "이윤상 유괴 살해 사건",
-   "title_en": "",
-   "ko_label": "",
-   "lang": "ko",
-   "year": "2026",
-   "country": "",
-   "summary": "이윤상 유괴 살해 사건(李潤相誘拐殺害事件)은 [2026년]] 11월 13일 대한민국 대전광역시 둔산동에서 소아마비를 앓던 중학생 이윤상이 납치되어 살해된 사건이다. 1981년 11월 30일 검거된 납치살해범은 이윤상의 중학교 체육교사 주영형이었으며, 이윤상은 시신으로 발견되었다.",
-   "image": "",
-   "image_credit": "",
-   "wikipedia": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9C%A4%EC%83%81_%EC%9C%A0%EA%B4%B4_%EC%82%B4%ED%95%B4_%EC%82%AC%EA%B1%B4",
    "license": "CC BY-SA 4.0 (위키백과)"
   },
   {
@@ -596,15 +582,15 @@
   {
    "id": "Q50192515",
    "title": "Murder of Ján Kuciak",
-   "title_en": "Murder of Ján Kuciak",
+   "title_en": "",
    "ko_label": "",
-   "lang": "en",
+   "lang": "ko",
    "year": "2018",
    "country": "슬로바키아",
    "summary": "Ján Kuciak (17 May 1990 – 21 February 2018) was a Slovak investigative journalist. Kuciak worked as a reporter for the news website Aktuality.sk and focused mainly on investigating tax fraud of several businessmen with connections to top-level Slovak politicians. He and his fiancée, Martina Kušnírová, were assassinated on 21 February 2018 in their home in Veľká Mača, Galanta District, Slovakia. Kuciak was the first journalist murdered in Slovakia since the country's independence.",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dom_J%C3%A1na_Kuciaka_a_Martina_Ku%C5%A1n%C3%ADrovej.jpg?width=640",
    "image_credit": "위키미디어 공용",
-   "wikipedia": "https://en.wikipedia.org/wiki/Murder_of_J%C3%A1n_Kuciak",
+   "wikipedia": "https://ko.wikipedia.org/wiki/Murder_of_J%C3%A1n_Kuciak",
    "license": "CC BY-SA 4.0 (위키백과)"
   },
   {
@@ -2215,6 +2201,20 @@
    "image": "",
    "image_credit": "",
    "wikipedia": "https://en.wikipedia.org/wiki/December_murders",
+   "license": "CC BY-SA 4.0 (위키백과)"
+  },
+  {
+   "id": "Q16180888",
+   "title": "이윤상 유괴 살해 사건",
+   "title_en": "",
+   "ko_label": "",
+   "lang": "ko",
+   "year": "1980",
+   "country": "",
+   "summary": "이윤상 유괴 살해 사건(李潤相誘拐殺害事件)은 1980년 11월 13일 대한민국 서울특별시 마포구에서 소아마비를 앓던 중학생 이윤상이 납치되어 살해된 사건이다. 1981년 11월 30일 검거된 납치살해범은 이윤상의 중학교 체육교사 주영형이었으며, 이윤상은 시신으로 발견되었다.",
+   "image": "",
+   "image_credit": "",
+   "wikipedia": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9C%A4%EC%83%81_%EC%9C%A0%EA%B4%B4_%EC%82%B4%ED%95%B4_%EC%82%AC%EA%B1%B4",
    "license": "CC BY-SA 4.0 (위키백과)"
   },
   {

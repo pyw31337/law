@@ -1,31 +1,31 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-09T13:10:18+09:00",
+ "generated_at": "2026-12-12T17:17:32+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-09T12:42:56.615660+09:00",
+  "updated_at": "2026-12-12T16:42:54.988468+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 32,
+  "count": 35,
   "items": [
    {
-    "id": "news:i3438dea0",
-    "date": "2026-12-09",
+    "id": "news:i6325498b",
+    "date": "2026-12-12",
     "time": "",
-    "title": "[속보] 범여권 5당, 조희대 대법원장 '탄핵소추안' 발의…헌정 사상 두 번째",
-    "summary": "더불어민주당과 조국혁신당 등 범여권 5당이 9일 조희대 대법원장에 대한 탄핵소추안을 공동 발의했습니다.",
-    "url": "https://n.news.naver.com/article/660/0000123218",
-    "press": "kbc광주방송",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/e7/07a8c990d04175a7.webp",
+    "title": "고등학생들도 시국선언 “권력 눈치 안 보고 판결하겠나”… 대구과학고 총학생회, ‘조희대 탄핵’에 목소리",
+    "summary": "고교 단위 첫 대법원장 탄핵 관련 시국선언 헌정사상 초유의 대법원장 탄핵소추 가결에 반발하는 대학가 시국선언이 잇따르고 있는 가운데 고등학교에서도 첫 시국선언이 나왔다.",
+    "url": "https://n.news.naver.com/article/081/0003708333",
+    "press": "서울신문",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/5d/b28d5031cc8cf699.webp",
     "section": "issue",
-    "score": 1621.5,
-    "mentions": 57,
+    "score": 1183.6,
+    "mentions": 53,
     "entities": [
      "조희대",
-     "민주당",
-     "민주",
-     "조선"
+     "대구과학고",
+     "시국선언",
+     "민주당"
     ],
     "concepts": [
      "impeachment"
@@ -37,43 +37,44 @@
     ]
    },
    {
-    "id": "news:i595658e5",
-    "date": "2026-12-09",
+    "id": "news:if51e4ad5",
+    "date": "2026-12-12",
     "time": "",
-    "title": "[속보] 법무부, 가석방 없는 무기징역 도입 추진",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/008/0005452741",
-    "press": "머니투데이",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/af/ea84041afeff0ae5.webp",
+    "title": "대구과학고 총학생회, 고교단위 첫 대법원장 탄핵 관련 시국선언",
+    "summary": "▲ 대구과학고 시국선언문 전국 고등학교 가운데 처음으로 대구과학고 총학생회가 조희대 대법원장 탄핵과 관련한 시국선언문을 냈습니다.",
+    "url": "https://n.news.naver.com/article/055/0001410042",
+    "press": "SBS",
+    "image": "https://imgnews.pstatic.net/image/055/2026/12/12/0001410042_001_20261212162610207.jpg?type=w800",
     "section": "issue",
-    "score": 269.6,
-    "mentions": 22,
+    "score": 380.9,
+    "mentions": 24,
     "entities": [
-     "촉법소년"
+     "대구과학고",
+     "조희대",
+     "총학",
+     "시국선언"
     ],
     "concepts": [
-     "sentence"
+     "impeachment"
     ],
     "topics": [],
-    "related": [
-     "prec:624315",
-     "prec:623069",
-     "expc:344367",
-     "expc:344347"
+    "related": [],
+    "people": [
+     "wd-Q18733656"
     ]
    },
    {
-    "id": "news:i0967eee8",
-    "date": "2026-12-09",
+    "id": "news:i9d821d5e",
+    "date": "2026-12-12",
     "time": "",
-    "title": "'조희대 탄핵안' 오늘 발의...\"이번 주 처리 방침\"",
+    "title": "[속보] 조국 “조희대 탄핵이 끝 아니다…법원행정처 폐지 못하면 실패”",
     "summary": "",
-    "url": "https://n.news.naver.com/article/052/0002444033",
-    "press": "YTN",
+    "url": "https://n.news.naver.com/article/087/0001237287",
+    "press": "강원일보",
     "image": "",
     "section": "more",
-    "score": 91.1,
-    "mentions": 11,
+    "score": 373.8,
+    "mentions": 20,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -82,17 +83,131 @@
     "related": []
    },
    {
-    "id": "news:민주당조대법원장탄핵안발의야4당과함",
-    "date": "2026-12-09",
-    "time": "2026-12-09T11:21:00+09:00",
-    "title": "[속보] 민주당, 조 대법원장 탄핵안 발의…야4당과 함께 제출",
+    "id": "news:ic46f7890",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "국힘 \"조희대 탄핵에 국제위상 추락\"…민주 \"외신 여론전 부끄럽지 않나\"",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY2tmaWJ1R05tQWNuellnaDhLOUZjbEVCWUdwX3dhV2FzS0EycnYwNFV1TW1YQlhMWUZTU3pzdGlQSDY2UnpKS21GZmR1SWUyNDg4bk9CMXJlNURuUHVUeVlUUHFSMmFucTNmcjl1SDhIT21UeGw2aGthNXd3Vmh6eWV2Ylg5TEs4S0REbHNaS0w?oc=5",
+    "url": "https://n.news.naver.com/article/055/0001410018",
+    "press": "SBS",
+    "image": "",
+    "section": "more",
+    "score": 138.6,
+    "mentions": 15,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ic23e3034",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "존 햄리 “조희대 탄핵은 큰 실수…한국을 소국으로 보이게 한다”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/025/0003571980",
+    "press": "중앙일보",
+    "image": "",
+    "section": "more",
+    "score": 75.9,
+    "mentions": 9,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i8459f8fb",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "국힘 “曺탄핵, 독재의 서막” vs 민주 “독재는 尹 계엄“",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/020/0003769287",
+    "press": "동아일보",
+    "image": "",
+    "section": "more",
+    "score": 71.0,
+    "mentions": 10,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i522e9473",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "조국 \"조희대 탄핵에도 국민 환호 없다… 민주당 실기 탓\"",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/469/0000971009",
+    "press": "한국일보",
+    "image": "",
+    "section": "more",
+    "score": 69.1,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i82849a26",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "홍준표 \"대학생들 일어나면 그 체제 무너지는 신호\"…4·19부터 朴·尹 탄핵까지 소환",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/088/0001045440",
+    "press": "매일신문",
+    "image": "",
+    "section": "more",
+    "score": 64.3,
+    "mentions": 9,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i4fe89665",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "[속보] 내일 마이애미·페루 가는 이재명 향해…나경원 “G20 뒤로 숨지 말고 조희대 탄핵 사태 입장 밝혀라”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/021/0002839543",
+    "press": "문화일보",
+    "image": "",
+    "section": "more",
+    "score": 40.9,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i20a87c53",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "조희대 탄핵해 놓고 방중하려던 서영교, 논란 일자 취소",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/023/0004014991",
     "press": "조선일보",
     "image": "",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 5,
+    "section": "more",
+    "score": 38.1,
+    "mentions": 6,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -101,13 +216,57 @@
     "related": []
    },
    {
-    "id": "news:범여권조희대대법원장탄핵소추안발의‥",
-    "date": "2026-12-09",
-    "time": "2026-12-09T11:05:55+09:00",
-    "title": "[속보] 범여권, 조희대 대법원장 탄핵소추안 발의‥오후 본회의 보고",
+    "id": "news:i298801dd",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "\"여군 보는 게 유격의 묘미\"…무죄 뒤집힌 성적 모욕",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0yWlVQYVlFVkd3a0UyZUE2QVNEMnAtRHlVU1BjTVVSYjhxRVhfdm5JbjZQUVFlMnlJcGhrdkpFRFNoeXpZZnNVaXRfZmJvY3FOc3FXbXdMb3V2N29rclZCczE5b2c2NGZodTJZcUNpbmVLcENpVkxpN9IBeEFVX3lxTE13WXJ5RzRJU0RNN1l4SnlHb2pTUzRGQ2x4QS03OXhqTktOaE1rZnJRc0lVdEtjZ204T2ZnOGFkdS00MUNoNGlEa0J4a1liV2dLYmJpUWdDSmFfMVhqZmZlZXhMZ0JCbHM0N3RCeXdCUEhFYlNQSXZrTg?oc=5",
-    "press": "MBC 뉴스",
+    "url": "https://n.news.naver.com/article/031/0001083442",
+    "press": "아이뉴스24",
+    "image": "",
+    "section": "more",
+    "score": 38.0,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "defamation"
+    ],
+    "topics": [
+     "defamation"
+    ],
+    "related": [
+     "prec:622251",
+     "prec:624315",
+     "prec:624959"
+    ]
+   },
+   {
+    "id": "news:ia4f1d874",
+    "date": "2026-12-12",
+    "time": "",
+    "title": "[르포] \"정치 후진국\" \"국민저항권 발동해야\"…조희대 탄핵에 성난 민심",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/119/0003165659",
+    "press": "데일리안",
+    "image": "",
+    "section": "more",
+    "score": 29.8,
+    "mentions": 9,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:2년전계엄규탄했던대학생들도대법원장",
+    "date": "2026-12-12",
+    "time": "2026-12-12T14:19:00+09:00",
+    "title": "2년 전 계엄 규탄했던 대학생들도 “대법원장 탄핵 반대”···대학가 전국 차원 공동행동 추진",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2NmRaTDJncXJkM3hZVThLN1V3Ymx0UWl4VGhfcXdNdkJUdzAxRXl3S0pUaUxYRWxoaGVhOW9FOFdsMDJpZ1d0QTNSMlhnd09yRHFqV2ZhX3V5dw?oc=5",
+    "press": "경향신문",
     "image": "",
     "section": "정치",
     "score": 0.0,
@@ -120,100 +279,110 @@
     "related": []
    },
    {
-    "id": "news:메가스피드엔비디아칩유출창구美법무부",
-    "date": "2026-12-09",
-    "time": "2026-12-09T06:30:33+09:00",
-    "title": "\"메가스피드, 엔비디아 칩 '유출창구'\"…美 법무부, 中 사업가 추가 기소",
+    "id": "news:서초구생명보험사회공헌재단과AI마음",
+    "date": "2026-12-12",
+    "time": "2026-12-12T15:36:17+09:00",
+    "title": "서초구, 생명보험사회공헌재단과 'AI 마음건강 상담서비스' 구축 협약",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ySFRmRXkyV1BCak9XU0tfNUQ3anRkVWpWSXZqYk02X3pOTWtTWjJ3TGhScnlfbG9FSEkzS3hQYjdhR0ZLZG5CWkJSWHhmNWc5WE5lUmV6Z0lMTHlyaktuUzI5OUFPRjJi?oc=5",
-    "press": "머니투데이",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE51bzM1VUpuYWR6NFM0WkFMTUx0eFNncDhmTy1NSE8wR0dGWHBOSG9TcWlKQ2VVbFBYM0RiY2VjeC03LVBhaVFvZUJnNV9qc0hEaTRtSXRCZjlCenFYbVRvckplSGFrZHA4ZWZN?oc=5",
+    "press": "시정일보",
     "image": "",
-    "section": "경제",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "indictment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
-    ]
-   },
-   {
-    "id": "news:윤석열김용현징역23년무인기사건상고",
-    "date": "2026-12-09",
-    "time": "2026-12-08T11:51:07+09:00",
-    "title": "윤석열·김용현 '징역 23년' 무인기 사건 상고‥대법 판단 받는다",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5odUZPLVM0SG9PVW9EZ3pMbmFQY3dvUU45WG9TMjJfWFhIOENvTE00LU8ybEZ5N1NWUUdaeURhZ3B3MnlWT0x0ZGh3RVpGaG1rcEVLbHlLbE1ydnpoejZFVDJvT2xhX0lncTU2cGZjb0RQNEFtRnln0gF3QVVfeXFMUGZLODRUSzh5bGxsVVNCSW8zTGc2dEhsaHNfV2VxcVJzNTlGdWhOWmZpS3FxNm1QVlJ1eGJDaTduUnJDMEEtWXVnRzFaU2NjSXpHY2tjY0J1cENvUHBQU0pHQzd4eTU5a2RPRjRHemtCZ2J0cGxNWXc?oc=5",
-    "press": "MBC 뉴스",
-    "image": "",
-    "section": "IT·과학",
+    "section": "건강",
     "score": 0.0,
     "mentions": 1,
     "entities": [],
     "concepts": [
-     "final-appeal",
+     "constitutional"
+    ],
+    "topics": [
+     "insurance"
+    ],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:i600e125a",
+    "date": "2026-12-11",
+    "time": "",
+    "title": "'노무현 사위' 곽상언, 조희대 탄핵에 반대표…\"역사 앞에 책임져야\"",
+    "summary": "고(故) 노무현 전 대통령 사위인 곽상언 더불어민주당 의원이 조희대 대법원장 탄핵소추안에 반대표를 던졌다고 11일 공개했다.",
+    "url": "https://n.news.naver.com/article/015/0005364736",
+    "press": "한국경제",
+    "image": "https://imgnews.pstatic.net/image/015/2026/12/11/0005364736_001_20261211150911916.jpg?type=w800",
+    "section": "issue",
+    "score": 211.0,
+    "mentions": 19,
+    "entities": [
+     "조희대",
+     "민주당",
+     "곽상언",
+     "노무현"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q125449658",
+     "wd-Q14345"
+    ]
+   },
+   {
+    "id": "news:ia328ca84",
+    "date": "2026-12-10",
+    "time": "",
+    "title": "조희대 탄핵안 통과...헌정사 첫 대법원장 탄핵소추",
+    "summary": "조희대 대법원장 탄핵소추안이 범여권 주도로 국회를 통과하면서, 헌정사 첫 대법원장 탄핵심판이 현실화했습니다.",
+    "url": "https://n.news.naver.com/article/052/0002445051",
+    "press": "YTN",
+    "image": "https://imgnews.pstatic.net/image/052/2026/12/10/202612101821334162_t_20261210182217198.jpg?type=w800",
+    "section": "issue",
+    "score": 752.7,
+    "mentions": 37,
+    "entities": [
+     "조희대",
+     "민주당",
+     "자막뉴스",
+     "윤석열"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q16090635"
+    ]
+   },
+   {
+    "id": "news:i5c8e7e68",
+    "date": "2026-12-10",
+    "time": "",
+    "title": "아내 성관계 거부에 흉기로 “니 가족·친구들 다 죽인다” 협박한 남편에···벌금 500만원",
+    "summary": "아내가 성관계를 거부하자 흉기로 협박한 남편이 벌금형을 선고받았다.",
+    "url": "https://n.news.naver.com/article/032/0003488205",
+    "press": "경향신문",
+    "image": "https://imgnews.pstatic.net/image/032/2026/12/10/0003488205_001_20261210150713493.jpg?type=w800",
+    "section": "issue",
+    "score": 57.8,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
      "sentence"
     ],
     "topics": [],
     "related": [
      "prec:624315",
-     "prec:624007",
      "prec:623069",
-     "expc:344367"
-    ]
-   },
-   {
-    "id": "news:잠정조치기간황정민또스토킹혐의40대",
-    "date": "2026-12-09",
-    "time": "2026-12-09T11:21:41+09:00",
-    "title": "'잠정조치 기간 황정민 또 스토킹' 혐의 40대 여성 구속",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5sMWJRTEIya0tGNzZyRFJWcndMMXZfSTZObkxBOFYxUmlWZU5qSEw3NldncHN2N1RxLXhUM2JXNkRqdjBMeVJ6a0pvM2hHdWdsdGdsd09VZHRRcnPSAWBBVV95cUxPcTNoWlpJZ0JxbVNlNUphR3pFZ3JWek0wcDRoV2o0T3N1aTkwWE83V1daakVmd1FzaUNRWUtaLU9kUnBXQ0stRUxPQ1VMOTNwWjdPY0stYnowM1ZhaHEtTG4?oc=5",
-    "press": "연합뉴스",
-    "image": "",
-    "section": "연예",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "arrest"
-    ],
-    "topics": [],
-    "related": [
-     "prec:622977",
-     "prec:623029"
-    ]
-   },
-   {
-    "id": "news:제자성폭행혐의남경주1심징역1년6개",
-    "date": "2026-12-09",
-    "time": "2026-12-08T07:42:30+09:00",
-    "title": "‘제자 성폭행 혐의’ 남경주, 1심 징역 1년6개월에 불복 항소",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tSUQ1YUpOTkc3ckt1ZnF6YWhSZDdjUWxFeTV3YXE0bVRVUDRSZVAxQm5KaDJTVFJ6MGtQdUdraXZGc1g2Wlp5SXNnNy1kTEF4ZXUzbDdYWDlmSE0?oc=5",
-    "press": "경기일보",
-    "image": "",
-    "section": "연예",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "appeal",
-     "sentence",
-     "sexual"
-    ],
-    "topics": [],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623839",
-     "prec:623713"
+     "expc:344367",
+     "expc:344347"
     ]
    },
    {
@@ -724,166 +893,6 @@
      "wd-Q18733656",
      "wd-Q41103379"
     ]
-   },
-   {
-    "id": "news:icfe147e1",
-    "date": "2026-11-20",
-    "time": "",
-    "title": "한덕수 '파기환송' 후폭풍...'탄핵 추진'에 조희대 묵묵부답",
-    "summary": "한덕수 전 총리에게 징역 15년을 선고한 항소심 판결이 대법원에서 일부 무죄 취지로 파기환송되며 후폭풍이 거셉니다.",
-    "url": "https://n.news.naver.com/article/052/0002435857",
-    "press": "YTN",
-    "image": "https://imgnews.pstatic.net/image/052/2026/11/20/202611201844407557_t_20261120184813279.jpg?type=w800",
-    "section": "issue",
-    "score": 786.6,
-    "mentions": 38,
-    "entities": [
-     "조희대",
-     "민주당",
-     "한동훈",
-     "장동혁"
-    ],
-    "concepts": [
-     "appeal",
-     "sentence",
-     "impeachment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623839",
-     "prec:624315"
-    ],
-    "people": [
-     "wd-Q18733656",
-     "wd-Q97199071",
-     "wd-Q112063662"
-    ]
-   },
-   {
-    "id": "news:ifb5b3124",
-    "date": "2026-11-20",
-    "time": "",
-    "title": "박지윤 ‘이혼 악플러’ 잡고 보니 전남편 최동석…명예훼손 혐의 송치",
-    "summary": "한국방송(KBS) 아나운서 출신 방송인 박지윤씨에 대해 악성 댓글을 쓴 혐의를 받는 전남편 최동석씨가 공소청에 넘겨졌다.",
-    "url": "https://n.news.naver.com/article/028/0002833244",
-    "press": "한겨레",
-    "image": "https://imgnews.pstatic.net/image/028/2026/11/20/0002833244_001_20261120223026234.png?type=w800",
-    "section": "issue",
-    "score": 432.6,
-    "mentions": 28,
-    "entities": [
-     "최동석",
-     "박지윤",
-     "박지윤이지",
-     "악플러"
-    ],
-    "concepts": [
-     "indictment",
-     "defamation"
-    ],
-    "topics": [
-     "defamation"
-    ],
-    "related": [
-     "prec:622251",
-     "prec:623017",
-     "prec:624315",
-     "detc:209433"
-    ]
-   },
-   {
-    "id": "news:ie24a6ac2",
-    "date": "2026-11-19",
-    "time": "",
-    "title": "[속보] 김민석 \"조희대 탄핵해야겠다 판단\"… 한덕수 파기환송에 \"역사적 반역\"",
-    "summary": "더불어민주당이 조희대 대법원장 탄핵을 추진하기로 했다.",
-    "url": "https://n.news.naver.com/article/469/0000966668",
-    "press": "한국일보",
-    "image": "https://imgnews.pstatic.net/image/469/2026/11/19/0000966668_001_20261119200012768.jpg?type=w800",
-    "section": "issue",
-    "score": 2129.7,
-    "mentions": 63,
-    "entities": [
-     "조희대",
-     "한덕수",
-     "민주당",
-     "김민석"
-    ],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": [],
-    "people": [
-     "wd-Q18733656",
-     "wd-Q356666"
-    ]
-   },
-   {
-    "id": "news:i776f048d",
-    "date": "2026-11-19",
-    "time": "",
-    "title": "與, 조희대 대법원장 탄핵 추진키로…\"절차·내용 지도부 위임\"",
-    "summary": "비공개 의총 결정…김민석 \"내란 정당화 역사 왜곡 묵과할 수 없어\" 박경준 최주성 정연솔 기자 = 더불어민주당이 19일 내란 중요임무 종사 혐의로 기소된 한덕수 전 국무총리에게 징역 15년을 선고한 2심 판결이 대법…",
-    "url": "https://n.news.naver.com/article/001/0016453259",
-    "press": "연합뉴스",
-    "image": "https://imgnews.pstatic.net/image/001/2026/11/19/PYH2026111923850001300_P4_20261119200614674.jpg?type=w800",
-    "section": "issue",
-    "score": 386.1,
-    "mentions": 25,
-    "entities": [
-     "조희대",
-     "김민석",
-     "민주"
-    ],
-    "concepts": [
-     "indictment",
-     "appeal",
-     "sentence",
-     "impeachment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623017",
-     "prec:623839"
-    ],
-    "people": [
-     "wd-Q18733656"
-    ]
-   },
-   {
-    "id": "news:icc07c9bf",
-    "date": "2026-11-19",
-    "time": "",
-    "title": "대법원, ‘내란 중요 임무 종사’ 혐의 한덕수 사건 일부 파기환송",
-    "summary": "대법원이 12·3 비상계엄에 가담한 혐의 등으로 기소돼 원심에서 징역 15년을 선고받은 한덕수 전 국무총리 사건을 일부 무죄 취지로 파기환송했다.",
-    "url": "https://n.news.naver.com/article/028/0002833047",
-    "press": "한겨레",
-    "image": "https://imgnews.pstatic.net/image/028/2026/11/19/0002833047_001_20261119224421216.jpg?type=w800",
-    "section": "issue",
-    "score": 133.2,
-    "mentions": 15,
-    "entities": [
-     "한덕수"
-    ],
-    "concepts": [
-     "indictment",
-     "sentence"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "prec:624315",
-     "detc:209433",
-     "detc:209435"
-    ],
-    "people": [
-     "wd-Q356666"
-    ]
    }
   ]
  },
@@ -902,20 +911,17 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
-     "news:i3438dea0",
+     "news:i6325498b",
+     "news:if51e4ad5",
+     "news:i600e125a",
+     "news:ia328ca84",
      "news:i1dc87e77",
      "news:id596bf6b",
      "news:i2a2a305c",
-     "news:ia50bd266",
-     "news:icfe147e1",
-     "news:ie24a6ac2",
-     "news:i776f048d"
+     "news:ia50bd266"
     ],
     "concepts": [
-     "impeachment",
-     "appeal",
-     "sentence",
-     "indictment"
+     "impeachment"
     ]
    },
    {
@@ -927,48 +933,44 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Korea_President_Yoon_Suk_Yeol_portrait.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16090635",
     "news": [
+     "news:ia328ca84",
      "news:i07a7355e",
      "news:i20e35e19"
     ],
     "concepts": [
+     "impeachment",
      "appeal",
      "sentence"
     ]
    },
    {
-    "id": "wd-Q97199071",
-    "name": "한동훈",
-    "role": "검사, 공무원",
-    "org": "국민의힘",
-    "category": "법조·사법",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Dong-hoon_2022.jpg?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q97199071",
+    "id": "wd-Q125449658",
+    "name": "곽상언",
+    "role": "정치인, 변호사",
+    "org": "더불어민주당",
+    "category": "정치·행정",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B3%BD%EC%83%81%EC%96%B8.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q125449658",
     "news": [
-     "news:i20e35e19",
-     "news:icfe147e1"
+     "news:i600e125a"
     ],
     "concepts": [
-     "sentence",
-     "appeal",
      "impeachment"
     ]
    },
    {
-    "id": "wd-Q356666",
-    "name": "한덕수",
-    "role": "외교관, 행정부 수반",
-    "org": "",
+    "id": "wd-Q14345",
+    "name": "노무현",
+    "role": "판사, 변호사",
+    "org": "새정치국민회의",
     "category": "정치·행정",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Prime_Minister_of_South_Korea_HAN_Duck-soo_20240516.jpg?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q356666",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Roh_Moo-hyun_presidential_portrait.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q14345",
     "news": [
-     "news:ie24a6ac2",
-     "news:icc07c9bf"
+     "news:i600e125a"
     ],
     "concepts": [
-     "impeachment",
-     "indictment",
-     "sentence"
+     "impeachment"
     ]
    },
    {
@@ -1006,7 +1008,7 @@
     "id": "wd-Q12587958",
     "name": "김어준",
     "role": "언론인",
-    "org": "더불어민주당",
+    "org": "",
     "category": "문화·예술",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%96%B4%EC%A4%80_%EB%B2%99%EC%BB%A41.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12587958",
@@ -1033,6 +1035,21 @@
     ]
    },
    {
+    "id": "wd-Q97199071",
+    "name": "한동훈",
+    "role": "검사, 공무원",
+    "org": "국민의힘",
+    "category": "법조·사법",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Dong-hoon_2022.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q97199071",
+    "news": [
+     "news:i20e35e19"
+    ],
+    "concepts": [
+     "sentence"
+    ]
+   },
+   {
     "id": "wd-Q12614976",
     "name": "전광훈",
     "role": "정치인, 신학자",
@@ -1046,23 +1063,6 @@
     "concepts": [
      "indictment",
      "arrest"
-    ]
-   },
-   {
-    "id": "wd-Q112063662",
-    "name": "장동혁",
-    "role": "정치인, 변호사",
-    "org": "국민의힘",
-    "category": "정치·행정",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Dong-hyeok%27s_Portrait_%282026.5%29.png?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q112063662",
-    "news": [
-     "news:icfe147e1"
-    ],
-    "concepts": [
-     "appeal",
-     "sentence",
-     "impeachment"
     ]
    },
    {
@@ -1626,14 +1626,14 @@
    "prec": 3,
    "detc": 0,
    "expc": 4,
-   "bill": 25,
+   "bill": 26,
    "news": 0
   },
   "traffic": {
    "prec": 21,
    "detc": 1,
    "expc": 8,
-   "bill": 49,
+   "bill": 53,
    "news": 0
   },
   "noise": {
@@ -1661,8 +1661,8 @@
    "prec": 7,
    "detc": 1,
    "expc": 5,
-   "bill": 47,
-   "news": 0
+   "bill": 51,
+   "news": 1
   }
  }
 }

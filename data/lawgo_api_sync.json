@@ -1,15 +1,15 @@
 {
   "schema": "letslaw.api_sync.v1",
-  "updated_at": "2026-12-09T12:58:08+09:00",
+  "updated_at": "2026-12-12T17:07:24+09:00",
   "last": {
-    "at": "2026-12-09T12:58:08+09:00",
+    "at": "2026-12-12T17:07:24+09:00",
     "targets": {
       "prec": {
         "pages": 20,
-        "inserted": 0,
-        "refreshed": 2200,
-        "in_db": 176078,
-        "catalog": 176078,
+        "inserted": 62,
+        "refreshed": 2138,
+        "in_db": 176140,
+        "catalog": 176256,
         "details": 0
       },
       "detc": {
@@ -22,10 +22,10 @@
       },
       "expc": {
         "pages": 20,
-        "inserted": 0,
-        "refreshed": 2200,
-        "in_db": 8980,
-        "catalog": 8979,
+        "inserted": 19,
+        "refreshed": 2179,
+        "in_db": 8999,
+        "catalog": 8998,
         "details": 10
       },
       "decc": {
@@ -37,8 +37,8 @@
         "details": 10
       }
     },
-    "classified": 0,
-    "total_rows": 259170
+    "classified": 81,
+    "total_rows": 259251
   },
   "history": [
     {
@@ -279,6 +279,45 @@
       },
       "classified": 0,
       "total_rows": 259170
+    },
+    {
+      "at": "2026-12-12T17:07:24+09:00",
+      "targets": {
+        "prec": {
+          "pages": 20,
+          "inserted": 62,
+          "refreshed": 2138,
+          "in_db": 176140,
+          "catalog": 176256,
+          "details": 0
+        },
+        "detc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 38760,
+          "catalog": 38760,
+          "details": 10
+        },
+        "expc": {
+          "pages": 20,
+          "inserted": 19,
+          "refreshed": 2179,
+          "in_db": 8999,
+          "catalog": 8998,
+          "details": 10
+        },
+        "decc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 35352,
+          "catalog": 35352,
+          "details": 10
+        }
+      },
+      "classified": 81,
+      "total_rows": 259251
     }
   ]
 }
