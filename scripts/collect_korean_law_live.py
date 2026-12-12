@@ -499,14 +499,21 @@ def run_web_pipeline(now_kst: str) -> None:
     실패는 숨기지 않고 모아서 마지막에 0이 아닌 종료코드로 남긴다.
     """
     import importlib
+    # 외부 API 증분(collect_*)은 각자 마감 시각·서킷 브레이커로 접히고,
+    # 실패해도 그날 아카이브 빌드와 커밋까지는 진행한다. 실패는 상태
+    # 파일과 경고로 남긴다(숨기지 않는다). 로컬 단계(ingest/build)가
+    # 실패하면 데이터 정합성 문제이므로 기존처럼 전체를 실패로 남긴다.
     steps = [
-        ("ingest_legal_archive", ["ingest_legal_archive.py"]),
-        ("collect_lawgo_api", ["collect_lawgo_api.py", "--pages", "20", "--detail", "10"]),
-        ("collect_statutes_articles", ["collect_statutes_articles.py", "--limit", "12"]),
-        ("build_archive_web", ["build_archive_web.py"]),
+        ("ingest_legal_archive", ["ingest_legal_archive.py"], True),
+        ("collect_lawgo_api", ["collect_lawgo_api.py", "--pages", "20", "--detail", "10",
+                               "--deadline-minutes", "35"], False),
+        ("collect_statutes_articles", ["collect_statutes_articles.py", "--limit", "12",
+                                       "--search-budget", "20", "--deadline-minutes", "20"], False),
+        ("build_archive_web", ["build_archive_web.py"], True),
     ]
     failed = []
-    for module_name, argv in steps:
+    degraded = []
+    for module_name, argv, fatal in steps:
         saved = sys.argv
         try:
             sys.argv = argv
@@ -516,12 +523,19 @@ def run_web_pipeline(now_kst: str) -> None:
             print(f"[web] {module_name} ok")
         except SystemExit as exc:      # argparse/main 이 0 이외 코드로 끝난 경우
             if exc.code:
-                failed.append(f"{module_name}: exit {exc.code}")
+                (failed if fatal else degraded).append(f"{module_name}: exit {exc.code}")
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] {module_name}: {type(exc).__name__}: {exc}", file=sys.stderr)
-            failed.append(f"{module_name}: {type(exc).__name__}")
+            (failed if fatal else degraded).append(f"{module_name}: {type(exc).__name__}")
         finally:
             sys.argv = saved
+    (DATA / "web_pipeline_status.json").write_text(json.dumps(
+        {"schema": "letslaw.web_pipeline.v1", "at": now_kst,
+         "failed": failed, "degraded": degraded},
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if degraded:
+        print("::warning::외부 API 증분 일부 실패(데이터는 아카이브 기준 반영): "
+              + ", ".join(degraded), file=sys.stderr)
     if failed:
         print("[web] failed steps: " + ", ".join(failed), file=sys.stderr)
         raise SystemExit(1)

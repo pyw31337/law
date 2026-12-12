@@ -78,16 +78,32 @@ def clean(value, limit: int | None = None) -> str:
     return s[:limit] if limit else s
 
 
-def fetch_json(url: str, timeout: int = 60, attempt: int = 3):
+# law.go.kr 가 느린 날에는 법령 58종 전체 검색 × 재시도가 실행을 6시간
+# 한도까지 끌고 간다(2026-12-12 daily_ingest #30). 호출당 상한을 줄이고
+# 연속 실패 서킷 브레이커와 전체 마감 시각을 둔다.
+DEADLINE = None
+FAIL_STREAK = 0
+FAIL_LIMIT = 4
+
+
+def fetch_json(url: str, timeout: int = 20, attempt: int = 2):
+    global FAIL_STREAK
+    if FAIL_STREAK >= FAIL_LIMIT:
+        return None
+    if DEADLINE is not None and time.monotonic() > DEADLINE:
+        return None
     last = None
     for k in range(attempt):
         try:
             with urlopen(Request(url, headers=HEADERS), timeout=timeout) as resp:
+                FAIL_STREAK = 0
                 return json.loads(resp.read().decode("utf-8", "replace"))
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
             last = exc
-            time.sleep(2 + 4 * k)
-    print(f"[warn] {type(last).__name__}: {last}", file=sys.stderr)
+            if k + 1 < attempt:
+                time.sleep(2)
+    FAIL_STREAK += 1
+    print(f"[warn] {type(last).__name__}: {last} (연속 실패 {FAIL_STREAK}/{FAIL_LIMIT})", file=sys.stderr)
     return None
 
 
@@ -274,18 +290,37 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="시행일자가 같아도 다시 받는다")
     ap.add_argument("--limit", type=int, default=0, help="이번 실행에서 처리할 법령 수 제한(0=전체)")
     ap.add_argument("--only", default="", help="쉼표로 지정한 법령명만")
+    ap.add_argument("--search-budget", type=int, default=20,
+                    help="이번 실행에서 법령 검색(find_law)할 최대 법령 수. 나머지는 다음 실행으로 미룬다")
+    ap.add_argument("--deadline-minutes", type=float, default=20,
+                    help="이 시간이 지나면 남은 법령을 접고 종료한다")
     args = ap.parse_args()
+    global DEADLINE
+    DEADLINE = time.monotonic() + args.deadline_minutes * 60
 
     names = [n.strip() for n in args.only.split(",") if n.strip()] or LAWS
     state = load_state()
     book = state.setdefault("statutes", {})
+    if not args.only and len(names) > 1:
+        # 매일 같은 앞부분만 검색하지 않도록 시작 위치를 날짜 기준으로 돌린다.
+        # 법령 58종 ÷ 예산 20이면 약 3일 주기로 전체를 한 번씩 확인한다.
+        offset = datetime.now(KST).timetuple().tm_yday % len(names)
+        names = names[offset:] + names[:offset]
     results = []
     with sqlite3.connect(DB) as conn:
         ensure_schema(conn)
         done = 0
+        searched = 0
         for name in names:
             if args.limit and done >= args.limit:
                 break
+            if searched >= args.search_budget:
+                results.append({"law": name, "status": "deferred_budget"})
+                continue
+            if DEADLINE is not None and time.monotonic() > DEADLINE:
+                results.append({"law": name, "status": "deferred_deadline"})
+                continue
+            searched += 1
             info = find_law(name)
             if not info:
                 results.append({"law": name, "status": "not_found"})
@@ -294,7 +329,9 @@ def main() -> int:
             prev = book.get(key) or {}
             same = (prev.get("mst") == str(info.get("법령일련번호"))) and (prev.get("enforced") == str(info.get("시행일자")))
             have = conn.execute("SELECT count(*) FROM articles WHERE law_id=?", (str(info.get("법령ID") or ""),)).fetchone()[0]
+            book.setdefault(key, {})["checked_at"] = datetime.now(KST).isoformat(timespec="seconds")
             if same and have and not args.force:
+                save_state(state)
                 results.append({"law": name, "status": "unchanged", "articles": have})
                 continue
             res = ingest_law(conn, name, info)
@@ -311,6 +348,10 @@ def main() -> int:
             "articles": conn.execute("SELECT count(*) FROM articles").fetchone()[0],
         }
     out = {"at": datetime.now(KST).isoformat(timespec="seconds"), "totals": totals, "results": results}
+    if FAIL_STREAK >= FAIL_LIMIT:
+        out["stopped"] = "circuit_breaker"
+    elif DEADLINE is not None and time.monotonic() > DEADLINE:
+        out["stopped"] = "deadline"
     (DATA / "statutes_articles_sync.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"totals": totals, "ok": sum(1 for r in results if r.get("status") == "ok"),
