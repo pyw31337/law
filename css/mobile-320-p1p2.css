@@ -56,12 +56,12 @@
 
 /* ---------- L-04 터치 영역 44px 미만 ---------- */
 @media (max-width: 640px) {
-  .chip { min-height: 44px; }
-  .an-grade { min-height: 44px; }
-  .preset-row button { min-height: 44px; }
-  .pager button { min-height: 44px; }
-  .btn.sm { min-height: 44px; }
-  .chk { min-height: 44px; }
+  .chip { min-height: var(--lds-hit, 44px); }
+  .an-grade { min-height: var(--lds-hit, 44px); }
+  .preset-row button { min-height: var(--lds-hit, 44px); }
+  .pager button { min-height: var(--lds-hit, 44px); }
+  .btn.sm { min-height: var(--lds-hit, 44px); }
+  .chk { min-height: var(--lds-hit, 44px); }
   /* 검색 dock 바로가기 버튼: padding 2px 0(약 26px) → 44px */
   .dock .quick button { padding: 9px 0; }
 }
@@ -85,10 +85,10 @@
    nowrap + 가로 스크롤 래퍼안은 HTML 구조 변경이 필요해 이번에는 미적용
    (NOTES.md 참조). */
 @media (max-width: 640px) {
-  .rtable { font-size: 13px; }
+  .rtable { font-size: var(--lds-fs-sm, 13px); }
   .rtable td { padding: 10px 0; }
-  .rtable th { font-size: 12px; }
-  .out .big { font-size: clamp(28px, 4vw, 36px); }
+  .rtable th { font-size: var(--lds-fs-caption, 12px); }
+  .out .big { font-size: clamp(24px, 4vw, 32px); }
 }
 
 /* ---------- L-07 세계 사례 카드 2열 + 검증 추이표 ---------- */
