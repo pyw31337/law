@@ -278,7 +278,101 @@
     ].map(([href, icon, title, n]) => `<a href="${href}"><span class="ico">${ic(icon, 'lg')}</span><b>${title}</b><span class="n">자료 <b class="num">${fmtN(n)}</b></span></a>`).join('');
   }
 
-  function renderNewsStrip() {
+  /* ---------------------------------------------------------------- 판례 심층 분석(홈)
+   만들어 놓고 어느 화면도 안 읽던 분석 파일(featured·facets·trends)과
+   content.json의 briefing·sentencing_news를 홈에 실데이터로 보여 준다.
+   불러오지 못하면 index.html의 메뉴 카드가 그대로 남는다. 기준일·표본
+   주의는 건수 줄 끝 (i) 뒤에 둔다(가짜 최신성 금지). */
+const fmtYears = n => {
+  if (!n) return '';
+  if (n.life) return '무기징역';
+  const y = Number(n.years || 0);
+  if (!y) return '';
+  const base = y >= 1 ? `${Number.isInteger(y) ? y : y.toFixed(1)}년` : `${Math.round(y * 12)}개월`;
+  return n.suspended ? `${base} 집행유예` : base;
+};
+const fmtMonths = m => {
+  const y = Math.floor(m / 12), r = m % 12;
+  return y ? (r ? `${y}년 ${r}개월` : `${y}년`) : `${r}개월`;
+};
+const topOf = obj => Object.entries(obj || {}).sort((a, b) => b[1] - a[1])[0] || null;
+async function renderAnalysis() {
+  const [meta, featured, facets, trends] = await Promise.all([
+    json('data/analysis/meta.json').catch(() => null),
+    json('data/analysis/featured.json').catch(() => null),
+    json('data/analysis/facets.json').catch(() => null),
+    json('data/analysis/trends.json').catch(() => null),
+  ]);
+  const cards = (featured?.big_changes || []).slice(0, 3);
+  if (cards.length) {
+    $('#analysisCards').innerHTML = cards.map(c => {
+      const nodes = (c.nodes || []).filter(n => n.life || Number(n.years) > 0);
+      const hl = (c.nodes || []).map(n => n.hl).find(Boolean) || String(c.title || '').slice(0, 60);
+      const seq = (c.nodes || []).length ? c.nodes[c.nodes.length - 1].seq : '';
+      return `<a href="cases.html?view=chain${seq ? `&case=${esc(seq)}` : ''}">
+        <span>${esc(c.crime || '')}${c.region ? ` · ${esc(c.region)}` : ''}${c.start_year ? ` · ${esc(c.start_year)}년 시작` : ''}</span>
+        <b>${esc(hl)}</b>
+        <span class="n">${nodes.map(n => `${n.instance}심 <b>${esc(fmtYears(n))}</b>`).join(' → ')} · ${esc(c.case_no || '')}</span></a>`;
+    }).join('');
+  }
+  const cells = [];
+  if (facets?.grades && meta) {
+    const over10 = Object.entries(facets.grades)
+      .filter(([k]) => parseInt(k, 10) >= 10).reduce((a, [, v]) => a + v, 0);
+    if (over10) cells.push(['형량 10년 이상', `${fmtN(over10)}<small>건</small>`, `형량 확인 ${fmtN(meta.with_sentence)}건 중`]);
+  }
+  const topCrime = topOf(facets?.crime);
+  if (topCrime && meta) cells.push([`최다 범죄 ${topCrime[0]}`, `${fmtN(topCrime[1])}<small>건</small>`, `구조화 ${fmtN(meta.analysed)}건 중`]);
+  const topPlace = topOf(facets?.place);
+  if (topPlace) cells.push([`최다 장소 ${topPlace[0]}`, `${fmtN(topPlace[1])}<small>건</small>`, '장소가 분류된 사건 중']);
+  const trend = topCrime && trends?.trends?.[topCrime[0]];
+  if (trend) {
+    const decades = Object.entries(trend).filter(([, v]) => v.n >= 30);
+    const first = decades[0], last = decades[decades.length - 1];
+    if (first && last && first[0] !== last[0]) {
+      cells.push([`${topCrime[0]} 형량 중앙값`,
+        `${Math.round(first[1].median * 12)}개월 → ${Math.round(last[1].median * 12)}개월`,
+        `${first[0]} → ${last[0]} · 표본 ${fmtN(first[1].n)}건→${fmtN(last[1].n)}건`]);
+    }
+  }
+  if (cells.length) {
+    const box = $('#analysisInsights');
+    box.innerHTML = cells.map(([k, n, sub]) =>
+      `<div><span class="k">${esc(k)}</span><div class="n num">${n}</div><span class="s">${esc(sub)}</span></div>`).join('');
+    box.hidden = false;
+  }
+  const rows = [];
+  const brief = S.content.briefing;
+  if (brief?.bills?.count) {
+    const [from, to] = brief.range || [];
+    const md = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${+m[2]}월 ${+m[3]}일` : ''; };
+    const domains = (brief.bills.by_domain || []).slice(0, 2).map(([d, n]) => `${d} ${fmtN(n)}건`).join(' · ');
+    rows.push(`<a class="row" href="statutes.html">
+      <span class="ri">${ic('bill')}</span><span class="rm"><span class="rt">${esc(md(from))}–${esc(md(to))} 국회 생활법안 ${fmtN(brief.bills.count)}건</span>
+      <span class="rs"><span class="tp">${esc(domains)}</span><span>추적 중인 의안 ${fmtN(brief.bills.total_tracked)}건 중</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
+  }
+  const sn = S.content.sentencing_news;
+  const snTop = (sn?.rows || []).slice().sort((a, b) => (b.corroborated || 0) - (a.corroborated || 0))[0];
+  if (snTop && snTop.median_months) {
+    const [m1, m2] = sn.months || [];
+    const ym = m => { const x = /^(\d{4})-(\d{2})$/.exec(m || ''); return x ? `${x[1]}년 ${+x[2]}월` : ''; };
+    rows.push(`<a class="row" href="cases.html?view=sentence">
+      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">언론 보도 판결 — ${esc(snTop.charge)} 형량 중앙값 ${esc(fmtMonths(snTop.median_months))}</span>
+      <span class="rs"><span class="tp">${esc(ym(m1))}–${esc(ym(m2))} 보도</span><span>서로 다른 언론사 2곳 이상 교차확인 ${fmtN(snTop.corroborated)}건 기준</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
+  }
+  if (rows.length) {
+    const box = $('#analysisBrief');
+    box.innerHTML = rows.join('');
+    box.hidden = false;
+  }
+  if (meta) {
+    $('#analysisNote').innerHTML =
+      `판결문 전문 ${fmtN(meta.analysed)}건 구조화 · 형량 확인 ${fmtN(meta.with_sentence)}건 · 심급 체인 ${fmtN(meta.chains)}개 · 법조문 연결 ${fmtN(meta.with_statutes)}건` +
+      tip(`출처: ${meta.source || '법제처 국가법령정보센터'} · ${dotDate(String(meta.generated_at || '').slice(0, 10))} 기준 · ${meta.note || ''}`, 'tip-d', '분석 기준');
+  }
+}
+
+function renderNewsStrip() {
     const items = (S.linked.news.items || []).slice(0, 4);
     if (!items.length) { $('#newsStripSection').hidden = true; return; }
     $('#newsStrip').innerHTML = items.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
@@ -315,8 +409,8 @@
     S.linked = linked || S.linked;
     S.content = content || {};
     S.concepts = concepts?.concepts || [];
-    for (const f of [renderHero, renderDock, renderTiles, renderBrief, renderStats, renderLesson, renderNewsStrip]) {
-      try { f(); } catch (e) { console.error(f.name, e); }
+    for (const f of [renderHero, renderDock, renderTiles, renderBrief, renderStats, renderLesson, renderNewsStrip, renderAnalysis]) {
+      try { const r = f(); if (r && r.catch) r.catch(e => console.error(f.name, e)); } catch (e) { console.error(f.name, e); }
     }
     renderFooter();
     if (location.hash.startsWith('#topic=')) openTopic(location.hash.slice(7), false);
