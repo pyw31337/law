@@ -101,13 +101,17 @@
       </div>
       <a class="more" href="cases.html?view=sentence">분석 전체 <svg class="ic sm"><use href="#i-arrow"/></svg></a>
     </div>
+    <!-- 분석 실데이터(2심에서 형량 크게 바뀐 사건·인사이트·주간 브리핑)는 js/law.js renderAnalysis가 채운다.
+         불러오지 못하면 아래 메뉴 카드가 그대로 남는다. -->
     <div class="menu-cards" id="analysisCards">
       <a class="menu-card" href="cases.html?view=sentence"><b>형량으로 찾기</b></a>
       <a class="menu-card" href="cases.html?view=chain"><b>심급 추적</b></a>
       <a class="menu-card" href="cases.html?view=facet"><b>분류·추이</b></a>
       <a class="menu-card" href="cases.html?view=global"><b>세계 범죄 사례</b></a>
     </div>
-    <p class="src-line" id="analysisNote" data-tip="판결문 전문에서 형량·심급·법조문·인물을 자동 추출했습니다"></p>
+    <div class="home-brief" id="analysisInsights" hidden></div>
+    <div class="plist" id="analysisBrief" hidden></div>
+    <p class="src-line" id="analysisNote"></p>
   </section>
 
   <section class="sec wrap" id="brief">
@@ -152,19 +156,8 @@
 </div>
 
 <script src="js/law-common.js?v=20261211c"></script>
-<script src="js/law.js?v=20261212a"></script>
+<script src="js/law.js?v=20261212b"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
-<script>
-/* 판례 분석 실측 수치 — data/analysis/meta.json 하나만 읽는다 */
-(() => {
-  fetch('data/analysis/meta.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => {
-    const note = document.getElementById('analysisNote');
-    if (!m || !note) return;
-    const n = v => Number(v || 0).toLocaleString('ko-KR');
-    note.textContent = `판결문 전문 ${n(m.analysed)}건 구조화 · 형량 확인 ${n(m.with_sentence)}건 · 심급 체인 ${n(m.chains)}개 · 법조문 연결 ${n(m.with_statutes)}건`;
-  }).catch(() => {});
-})();
-</script>
 </body>
 </html>
