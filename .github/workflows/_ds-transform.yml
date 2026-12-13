@@ -1,0 +1,30 @@
+name: _ds-transform
+
+on:
+  push:
+    branches:
+      - fix/law-hub-link
+    paths:
+      - .github/workflows/_ds-transform.yml
+      - scripts/_ds_transform.py
+
+permissions:
+  contents: write
+
+jobs:
+  transform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/law-hub-link
+      - name: Run transform
+        run: python3 scripts/_ds_transform.py
+      - name: Commit transform
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/law-common.js index.html cases.html statutes.html people.html disputes.html tools.html
+          git diff --cached --stat
+          git commit -m "fix: remove hub link from footer"
+          git push origin HEAD:fix/law-hub-link
