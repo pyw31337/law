@@ -1,15 +1,10 @@
 {
-  "at": "2026-12-12T19:11:35+09:00",
+  "at": "2026-12-13T16:56:26+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9619
   },
   "results": [
-    {
-      "law": "스토킹범죄의 처벌 등에 관한 법률",
-      "status": "unchanged",
-      "articles": 35
-    },
     {
       "law": "성폭력범죄의 처벌 등에 관한 특례법",
       "status": "unchanged",
@@ -107,7 +102,8 @@
     },
     {
       "law": "공동주택관리법",
-      "status": "deferred_budget"
+      "status": "unchanged",
+      "articles": 113
     },
     {
       "law": "소음ㆍ진동관리법",
@@ -259,6 +255,10 @@
     },
     {
       "law": "부정청탁 및 금품등 수수의 금지에 관한 법률",
+      "status": "deferred_budget"
+    },
+    {
+      "law": "스토킹범죄의 처벌 등에 관한 법률",
       "status": "deferred_budget"
     }
   ]
