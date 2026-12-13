@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Ingestion commits with GITHUB_TOKEN, so its push does not trigger this
+  # workflow. Deploy when that workflow completes instead.
+  workflow_run:
+    workflows: ["24/7 Daily Legal Cases & Statutes Ingestion"]
+    types: [completed]
+    branches: [main]
+  # Backup in case a workflow_run event is missed.
+  schedule:
+    - cron: "23 */6 * * *"
 
 permissions:
   contents: read
@@ -16,15 +25,36 @@ concurrency:
 
 jobs:
   deploy:
+    # Never deploy after a failed ingestion run; other triggers always run.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # workflow_run checks out the triggering commit by default, which
+          # predates the ingestion commit. Always deploy the latest main.
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Smoke check deployed site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          echo "Checking ${PAGE_URL}"
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error --location "${PAGE_URL}" --output /dev/null; then
+              echo "Smoke check passed: ${PAGE_URL}"
+              exit 0
+            fi
+            echo "Attempt ${attempt} failed; retrying in 10s"
+            sleep 10
+          done
+          echo "Smoke check failed: ${PAGE_URL}"
+          exit 1
