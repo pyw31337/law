@@ -40,6 +40,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sr-only:focus { position: fixed; z-index: 100; top: 8px; left: 8px; width: auto; height: auto; clip: auto; background: var(--surface, #fff); padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); }
 .num { font-variant-numeric: tabular-nums; }
+/* 정직 표기 가드: 10~29 소표본 참고치는 약하게 표시한다 */
+.sample-weak { opacity: .62; }
 .ic { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ic.sm { width: 16px; height: 16px; }
 .ic.lg { width: 28px; height: 28px; stroke-width: 1.4; }
