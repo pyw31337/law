@@ -104,7 +104,9 @@
     const html = shown.map(r => L.rowHTML(L.toItem('bill', r))).join('');
     if (append) $('#billList').insertAdjacentHTML('beforeend', html);
     else $('#billList').innerHTML = html || '<p class="empty">조건에 맞는 의안이 없습니다.</p>';
-    $('#billMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.billShown, rows.length))}</b>건 표시</span><span>22대 국회 ${tip('출처: 열린국회정보', 'tip-d', '의안 출처')}</span>`;
+    /* 의안 총수는 manifest.totals.bill 단일 기준 — 목록 길이와 섞어 쓰지 않는다. */
+    const billTotal = S.manifest?.totals?.bill;
+    $('#billMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.billShown, rows.length))}</b>건 표시${billTotal ? ` · 전체 의안 ${fmtN(billTotal)}건` : ''}</span><span>22대 국회 ${tip('출처: 열린국회정보', 'tip-d', '의안 출처')}</span>`;
     $('#billPager').innerHTML = rows.length > S.billShown ? `<button type="button" data-more-bills>${fmtN(Math.min(40, rows.length - S.billShown))}건 더 보기</button>` : '';
   }
 
