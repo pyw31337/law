@@ -10,6 +10,16 @@ window.LAW = (() => {
   const fmtN = n => Number(n || 0).toLocaleString('ko-KR');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 분석 정직 표기 가드 — 통계값(중앙값·비율 등)은 표본이 받쳐 줄 때만 보여 준다.
+     n<10: 값 표시 금지(표본 부족만 표기) · 10≤n<30: 소표본 참고치로 약화 표시
+     · 모든 값에 분모(n=) 병기. 원건수 자체는 사실값이라 이 가드 대상이 아니다. */
+  function sampleGuard(n) {
+    const c = Math.max(0, Math.floor(Number(n) || 0));
+    if (c < 10) return { n: c, level: 'hidden', show: false, weak: false, label: `표본 부족 · n=${fmtN(c)}` };
+    if (c < 30) return { n: c, level: 'weak', show: true, weak: true, label: `소표본 참고치 · n=${fmtN(c)}` };
+    return { n: c, level: 'ok', show: true, weak: false, label: `n=${fmtN(c)}` };
+  }
+
   const TYPE = { prec: '판례', detc: '헌재 결정', expc: '법령해석', decc: '행정심판', bill: '국회 의안' };
   const TYPE_SHORT = { prec: '판례', detc: '헌재', expc: '해석', decc: '행정심판', bill: '의안' };
   const TYPE_IC = { prec: 'gavel', detc: 'landmark', expc: 'scroll', decc: 'landmark', bill: 'bill' };
@@ -538,7 +548,7 @@ window.LAW = (() => {
   }
 
   return {
-    $, $$, esc, ic, tip, fmtN, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
+    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
     showFreshness,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,

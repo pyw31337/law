@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, tip, fmtN, dotDate, json } = L;
+  const { $, esc, ic, tip, fmtN, sampleGuard, dotDate, json } = L;
   const A = {
     meta: null, facets: null, trends: null, global: null,
     view: 'list', grade: 'all', crime: 'all', region: 'all', decade: 'all', place: 'all', target: 'all', q: '',
@@ -35,12 +35,14 @@
   const crimeCls = c => `c-${CRIME_SLUG[c] || 'etc'}`;
 
   /* 표본 안내 — 전체 판례 중 구조화·형량 확인한 건수만 기준임을 매번 밝힌다.
-     meta.json 값을 쓰되, 파일을 못 받으면 현재 확인된 값을 그대로 쓴다. */
+     meta.json 값을 쓰되, 파일을 못 받으면 건수를 지어내지 않고 안내를 비운다. */
   function sampleNoteHTML() {
     const m = A.meta || {};
-    const total = m.total_precedents || 176078;
-    const analysed = m.analysed || 20268;
-    const withSentence = m.with_sentence || 4936;
+    /* meta를 못 받으면 옛 건수를 지어내지 않는다 — 안내 자체를 비운다. */
+    if (!m.total_precedents || !m.analysed || !m.with_sentence) return '';
+    const total = m.total_precedents;
+    const analysed = m.analysed;
+    const withSentence = m.with_sentence;
     return `<p class="src-line">${tip(`전체 ${fmtN(total)}건 중 판결문 전문을 받아 구조화한 ${fmtN(analysed)}건, 그중 형량을 확인한 ${fmtN(withSentence)}건 기준의 표본입니다. 판결문에 형량이 없는 사건은 빠집니다.`, 'tip-d', '표본 기준')}</p>`;
   }
   /* 판례 상세 다음 행동 — 범죄에 맞는 계산기가 있을 때만 연결하고, 132는 항상 둔다. */
@@ -281,20 +283,22 @@
     const box = $('#viewFacet');
     if (!A.facets) { box.innerHTML = '<p class="empty">분석 자료를 불러오지 못했습니다.</p>'; return; }
     const f = A.facets;
-    const shareOf = (v, obj) => (100 * v / Math.max(1, Object.values(obj).reduce((a, b) => a + b, 0))).toFixed(1) + '%';
+    const denOf = (obj) => Object.values(obj || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    /* 비중(%)도 통계값 — 분모가 10 미만이면 숨기고, 10~29면 소표본 참고치로 약화한다. */
+    const shareOf = (v, obj) => { const den = denOf(obj); const g = sampleGuard(den); return g.show ? `전체의 ${(100 * v / Math.max(1, den)).toFixed(1)}%${g.weak ? ' (소표본 참고치)' : ''}` : '비중 표본 부족'; };
     const bars = (obj, total, cls = '') => {
       const max = Math.max(1, ...Object.values(obj));
       return Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) =>
-        `<li tabindex="0" data-label="${esc(k)}" data-val="${fmtN(v)}" data-share="${shareOf(v, obj)}"><span class="fb-k">${esc(k)}</span><span class="fb-bar ${cls}"><i style="width:${(v / max) * 100}%"></i></span><b class="num">${fmtN(v)}</b></li>`).join('');
+        `<li tabindex="0" data-label="${esc(k)}" data-val="${fmtN(v)}" data-den="${fmtN(denOf(obj))}" data-share="${shareOf(v, obj)}"><span class="fb-k">${esc(k)}</span><span class="fb-bar ${cls}"><i style="width:${(v / max) * 100}%"></i></span><b class="num">${fmtN(v)}</b></li>`).join('');
     };
     box.innerHTML = `
       <div class="an-cards">
-        <div class="an-card"><h3>선고형 구간</h3><ul class="fb">${GRADE_ORDER.map(g => `<li tabindex="0" data-label="${g}" data-val="${fmtN(f.grades[g] || 0)}" data-share="${shareOf(f.grades[g] || 0, f.grades)}"><span class="fb-k">${g}</span><span class="fb-bar g"><i style="width:${(100 * (f.grades[g] || 0)) / Math.max(1, ...Object.values(f.grades))}%"></i></span><b class="num">${fmtN(f.grades[g] || 0)}</b></li>`).join('')}</ul></div>
-        <div class="an-card"><h3>범죄</h3><ul class="fb">${bars(f.crime)}</ul></div>
-        <div class="an-card"><h3>장소</h3><ul class="fb">${bars(f.place)}</ul></div>
-        <div class="an-card"><h3>대상</h3><ul class="fb">${bars(f.target)}</ul></div>
-        <div class="an-card"><h3>지역</h3><ul class="fb">${bars(f.region)}</ul></div>
-        <div class="an-card"><h3>연대</h3><ul class="fb">${bars(f.decade)}</ul></div>
+        <div class="an-card"><h3>선고형 구간 <span class="an-den">분모 n=${fmtN(denOf(f.grades))}</span></h3><ul class="fb">${GRADE_ORDER.map(g => `<li tabindex="0" data-label="${g}" data-val="${fmtN(f.grades[g] || 0)}" data-den="${fmtN(denOf(f.grades))}" data-share="${shareOf(f.grades[g] || 0, f.grades)}"><span class="fb-k">${g}</span><span class="fb-bar g"><i style="width:${(100 * (f.grades[g] || 0)) / Math.max(1, ...Object.values(f.grades))}%"></i></span><b class="num">${fmtN(f.grades[g] || 0)}</b></li>`).join('')}</ul></div>
+        <div class="an-card"><h3>범죄 <span class="an-den">분모 n=${fmtN(denOf(f.crime))}</span></h3><ul class="fb">${bars(f.crime)}</ul></div>
+        <div class="an-card"><h3>장소 <span class="an-den">분모 n=${fmtN(denOf(f.place))}</span></h3><ul class="fb">${bars(f.place)}</ul></div>
+        <div class="an-card"><h3>대상 <span class="an-den">분모 n=${fmtN(denOf(f.target))}</span></h3><ul class="fb">${bars(f.target)}</ul></div>
+        <div class="an-card"><h3>지역 <span class="an-den">분모 n=${fmtN(denOf(f.region))}</span></h3><ul class="fb">${bars(f.region)}</ul></div>
+        <div class="an-card"><h3>연대 <span class="an-den">분모 n=${fmtN(denOf(f.decade))}</span></h3><ul class="fb">${bars(f.decade)}</ul></div>
       </div>
       <div class="an-trend">
         <div class="an-trend-h">
@@ -309,9 +313,9 @@
           </div>
         </div>
         <div id="trendChart"></div>
-        <p class="an-note">${ic('info')} 1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 집행유예·무죄는 형량이 아니므로 제외했고, 상고기각처럼 주문에 형량이 없는 사건도 빠집니다. 그래서 연대별 건수(n)를 함께 보여 줍니다.</p>
+        <p class="an-note">${ic('info')} 1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 집행유예·무죄는 형량이 아니므로 제외했고, 상고기각처럼 주문에 형량이 없는 사건도 빠집니다. 그래서 연대별 분모(n)를 함께 보여 줍니다. 표본이 10건 미만이면 값을 표시하지 않고, 10~29건이면 * 소표본 참고치로 약하게 표시합니다.</p>
       </div>
-      <div class="an-card wide"><h3>교통사고 세분류</h3><ul class="fb">${bars(f.traffic || {})}</ul></div>`;
+      <div class="an-card wide"><h3>교통사고 세분류 <span class="an-den">분모 n=${fmtN(denOf(f.traffic || {}))}</span></h3><ul class="fb">${bars(f.traffic || {})}</ul></div>`;
     drawTrend(A.trendCrime);
     box.addEventListener('change', e => {
       if (e.target.dataset.trend !== undefined) { A.trendCrime = e.target.value; drawTrend(A.trendCrime); }
@@ -329,12 +333,14 @@
   function bindTrendTip(host, svg, tip, keys, values, t, x, y, W, H, label, unit) {
     const showIdx = (i) => {
       if (i < 0 || i >= keys.length) return;
-      const k = keys[i], v = values[i], n = t[k].n;
-      tip.innerHTML = `<b>${esc(k)}</b><span>${label} ${v}${unit} · n=${fmtN(n)}</span>`;
+      const k = keys[i], v = values[i], n = t[k].n, g = sampleGuard(n);
+      tip.innerHTML = g.show
+        ? `<b>${esc(k)}</b><span>${label} ${v}${unit} · ${g.label}</span>`
+        : `<b>${esc(k)}</b><span>${g.label} — 값 표시 안 함</span>`;
       tip.hidden = false;
       const r = svg.getBoundingClientRect(), hr = host.getBoundingClientRect();
       const px = (r.left - hr.left) + x(i) * (r.width / W);
-      const py = (r.top - hr.top) + y(v) * (r.height / H);
+      const py = g.show ? (r.top - hr.top) + y(v) * (r.height / H) : r.height - 18;
       tip.style.left = px + 'px'; tip.style.top = py + 'px';
       tip.classList.toggle('is-left', px < 90);
       tip.classList.toggle('is-right', px > hr.width - 90);
@@ -342,7 +348,7 @@
       const cross = svg.querySelector('.trend-cross');
       if (cross) { cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.classList.add('on'); }
       const hd = svg.querySelector('.trend-hover-dot');
-      if (hd) { hd.setAttribute('cx', x(i)); hd.setAttribute('cy', y(v)); hd.classList.add('on'); }
+      if (hd) { if (g.show) { hd.setAttribute('cx', x(i)); hd.setAttribute('cy', y(v)); hd.classList.add('on'); } else hd.classList.remove('on'); }
       svg.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
     };
     const hideTip = () => {
@@ -390,7 +396,7 @@
       document.body.appendChild(fbTipEl);
     }
     if (fbTipRow === row && !fbTipEl.hidden) return;
-    fbTipEl.innerHTML = `<strong>${esc(row.dataset.label || '')}</strong><span>${esc(row.dataset.val || '')}건 · 전체의 ${esc(row.dataset.share || '')}</span>`;
+    fbTipEl.innerHTML = `<strong>${esc(row.dataset.label || '')}</strong><span>${esc(row.dataset.val || '')}건 / 분모 ${esc(row.dataset.den || '?')}건 · ${esc(row.dataset.share || '')}</span>`;
     fbTipEl.hidden = false;
     const r = row.getBoundingClientRect();
     const w = fbTipEl.offsetWidth, h = fbTipEl.offsetHeight;
@@ -438,21 +444,30 @@
       : A.trendMetric === 'suspended' ? (v.suspended_rate || 0) : (v.median || 0);
     const unit = A.trendMetric === 'median' ? '년' : '%';
     const values = keys.map(k => pick(t[k]));
+    const guards = keys.map(k => sampleGuard(t[k].n));
+    const shownVals = values.filter((_, i) => guards[i].show);
+    /* 축척도 표시 가능한 값만으로 잡는다 — 숨긴 값이 차트 모양으로 새지 않게. */
     const max = A.trendMetric === 'median'
-      ? Math.max(1, ...values.map(v => Math.min(40, v)))
-      : Math.max(10, Math.ceil(Math.max(...values) / 10) * 10);
+      ? Math.max(1, ...shownVals.map(v => Math.min(40, v)))
+      : Math.max(10, Math.ceil(Math.max(0, ...shownVals) / 10) * 10);
     const W = Math.max(280, Math.floor(host.clientWidth || 720)), H = 210, P = 30;
     const x = i => P + (i * (W - P * 2)) / Math.max(1, keys.length - 1);
     const y = v => H - P - ((A.trendMetric === 'median' ? Math.min(40, v) : v) / max) * (H - P * 2);
-    const pts = values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    /* n<10 구간은 선을 끊는다 — 점 위치로도 값을 드러내지 않는다. */
+    const segs = []; let runPts = [];
+    keys.forEach((k, i) => { if (guards[i].show) runPts.push(`${x(i)},${y(values[i])}`); else { if (runPts.length > 1) segs.push(runPts); runPts = []; } });
+    if (runPts.length > 1) segs.push(runPts);
     const label = A.trendMetric === 'median' ? '중앙값' : A.trendMetric === 'over10' ? '10년 이상 비율' : '집행유예 비율';
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="trend-svg" role="img" aria-label="${esc(crime)} 연대별 ${label}">
       ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/><text x="${P - 6}" y="${y(max * f) + 4}" class="ax" text-anchor="end">${Math.round(max * f)}${unit}</text>`).join('')}
-      <polyline points="${pts}" class="line" pathLength="1"/><line class="trend-cross" x1="0" y1="${P}" x2="0" y2="${H - P}"/><circle class="trend-hover-dot" r="6" cx="0" cy="0"/>
-      ${keys.map((k, i) => `<circle cx="${x(i)}" cy="${y(values[i])}" r="4.5" class="dot" tabindex="0" data-i="${i}" style="--i:${i}"><title>${esc(k)} · ${label} ${values[i]}${unit} · n=${t[k].n}</title></circle><circle cx="${x(i)}" cy="${y(values[i])}" r="12" class="dot-hit" data-i="${i}"/>
-        ${keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(values[i]) - 11}" class="val" text-anchor="middle">${values[i]}${unit === '%' ? '%' : '년'}</text>
-        <text x="${x(i)}" y="${H - 12}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text>
-        <text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${t[k].n}</text>`}`).join('')}
+      ${segs.map(s => `<polyline points="${s.join(' ')}" class="line" pathLength="1"/>`).join('')}<line class="trend-cross" x1="0" y1="${P}" x2="0" y2="${H - P}"/><circle class="trend-hover-dot" r="6" cx="0" cy="0"/>
+      ${keys.map((k, i) => { const g = guards[i];
+        const axis = `<text x="${x(i)}" y="${H - 12}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text><text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${fmtN(g.n)}</text>`;
+        if (!g.show) return `<text x="${x(i)}" y="${H - 26}" class="val hidden-sample" text-anchor="middle">표본 부족</text>${axis}`;
+        const weak = g.weak ? ' weak-sample' : '';
+        return `<circle cx="${x(i)}" cy="${y(values[i])}" r="4.5" class="dot${weak}" tabindex="0" data-i="${i}" style="--i:${i}"><title>${esc(k)} · ${label} ${values[i]}${unit} · ${g.label}</title></circle><circle cx="${x(i)}" cy="${y(values[i])}" r="12" class="dot-hit" data-i="${i}"/>`
+          + (keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(values[i]) - 11}" class="val${weak}" text-anchor="middle">${values[i]}${unit}${g.weak ? '*' : ''}</text>`)
+          + axis; }).join('')}
     </svg><div class="trend-tip" hidden></div>`;
     bindTrendTip(host, host.querySelector('.trend-svg'), host.querySelector('.trend-tip'), keys, values, t, x, y, W, H, label, unit);
   }
