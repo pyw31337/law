@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, $$, esc, ic, tip, fmtN, dotDate, relTime, json, safeUrl } = L;
+  const { $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl } = L;
 
   const S = { topics: [], manifest: null, linked: { news: { items: [] } }, content: {}, statutes: null, lawCache: new Map(), topic: null, topicData: new Map() };
 
@@ -324,21 +324,24 @@ async function renderAnalysis() {
   const topCrime = topOf(facets?.crime);
   if (topCrime && meta) cells.push([`최다 범죄 ${topCrime[0]}`, `${fmtN(topCrime[1])}<small>건</small>`, `구조화 ${fmtN(meta.analysed)}건 중`]);
   const topPlace = topOf(facets?.place);
-  if (topPlace) cells.push([`최다 장소 ${topPlace[0]}`, `${fmtN(topPlace[1])}<small>건</small>`, '장소가 분류된 사건 중']);
+  if (topPlace) cells.push([`최다 장소 ${topPlace[0]}`, `${fmtN(topPlace[1])}<small>건</small>`, `장소 분류 ${fmtN(Object.values(facets.place).reduce((a, b) => a + (Number(b) || 0), 0))}건 중`]);
   const trend = topCrime && trends?.trends?.[topCrime[0]];
   if (trend) {
-    const decades = Object.entries(trend).filter(([, v]) => v.n >= 30);
+    /* 정직 표기 가드: n<10 연대는 빼고, 10~29가 끼면 소표본 참고치로 약화한다. */
+    const decades = Object.entries(trend).filter(([, v]) => sampleGuard(v.n).show);
     const first = decades[0], last = decades[decades.length - 1];
     if (first && last && first[0] !== last[0]) {
+      const weak = sampleGuard(first[1].n).weak || sampleGuard(last[1].n).weak;
       cells.push([`${topCrime[0]} 형량 중앙값`,
-        `${Math.round(first[1].median * 12)}개월 → ${Math.round(last[1].median * 12)}개월`,
-        `${first[0]} → ${last[0]} · 표본 ${fmtN(first[1].n)}건→${fmtN(last[1].n)}건`]);
+        `${Math.round(first[1].median * 12)}개월 → ${Math.round(last[1].median * 12)}개월${weak ? '*' : ''}`,
+        `${first[0]} → ${last[0]} · 표본 n=${fmtN(first[1].n)}→n=${fmtN(last[1].n)}${weak ? ' · 소표본 참고치' : ''}`,
+        weak ? 'sample-weak' : '']);
     }
   }
   if (cells.length) {
     const box = $('#analysisInsights');
-    box.innerHTML = cells.map(([k, n, sub]) =>
-      `<div><span class="k">${esc(k)}</span><div class="n num">${n}</div><span class="s">${esc(sub)}</span></div>`).join('');
+    box.innerHTML = cells.map(([k, n, sub, cls]) =>
+      `<div class="${cls || ''}"><span class="k">${esc(k)}</span><div class="n num">${n}</div><span class="s">${esc(sub)}</span></div>`).join('');
     box.hidden = false;
   }
   const rows = [];
@@ -347,18 +350,21 @@ async function renderAnalysis() {
     const [from, to] = brief.range || [];
     const md = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${+m[2]}월 ${+m[3]}일` : ''; };
     const domains = (brief.bills.by_domain || []).slice(0, 2).map(([d, n]) => `${d} ${fmtN(n)}건`).join(' · ');
+    /* 의안 총수는 manifest.totals.bill 단일 기준 — briefing의 total_tracked와 섞지 않는다. */
+    const billTotal = S.manifest?.totals?.bill;
     rows.push(`<a class="row" href="statutes.html">
       <span class="ri">${ic('bill')}</span><span class="rm"><span class="rt">${esc(md(from))}–${esc(md(to))} 국회 생활법안 ${fmtN(brief.bills.count)}건</span>
-      <span class="rs"><span class="tp">${esc(domains)}</span><span>추적 중인 의안 ${fmtN(brief.bills.total_tracked)}건 중</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
+      <span class="rs"><span class="tp">${esc(domains)}</span><span>${billTotal ? `추적 중인 의안 ${fmtN(billTotal)}건 중` : '추적 중인 의안 중'}</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
   }
   const sn = S.content.sentencing_news;
   const snTop = (sn?.rows || []).slice().sort((a, b) => (b.corroborated || 0) - (a.corroborated || 0))[0];
   if (snTop && snTop.median_months) {
+    const snGuard = sampleGuard(snTop.corroborated);
     const [m1, m2] = sn.months || [];
     const ym = m => { const x = /^(\d{4})-(\d{2})$/.exec(m || ''); return x ? `${x[1]}년 ${+x[2]}월` : ''; };
-    rows.push(`<a class="row" href="cases.html?view=sentence">
-      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">언론 보도 판결 — ${esc(snTop.charge)} 형량 중앙값 ${esc(fmtMonths(snTop.median_months))}</span>
-      <span class="rs"><span class="tp">${esc(ym(m1))}–${esc(ym(m2))} 보도</span><span>서로 다른 언론사 2곳 이상 교차확인 ${fmtN(snTop.corroborated)}건 기준</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
+    rows.push(`<a class="row${snGuard.weak ? ' sample-weak' : ''}" href="cases.html?view=sentence">
+      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">언론 보도 판결 — ${esc(snTop.charge)} 형량 중앙값 ${snGuard.show ? esc(fmtMonths(snTop.median_months)) + (snGuard.weak ? '*' : '') : '표본 부족'}</span>
+      <span class="rs"><span class="tp">${esc(ym(m1))}–${esc(ym(m2))} 보도</span><span>서로 다른 언론사 2곳 이상 교차확인 n=${fmtN(snTop.corroborated)}건 기준${snGuard.weak ? ' · 소표본 참고치' : ''}</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
   }
   if (rows.length) {
     const box = $('#analysisBrief');
