@@ -1,15 +1,10 @@
 {
-  "at": "2026-12-13T16:56:26+09:00",
+  "at": "2026-12-14T17:28:04+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9619
   },
   "results": [
-    {
-      "law": "성폭력범죄의 처벌 등에 관한 특례법",
-      "status": "unchanged",
-      "articles": 77
-    },
     {
       "law": "가정폭력범죄의 처벌 등에 관한 특례법",
       "status": "unchanged",
@@ -107,7 +102,8 @@
     },
     {
       "law": "소음ㆍ진동관리법",
-      "status": "deferred_budget"
+      "status": "unchanged",
+      "articles": 75
     },
     {
       "law": "근로기준법",
@@ -259,6 +255,10 @@
     },
     {
       "law": "스토킹범죄의 처벌 등에 관한 법률",
+      "status": "deferred_budget"
+    },
+    {
+      "law": "성폭력범죄의 처벌 등에 관한 특례법",
       "status": "deferred_budget"
     }
   ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T16:56:26+09:00",
+ "generated_at": "2026-12-14T17:28:04+09:00",
  "totals": {
   "prec": 176143,
   "detc": 38760,
@@ -211,60 +211,60 @@
    "name": "전세사기",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 816,
+    "prec": 819,
     "detc": 1,
     "expc": 19,
     "decc": 12,
     "bill": 25
    },
    "loose": {
-    "prec": 841,
+    "prec": 844,
     "detc": 3,
     "expc": 29,
     "decc": 14,
     "bill": 25
    },
-   "total": 873
+   "total": 876
   },
   {
    "id": "deposit",
    "name": "보증금 반환",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 1211,
+    "prec": 1216,
     "detc": 43,
     "expc": 74,
     "decc": 19,
     "bill": 25
    },
    "loose": {
-    "prec": 1269,
+    "prec": 1274,
     "detc": 45,
     "expc": 106,
     "decc": 22,
     "bill": 25
    },
-   "total": 1372
+   "total": 1377
   },
   {
    "id": "commercial-lease",
    "name": "상가임대차",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 817,
+    "prec": 818,
     "detc": 21,
     "expc": 81,
     "decc": 18,
     "bill": 7
    },
    "loose": {
-    "prec": 930,
+    "prec": 932,
     "detc": 26,
     "expc": 108,
-    "decc": 29,
+    "decc": 30,
     "bill": 7
    },
-   "total": 944
+   "total": 945
   },
   {
    "id": "contract-fraud",
@@ -278,10 +278,10 @@
     "bill": 26
    },
    "loose": {
-    "prec": 7513,
+    "prec": 7518,
     "detc": 62,
     "expc": 523,
-    "decc": 158,
+    "decc": 161,
     "bill": 28
    },
    "total": 3370
@@ -311,140 +311,140 @@
    "name": "부당해고",
    "cat": "노동·산업안전",
    "counts": {
-    "prec": 1599,
+    "prec": 1600,
     "detc": 43,
     "expc": 130,
-    "decc": 210,
+    "decc": 212,
     "bill": 3
    },
    "loose": {
-    "prec": 1703,
+    "prec": 1704,
     "detc": 89,
     "expc": 176,
-    "decc": 263,
+    "decc": 265,
     "bill": 3
    },
-   "total": 1985
+   "total": 1988
   },
   {
    "id": "wages",
    "name": "임금체불·퇴직금",
    "cat": "노동·산업안전",
    "counts": {
-    "prec": 2120,
+    "prec": 2121,
     "detc": 11,
     "expc": 52,
     "decc": 91,
     "bill": 0
    },
    "loose": {
-    "prec": 2286,
+    "prec": 2287,
     "detc": 109,
     "expc": 118,
-    "decc": 182,
+    "decc": 183,
     "bill": 26
    },
-   "total": 2274
+   "total": 2275
   },
   {
    "id": "traffic",
    "name": "교통사고",
    "cat": "교통·손해배상",
    "counts": {
-    "prec": 11042,
+    "prec": 11044,
     "detc": 152,
-    "expc": 330,
-    "decc": 3248,
+    "expc": 331,
+    "decc": 3249,
     "bill": 2
    },
    "loose": {
-    "prec": 14914,
+    "prec": 14917,
     "detc": 493,
     "expc": 492,
-    "decc": 5675,
+    "decc": 5676,
     "bill": 53
    },
-   "total": 14774
+   "total": 14778
   },
   {
    "id": "noise",
    "name": "층간소음",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 505,
+    "prec": 506,
     "detc": 9,
     "expc": 418,
-    "decc": 48,
+    "decc": 49,
     "bill": 0
    },
    "loose": {
-    "prec": 671,
+    "prec": 673,
     "detc": 11,
     "expc": 451,
-    "decc": 68,
+    "decc": 69,
     "bill": 0
    },
-   "total": 980
+   "total": 982
   },
   {
    "id": "inheritance",
    "name": "상속·유류분",
    "cat": "가사·상속",
    "counts": {
-    "prec": 1608,
+    "prec": 1609,
     "detc": 2,
     "expc": 23,
     "decc": 0,
     "bill": 0
    },
    "loose": {
-    "prec": 2616,
+    "prec": 2620,
     "detc": 130,
     "expc": 38,
     "decc": 3,
     "bill": 0
    },
-   "total": 1633
+   "total": 1634
   },
   {
    "id": "defamation",
    "name": "명예훼손·악플",
    "cat": "IT·지식재산",
    "counts": {
-    "prec": 668,
+    "prec": 669,
     "detc": 54,
     "expc": 23,
     "decc": 2,
     "bill": 0
    },
    "loose": {
-    "prec": 800,
+    "prec": 801,
     "detc": 54,
     "expc": 24,
     "decc": 5,
     "bill": 0
    },
-   "total": 747
+   "total": 748
   },
   {
    "id": "insurance",
    "name": "보험금 분쟁",
    "cat": "복지·보건",
    "counts": {
-    "prec": 1190,
+    "prec": 1191,
     "detc": 23,
     "expc": 67,
     "decc": 87,
     "bill": 28
    },
    "loose": {
-    "prec": 3707,
+    "prec": 3709,
     "detc": 228,
     "expc": 137,
     "decc": 2048,
     "bill": 51
    },
-   "total": 1395
+   "total": 1396
   }
  ],
  "cap": 600,

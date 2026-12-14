@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "law-20261213T081554Z",
-  "observed_at": "2026-12-13T08:15:54.120477+00:00",
+  "run_id": "law-20261214T091416Z",
+  "observed_at": "2026-12-14T09:14:16.166795+00:00",
   "service_id": "law",
   "source": "open.assembly.go.kr(news:politicians) + law.go.kr(news:legal) + legislation.gov.uk",
   "stages": {
@@ -37,16 +37,16 @@
     "assembly_bills_retained": 565,
     "assembly_attempt_status": "mirrored",
     "lawgo_recent_synced": 2478,
-    "lawgo_archive_total": 69536,
+    "lawgo_archive_total": 70125,
     "uk_feed_records": 20,
     "curated_seed": 6,
     "published_total": 771,
-    "increment": 19
+    "increment": 0
   },
   "artifacts": {
-    "raw_uk": "6158bb5d7ad4beada2c3ebfdb31739ccdbc45e33091e457136ab480ad31f94ab",
-    "bills_live": "1240617c7d12e3cefe840fcfe4dba3eb2101cb4447c32648a254e518d95dd21a",
-    "lawgo_live": "df301516fba0d47c12b26103f9e0d349894081b671c45cca3e896f2ea41e180d"
+    "raw_uk": "05b6d39f00e54570e4f7be5c2cd1304031797ea7d1ce0297c1ca19464f5fbca9",
+    "bills_live": "6007e2f43de6e97b021c534054f600b390f1c82ed522103096a246758cde0702",
+    "lawgo_live": "22ee532aee2ebb445ef83f0482bd51a108d8e589bd6259d3a40081ffab57ed2e"
   },
   "note": "Korean National Assembly 22nd bills mirrored from NewsBoard & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference."
 }

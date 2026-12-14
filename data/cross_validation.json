@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-13T16:56:58+09:00",
+ "generated_at": "2026-12-14T17:28:20+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
@@ -1517,8 +1517,8 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 13,
-   "passed": 13,
+   "total": 10,
+   "passed": 10,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1532,18 +1532,6 @@
     {
      "id": "wd-Q16090635",
      "name": "윤석열",
-     "status": "ok",
-     "role": ""
-    },
-    {
-     "id": "wd-Q494239",
-     "name": "오세훈",
-     "status": "ok",
-     "role": "정치인, 변호사"
-    },
-    {
-     "id": "wd-Q12612463",
-     "name": "이재명",
      "status": "ok",
      "role": ""
     },
@@ -1594,12 +1582,6 @@
      "name": "전광훈",
      "status": "ok",
      "role": "정치인, 신학자"
-    },
-    {
-     "id": "wd-Q41103379",
-     "name": "박지원",
-     "status": "ok",
-     "role": "정치인"
     }
    ]
   },
@@ -1611,86 +1593,114 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 35,
-   "passed": 35,
+   "total": 38,
+   "passed": 38,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:i93aee8ad",
-     "title": "\"사실상의 내란\"...오세훈, 대법원장 탄핵 소추 작심 비판",
-     "press": "YTN",
+     "id": "news:이대통령지지율332%로최저조희대탄",
+     "title": "이 대통령 지지율 33.2%로 ‘최저’…조희대 탄핵 가결 다음날엔 첫 20%대 [리얼미터]",
+     "press": "한겨레",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:id8bd850e",
-     "title": "술자리서 여성 2명 살해한 50대 체포… “여자친구 무시해서”",
-     "press": "국민일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i8a3b3856",
-     "title": "경찰, 80대 어머니 폭행해 숨지게 한 50대 아들 구속영장",
+     "id": "news:iacf08e03",
+     "title": "서울대서 '조희대 탄핵 찬성' 시국선언…총학 '반대 성명' 반박",
      "press": "연합뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:3명사상약수역인도돌진60대운전자오",
-     "title": "’3명 사상’ 약수역 인도 돌진 60대 운전자 오늘 구속심사",
-     "press": "연합뉴스TV",
+     "id": "news:ie9601c2e",
+     "title": "조희대 ‘거물급 변호인단’ 꾸렸다…이종석 전 헌재소장 누구",
+     "press": "중앙일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ia3c1363f",
-     "title": "'曺탄핵 공개 반대' 목소리 나오자 김민석 \"지켜야 할 선 있어\"",
-     "press": "파이낸셜뉴스",
+     "id": "news:i403f6408",
+     "title": "대학가 탄핵 반대 시국선언.. 김민석 \"충분히 설명하며 소통할 것\"",
+     "press": "전주MBC",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ife8a5390",
-     "title": "오세훈, 조희대 탄핵 찬성 의원 169명에 “내란 부역 책임 면할 수 없을 것”",
-     "press": "조선비즈",
+     "id": "news:idbd1532a",
+     "title": "김민석 “반도체 초과 세수로 국민 배당” 재언급…조희대 탄핵엔 “설명할 것”",
+     "press": "매일경제",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i3ff62b44",
-     "title": "야당, '조희대 탄핵 반대' 범국민 서명운동‥\"청년 외침 거세질 것\"",
-     "press": "MBC",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ied79ba4a",
-     "title": "李대통령  “불법 부동산 투기 대응 전담기구 설치…세무조사·형사처벌·고액과징금 등 엄벌”",
-     "press": "디지털데일리",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:105개대학서대법원장탄핵규탄시국선",
-     "title": "105개 대학서 “대법원장 탄핵 규탄”···‘시국선언 지도’ 등장, 오프라인 집회 예고까지 확산",
+     "id": "news:id0f20cc6",
+     "title": "[속보] 대구지법 판사들 “헌정사상 유례없는 대법원장 탄핵소추···깊은 유감”",
      "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:연인위협해추락사이르게한30대징역7",
-     "title": "연인 위협해 추락사 이르게 한 30대 징역 7년 선고",
+     "id": "news:i1d8ec3a0",
+     "title": "김어준 \"탄핵 미루면 자살\" 외치더니…지지율 하락엔 한준호 탓",
+     "press": "한국경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i6e597779",
+     "title": "한동훈 \"86 운동권, 대법원장 탄핵하고 민주주의 파괴… 청산해야\"",
+     "press": "한국일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i9cd2f304",
+     "title": "\"고등학생 색출하나\"… 대구과학고 '조희대 탄핵 비판' 시국선언 삭제 논란",
+     "press": "한국일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i01b03034",
+     "title": "[속보] ‘이혼 준비하던 아내’ 잔혹 살해 70대...공소청 ‘징역 30년’ 구형",
+     "press": "CJB청주방송",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:이상민대법서징역9년확정내란혐의첫확",
+     "title": "[속보]이상민 대법서 징역 9년 확정…내란혐의 첫 확정판결",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:법학교수160여명조희대탄핵우려대구",
+     "title": "법학 교수 160여명 ‘조희대 탄핵’ 우려…대구지법도 입장 표명",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:중국인불법체류자제주무단이탈도운60",
+     "title": "중국인 불법체류자 제주 무단 이탈 도운 60대 브로커 구속",
+     "press": "헤드라인제주",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:서울대서조희대탄핵찬성시국선언‥총학",
+     "title": "서울대서 '조희대 탄핵 찬성' 시국선언‥총학 반대 성명 반박",
      "press": "MBC 뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:조희대탄핵에대학시국선언실시간지도까",
-     "title": "조희대 탄핵에 ‘대학 시국선언’ 실시간 지도까지…사흘새 87곳 선언문",
-     "press": "한겨레",
+     "id": "news:술자리서2명흉기살해한50대구속영장",
+     "title": "술자리서 2명 흉기 살해한 50대 구속영장…교제폭력 전력도",
+     "press": "연합뉴스TV",
      "status": "ok",
      "note": ""
     },
@@ -1796,34 +1806,6 @@
      "id": "news:r6afbc31f",
      "title": "김건희 여사 '매관매직 의혹 사건' 징역 5년 확정···대법원, 상고 기각",
      "press": "한국NGO신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i150d5f4c",
-     "title": "김어준 만난 최민희 “정치적 사형 선고…재심 기각시 법적 대응”",
-     "press": "중앙일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ieafa6a2c",
-     "title": "‘제자 성폭행 혐의’ 남경주, 사건 열흘 뒤 편지…“세상에 알리지 말아달라”",
-     "press": "강원일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i20e35e19",
-     "title": "'내란선동 혐의' 황교안에 징역 10년 구형…내년 1월 28일 선고(종합)",
-     "press": "뉴스1",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ic11bd0fa",
-     "title": "카카오 SM엔터 인수부터 김범수 무죄 확정까지 '격랑의 3년 9개월'",
-     "press": "아이뉴스24",
      "status": "ok",
      "note": ""
     }
@@ -2439,17 +2421,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q22686",
-     "value": "도널드 트럼프 220건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 136건",
+     "value": "조희대 180건",
      "status": "ok",
      "note": ""
     },
@@ -2457,8 +2430,17 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q96873744",
-     "value": "이영지 9건",
+     "id": null,
+     "value": "이재명 110건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q239656",
+     "value": "이창동 4건",
      "status": "ok",
      "note": ""
     },
@@ -2466,34 +2448,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i93aee8ad",
-     "value": "27건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:id8bd850e",
-     "value": "20건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i8a3b3856",
-     "value": "7건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:3명사상약수역인도돌진60대운전자오",
+     "id": "news:이대통령지지율332%로최저조희대탄",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2502,8 +2457,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ia3c1363f",
-     "value": "15건",
+     "id": "news:iacf08e03",
+     "value": "14건",
      "status": "ok",
      "note": ""
     },
@@ -2511,8 +2466,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ife8a5390",
-     "value": "13건",
+     "id": "news:ie9601c2e",
+     "value": "10건",
      "status": "ok",
      "note": ""
     },
@@ -2520,7 +2475,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i3ff62b44",
+     "id": "news:i403f6408",
+     "value": "10건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:idbd1532a",
+     "value": "10건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:id0f20cc6",
      "value": "7건",
      "status": "ok",
      "note": ""
@@ -2529,7 +2502,34 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ied79ba4a",
+     "id": "news:i1d8ec3a0",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i6e597779",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i9cd2f304",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i01b03034",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2538,7 +2538,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:105개대학서대법원장탄핵규탄시국선",
+     "id": "news:이상민대법서징역9년확정내란혐의첫확",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2547,7 +2547,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:연인위협해추락사이르게한30대징역7",
+     "id": "news:법학교수160여명조희대탄핵우려대구",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2556,7 +2556,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:조희대탄핵에대학시국선언실시간지도까",
+     "id": "news:중국인불법체류자제주무단이탈도운60",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:서울대서조희대탄핵찬성시국선언‥총학",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:술자리서2명흉기살해한50대구속영장",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2666,42 +2684,6 @@
      "field": "mentions",
      "id": "news:i783cc77f",
      "value": "41건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i07a7355e",
-     "value": "28건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:iff45e02a",
-     "value": "21건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:r6afbc31f",
-     "value": "29건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i150d5f4c",
-     "value": "22건",
      "status": "ok",
      "note": ""
     }
@@ -3327,6 +3309,13 @@
   },
   {
    "date": "2026-12-13",
+   "records": 5052,
+   "passed": 2450,
+   "flagged": 32,
+   "unverified": 2570
+  },
+  {
+   "date": "2026-12-14",
    "records": 5052,
    "passed": 2450,
    "flagged": 32,
