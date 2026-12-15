@@ -105,6 +105,7 @@ def lawgo(oc):
             for row in rows:
                 i = str(row.get(idkey) or (row.get('행정심판례일련번호') if target == 'decc' else '') or row.get('id') or next((v for k, v in row.items() if k.endswith('일련번호')), '') or '')
                 if not i or i in ids: continue
+                if time.time() - t0 > BUDGET[target]: break   # 한 페이지(100건) 안에서도 시간 예산을 지킨다
                 try: det = json.loads(get(f'http://www.law.go.kr/DRF/lawService.do?OC={oc}&target={target}&ID={i}&type=JSON'))
                 except Exception: continue
                 d = next(iter(det.values())) if isinstance(det, dict) and det else {}
