@@ -81,10 +81,12 @@ def lawgo(oc):
     # 다른 대상과 같은 증분 페이지 방식으로 보관하되, 원문 개인정보는 공식 비실명화 결과만 사용한다.
     # 행정심판례 목록 API의 실제 필드명은 '행정심판재결례일련번호'다
     # (본문 가이드의 '행정심판례일련번호'와 표기가 다르므로 별도 매핑).
+    # 대상별 시간 예산(초): 판례(prec)는 목표 9만 건 중 19%라 가장 길게, 목표를 넘긴 헌재·해석례는 신규분만 훑게 짧게 둔다.
+    BUDGET = {'prec': 2100, 'detc': 240, 'expc': 120, 'decc': 420}
     for target, idkey in (('prec', '판례일련번호'), ('detc', '헌재결정례일련번호'), ('expc', '법령해석례일련번호'), ('decc', '행정심판재결례일련번호')):
         st = STATE.setdefault('law_' + target, {'page': 1, 'ids': []}); ids = set(st['ids']); added = 0; t0 = time.time()
-        for _ in range(30):
-            if time.time() - t0 > 600: break
+        for _ in range(60):
+            if time.time() - t0 > BUDGET[target]: break
             base = f'http://www.law.go.kr/DRF/lawSearch.do?OC={up.quote(oc)}&target={target}&type=JSON&display=100&page={st["page"]}'
             try:
                 r = json.loads(get(base + '&sort=ddes'))
