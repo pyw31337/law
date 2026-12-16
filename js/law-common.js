@@ -215,7 +215,7 @@ window.LAW = (() => {
     return `<div class="mb-in">
       <div class="mk"><span>${esc(TYPE[it.t] || '')}</span>${it.cat ? `<span style="color:var(--mute);font-weight:500">${esc(it.cat)}</span>` : ''}</div>
       <h3 id="mTitle">${esc(it.hl || it.title)}</h3>
-      ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:11.5px;color:var(--faint)">원문 죄명 · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
+      ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:12px;color:var(--faint)">원문 죄명 · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
