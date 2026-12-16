@@ -52,6 +52,13 @@ jobs:
       - name: Normalize categories & build search index
         run: python3 scripts/build_search_index.py
 
+      # 판례 전문 분석 퍼널: 실패 표시는 detail_missing 에 남아 재시도하지 않는다.
+      # 외부 API 일시 장애가 하루치 수집을 막지 않게 continue-on-error.
+      - name: Collect precedent detail analysis (funnel)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python3 scripts/collect_precedent_details.py --limit 700 --scope auto
+
       - name: Link NewsBoard · People · Insu feeds
         run: python3 scripts/build_linked_feeds.py
 
