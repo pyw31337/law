@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>viewport test</title>
+<style>body{margin:0;font:13px/1.4 monospace}iframe{border:1px solid #ccc;display:block;margin:4px}pre{white-space:pre-wrap}</style></head>
+<body><div id="frames"></div><pre id="out">running…</pre>
+<script>
+const sizes=[['pc',1280,900],['m375',375,812],['m320',320,720]];
+const frames=[];
+for(const [name,w,h] of sizes){
+  const f=document.createElement('iframe');
+  f.width=w; f.height=h; f.dataset.name=name; f.src='bills.html';
+  document.getElementById('frames').appendChild(f); frames.push(f);
+}
+function measure(f){
+  const doc=f.contentDocument, win=f.contentWindow;
+  if(!doc) return {name:f.dataset.name, error:'no doc'};
+  const de=doc.documentElement;
+  const over=[...doc.querySelectorAll('body *')].filter(e=>{
+    const r=e.getBoundingClientRect();
+    return r.width>0 && (r.right>win.innerWidth+1 || e.scrollWidth>win.innerWidth+1);
+  }).slice(0,6).map(e=>e.tagName.toLowerCase()+'.'+(e.className||'').toString().split(' ')[0]);
+  return {name:f.dataset.name, innerW:win.innerWidth, scrollW:de.scrollWidth,
+    rows:doc.querySelectorAll('#ledgerList .lrow').length,
+    alert:doc.querySelectorAll('#lawAlert .la-row').length,
+    specialTags:[...doc.querySelectorAll('#ledgerList .lrow')].slice(0,3).map(r=>[...r.querySelectorAll('.tag-c')].map(t=>t.textContent).join('/')),
+    over};
+}
+function run(){
+  const res=frames.map(measure);
+  /* 모달도 좁은 폭에서 확인 */
+  const f=frames[2];
+  const a=f.contentDocument.querySelector('#ledgerList .lrow');
+  if(a){ a.click(); }
+  setTimeout(()=>{
+    const m=f.contentDocument.querySelector('#modal');
+    res.push({name:'m320-modal', open:m.classList.contains('on'), title:(f.contentDocument.querySelector('#mTitle')||{}).textContent,
+      tl:f.contentDocument.querySelectorAll('.tl li').length,
+      kv:f.contentDocument.querySelectorAll('.kv > div').length,
+      over:[...f.contentDocument.querySelectorAll('#mcard *')].filter(e=>e.getBoundingClientRect().right>f.contentWindow.innerWidth+1).length});
+    document.getElementById('out').textContent=JSON.stringify(res,null,1);
+    window.__done=true;
+  },2500);
+}
+window.addEventListener('load',()=>setTimeout(run,4500));
+</script></body></html>
