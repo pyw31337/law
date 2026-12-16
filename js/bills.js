@@ -110,7 +110,7 @@
       ${stepHTML('시행', effective, effective ? 'on' : 'muted')}
     </ol>`;
 
-    const own = d && d.prom_no && d.statute_status ? true : false;
+    const own = !!(d && d.effective_dt);
     const summaryBlock = d && d.summary ? `
       <section class="mb-sec">
         <h4>쉬운 요약 — 무엇이 바뀌나</h4>
@@ -179,6 +179,7 @@
       return;
     }
     L.openModal(detailBody(d, fallback), `#no=${encodeURIComponent(no)}`);
+    document.removeEventListener('keydown', escClose);
     document.addEventListener('keydown', escClose);
   }
 
@@ -290,6 +291,8 @@
       if (S.ageF !== 'all') {
         $('#ledgerMeta').innerHTML = `<span>제${S.ageF}대 원장을 불러오는 중…</span>`;
         await ensureAge(S.ageF);
+      } else if (!S.core) {
+        await ensureCore();
       }
       apply();
     });

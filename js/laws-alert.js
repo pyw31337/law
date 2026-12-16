@@ -42,7 +42,7 @@
     const top = items.slice(0, 4);
     host.innerHTML = `
       <div class="la-head">
-        <span class="la-title">${L.ic ? L.ic('bell', 'sm') : ''}요즘 법이 이렇게 바뀝니다</span>
+        <span class="la-title">${L.ic('landmark', 'sm')}요즘 법이 이렇게 바뀝니다</span>
         <a class="la-more" href="bills.html?scope=promulgated">역대 법안 원장 →</a>
       </div>
       <div class="la-body">${top.map(itemHTML).join('')}</div>
