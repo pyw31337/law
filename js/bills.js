@@ -188,7 +188,13 @@
       L.openModal('<div class="mb-in"><h2 id="mTitle">법안을 찾지 못했습니다</h2><p class="mb-sum muted">목록에서 다시 골라 주세요.</p></div>', '#');
       return;
     }
-    L.openModal(detailBody(d, fallback), `#no=${encodeURIComponent(no)}`);
+    let html;
+    try {
+      html = detailBody(d, fallback);
+    } catch (err) {
+      html = `<div class="mb-in"><h2 id="mTitle">${esc((d && d.name) || '법안')}</h2><p class="mb-sum muted">상세를 그리는 중 문제가 있었습니다: ${esc(String(err && err.message || err))}</p></div>`;
+    }
+    L.openModal(html, `#no=${encodeURIComponent(no)}`);
     document.removeEventListener('keydown', escClose);
     document.addEventListener('keydown', escClose);
   }
