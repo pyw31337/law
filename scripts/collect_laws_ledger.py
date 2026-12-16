@@ -720,6 +720,13 @@ def stage_export() -> dict:
                    "status": it["status"], "re_category": it["re_category"],
                    "is_special_law": it["is_special_law"]} for it in alerts["items"][:30]]})
 
+    # 첫 화면용 '최근' 목록(빠른 첫 페인트)
+    recent_rows = conn.execute(
+        "SELECT * FROM bills WHERE COALESCE(prom_dt, proc_dt, propose_dt) >= date('now','-400 day') "
+        "ORDER BY COALESCE(NULLIF(prom_dt,''), NULLIF(proc_dt,''), propose_dt) DESC LIMIT 4000").fetchall()
+    jdump(DATA / "laws" / "recent.json", {"generated_at": now, "count": len(recent_rows),
+                                          "window_days": 400, "rows": [_compact(r) for r in recent_rows]})
+
     # 첫 화면용 하이라이트(최근 부동산·특별법 + 최근 공포)
     hi_rows = conn.execute(
         "SELECT * FROM bills WHERE (is_real_estate=1 OR is_special_law=1) AND prom_dt<>'' "

@@ -8,8 +8,8 @@
 
   const STATUS_LABEL = ['계류', '가결·공포 대기', '공포·시행', '종료(폐기·철회)'];
   const S = {
-    summary: null, core: null, age: null, detail: null, detailPromise: null,
-    scope: 'all', q: '', ageF: 'all', gov: 'all', ministry: 'all', reCat: 'all', status: 'all',
+    summary: null, core: null, recent: null, age: null, detail: null, detailPromise: null,
+    scope: 'recent', q: '', ageF: 'all', gov: 'all', ministry: 'all', reCat: 'all', status: 'all',
     shown: 60, rows: [], loading: false,
   };
 
@@ -46,7 +46,8 @@
   }
 
   function apply() {
-    let rows = S.ageF !== 'all' ? (S.age || []) : (S.core || []);
+    let rows = S.ageF !== 'all' ? (S.age || [])
+      : (S.scope === 'recent' ? (S.recent || []) : (S.core || []));
     if (S.scope === 're') rows = rows.filter(r => r[8]);
     else if (S.scope === 'special') rows = rows.filter(r => r[9]);
     else if (S.scope === 'promulgated') rows = rows.filter(r => r[10] === 2);
@@ -67,9 +68,14 @@
   async function ensureCore() {
     if (S.core) return;
     S.loading = true;
-    $('#ledgerMeta').innerHTML = '<span>원장을 불러오는 중…</span>';
+    $('#ledgerMeta').innerHTML = '<span>전체 원장(부동산·특별법·최근 2년)을 불러오는 중…</span>';
     S.core = (await json('data/laws/core.json')).rows || [];
     S.loading = false;
+  }
+
+  async function ensureRecent() {
+    if (S.recent) return;
+    S.recent = (await json('data/laws/recent.json')).rows || [];
   }
 
   async function ensureAge(age) {
@@ -180,7 +186,8 @@
   }
 
   async function openBill(no) {
-    const fallback = (S.core || []).find(r => String(r[0]) === String(no));
+    const fallback = (S.core || S.recent || []).find(r => String(r[0]) === String(no));
+    L.openModal(`<div class="mb-in"><div class="mm"><span class="tag-c">불러오는 중</span></div><h2 id="mTitle">${esc(fallback ? fallback[1] : '법안')}</h2><p class="mb-sum muted">상세를 불러오고 있습니다…</p></div>`, `#no=${encodeURIComponent(no)}`);
     let d = null;
     try { d = (await ensureDetail())[no] || null; } catch (e) { d = null; }
     if (!d) d = fromCompact(fallback);
@@ -273,13 +280,7 @@
     fillSelects();
     readURL();
     await drawHighlights();
-    if (S.scope !== 'all' || S.q || S.ageF !== 'all' || S.reCat !== 'all' || S.gov !== 'all') await loadList();
-    else {
-      /* 첫 화면: 최근 공포된 부동산·특별법부터 */
-      S.scope = 'promulgated';
-      document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scope === 'promulgated')));
-      await loadList();
-    }
+    await loadList();
     const qs = new URLSearchParams(location.search);
     if (qs.get('no')) openBill(qs.get('no'));
 
@@ -288,6 +289,7 @@
       if (chip) {
         S.scope = chip.dataset.scope;
         document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b === chip)));
+        S.ageF = 'all'; $('#fAge').value = 'all';
         await loadList(); return;
       }
       const row = e.target.closest('[data-no]');
@@ -320,6 +322,7 @@
 
   async function loadList() {
     if (S.ageF !== 'all') await ensureAge(S.ageF);
+    else if (S.scope === 'recent') await ensureRecent();
     else await ensureCore();
     apply();
   }
