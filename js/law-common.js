@@ -126,6 +126,7 @@ window.LAW = (() => {
   const NAV = [
     ['cases', 'cases.html', '판례'],
     ['statutes', 'statutes.html', '법령'],
+    ['bills', 'bills.html', '법안'],
     ['people', 'people.html', '인물'],
     ['disputes', 'disputes.html', '분쟁'],
     ['tools', 'tools.html', '계산'],

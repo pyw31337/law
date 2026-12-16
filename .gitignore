@@ -1,3 +1,5 @@
 .cache/
 work/
 __pycache__/
+data/laws_ledger.db
+data/laws_ledger_state.json

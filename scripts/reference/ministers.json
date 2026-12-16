@@ -1,0 +1,1019 @@
+{
+ "schema": "letslaw.ministers.v1",
+ "generated_at": "2026-12-17",
+ "source": "Wikidata (P39 재임 기간). https://www.wikidata.org — SPARQL 결과 원본은 ministers_wikidata_raw.json",
+ "note": "부처 장관 재임 기간 표. 위키데이터에 기록이 없는 기간은 비어 있으며, 원장은 그런 법안에 '장관 확인 불가'를 표시한다(추정 금지).",
+ "coverage": [
+  "고용노동부",
+  "과학기술정보통신부",
+  "국방부",
+  "국토교통부",
+  "기획재정부",
+  "농림축산식품부",
+  "문화체육관광부",
+  "법무부",
+  "보건복지부",
+  "산업통상자원부",
+  "외교부",
+  "행정안전부"
+ ],
+ "ministries": {
+  "고용노동부": [
+   {
+    "name": "김영주",
+    "start": "2017-08-14",
+    "end": "2018-09-21",
+    "source": "wikidata",
+    "position_qid": "Q12592375"
+   },
+   {
+    "name": "이재갑",
+    "start": "2018-09-21",
+    "end": "2021-05-06",
+    "source": "wikidata",
+    "position_qid": "Q12592375"
+   },
+   {
+    "name": "안경덕",
+    "start": "2021-05-07",
+    "end": "2022-05-09",
+    "source": "wikidata",
+    "position_qid": "Q12592375"
+   },
+   {
+    "name": "이정식",
+    "start": "2022-05-09",
+    "end": "",
+    "source": "wikidata",
+    "position_qid": "Q12592375"
+   }
+  ],
+  "국방부": [
+   {
+    "name": "신태영 (1891년)",
+    "start": "1952-03-29",
+    "end": "1953-06-30",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "이기백 (1931년)",
+    "start": "1986-01-01",
+    "end": "1987-01-01",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "권영해",
+    "start": "1993-02-26",
+    "end": "1993-12-22",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "조성태",
+    "start": "1999-05-24",
+    "end": "2001-03-26",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "김동신",
+    "start": "2001-03-26",
+    "end": "2002-07-12",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "이준",
+    "start": "2002-07-12",
+    "end": "2003-02-27",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "조영길",
+    "start": "2003-02-27",
+    "end": "2004-07-29",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "윤광웅",
+    "start": "2004-07-29",
+    "end": "2006-11-24",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "김장수",
+    "start": "2006-11-24",
+    "end": "2008-02-29",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "이상희",
+    "start": "2008-02-29",
+    "end": "2009-09-22",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "김태영",
+    "start": "2009-09-23",
+    "end": "2010-12-04",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "김관진",
+    "start": "2010-12-04",
+    "end": "2014-06-30",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "한민구",
+    "start": "2014-06-30",
+    "end": "2017-07-13",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "송영무",
+    "start": "2017-07-13",
+    "end": "2018-09-21",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "정경두",
+    "start": "2018-09-21",
+    "end": "2020-09-18",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "서욱",
+    "start": "2020-09-18",
+    "end": "2022-05-10",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "이종섭",
+    "start": "2022-05-10",
+    "end": "2023-10-07",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   },
+   {
+    "name": "김용현",
+    "start": "2024-09-06",
+    "end": "2024-12-05",
+    "source": "wikidata",
+    "position_qid": "Q12592405"
+   }
+  ],
+  "국토교통부": [
+   {
+    "name": "허정",
+    "start": "1948-10-04",
+    "end": "1950-05-10",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "서승환",
+    "start": "2013-03-13",
+    "end": "2015-03-13",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "유일호",
+    "start": "2015-03-16",
+    "end": "2015-11-10",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "강호인",
+    "start": "2015-11-11",
+    "end": "2017-06-21",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "김현미",
+    "start": "2017-06-21",
+    "end": "2020-12-28",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "변창흠",
+    "start": "2020-12-29",
+    "end": "2021-04-16",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "노형욱",
+    "start": "2021-05-14",
+    "end": "2022-05-13",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   },
+   {
+    "name": "원희룡",
+    "start": "2022-05-13",
+    "end": "",
+    "source": "wikidata",
+    "position_qid": "Q12592410"
+   }
+  ],
+  "문화체육관광부": [
+   {
+    "name": "노태우",
+    "start": "1982-03-20",
+    "end": "1982-04-28",
+    "source": "wikidata",
+    "position_qid": "Q12592439"
+   },
+   {
+    "name": "이창동",
+    "start": "2003-02-27",
+    "end": "2004-06-30",
+    "source": "wikidata",
+    "position_qid": "Q12592439"
+   },
+   {
+    "name": "박양우",
+    "start": "2019-04-03",
+    "end": "2021-02-10",
+    "source": "wikidata",
+    "position_qid": "Q12592439"
+   },
+   {
+    "name": "황희",
+    "start": "2021-02-11",
+    "end": "2022-05-10",
+    "source": "wikidata",
+    "position_qid": "Q12592439"
+   },
+   {
+    "name": "박보균",
+    "start": "2022-05-10",
+    "end": "2023-10-07",
+    "source": "wikidata",
+    "position_qid": "Q12592439"
+   }
+  ],
+  "과학기술정보통신부": [
+   {
+    "name": "유영민",
+    "start": "2017-07-11",
+    "end": "2019-09-08",
+    "source": "wikidata",
+    "position_qid": "Q12592441"
+   },
+   {
+    "name": "최기영",
+    "start": "2019-09-09",
+    "end": "2021-05-13",
+    "source": "wikidata",
+    "position_qid": "Q12592441"
+   },
+   {
+    "name": "임혜숙",
+    "start": "2021-05-14",
+    "end": "2022-05-09",
+    "source": "wikidata",
+    "position_qid": "Q12592441"
+   },
+   {
+    "name": "이종호",
+    "start": "2022-05-10",
+    "end": "2024-08-18",
+    "source": "wikidata",
+    "position_qid": "Q12592441"
+   }
+  ],
+  "법무부": [
+   {
+    "name": "김정길",
+    "start": "1999-06-08",
+    "end": "2001-05-20",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "안동수",
+    "start": "2001-05-21",
+    "end": "2001-05-23",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "최경원",
+    "start": "2001-05-24",
+    "end": "2002-01-28",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "송정호",
+    "start": "2002-01-29",
+    "end": "2002-07-10",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "심상명",
+    "start": "2002-11-09",
+    "end": "2003-02-26",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "강금실",
+    "start": "2003-02-07",
+    "end": "2004-07-28",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "김승규 (1944년)",
+    "start": "2004-07-29",
+    "end": "2005-06-29",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "천정배",
+    "start": "2005-06-29",
+    "end": "2006-07-26",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "김성호",
+    "start": "2006-08-28",
+    "end": "2007-09-03",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "정성진",
+    "start": "2007-09-04",
+    "end": "2008-02-28",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "김경한",
+    "start": "2008-02-29",
+    "end": "2009-09-29",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "이귀남",
+    "start": "2009-09-30",
+    "end": "2011-08-10",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "권재진",
+    "start": "2011-08-12",
+    "end": "2013-03-11",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "황교안",
+    "start": "2013-03-11",
+    "end": "2015-06-18",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "김주현",
+    "start": "2015-06-13",
+    "end": "2015-07-09",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "김현웅",
+    "start": "2015-07-09",
+    "end": "2016-11-29",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "이창재",
+    "start": "2016-11-29",
+    "end": "2017-05-21",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "이금로",
+    "start": "2017-05-22",
+    "end": "2017-07-18",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "박상기",
+    "start": "2017-07-19",
+    "end": "2019-09-08",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "조국",
+    "start": "2019-09-09",
+    "end": "2019-10-14",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "김오수",
+    "start": "2019-10-14",
+    "end": "2020-01-01",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "추미애",
+    "start": "2020-01-02",
+    "end": "2021-01-27",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "박범계",
+    "start": "2021-01-28",
+    "end": "2022-05-09",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   },
+   {
+    "name": "한동훈",
+    "start": "2022-05-09",
+    "end": "2023-12-20",
+    "source": "wikidata",
+    "position_qid": "Q12592448"
+   }
+  ],
+  "기획재정부": [
+   {
+    "name": "강만수",
+    "start": "2008-02-29",
+    "end": "2009-02-09",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "윤증현",
+    "start": "2009-02-10",
+    "end": "2011-06-01",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "박재완",
+    "start": "2011-06-02",
+    "end": "2013-03-22",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "현오석",
+    "start": "2013-03-23",
+    "end": "2014-07-14",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "최경환",
+    "start": "2014-07-15",
+    "end": "2016-01-12",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "유일호",
+    "start": "2016-01-13",
+    "end": "2017-06-08",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "김동연",
+    "start": "2017-06-09",
+    "end": "2018-12-10",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "홍남기",
+    "start": "2018-12-11",
+    "end": "2022-05-09",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "추경호",
+    "start": "2022-05-10",
+    "end": "2023-12-28",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   },
+   {
+    "name": "최상목",
+    "start": "2023-12-29",
+    "end": "2025-05-01",
+    "source": "wikidata",
+    "position_qid": "Q12592471"
+   }
+  ],
+  "행정안전부": [
+   {
+    "name": "노태우",
+    "start": "1982-04-28",
+    "end": "1983-07-06",
+    "source": "wikidata",
+    "position_qid": "Q12592496"
+   },
+   {
+    "name": "김부겸",
+    "start": "2017-06-16",
+    "end": "2019-04-06",
+    "source": "wikidata",
+    "position_qid": "Q12592496"
+   },
+   {
+    "name": "전해철",
+    "start": "2020-12-24",
+    "end": "2022-05-12",
+    "source": "wikidata",
+    "position_qid": "Q12592496"
+   },
+   {
+    "name": "이상민",
+    "start": "2022-05-12",
+    "end": "2024-12-08",
+    "source": "wikidata",
+    "position_qid": "Q12592496"
+   }
+  ],
+  "외교부": [
+   {
+    "name": "장택상",
+    "start": "1948-08-15",
+    "end": "1948-12-24",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "임병직",
+    "start": "1948-12-25",
+    "end": "1951-04-15",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "변영태",
+    "start": "1951-04-16",
+    "end": "1955-07-28",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "조정환",
+    "start": "1955-07-29",
+    "end": "1959-12-21",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "최규하",
+    "start": "1959-12-22",
+    "end": "1960-04-24",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "허정",
+    "start": "1960-04-25",
+    "end": "1960-08-19",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "정일형",
+    "start": "1960-08-23",
+    "end": "1961-05-20",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "김홍일 (1898년)",
+    "start": "1961-05-21",
+    "end": "1961-07-21",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "송요찬",
+    "start": "1961-07-22",
+    "end": "1961-10-10",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "최덕신",
+    "start": "1961-10-11",
+    "end": "1963-03-15",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "김용식",
+    "start": "1963-03-16",
+    "end": "1963-12-16",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "정일권",
+    "start": "1963-12-17",
+    "end": "1964-07-24",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "이동원",
+    "start": "1964-07-25",
+    "end": "1966-12-26",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "정일권",
+    "start": "1966-12-27",
+    "end": "1967-06-29",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "최규하",
+    "start": "1967-06-30",
+    "end": "1971-06-03",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "김용식",
+    "start": "1971-06-04",
+    "end": "1973-12-02",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "김동조",
+    "start": "1973-12-03",
+    "end": "1975-12-18",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "박동진",
+    "start": "1975-12-19",
+    "end": "1980-09-01",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "노신영",
+    "start": "1980-09-02",
+    "end": "1982-06-01",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "이범석",
+    "start": "1982-06-02",
+    "end": "1983-10-09",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "이원경",
+    "start": "1983-10-15",
+    "end": "1986-08-26",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "최광수 (공무원)",
+    "start": "1986-08-26",
+    "end": "1988-12-05",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "최호중",
+    "start": "1988-12-05",
+    "end": "1990-12-27",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "이상옥",
+    "start": "1990-12-27",
+    "end": "1993-02-26",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "한승주",
+    "start": "1993-02-26",
+    "end": "1994-12-24",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "공로명",
+    "start": "1994-12-24",
+    "end": "1996-11-07",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "유종하",
+    "start": "1996-11-07",
+    "end": "1998-03-03",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "박정수 (1932년)",
+    "start": "1998-03-03",
+    "end": "1998-08-04",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "홍순영",
+    "start": "1998-08-04",
+    "end": "2000-01-14",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "이정빈 (1937년)",
+    "start": "2000-01-14",
+    "end": "2001-03-26",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "한승수",
+    "start": "2001-03-26",
+    "end": "2002-02-04",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "최성홍",
+    "start": "2002-02-04",
+    "end": "2003-02-27",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "윤영관",
+    "start": "2003-02-27",
+    "end": "2004-01-17",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "반기문",
+    "start": "2004-01-17",
+    "end": "2006-11-10",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "송민순",
+    "start": "2006-11-10",
+    "end": "2008-02-29",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "유명환",
+    "start": "2008-02-29",
+    "end": "2010-09-04",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "김성환",
+    "start": "2010-10-08",
+    "end": "2013-03-11",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "윤병세",
+    "start": "2013-03-11",
+    "end": "2017-06-18",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "강경화",
+    "start": "2017-06-18",
+    "end": "2021-02-08",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "정의용",
+    "start": "2021-02-09",
+    "end": "2022-05-12",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   },
+   {
+    "name": "박진",
+    "start": "2022-05-12",
+    "end": "",
+    "source": "wikidata",
+    "position_qid": "Q12592509"
+   }
+  ],
+  "농림축산식품부": [
+   {
+    "name": "장덕진 (1934년)",
+    "start": "1973-08-08",
+    "end": "1975-12-23",
+    "source": "wikidata",
+    "position_qid": "Q16176423"
+   },
+   {
+    "name": "김영록",
+    "start": "2017-07-03",
+    "end": "2018-03-15",
+    "source": "wikidata",
+    "position_qid": "Q16176423"
+   },
+   {
+    "name": "이개호",
+    "start": "2018-08-09",
+    "end": "2019-08-30",
+    "source": "wikidata",
+    "position_qid": "Q16176423"
+   },
+   {
+    "name": "김현수",
+    "start": "2019-08-31",
+    "end": "2022-05-09",
+    "source": "wikidata",
+    "position_qid": "Q16176423"
+   },
+   {
+    "name": "정황근",
+    "start": "2022-05-09",
+    "end": "",
+    "source": "wikidata",
+    "position_qid": "Q16176423"
+   }
+  ],
+  "보건복지부": [
+   {
+    "name": "김근태",
+    "start": "2004-07-01",
+    "end": "2005-12-31",
+    "source": "wikidata",
+    "position_qid": "Q16176751"
+   },
+   {
+    "name": "유시민",
+    "start": "2006-02-10",
+    "end": "2007-05-22",
+    "source": "wikidata",
+    "position_qid": "Q16176751"
+   },
+   {
+    "name": "정진엽",
+    "start": "2015-08-27",
+    "end": "2017-07-21",
+    "source": "wikidata",
+    "position_qid": "Q16176751"
+   },
+   {
+    "name": "박능후",
+    "start": "2017-07-22",
+    "end": "2020-12-24",
+    "source": "wikidata",
+    "position_qid": "Q16176751"
+   },
+   {
+    "name": "권덕철",
+    "start": "2020-12-24",
+    "end": "2022-05-17",
+    "source": "wikidata",
+    "position_qid": "Q16176751"
+   },
+   {
+    "name": "조규홍",
+    "start": "2022-10-04",
+    "end": "",
+    "source": "wikidata",
+    "position_qid": "Q16176751"
+   }
+  ],
+  "산업통상자원부": [
+   {
+    "name": "김현종",
+    "start": "2004-07-28",
+    "end": "2007-08-08",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "윤상직",
+    "start": "2013-03-13",
+    "end": "2016-01-12",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "주형환",
+    "start": "2016-01-13",
+    "end": "2017-07-21",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "백운규",
+    "start": "2017-07-22",
+    "end": "2018-09-21",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "김현종",
+    "start": "2017-07-31",
+    "end": "2019-02-27",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "성윤모",
+    "start": "2018-09-21",
+    "end": "2021-05-05",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "유명희 (공무원)",
+    "start": "2019-03-01",
+    "end": "2021-08-06",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "문승욱",
+    "start": "2021-05-06",
+    "end": "2022-05-12",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "여한구",
+    "start": "2021-08-06",
+    "end": "2022-05-09",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   },
+   {
+    "name": "이창양",
+    "start": "2022-05-12",
+    "end": "2023-09-19",
+    "source": "wikidata",
+    "position_qid": "Q16176893"
+   }
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="law" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={trigger:'#hdSearch',hide:'#hdSearch'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>역대 법안·특별법 원장 — 렛츠로</title>
+  <meta name="description" content="제10대부터 제22대까지 국회 법안 11만 9,952건을 정부·소관부처·당시 장관·가결·공포·시행·유지/종료로 정리한 원장. 특별법과 부동산 법안은 처벌 조항과 판례까지 함께 봅니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/law/bills.html">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <link rel="stylesheet" href="css/law.css?v=20261212a">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+  <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
+  <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠로">
+<meta property="og:title" content="역대 법안·특별법 원장 — 렛츠로">
+<meta property="og:url" content="https://pyw31337.github.io/law/bills.html">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+  <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261212a">
+  <link rel="stylesheet" href="css/bills.css?v=20261217a">
+</head>
+<body data-page="bills">
+<div id="site-header"></div>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
+
+<main id="main">
+  <div class="wrap page-head">
+    <div class="ey"><svg class="ic sm"><use href="#i-scroll"/></svg>역대 법안 원장</div>
+    <h1 id="pageTitle">발의부터 시행까지, 법안 하나의 일생</h1>
+    <p class="lead">제10대부터 제22대까지 국회에 올라온 법안을 정부·소관부처·당시 장관·가결·공포·시행으로 이어 붙였습니다. 특별법과 부동산 법안은 처벌 조항과 판례까지 함께 봅니다.</p>
+    <div class="counts" id="pageCounts"></div>
+    <div class="fresh-banner" id="freshBanner" hidden role="status"></div>
+  </div>
+
+  <div class="wrap">
+    <section class="law-alert" id="lawAlert" hidden aria-label="최근 입법·시행 알림"></section>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="stat-strip ledger-stats" id="ledgerStats" hidden></div>
+
+    <section class="ledger-highlights" id="highlights" aria-label="최근 부동산·특별법"></section>
+
+    <div class="filters ledger-filters" id="ledgerFilters">
+      <div class="chips" role="group" aria-label="분류">
+        <button class="chip" type="button" data-scope="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-scope="re" aria-pressed="false">부동산</button>
+        <button class="chip" type="button" data-scope="special" aria-pressed="false">특별법</button>
+        <button class="chip" type="button" data-scope="promulgated" aria-pressed="false">공포·시행</button>
+      </div>
+      <div class="grow"><input type="search" id="ledgerQ" placeholder="법안·법령 이름으로 찾기 — 전세사기, 재건축, 보증금" aria-label="법안 검색"></div>
+      <select class="sel" id="fAge" aria-label="대수"></select>
+      <select class="sel" id="fGov" aria-label="정부"></select>
+      <select class="sel" id="fMinistry" aria-label="소관부처"></select>
+      <select class="sel" id="fReCat" aria-label="부동산 분야"></select>
+      <select class="sel" id="fStatus" aria-label="상태"></select>
+    </div>
+    <div class="list-meta" id="ledgerMeta"><span>조건을 고르면 원장이 열립니다.</span><span id="ledgerSource"></span></div>
+    <div class="plist ledger-list" id="ledgerList" role="list"></div>
+    <div class="pager" id="ledgerPager"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
+
+<script src="js/law-common.js?v=20261217b"></script>
+<script src="js/laws-alert.js?v=20261217a"></script>
+<script src="js/bills.js?v=20261217a"></script>
+<script src="js/lds-tip.js?v=20261211b"></script>
+<script src="js/lds-controls.js"></script>
+</body>
+</html>

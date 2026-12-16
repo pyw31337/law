@@ -1,0 +1,3343 @@
+{
+  "head" : {
+    "vars" : [ "pos", "person", "personLabel", "start", "end" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592375"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112023777"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이정식"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592375"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106514351"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "안경덕"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-07T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592375"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56824997"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이재갑"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-21T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-06T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592375"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16080318"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김영주"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-08-14T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113490128"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김용현"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-09-06T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-12-05T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42521104"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이종섭"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-10-07T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61117556"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "서욱"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-09-18T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22974878"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정경두"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-21T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-09-18T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31179461"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "송영무"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-13T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5646647"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "한민구"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-06-30T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-13T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q486034"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김관진"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-12-04T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-06-30T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q486900"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김태영"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-09-23T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-12-04T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q492660"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이상희"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-09-22T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3196731"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김장수"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-11-24T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q493385"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "윤광웅"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-07-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-11-24T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16179284"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "조영길"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-27T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-07-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16179207"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이준"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-07-12T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-27T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30505022"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김동신"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-26T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-07-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31179860"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "조성태"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-05-24T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29346236"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "권영해"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-02-26T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-12-22T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12611091"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이기백 (1931년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-01-01T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-01-01T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592405"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12604661"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "신태영 (1891년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1952-03-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-06-30T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8031676"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "원희룡"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-13T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31178685"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "노형욱"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-14T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-13T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104420644"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "변창흠"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-12-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-04-16T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16080678"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김현미"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-21T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-12-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16080050"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "강호인"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-11-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16090573"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유일호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-03-16T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-11-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11444444"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "서승환"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-13T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-03-13T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592410"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q469415"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "허정"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-10-04T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1950-05-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592439"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111602136"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박보균"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-10-07T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592439"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24856300"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "황희"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592439"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16081865"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박양우"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-03T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592439"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12593087"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-16T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-03T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592439"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q239656"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이창동"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-27T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-06-30T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592439"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q242651"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "노태우"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-03-20T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-04-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592441"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29341335"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이종호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-08-18T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592441"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97198407"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "임혜숙"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-14T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592441"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81226776"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최기영"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-13T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592441"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24856203"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유영민"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-08T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97199071"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "한동훈"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-12-20T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12596659"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박범계"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-01-28T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11274387"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "추미애"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-01-02T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-01-27T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60467132"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김오수"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-10-14T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-01-01T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12616590"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "조국"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-10-14T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42836875"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박상기"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-19T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-08T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31180644"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이금로"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-05-22T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-18T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28699148"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이창재"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-11-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-05-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16080692"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김현웅"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-07-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-11-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31179129"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김주현"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-06-13T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-07-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12625765"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "황교안"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-06-18T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16080127"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "권재진"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-08-12T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-11T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16090714"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이귀남"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-09-30T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-08-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12586938"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김경한"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-09-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16097905"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정성진"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-09-04T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14942611"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김성호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-08-28T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-09-03T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12618957"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "천정배"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-06-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-07-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6409366"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김승규 (1944년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-07-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-06-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3565116"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "강금실"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-07T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-07-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16090264"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "심상명"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-11-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16083948"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "송정호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-01-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-07-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31179365"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최경원"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-05-24T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-01-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31179132"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "안동수"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-05-21T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-05-23T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592448"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24859157"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김정길"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-06-08T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-05-20T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31178879"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최상목"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-12-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-05-01T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12619978"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "추경호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-12-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31180640"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "홍남기"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16080198"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김동연"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16090573"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유일호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-01-13T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-08T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5103931"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최경환"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-07-15T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-01-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16092536"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "현오석"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-23T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-07-14T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12597033"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박재완"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-06-02T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-22T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q498266"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "윤증현"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-02-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-06-01T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592471"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12582842"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "강만수"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-02-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592496"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112023750"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이상민"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-12T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-12-08T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592496"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16091570"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "전해철"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-12-24T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592496"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12587534"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김부겸"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-16T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-06T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592496"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q242651"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "노태우"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-04-28T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-07-06T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16090188"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박진"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19941071"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정의용"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6362240"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "강경화"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-18T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-08T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8325594"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "윤병세"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-06-18T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q492723"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김성환"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-10-08T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-11T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q487250"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유명환"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-09-04T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q490657"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "송민순"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-11-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1253"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "반기문"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-01-17T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-11-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8055228"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "윤영관"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-27T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-01-17T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12619619"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최성홍"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-02-04T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-02-27T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q356675"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "한승수"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-26T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-02-04T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12612564"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이정빈 (1937년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-01-14T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5895672"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "홍순영"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-08-04T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-01-14T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12597070"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박정수 (1932년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-03-03T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-08-04T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20445455"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유종하"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-11-07T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-03-03T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12584648"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "공로명"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-12-24T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-11-07T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1186827"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "한승주"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-02-26T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-12-24T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117327463"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이상옥"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-12-27T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-02-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19349777"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최호중"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-12-05T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-12-27T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12619467"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최광수 (공무원)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-08-26T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-12-05T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4886893"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이원경"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-10-15T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-08-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q624781"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이범석"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-06-02T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-10-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q211648"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "노신영"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1980-09-02T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-06-01T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q624523"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박동진"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-12-19T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1980-09-01T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7336146"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김동조"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1973-12-03T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-12-18T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q625821"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김용식"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-06-04T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1973-12-02T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q313350"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최규하"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-30T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-06-03T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q337019"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정일권"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-12-27T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-29T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4991838"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이동원"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-07-25T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-12-26T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q337019"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정일권"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-12-17T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-07-24T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q625821"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김용식"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-03-16T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-12-16T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q493995"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최덕신"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-10-11T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-03-15T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q483124"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "송요찬"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-07-22T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-10-10T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12589332"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김홍일 (1898년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-05-21T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-07-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16091711"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정일형"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-23T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-05-20T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q469415"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "허정"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-04-25T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-19T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q313350"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "최규하"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-12-22T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-04-24T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16091932"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "조정환"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-07-29T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-12-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q482965"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "변영태"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-04-16T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-07-28T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124635881"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "임병직"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-12-25T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-04-15T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12592509"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q379662"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "장택상"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-08-15T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-12-24T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176423"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31180631"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정황근"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176423"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q69696972"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김현수"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-08-31T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176423"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17401410"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이개호"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-08-09T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-08-30T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176423"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176504"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김영록"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-03T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-03-15T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176423"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12614414"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "장덕진 (1934년)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1973-08-08T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-12-23T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176751"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112023744"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "조규홍"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-04T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176751"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104450768"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "권덕철"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-12-24T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-17T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176751"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48315800"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "박능후"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-22T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-12-24T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176751"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21710487"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "정진엽"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-08-27T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176751"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q488339"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유시민"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-02-10T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-05-22T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176751"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q485574"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김근태"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-07-01T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-12-31T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112023462"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "이창양"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-12T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-09-19T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109460622"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "여한구"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-08-06T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-09T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106518639"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "문승욱"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-06T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-05-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62396988"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "유명희 (공무원)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-01T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-08-06T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55731004"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "성윤모"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-21T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-05-05T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6408795"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김현종"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-31T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-02-27T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43508765"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "백운규"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-22T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18328947"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "주형환"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-01-13T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-21T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12610280"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "윤상직"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-03-13T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-01-12T00:00:00Z"
+      }
+    }, {
+      "pos" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16176893"
+      },
+      "person" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6408795"
+      },
+      "personLabel" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "김현종"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-07-28T00:00:00Z"
+      },
+      "end" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-08-08T00:00:00Z"
+      }
+    } ]
+  }
+}
