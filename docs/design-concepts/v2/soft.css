@@ -45,3 +45,6 @@ a { color: inherit; text-decoration: none; }
 .stage i.on { background: var(--accent); }
 @media (max-width: 600px) {
   .wrap { padding: 0 
+ 14px 110px; }
+    .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+}
