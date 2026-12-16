@@ -472,7 +472,33 @@ window.LAW = (() => {
       el.innerHTML = tip(text, 'tip-d', '출처와 기준');
       el.removeAttribute('data-tip');
     });
+  inlineSoloTips();
   }
+    /* (i) 하나만 한 줄을 차지하는 자리(src-line·신선도 배너·모달 꼬리 등)는
+     같은 구역의 제목·버튼 줄 끝으로 옮겨 인라인으로 붙인다. */
+  function inlineSoloTips() {
+    document.querySelectorAll('button.lds-i').forEach((btn) => {
+      const box = btn.parentElement;
+      if (!box || (box.tagName !== 'P' && box.tagName !== 'DIV')) return;
+      if ((box.textContent || '').trim()) return;
+      if ([...box.children].some((c) => c !== btn)) return;
+      const prev = box.previousElementSibling;
+      let host = prev && prev.matches('h1,h2,h3,h4,.ey,.mact') && (prev.textContent || '').trim() ? prev : null;
+      if (!host) {
+        const scope = box.closest('section,article,aside,.card,.mb-in,.panel') || box.parentElement;
+        const heads = scope ? [...scope.querySelectorAll('h1,h2,h3,h4,.ey')] : [];
+        host = heads.filter((h) => (h.textContent || '').trim() && !h.closest('a,button')
+          && (h.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING)).pop() || null;
+      }
+      if (!host) host = document.querySelector('.hd .act');
+      if (!host || host.contains(btn)) return;
+      const dup = [...host.querySelectorAll('button.lds-i')].some((b) => b.dataset.tip === btn.dataset.tip
+        && b.getAttribute('aria-label') === btn.getAttribute('aria-label'));
+      if (!dup) host.append(' ', btn);
+      if (box.id) { box.hidden = true; box.replaceChildren(); } else box.remove();
+    });
+  }
+
   /* ------------------------------------------------------- 외부 브랜드 (LDS §18)
      언론사·기관 이름은 글자만 두지 않고 [심볼 + 텍스트]로 쓴다.
      심볼은 공용 풀(pyw31337/lets)에서 온다 — 언론사는 press_index.json(566개 이름)으로 풀고,
