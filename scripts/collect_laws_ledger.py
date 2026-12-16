@@ -704,6 +704,7 @@ def stage_export() -> dict:
         "SELECT * FROM bills WHERE (is_real_estate=1 AND prom_dt<>'') "
         "OR (statute_summary<>'' AND prom_dt >= date('now','-2 year')) "
         "OR (is_special_law=1 AND prom_dt >= date('now','-5 year')) "
+        "OR (prom_dt >= date('now','-180 day')) "
         "ORDER BY COALESCE(NULLIF(prom_dt,''), propose_dt) DESC LIMIT 4000").fetchall()
     detail = {r["bill_no"]: detail_obj(r) for r in detail_rows}
     jdump(DATA / "laws" / "detail.json", {"generated_at": now, "count": len(detail), "bills": detail})

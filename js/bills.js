@@ -170,10 +170,20 @@
     </div>`;
   }
 
+  function fromCompact(r) {
+    if (!r) return null;
+    return { no: r[0], name: r[1], propose_dt: r[2], proc_result: r[3], proc_dt: r[4], prom_dt: r[5],
+      government: r[6], ministry: r[7], re_category: r[8], is_special_law: r[9] === 1,
+      status: STATUS_LABEL[r[10]] || '계류', prom_law: r[11], effective_dt: r[12],
+      statute_status: '', summary: '', grace: [], penalty: [], cases: [], case_count: '',
+      minister: '', minister_note: '장관 재임기록 범위 밖 — 확인 불가', proposer: '', proposer_kind: '' };
+  }
+
   async function openBill(no) {
     const fallback = (S.core || []).find(r => String(r[0]) === String(no));
     let d = null;
     try { d = (await ensureDetail())[no] || null; } catch (e) { d = null; }
+    if (!d) d = fromCompact(fallback);
     if (!d && !fallback) {
       L.openModal('<div class="mb-in"><h2 id="mTitle">법안을 찾지 못했습니다</h2><p class="mb-sum muted">목록에서 다시 골라 주세요.</p></div>', '#');
       return;
