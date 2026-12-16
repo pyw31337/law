@@ -64,6 +64,12 @@ def save_state(state: dict) -> None:
     tmp.replace(STATE_PATH)
 
 
+def record_missing_marks(state: dict, missing_marks: set[str]) -> None:
+    # setdefault면 detail_missing 키가 이미 있을 때 새 실패 표시가 버려져 같은 항목을 재시도한다.
+    state["detail_missing"] = sorted(set(state.get("detail_missing") or []) | missing_marks)[-5000:]
+
+
+
 def fetch_detail(seq: str, attempt: int = 3) -> dict | None:
     url = f"https://www.law.go.kr/DRF/lawService.do?OC={quote(OC)}&target=prec&ID={seq}&type=JSON"
     for k in range(attempt):
@@ -216,7 +222,7 @@ def main() -> int:
     state = load_state()
     st = state.setdefault("detail_analysis", {})
     total = len(case_store.seen_ids())
-    state.setdefault("detail_missing", sorted(missing_marks)[-5000:])
+    record_missing_marks(state, missing_marks)
     st.update({"at": now, "last_scope": args.scope, "last_rows": len(rows), "last_saved": saved,
                "last_missing": missing, "blocks_written": blocks, "total_analysed": total})
     state["detail_analysis"] = st
