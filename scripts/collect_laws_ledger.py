@@ -709,6 +709,13 @@ def stage_export() -> dict:
         "ORDER BY COALESCE(NULLIF(prom_dt,''), propose_dt) DESC LIMIT 4000").fetchall()
     detail = {r["bill_no"]: detail_obj(r) for r in detail_rows}
     jdump(DATA / "laws" / "detail.json", {"generated_at": now, "count": len(detail), "bills": detail})
+    # 상세는 10조각으로 나눠 둔다(모달이 3~4MB 파일을 기다리지 않도록).
+    shards: dict[str, dict] = {}
+    for key, val in detail.items():
+        shards.setdefault(str(key)[-1], {})[key] = val
+    for digit, bucket in shards.items():
+        jdump(DATA / "laws" / "detail" / f"{digit}.json",
+              {"generated_at": now, "count": len(bucket), "bills": bucket})
 
     # 머리 배너용 가벼운 피드(최근 30건)
     jdump(DATA / "laws" / "alerts_light.json", {

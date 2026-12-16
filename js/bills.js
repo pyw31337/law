@@ -84,10 +84,13 @@
     S.ageAge = age;
   }
 
-  async function ensureDetail() {
-    if (S.detail) return S.detail;
-    if (!S.detailPromise) S.detailPromise = json('data/laws/detail.json').then(d => (S.detail = d.bills || {}));
-    return S.detailPromise;
+  async function ensureDetail(no) {
+    const digit = String(no).slice(-1);
+    S.detailShards = S.detailShards || {};
+    if (S.detailShards[digit]) return S.detailShards[digit];
+    const data = await json(`data/laws/detail/${digit}.json`);
+    S.detailShards[digit] = data.bills || {};
+    return S.detailShards[digit];
   }
 
   /* --------------------------------------------------------- 상세 모달 */
@@ -189,7 +192,7 @@
     const fallback = (S.core || S.recent || []).find(r => String(r[0]) === String(no));
     L.openModal(`<div class="mb-in"><div class="mm"><span class="tag-c">불러오는 중</span></div><h2 id="mTitle">${esc(fallback ? fallback[1] : '법안')}</h2><p class="mb-sum muted">상세를 불러오고 있습니다…</p></div>`, `#no=${encodeURIComponent(no)}`);
     let d = null;
-    try { d = (await ensureDetail())[no] || null; } catch (e) { d = null; }
+    try { d = (await ensureDetail(no))[no] || null; } catch (e) { d = null; }
     if (!d) d = fromCompact(fallback);
     if (!d && !fallback) {
       L.openModal('<div class="mb-in"><h2 id="mTitle">법안을 찾지 못했습니다</h2><p class="mb-sum muted">목록에서 다시 골라 주세요.</p></div>', '#');
