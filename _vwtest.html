@@ -23,12 +23,15 @@ function measure(f){
     specialTags:[...doc.querySelectorAll('#ledgerList .lrow')].slice(0,3).map(r=>[...r.querySelectorAll('.tag-c')].map(t=>t.textContent).join('/')),
     over};
 }
-function run(){
+function waitFor(fn,ms){return new Promise(res=>{const t0=Date.now();(function loop(){if(fn()||Date.now()-t0>ms)return res(fn());setTimeout(loop,250)})()})}
+async function run(){
+  await Promise.all(frames.map(f=>waitFor(()=>f.contentDocument&&f.contentDocument.querySelectorAll('#ledgerList .lrow').length>0,25000)));
   const res=frames.map(measure);
   /* 모달도 좁은 폭에서 확인 */
   const f=frames[2];
   const a=f.contentDocument.querySelector('#ledgerList .lrow');
   if(a){ a.click(); }
+  await waitFor(()=>f.contentDocument.querySelector('.tl li'),20000);
   setTimeout(()=>{
     const m=f.contentDocument.querySelector('#modal');
     res.push({name:'m320-modal', open:m.classList.contains('on'), title:(f.contentDocument.querySelector('#mTitle')||{}).textContent,
