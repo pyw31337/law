@@ -116,8 +116,8 @@
         <h4>쉬운 요약 — 무엇이 바뀌나</h4>
         <p class="mb-sum">${esc(d.summary)}</p>
         <p class="mb-src">${tip(own
-          ? '국가법령정보센터 제정·개정이유에서 확인한 문장입니다. 이 법안이 공포된 법률(공포번호 ' + (d.prom_no || '') + ')과 같은 판본입니다.'
-          : '이 법안이 다루는 법령의 현행 판본 제정·개정이유입니다. 법안의 발의 시점과 다를 수 있어 참고용으로만 보세요.',
+          ? '국가법령정보센터 제정·개정이유에서 확인한 문장입니다. 이 법안이 공포된 법률(법률 제' + (d.prom_no || '') + '호)과 같은 판본입니다.'
+          : '이 법안이 다루는 법령의 현행 판본' + (d.statute_prom_no ? '(법률 제' + d.statute_prom_no + '호' + (d.statute_effective_dt ? ', ' + d.statute_effective_dt + ' 시행' : '') + ')' : '') + '의 제정·개정이유입니다. 이 법안의 발의 시점과 다를 수 있습니다.',
           'tip-d', '요약 출처')} <a href="https://www.law.go.kr/법령/${encodeURIComponent(promLaw || name)}" target="_blank" rel="noopener">국가법령정보센터 원문 ${ic('ext', 'sm')}</a></p>
       </section>` : `
       <section class="mb-sec">

@@ -616,6 +616,7 @@ def stage_export() -> dict:
                 "government_after": r["government_after"], "ministry": r["ministry"],
                 "minister": r["minister"], "minister_note": r["minister_note"], "status": r["status"],
                 "effective_dt": r["effective_dt"], "statute_status": r["statute_status"],
+                "statute_prom_no": r["statute_prom_no"], "statute_effective_dt": r["statute_effective_dt"],
                 "summary": (r["statute_summary"] or "")[:220], "grace": grace[:2], "penalty": penalty[:3],
                 "case_count": r["statute_case_count"] or case_count, "cases": cases[:2],
                 "is_special_law": str(r["is_special_law"]) == "1", "is_real_estate": str(r["is_real_estate"]) == "1",
