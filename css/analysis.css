@@ -238,7 +238,7 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .an-tag.news { background:
 /* 정직 표기 가드: 10~29 소표본은 약하게, n<10은 값 대신 표본 부족만, 분모는 제목에 병기 */
 .trend-svg .dot.weak-sample{fill:#fff;stroke:var(--faint);stroke-dasharray:2 2;opacity:.65}
 .trend-svg .val.weak-sample{fill:var(--faint);font-weight:500;opacity:.75}
-.trend-svg .val.hidden-sample{fill:var(--faint);font-size:10px;font-weight:500}
+.trend-svg .val.hidden-sample{fill:var(--faint);font-size:12px;font-weight:500}
 .an-card h3 .an-den{font-size:var(--lds-fs-caption,12px);font-weight:500;color:var(--mute);margin-left:6px;white-space:nowrap}
 .trend-svg .trend-cross{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 3;opacity:0;transition:opacity .15s;pointer-events:none}
 .trend-svg .trend-cross.on{opacity:1}
