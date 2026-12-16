@@ -522,7 +522,7 @@ def _compact(row) -> list:
     code = STATUS_CODE.get(status, 3 if ("폐기" in status or "철회" in status or "부결" in status) else 0)
     return [row["bill_no"], row["bill_name"], row["propose_dt"] or "", row["proc_result"] or "",
             row["proc_dt"] or "", row["prom_dt"] or "", row["government"] or "", row["ministry"] or "",
-            row["re_category"] or "", 1 if row["is_special_law"] else 0, code,
+            row["re_category"] or "", 1 if str(row["is_special_law"]) == "1" else 0, code,
             row["prom_law_name"] or "", row["effective_dt"] or ""]
 
 
