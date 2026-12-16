@@ -1,0 +1,73 @@
+name: Laws ledger (역대 법안 원장 증분)
+
+# 역대 법안·특별법 원장을 매일 갱신한다.
+#   list  → 제22대(현재 국회) 의안번호를 다시 훑어 새 법안·처리결과를 반영
+#   prom  → 가결 법안의 공포일·공포번호(ALLBILL) 보강
+#   join  → 법령 요약(시행일·개정이유·계도기간·벌칙) 결합
+#   export→ 화면·상호 원장 JSON 재생성
+# 키 없이도 5건/호출로 동작한다(실측). ASSEMBLY_KEY 가 있으면 자동으로 1,000건/호출.
+
+on:
+  schedule:
+    - cron: '40 19 * * *'   # 매일 04:40 KST
+  workflow_dispatch:
+
+concurrency:
+  group: laws-ledger
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests
+
+      - name: 원장 증분 수집 (제22대)
+        env:
+          ASSEMBLY_KEY: ${{ secrets.ASSEMBLY_KEY }}
+        run: |
+          set -e
+          gunzip -c data/laws_ledger.db.gz > data/laws_ledger.db || true
+          python3 scripts/collect_laws_ledger.py list --ages 22,21 --budget 1500 --workers 24
+          python3 scripts/collect_laws_ledger.py prom --budget 600 --workers 24
+          python3 scripts/collect_laws_ledger.py enrich
+          python3 scripts/collect_laws_ledger.py join
+          python3 scripts/collect_laws_ledger.py export
+
+      - name: 법령 요약 증분 (최근 3년·부동산·특별법)
+        run: python3 scripts/collect_statute_digests.py --limit 250 --workers 8 --budget 600
+
+      - name: 재결합·재내보내기
+        run: |
+          python3 scripts/collect_laws_ledger.py join
+          python3 scripts/collect_laws_ledger.py export
+
+      - name: 스냅샷 압축
+        run: |
+          gzip -9 -c data/laws_ledger.db > data/laws_ledger.db.gz
+          rm -f data/laws_ledger.db
+
+      - name: 커밋
+        run: |
+          git config user.name "lets-law-bot"
+          git config user.email "lets-law-bot@users.noreply.github.com"
+          rm -f data/laws_ledger_state.json
+          git add data/laws data/laws_ledger.db.gz data/laws_ledger_summary.json \
+                  data/cross_real_estate_laws.json data/new_laws_alerts.json \
+                  data/law_case_keywords.json data/statute_digests.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(ledger): 역대 법안 원장 증분 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
