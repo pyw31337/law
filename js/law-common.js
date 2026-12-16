@@ -581,3 +581,10 @@ window.LAW = (() => {
     brand, loadBrands, brandSrc,
   };
 })();
+
+/* 서비스 워커 등록 — /law/ 스코프 */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var go = function () { navigator.serviceWorker.register('sw.js').catch(function () {}); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
