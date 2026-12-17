@@ -127,9 +127,8 @@
 }
 
 /* --- 세로 구분선 패딩·리스트 좌측정렬·요약/상세 보정 -------------------- */
-#pageCounts { gap: var(--lds-sp-2, 8px) 0; }
-#pageCounts > span { padding-right: var(--lds-sp-6, 24px); text-align: left; }
-#pageCounts > span + span { padding-left: var(--lds-sp-6, 24px); }
+#pageCounts { gap: var(--lds-sp-2, 8px) var(--lds-sp-6, 24px); }
+#pageCounts > span { text-align: left; }
 .ledger-stats > div { padding: var(--lds-sp-5, 20px); text-align: left; }
 .ledger-stats > div:first-child { padding-left: 0; }
 .ledger-stats .k, .ledger-stats .n { padding: 0; }
@@ -155,8 +154,7 @@
 }
 @media (max-width: 560px) {
   .hl-card { padding-left: 0; }
-  #pageCounts > span { padding-right: var(--lds-sp-3, 12px); }
-  #pageCounts > span + span { padding-left: var(--lds-sp-3, 12px); }
+  #pageCounts { column-gap: var(--lds-sp-5, 20px); }
   .ledger-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ledger-stats > div { padding: var(--lds-sp-4, 16px); }
   .ledger-stats > div:nth-child(odd) { padding-left: 0; }
