@@ -871,3 +871,10 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#
 @media (max-width: 600px) {
   .filters .seg { flex: 1 1 100%; flex-wrap: wrap; gap: var(--lds-sp-1, 4px) var(--lds-sp-5, 20px); overflow-x: visible; }
 }
+
+/* ⓘ 툴팁 버튼 히트 영역: ≤640px에서는 실제 패딩(44px)으로 확보하고,
+   ::after(-13px)는 화면 오른쪽 끝 버튼에서 가로 넘침(6px)을 만들므로 끈다. */
+@media (max-width: 640px) {
+  .lds-i.tip-d { padding: 13px; margin: -13px; box-sizing: content-box; }
+  .lds-i.tip-d::after { content: none; }
+}

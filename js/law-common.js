@@ -491,7 +491,12 @@ window.LAW = (() => {
         host = heads.filter((h) => (h.textContent || '').trim() && !h.closest('a,button')
           && (h.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING)).pop() || null;
       }
-      if (!host) host = document.querySelector('.hd .act');
+      if (!host) {
+        // 좁은 화면에서는 헤더 액션 자리가 부족하다(320px에서 로고·검색·상담·계정·메뉴·ⓘ가 358px).
+        // 내용 안에 붙일 제목이 없으면 헤더로 옮기지 않고 원래 자리에 둔다.
+        if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) return;
+        host = document.querySelector('.hd .act');
+      }
       if (!host || host.contains(btn)) return;
       const dup = [...host.querySelectorAll('button.lds-i')].some((b) => b.dataset.tip === btn.dataset.tip
         && b.getAttribute('aria-label') === btn.getAttribute('aria-label'));
