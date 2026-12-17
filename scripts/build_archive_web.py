@@ -65,6 +65,48 @@ def load_topics() -> list[dict]:
     return json.loads((DATA / "topics.json").read_text(encoding="utf-8"))["topics"]
 
 
+def _meta_content(page: str, *names: str) -> str:
+    import html as html_mod
+    for name in names:
+        for pat in (r'<meta[^>]+(?:property|name)=["\']' + re.escape(name) + r'["\'][^>]+content=["\']([^"\']+)', r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + re.escape(name) + r'["\']'):
+            m = re.search(pat, page, re.I)
+            if m:
+                return ' '.join(html_mod.unescape(m.group(1)).split())
+    return ''
+
+
+def fetch_article_meta(url: str) -> list:
+    import html as html_mod
+    import urllib.request
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            page = resp.read(262144).decode(resp.headers.get_content_charset() or 'utf-8', 'ignore')
+    except Exception:
+        return [url, '', '', '']
+    title = _meta_content(page, 'og:title', 'twitter:title')
+    if not title:
+        m = re.search(r'<title[^>]*>([^<]+)</title>', page, re.I)
+        title = ' '.join(html_mod.unescape(m.group(1)).split()) if m else ''
+    press = _meta_content(page, 'og:site_name', 'article:publisher')
+    date = _meta_content(page, 'article:published_time', 'og:published_time', 'datePublished')[:10]
+    if not re.fullmatch(r'20\d{2}-\d{2}-\d{2}', date or ''):
+        m = re.search(r'(20\d{2})[/_-]?(0[1-9]|1[0-2])[/_-]?([0-3]\d)', url)
+        date = '-'.join(m.groups()) if m else ''
+    return [url, title, press, date]
+
+
+def judge_article(case, cache: dict) -> list:
+    if isinstance(case, dict):
+        row = [case.get('url') or case.get('u') or '', case.get('title') or case.get('t') or '', case.get('press') or case.get('p') or '', (case.get('date') or case.get('d') or '')[:10]]
+    elif isinstance(case, (list, tuple)):
+        row = (list(case) + ['', '', '', ''])[:4]
+    else:
+        row = [str(case), '', '', '']
+    cached = cache.get(row[0]) or []
+    return [row[0], row[1] or (cached[1] if len(cached) > 1 else ''), row[2] or (cached[2] if len(cached) > 2 else ''), row[3] or (cached[3] if len(cached) > 3 else '')]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=int, default=TOPIC_CAP)
@@ -240,8 +282,23 @@ def main() -> int:
             print(f"[warn] judges index: {exc}")
     if src.exists():
         raw = json.loads(src.read_text(encoding="utf-8"))
-        judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), (v.get("cases") or [])[:6]]
-                  for v in raw.values() if v.get("name")]
+        cache = {}
+        if judges_path.exists():
+            try:
+                for old in json.loads(judges_path.read_text(encoding="utf-8")):
+                    for a in old[3] or []:
+                        if isinstance(a, list) and a and a[0]:
+                            cache[a[0]] = a
+            except Exception:
+                cache = {}
+        missing = sorted({judge_article(c, cache)[0] for v in raw.values() if v.get("name") for c in (v.get("cases") or [])[:6] if not judge_article(c, cache)[1]})
+        if missing:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=16) as pool:
+                for row in pool.map(fetch_article_meta, missing):
+                    if row[1]:
+                        cache[row[0]] = row
+        judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), [judge_article(c, cache) for c in (v.get("cases") or [])[:6]]] for v in raw.values() if v.get("name")]
         # 보도 건수로 줄 세우면 순위처럼 보인다 — 법원 이름순으로만 정렬한다
         judges.sort(key=lambda x: (x[1] or "", x[0]))
         judges_path.write_text(json.dumps(judges, ensure_ascii=False, separators=(",", ":")) + "\n",
