@@ -39,7 +39,7 @@
       text = text.replace(rx, '<mark>$1</mark>');
     }
     const no = String(a[0] || '').replace(/[^0-9]/g, '');
-    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p></div>`;
+    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p><a class="art-cases" href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0] + ' ' + (a[1] || ''))}">이 법조문 판례·사건사고 모아보기 →</a></div>`;
   }
 
   function drawLaw() {
