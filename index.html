@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="css/law.css?v=20261217a">
+  <link rel="stylesheet" href="css/law.css?v=20261217b">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
   <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
   <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
@@ -45,7 +45,6 @@
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
-<div class="wrap" style="padding-top:calc(var(--header-h) + 8px)"><section class="law-alert" id="lawAlert" hidden aria-label="최근 입법·시행 알림"></section></div>
 
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="오늘의 법률 이슈">
   <div id="heroBgs"></div>
@@ -76,6 +75,8 @@
 
   <div class="wrap"><div class="fresh-banner" id="freshBanner" hidden role="status"></div></div>
 
+  <div class="wrap"><section class="law-alert" id="lawAlert" hidden aria-label="최근 입법·시행 알림"></section></div>
+
   <section class="sec wrap" id="explore">
     <div class="sec-h">
       <div>
@@ -85,6 +86,21 @@
     </div>
     <div class="tiles" id="tiles" role="group" aria-label="상황 선택"></div>
     <div class="explorer" id="explorer" aria-live="polite"></div>
+  </section>
+
+  <section class="sec wrap materials" id="materials">
+    <div class="sec-h"><div><div class="ey">렛츠로에 모인 자료</div><h2>분야별로 모인 판례·법령·사건사고를 한 번에</h2><p class="materials-lead">판례, 헌재 결정, 법령해석, 행정심판, 국회 의안과 법령 조문을 분야 배지로 골라 바로 살펴보세요. 법조문마다 관련 판례·사건사고로 이어지고, 사건 상세에서는 법조항·처벌·심급·기간·법원·변호사·검사·심리결과와 심급 과정을 확인할 수 있습니다.</p></div></div>
+    <nav class="field-badges" aria-label="분야별 자료">
+      <a class="field-badge" href="cases.html?cat=%EB%AF%BC%EC%82%AC%C2%B7%EB%B6%80%EB%8F%99%EC%82%B0"><b>민사·부동산</b><span>전세·보증금·계약·손해배상</span></a>
+      <a class="field-badge" href="cases.html?cat=%ED%98%95%EC%82%AC%C2%B7%EB%B0%98%EB%B6%80%ED%8C%A8"><b>형사·반부패</b><span>성범죄·상해·폭행·치사·사기</span></a>
+      <a class="field-badge" href="cases.html?cat=%EB%85%B8%EB%8F%99%C2%B7%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84"><b>노동·산업안전</b><span>해고·임금·산재·중대재해</span></a>
+      <a class="field-badge" href="cases.html?cat=%EA%B5%90%ED%86%B5%C2%B7%EC%86%90%ED%95%B4%EB%B0%B0%EC%83%81"><b>교통·손해배상</b><span>교통사고·보험·배상</span></a>
+      <a class="field-badge" href="cases.html?cat=%EA%B0%80%EC%82%AC%C2%B7%EC%83%81%EC%86%8D"><b>가사·상속</b><span>이혼·양육·상속·유언</span></a>
+      <a class="field-badge" href="cases.html?cat=%ED%96%89%EC%A0%95%C2%B7%EC%A1%B0%EC%84%B8"><b>행정·조세</b><span>처분·세금·행정심판</span></a>
+      <a class="field-badge" href="cases.html?cat=IT%C2%B7%EC%A7%80%EC%8B%9D%EC%9E%AC%EC%82%B0"><b>IT·지식재산</b><span>개인정보·저작권·명예훼손</span></a>
+      <a class="field-badge" href="cases.html?cat=%EB%B3%B5%EC%A7%80%C2%B7%EB%B3%B4%EA%B1%B4"><b>복지·보건</b><span>연금·건강보험·의료</span></a>
+      <a class="field-badge" href="cases.html?cat=%ED%97%8C%EB%B2%95%C2%B7%EC%84%A0%EA%B1%B0"><b>헌법·선거</b><span>헌재 결정·선거</span></a>
+    </nav>
   </section>
 
   <section class="sec wrap" id="lesson">
@@ -160,7 +176,7 @@
   <div class="mcard" id="mcard"></div>
 </div>
 
-<script src="js/law-common.js?v=20261217d"></script>
+<script src="js/law-common.js?v=20261217e"></script>
 <script src="js/laws-alert.js?v=20261217b"></script>
 <script src="js/law.js?v=20261212b"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
