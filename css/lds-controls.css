@@ -322,10 +322,12 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
 /* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·포커스·탭) ----------
    말풍선은 body 에 붙는 position:fixed(.lds-tip-bubble)이고, 위치는 js/lds-tip.js가
    잡는다. 고정 헤더·하단 메뉴보다 위(z 2147483000)에 뜨고, 아래 공간이 모자라면
-   위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다. */
+   위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다.
+   세로 정렬(LDS §21.4, 2026-12-18): vertical-align: middle + top: -2px.
+   -4px 고정 보정은 글자가 커질수록 아래로 처져 h1/h2(30~32px)에서 8.5px 어긋났다. */
 .lds-i { position: relative; display: inline-flex; align-items: center; justify-content: center;
   width: 18px; height: 18px; flex: 0 0 auto; padding: 0; border: 0; background: none;
-  color: var(--lds-muted, #64748b); cursor: help; vertical-align: -4px; border-radius: 50%;
+  color: var(--lds-muted, #64748b); cursor: help; vertical-align: middle; top: -2px; border-radius: 50%;
   -webkit-tap-highlight-color: transparent; }
 .lds-i:hover, .lds-i.open { color: var(--ink, #0D0D0D); }
 .lds-i svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7;
