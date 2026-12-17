@@ -184,11 +184,28 @@
       minister: '', minister_note: '장관 재임기록 범위 밖 — 확인 불가', proposer: '', proposer_kind: '' };
   }
 
+  function findRow(no) {
+    for (const rows of [S.rows, S.age, S.core, S.recent]) {
+      const row = (rows || []).find(r => String(r[0]) === String(no));
+      if (row) return row;
+    }
+    return null;
+  }
+
   async function openBill(no) {
-    const fallback = (S.core || S.recent || []).find(r => String(r[0]) === String(no));
+    let fallback = findRow(no);
     L.openModal(`<div class="mb-in"><div class="mm"><span class="tag-c">불러오는 중</span></div><h2 id="mTitle">${esc(fallback ? fallback[1] : '법안')}</h2><p class="mb-sum muted">상세를 불러오고 있습니다…</p></div>`, `#no=${encodeURIComponent(no)}`);
     let d = null;
     try { d = (await ensureDetail(no))[no] || null; } catch (e) { d = null; }
+    if (!d && !fallback) {
+      const age = Number(String(no).slice(0, 2));
+      if ((S.summary.ages || []).some(a => Number(a.age) === age)) {
+        try {
+          const rows = (await json('data/laws/p' + age + '.json')).rows || [];
+          fallback = rows.find(r => String(r[0]) === String(no)) || null;
+        } catch (e) { fallback = null; }
+      }
+    }
     if (!d) d = fromCompact(fallback);
     if (!d && !fallback) {
       L.openModal('<div class="mb-in"><h2 id="mTitle">법안을 찾지 못했습니다</h2><p class="mb-sum muted">목록에서 다시 골라 주세요.</p></div>', '#');
