@@ -7,7 +7,7 @@
   const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['bill', '국회 의안']];
   const PAGE = 40;
   const S = {
-    manifest: null, topics: [], type: 'prec', year: 'latest', cat: 'all', q: '',
+    manifest: null, topics: [], type: 'prec', year: 'latest', cat: new URLSearchParams(location.search).get('cat') || 'all', q: '',
     rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false, searchToken: 0,
   };
   const params = new URLSearchParams(location.search);
