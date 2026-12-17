@@ -53,6 +53,27 @@
     $('#judgeCount').textContent = `법조인 ${fmtN(S.judges.length)}명 색인`;
   }
 
+  const PRESS_BY_HOST = {
+    'yna.co.kr': '연합뉴스', 'newsis.com': '뉴시스', 'news1.kr': '뉴스1', 'yonhapnewstv.co.kr': '연합뉴스TV',
+    'n.naver.com': '네이버뉴스', 'v.daum.net': '다음뉴스', 'sbs.co.kr': 'SBS', 'kbs.co.kr': 'KBS',
+    'imbc.com': 'MBC', 'jtbc.co.kr': 'JTBC', 'ytn.co.kr': 'YTN', 'mbn.co.kr': 'MBN', 'tvchosun.com': 'TV조선',
+    'donga.com': '동아일보', 'chosun.com': '조선일보', 'joongang.co.kr': '중앙일보', 'hani.co.kr': '한겨레',
+    'khan.co.kr': '경향신문', 'seoul.co.kr': '서울신문', 'hankookilbo.com': '한국일보', 'kmib.co.kr': '국민일보',
+    'mk.co.kr': '매일경제', 'hankyung.com': '한국경제', 'mt.co.kr': '머니투데이', 'sedaily.com': '서울경제',
+    'asiae.co.kr': '아시아경제', 'edaily.co.kr': '이데일리', 'fnnews.com': '파이낸셜뉴스', 'heraldcorp.com': '헤럴드경제',
+    'lawtimes.co.kr': '법률신문', 'lawissue.co.kr': '로이슈', 'ohmynews.com': '오마이뉴스', 'pressian.com': '프레시안',
+  };
+
+  function judgeArticleHTML(a) {
+    const [url, title, press, date] = Array.isArray(a) ? a : [(a && a.url) || a, a && a.title, a && a.press, a && a.date];
+    let host = '';
+    try { host = new URL(url).hostname.replace(/^(www|m|mobile|news|biz)\./, ''); } catch (e) { host = ''; }
+    const pressName = press || PRESS_BY_HOST[host] || host || '언론사 미확인';
+    const m = String(url).match(/(20\d{2})[/_-]?(0[1-9]|1[0-2])[/_-]?([0-3]\d)/);
+    const shownDate = date || (m ? m[1] + '-' + m[2] + '-' + m[3] : '');
+    return '<a class="row" href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener"><span class="ri">' + ic('news') + '</span><span class="rm"><span class="rt">' + esc(title || '기사 제목 미확인') + '</span><span class="rs"><span class="tp">' + esc(pressName) + '</span>' + (shownDate ? '<span class="num">' + esc(dotDate(shownDate)) + '</span>' : '<span>날짜 미확인</span>') + '</span></span><span class="rx">' + ic('ext', 'sm') + '</span></a>';
+  }
+
   function openJudge(key) {
     const [name, court] = key.split('|');
     const j = S.judges.find(x => x[0] === name && x[1] === court);
@@ -62,7 +83,7 @@
       <h3 id="mTitle">${esc(name)}</h3>
       <div class="mm"><span>보도에 등장한 재판장</span><span class="num">기사 ${fmtN(j[2])}건</span></div>
       <div class="issue-block"><h4>${ic('news')}이 이름이 나온 보도</h4>
-        <div class="rows" style="margin-top:10px">${(j[3] || []).map(u => `<a class="row" href="${esc(safeUrl(u))}" target="_blank" rel="noopener"><span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(u.replace(/^https?:\/\//, '').slice(0, 90))}</span><span class="rs"><span>보도 원문</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div>
+        <div class="rows" style="margin-top:10px">${(j[3] || []).map(judgeArticleHTML).join('')}</div>
       </div>
       <p class="mfoot">${ic('info')}보도에 실린 이름만으로 묶은 색인입니다. 승소율·평가·순위는 제공하지 않으며, 재판 결과는 판결문 원문으로 확인하세요.</p></div>`, '#judge=' + encodeURIComponent(key));
   }
