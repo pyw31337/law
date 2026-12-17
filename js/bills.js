@@ -26,10 +26,10 @@
       status === '가결·공포 대기' ? '<span class="tag-c warn">가결</span>' : '',
       status === '종료(폐기·철회)' ? '<span class="tag-c off">종료</span>' : '',
     ].filter(Boolean).join('');
-    const when = promDt ? `공포 ${dotDate(promDt)}` : (procDt ? `${proc || '처리'} ${dotDate(procDt)}` : `발의 ${dotDate(propose)}`);
+    const dates = [propose ? `발의 ${dotDate(propose)}` : '', procDt ? `${proc || '처리'} ${dotDate(procDt)}` : '', promDt ? `공포 ${dotDate(promDt)}` : '', eff ? `시행 ${dotDate(eff)}` : (promDt ? '시행일 미확인' : '')].filter(Boolean); const summary = [promLaw && promLaw !== name ? `공포 법령 ${promLaw}` : '', `${gov || '정부 미상'} · ${ministry || '소관부처 미상'}`, dates.join(' · ') || '처리 일정 미확인', status].filter(Boolean).join(' — ');
     return `<button class="row lrow" type="button" role="listitem" data-no="${esc(no)}">
       <span class="lrow-top"><b>${esc(name)}</b><span class="lrow-no num">${esc(no)}</span></span>
-      <span class="lrow-meta"><span>${esc(gov || '정부 미상')}</span><span>${esc(ministry || '소관부처 미상')}</span><span>${esc(when)}</span>${eff ? `<span>시행 ${dotDate(eff)}</span>` : ''}</span>
+      <span class="lrow-meta"><span>${esc(gov || '정부 미상')}</span><span>${esc(ministry || '소관부처 미상')}</span>${dates.map(x => `<span>${esc(x)}</span>`).join('')}</span> <span class="lrow-sum"><b>요약</b>${esc(summary)}</span>
       <span class="lrow-tags">${tags}</span>
     </button>`;
   }
@@ -98,7 +98,7 @@
     return `<li class="${cls || ''}"><span class="tl-dot"></span><span class="tl-k">${esc(label)}</span><span class="tl-v num">${date ? esc(dotDate(date)) : '—'}</span></li>`;
   }
 
-  function detailBody(d, fallback) {
+  const numField = (d, keys) => { for (const k of keys) { const v = d && d[k]; if (v !== '' && v != null && Number.isFinite(Number(v))) return Number(v); } return null; }; function voteInfo(d) { const yes = numField(d, ['vote_yes', 'yes', '찬성', 'agree']); const no = numField(d, ['vote_no', 'no_vote', '반대', 'disagree']); const abs = numField(d, ['vote_abstain', 'abstain', '기권']); const total = numField(d, ['vote_total', 'votes_total', '재석', 'total_votes']); if (yes == null && no == null && abs == null) return null; const cast = (yes || 0) + (no || 0) + (abs || 0); const denom = total || cast; return { yes: yes || 0, no: no || 0, abs: abs || 0, cast, total: denom, rate: denom ? ((yes || 0) / denom * 100) : null }; } function daysBetween(a, b) { const x = Date.parse(a); const y = Date.parse(b); return Number.isFinite(x) && Number.isFinite(y) ? Math.round((y - x) / 86400000) : null; } function detailBody(d, fallback) {
     const name = d ? d.name : (fallback ? fallback[1] : '법안');
     const status = d ? d.status : (fallback ? rowStatus(fallback) : '');
     const billNo = d ? d.no : (fallback ? fallback[0] : '');
@@ -111,11 +111,11 @@
     const special = d ? d.is_special_law : (fallback && fallback[9] === 1);
 
     const timeline = `<ol class="tl">
-      ${stepHTML('발의', d && d.propose_dt)}
-      ${stepHTML('위원회 회부', d && d.committee_dt)}
+      ${stepHTML('발의', d && d.propose_dt, d && d.propose_dt ? 'on' : 'muted')}
+      ${stepHTML('위원회 회부', d && d.committee_dt, d && d.committee_dt ? 'on' : 'muted')}
       ${stepHTML('위원회 처리', d && d.committee_proc_dt, d && d.proc_result ? '' : 'muted')}
-      ${stepHTML(d && d.proc_result ? `본회의 ${d.proc_result}` : '본회의 처리', d && d.proc_dt)}
-      ${stepHTML('공포', d && d.prom_dt)}
+      ${stepHTML(d && d.proc_result ? `본회의 ${d.proc_result}` : '본회의 처리', d && d.proc_dt, d && d.proc_dt ? 'on' : 'muted')}
+      ${stepHTML('공포', d && d.prom_dt, d && d.prom_dt ? 'on' : 'muted')}
       ${stepHTML('시행', effective, effective ? 'on' : 'muted')}
     </ol>`;
 
@@ -131,7 +131,7 @@
       </section>` : `
       <section class="mb-sec">
         <h4>쉬운 요약 — 무엇이 바뀌나</h4>
-        <p class="mb-sum muted">이 법안의 제안이유 원문은 아직 수집하지 않았습니다. 아래 타임라인과 원문 링크로 확인하세요.</p>
+        <p class="mb-sum">${esc([gov, ministry, status].filter(Boolean).join(' · '))} — 제안이유 원문은 아직 수집하지 않았으니, 아래 발의·표결·공포·시행 정보와 원문 링크로 확인하세요.</p>
       </section>`;
 
     const penaltyBlock = d && d.penalty && d.penalty.length ? `
@@ -141,11 +141,7 @@
         <p class="mb-src">로컬 법령 조문 DB에서 징역·벌금·과태료 조항만 추린 것입니다.</p>
       </section>` : '';
 
-    const graceBlock = d && d.grace && d.grace.length ? `
-      <section class="mb-sec">
-        <h4>계도·경과조치 (부칙)</h4>
-        <ul class="grace">${d.grace.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
-      </section>` : '';
+    const graceGap = d ? daysBetween(d.prom_dt, effective) : null; const graceBlock = ` <section class="mb-sec"> <h4>시행·계도기간 (부칙)</h4> ${effective ? `<p class="mb-sum">${esc(effective)} 시행${graceGap != null && graceGap >= 0 ? ` — 공포 후 ${fmtN(graceGap)}일 뒤 시행되는 유예기간이 있습니다.` : ''}</p>` : `<p class="mb-sum muted">${d && d.prom_dt ? '공포됐지만 시행일은 아직 확인하지 못했습니다. 부칙 원문으로 확인하세요.' : '아직 시행 단계가 아닙니다.'}</p>`} ${d && d.grace && d.grace.length ? `<ul class="grace">${d.grace.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : '<p class="mb-src">부칙에서 확인된 계도·경과조치 문구는 아직 수집하지 않았습니다.</p>'} </section>`;  
 
     const caseBlock = d && d.cases && d.cases.length ? `
       <section class="mb-sec">
@@ -153,12 +149,12 @@
         <ul class="cases">${d.cases.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.title || c.case_no)}</b><span>${esc(c.court || '')} ${esc(c.decided || '')} · ${esc(c.case_no)}</span></a></li>`).join('')}</ul>
       </section>` : '';
 
-    const people = `<dl class="kv">
+    const vote = voteInfo(d); const voteText = vote ? `찬성 ${fmtN(vote.yes)} · 반대 ${fmtN(vote.no)} · 기권 ${fmtN(vote.abs)}${vote.rate != null ? ` · 가결율 ${vote.rate.toFixed(1)}% (재석 ${fmtN(vote.total)}명 기준)` : ''}` : (d && /가결|부결/.test(d.proc_result || '') ? '찬성·반대·기권 수 미수집 — 의안 원문에서 확인' : '본회의 표결 전이거나 해당 없음'); const people = `<dl class="kv">
       <div><dt>정부</dt><dd>${esc(gov || '확인 불가')}</dd></div>
       <div><dt>소관부처</dt><dd>${esc(ministry || '확인 불가')}</dd></div>
       <div><dt>당시 장관</dt><dd>${d && d.minister ? esc(d.minister) : `<span class="muted">확인 불가</span>${d && d.minister_note ? ` <small>${esc(d.minister_note)}</small>` : ''}`}</dd></div>
-      <div><dt>발의</dt><dd>${esc(d ? (d.proposer || '') : '')}${d && d.proposer_kind ? ` <small>${esc(d.proposer_kind)}</small>` : ''}</dd></div>
-      <div><dt>처리</dt><dd>${esc((d && d.proc_result) || '계류')}${d && d.proc_dt ? ` · ${esc(d.proc_dt)}` : ''}</dd></div>
+      <div><dt>발의</dt><dd>${esc((d && d.proposer) || '확인 불가')}${d && d.proposer_kind ? ` <small>${esc(d.proposer_kind)}</small>` : ''}${d && d.propose_dt ? ` · ${esc(d.propose_dt)}` : ''}</dd></div> ${d && d.committee ? `<div><dt>소관위원회</dt><dd>${esc(d.committee)}${d.committee_dt ? ` <small>${esc(d.committee_dt)} 회부</small>` : ''}</dd></div>` : ''}
+      <div><dt>처리</dt><dd>${esc((d && d.proc_result) || '계류')}${d && d.proc_dt ? ` · ${esc(d.proc_dt)}` : ''}</dd></div> <div><dt>찬반·가결율</dt><dd>${esc(voteText)}</dd></div> <div><dt>시행</dt><dd>${effective ? esc(effective) : (d && d.prom_dt ? '시행일 미확인' : '미시행')}${d && d.statute_effective_dt && d.statute_effective_dt !== effective ? ` <small>현행 법령 ${esc(d.statute_effective_dt)} 시행</small>` : ''}</dd></div>
       ${d && d.prom_dt ? `<div><dt>공포</dt><dd>${esc(d.prom_dt)}${d.prom_no ? ` (법률 제${esc(d.prom_no)}호)` : ''}</dd></div>` : ''}
       ${promLaw && promLaw !== name ? `<div><dt>공포 법령</dt><dd>${esc(promLaw)}</dd></div>` : ''}
     </dl>`;
@@ -167,7 +163,7 @@
       <div class="mm"><span class="tag-c">${esc(status || '법안')}</span>${reCat ? `<span class="tag-c">${esc(reCat)}</span>` : ''}${special ? '<span class="tag-c">특별법</span>' : ''}<span class="num">의안 ${esc(billNo)}</span></div>
       <h2 id="mTitle">${esc(name)}</h2>
       ${people}
-      ${timeline}
+      ${timeline} <section class="mb-sec"> <h4>발의·표결</h4> <p class="mb-sum">${esc((d && d.proposer) || '발의자 확인 불가')}${d && d.proposer_kind ? ` (${esc(d.proposer_kind)})` : ''}${d && d.propose_dt ? ` · ${esc(d.propose_dt)} 발의` : ''}${d && d.committee ? ` · ${esc(d.committee)}` : ''}</p> ${vote && vote.total ? `<div class="vote-bar" aria-hidden="true"><i class="yes" style="width:${(vote.yes / vote.total * 100).toFixed(1)}%"></i><i class="no" style="width:${(vote.no / vote.total * 100).toFixed(1)}%"></i><i class="abs" style="width:${(vote.abs / vote.total * 100).toFixed(1)}%"></i></div>` : ''} <p class="mb-src">${esc(voteText)}</p> </section>
       ${summaryBlock}
       ${graceBlock}
       ${penaltyBlock}
@@ -253,8 +249,8 @@
         <button class="hl-card" type="button" data-no="${esc(d.no)}">
           <span class="hl-k">${esc(d.re_category || (d.is_special_law ? '특별법' : '법안'))}</span>
           <b>${esc(d.prom_law || d.name)}</b>
-          <span class="hl-m">${esc(d.prom_dt)} 공포${d.effective_dt ? ` · ${esc(d.effective_dt)} 시행` : ''}</span>
-          ${d.summary ? `<span class="hl-s">${esc(d.summary.slice(0, 90))}</span>` : ''}
+          <span class="hl-m">${d.proposer ? `발의 ${esc(d.proposer)} · ` : ''}${esc(d.prom_dt)} 공포${d.effective_dt ? ` · ${esc(d.effective_dt)} 시행` : ' · 시행일 미확인'}</span>
+          ${d.summary ? `<span class="hl-s"><b>요약</b> ${esc(d.summary.slice(0, 90))}${d.summary.length > 90 ? '…' : ''}</span>` : '<span class="hl-s">요약 미수집 — 눌러서 발의·공포·시행 정보를 확인하세요.</span>'}
         </button>`).join('')}</div>`;
   }
 
