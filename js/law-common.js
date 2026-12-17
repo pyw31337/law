@@ -183,7 +183,7 @@ window.LAW = (() => {
     if (hd && page !== 'home') hd.classList.add('solid');
     if (hd && page === 'home') {
       const hero = $('#top');
-      const onScroll = () => hd.classList.toggle('solid', hero ? scrollY > hero.offsetHeight - 80 : scrollY > 40);
+      const onScroll = () => { const top = hero ? hero.offsetTop : 0; hd.classList.toggle('solid', hero ? scrollY < top - hd.offsetHeight || scrollY > top + hero.offsetHeight - 80 : scrollY > 40); };
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
     }
     return { page };
