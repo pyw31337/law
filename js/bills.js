@@ -114,7 +114,7 @@
       ${stepHTML('발의', d && d.propose_dt)}
       ${stepHTML('위원회 회부', d && d.committee_dt)}
       ${stepHTML('위원회 처리', d && d.committee_proc_dt, d && d.proc_result ? '' : 'muted')}
-      ${stepHTML('본회의 가결', d && d.proc_dt)}
+      ${stepHTML(d && d.proc_result ? `본회의 ${d.proc_result}` : '본회의 처리', d && d.proc_dt)}
       ${stepHTML('공포', d && d.prom_dt)}
       ${stepHTML('시행', effective, effective ? 'on' : 'muted')}
     </ol>`;
