@@ -178,12 +178,12 @@ window.LAW = (() => {
     }
     const hdSearch = $('#hdSearch');
     if (hdSearch) hdSearch.addEventListener('click', () => openSearch());
-    // 하단 고정 헤더: 홈은 히어로 위에서 투명, 나머지는 흰 바탕
+    // 상단 고정 헤더: 홈은 맨 위 히어로에서 투명, 스크롤하면 배경이 생긴다. 나머지는 흰 바탕
     const hd = $('#hd');
     if (hd && page !== 'home') hd.classList.add('solid');
     if (hd && page === 'home') {
       const hero = $('#top');
-      const onScroll = () => { const top = hero ? hero.offsetTop : 0; hd.classList.toggle('solid', hero ? scrollY < top - hd.offsetHeight || scrollY > top + hero.offsetHeight - 80 : scrollY > 40); };
+      const onScroll = () => { hd.classList.toggle('solid', scrollY > 8); };
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
     }
     return { page };
@@ -211,6 +211,12 @@ window.LAW = (() => {
   }
 
   /* ------------------------------------------------------------------ 항목 상세 */
+  function caseFactsHTML(it) {
+    if (it.t !== 'prec') return '';
+    const unknown = '판결문 상세에서 확인';
+    const rows = [['법조항·죄명', it.title || unknown], ['처벌', unknown], ['심급', unknown], ['기간·선고일', dotDate(it.date) || unknown], ['법원', it.org || unknown], ['변호사', unknown], ['검사', unknown], ['심리결과', it.snip || '요지는 공식 원문에서 확인']];
+    return `<dl class="case-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="case-process"><b>결과 과정</b><span>사건 접수·기소</span><span>→</span><span>심리</span><span>→</span><span>${esc(it.org || '법원')} 선고 ${esc(dotDate(it.date))}</span><span>→</span><span>상소·확정 여부는 원문 확인</span></div><p><a href="cases.html?view=sentence">형량·심급 상세에서 실제 법조항·처벌·변호사·검사·심리결과 보기 →</a></p>`;
+  }
   function itemBody(it) {
     const url = it.url || itemUrl(it.t, it.seq);
     return `<div class="mb-in">
@@ -219,6 +225,7 @@ window.LAW = (() => {
       ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:12px;color:var(--faint)">원문 죄명 · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
+      ${caseFactsHTML(it)}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
       ${it.t !== 'bill' ? `<div class="mact" style="margin-top:12px"><a class="btn line" href="tel:132">${ic('phone', 'sm')}무료 법률상담 132</a><a class="btn line" href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단 ${ic('ext', 'sm')}</a></div>` : ''}
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다</p>
