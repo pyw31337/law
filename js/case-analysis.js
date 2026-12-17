@@ -6,7 +6,7 @@
   const { $, esc, ic, tip, fmtN, sampleGuard, dotDate, json } = L;
   const A = {
     meta: null, facets: null, trends: null, global: null,
-    view: 'list', grade: 'all', crime: 'all', region: 'all', decade: 'all', place: 'all', target: 'all', q: '',
+    view: 'list', grade: 'all', crime: 'all', region: 'all', decade: 'all', place: 'all', target: 'all', detail: 'all', q: '',
     rows: [], loadedCrime: '', chains: null, chainCrime: 'all', chainLoaded: '', trendCrime: '성폭력',
     trendMetric: 'median',
     shown: 60, detailCache: new Map(), news: null,
@@ -101,7 +101,7 @@
   }
 
   /* ------------------------------------------------------------ 형량 탐색 */
-  function filterBar() {
+  const DETAIL_CATS = [['all', '세부 전체'], ['성범죄', '성범죄'], ['상해', '상해'], ['폭행', '폭행'], ['치사', '치사'], ['계약', '계약'], ['사기', '사기'], ['절도', '절도'], ['교통', '교통']]; const DETAIL_KEYS = { '성범죄': ['성범죄', '성폭력', '강간', '추행'], '상해': ['상해'], '폭행': ['폭행'], '치사': ['치사', '사망'], '계약': ['계약', '임대차', '보증금', '매매'], '사기': ['사기'], '절도': ['절도'], '교통': ['교통', '음주운전'] }; function badgeOrSelect(key, label, options, current) { const opts = [['all', label + ' 전체']].concat(options.map(o => Array.isArray(o) ? o : [o, o])); if (opts.length >= 10) return `<select data-filter="${key}" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}"${current === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`; return `<span class="badge-select" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" data-badge-filter="${key}" data-value="${esc(v)}" aria-pressed="${current === v}">${esc(l)}</button>`).join('')}</span>`; } function filterBar() {
     const f = A.facets || {};
     const crimes = Object.keys(f.crime || {});
     const regions = Object.keys(f.region || {}).filter(r => r && r !== '미상');
@@ -113,10 +113,10 @@
         [['all', '전체']].concat(GRADE_ORDER.map(g => [g, g])).map(([v, label]) =>
           `<button type="button" class="an-grade ${gradeClass(v === 'all' ? '' : v)}" data-grade="${esc(v)}" aria-pressed="${A.grade === v}">${esc(label)}<b class="num">${v === 'all' ? fmtN(Object.values(f.grades || {}).reduce((a, b) => a + b, 0)) : fmtN((f.grades || {})[v] || 0)}</b></button>`).join('')
       }</div>
-      <div class="an-selects">
+      <div class="an-selects">${badgeOrSelect('detail', '세부 범죄', DETAIL_CATS.slice(1), A.detail)}</div><div class="an-selects">
         <select data-filter="crime" aria-label="범죄"><option value="all">범죄 전체</option>${crimes.map(c => `<option value="${esc(c)}"${A.crime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
         <select data-filter="region" aria-label="지역"><option value="all">지역 전체</option>${regions.map(c => `<option value="${esc(c)}"${A.region === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-        <select data-filter="decade" aria-label="연대"><option value="all">연대 전체</option>${decades.map(c => `<option value="${esc(c)}"${A.decade === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+        ${badgeOrSelect('decade', '연대', decades, A.decade)}
         <select data-filter="place" aria-label="장소"><option value="all">장소 전체</option>${places.map(c => `<option value="${esc(c)}"${A.place === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
         <select data-filter="target" aria-label="대상"><option value="all">대상 전체</option>${targets.map(c => `<option value="${esc(c)}"${A.target === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
         <input type="search" id="anQ" placeholder="이 목록에서 사건명·사건번호 찾기" value="${esc(A.q)}" aria-label="분석 목록 검색">
@@ -165,7 +165,7 @@
       if (A.region !== 'all' && r[11] !== A.region) return false;
       if (A.decade !== 'all' && !String(r[4]).startsWith(A.decade.slice(0, 3))) return false;
       if (A.place !== 'all' && !String(r[12]).split(',').includes(A.place)) return false;
-      if (A.target !== 'all' && !String(r[13]).split(',').includes(A.target)) return false;
+      if (A.target !== 'all' && !String(r[13]).split(',').includes(A.target)) return false; if (A.detail !== 'all' && !(DETAIL_KEYS[A.detail] || [A.detail]).some(k => `${r[2]} ${r[6]} ${r[7]}`.includes(k))) return false;
       if (q && !(`${r[2]} ${r[1]} ${r[3]}`.toLowerCase().includes(q))) return false;
       return true;
     });
@@ -213,7 +213,7 @@
     else drawRows();
   }
 
-  function onSentenceClick(e) {
+  function onSentenceClick(e) { const b = e.target.closest('[data-badge-filter]'); if (b) { A[b.dataset.badgeFilter] = b.dataset.value; A.shown = 60; $('#anFilters').innerHTML = filterBar(); drawRows(); return; }
     const g = e.target.closest('[data-grade]');
     if (g) { A.grade = g.dataset.grade; A.shown = 60; $('#anFilters').innerHTML = filterBar(); drawRows(); return; }
     if (e.target.closest('[data-an-more]')) { A.shown += 60; drawRows(true); return; }
@@ -305,11 +305,7 @@
           <h3>연대별 선고형 추이</h3>
           <div class="an-trend-ctl">
             <select data-trend aria-label="범죄 선택">${Object.keys((A.trends || {}).trends || {}).map(c => `<option value="${esc(c)}"${A.trendCrime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-            <select data-metric aria-label="지표 선택">
-              <option value="median"${A.trendMetric === 'median' ? ' selected' : ''}>중앙값(년)</option>
-              <option value="over10"${A.trendMetric === 'over10' ? ' selected' : ''}>10년 이상 비율(%)</option>
-              <option value="suspended"${A.trendMetric === 'suspended' ? ' selected' : ''}>집행유예 비율(%)</option>
-            </select>
+            <span class="badge-select" role="group" aria-label="지표 선택">${[['median','중앙값(년)'],['over10','10년 이상 비율(%)'],['suspended','집행유예 비율(%)']].map(([v,l]) => `<button type="button" data-metric-badge="${v}" aria-pressed="${A.trendMetric === v}">${l}</button>`).join('')}</span>
           </div>
         </div>
         <div id="trendChart"></div>
@@ -322,7 +318,7 @@
       if (e.target.dataset.metric !== undefined) { A.trendMetric = e.target.value; drawTrend(A.trendCrime); }
     });
     box.addEventListener('click', e => {
-      const g = e.target.closest('[data-goto-grade]');
+      const mb = e.target.closest('[data-metric-badge]'); if (mb) { A.trendMetric = mb.dataset.metricBadge; box.querySelectorAll('[data-metric-badge]').forEach(x => x.setAttribute('aria-pressed', String(x === mb))); drawTrend(A.trendCrime); return; } const g = e.target.closest('[data-goto-grade]');
       if (g) { A.grade = g.dataset.gotoGrade; setView('sentence'); }
     });
   }
@@ -536,7 +532,7 @@
       <p class="an-raw">원문 죄명 · ${esc(shortTitle(title) || title)}</p>
       <div class="mm">${court ? `<span>${esc(court)}</span>` : ''}${caseNo ? `<span class="num">${esc(caseNo)}</span>` : ''}${date ? `<span class="num">${esc(dotDate(date))}</span>` : ''}</div>
 
-      <div class="an-sentence ${gradeClass(grade)}">
+      <dl class="case-facts"><div><dt>법조항</dt><dd>${s.length ? s.map(x => esc(x.law) + ' 제' + x.article + '조' + (x.sub ? '의' + x.sub : '')).join(' · ') : '판결문 상세에서 확인'}</dd></div><div><dt>처벌</dt><dd>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}${susp ? ' · 집행유예' : ''}</dd></div><div><dt>심급</dt><dd>${INST[inst] || '확인 중'}</dd></div><div><dt>기간</dt><dd>${years ? fmtYears(years) : '형량 없음'} · 선고 ${esc(dotDate(date))}</dd></div><div><dt>법원</dt><dd>${esc(court || '확인 중')}</dd></div><div><dt>변호사</dt><dd>${(persons.counsel || []).length ? persons.counsel.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div><div><dt>검사</dt><dd>${(persons.prosecutors || []).length ? persons.prosecutors.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div><div><dt>심리결과</dt><dd>${esc(d.order || '주문은 공식 원문에서 확인')}</dd></div></dl><div class="case-process"><b>실제 사건 연결·결과 과정</b>${(d.appeal && d.appeal.case_no) ? `<span>원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} ${esc(d.appeal.case_no)}</span><span>→</span>` : '<span>사건 접수·기소</span><span>→</span>'}<span>${INST[inst] || ''} 심리</span><span>→</span><span>${esc(court)} 선고 ${esc(dotDate(date))}</span><span>→</span><span>${esc(d.order || '결과 원문 확인')}</span></div><div class="an-sentence ${gradeClass(grade)}">
         <b>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}</b>
         <span>${susp ? '집행유예' : (years ? '실형' : '')}${grade ? ` · ${esc(grade)}` : ''}</span>
       </div>
