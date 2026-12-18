@@ -22,7 +22,9 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 from datetime import datetime, timezone, timedelta
+from html.parser import HTMLParser
 from pathlib import Path
 
 KST = timezone(timedelta(hours=9))
@@ -65,14 +67,63 @@ def load_topics() -> list[dict]:
     return json.loads((DATA / "topics.json").read_text(encoding="utf-8"))["topics"]
 
 
+class _ArticleMetadataParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.values: dict[str, list[str]] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "meta":
+            return
+        meta = {key.lower(): value for key, value in attrs if value is not None}
+        content = meta.get("content", "")
+        for key in ("property", "name", "itemprop"):
+            name = meta.get(key, "").lower()
+            if name and content:
+                self.values.setdefault(name, []).append(" ".join(content.split()))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+
 def _meta_content(page: str, *names: str) -> str:
-    import html as html_mod
+    parser = _ArticleMetadataParser()
+    parser.feed(page)
     for name in names:
-        for pat in (r'<meta[^>]+(?:property|name)=["\']' + re.escape(name) + r'["\'][^>]+content=["\']([^"\']+)', r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + re.escape(name) + r'["\']'):
-            m = re.search(pat, page, re.I)
-            if m:
-                return ' '.join(html_mod.unescape(m.group(1)).split())
+        values = parser.values.get(name.lower()) or []
+        if values:
+            return values[0]
     return ''
+
+
+def _is_article_title(title: str) -> bool:
+    title = " ".join((title or "").split())
+    if not title:
+        return False
+    lowered = title.casefold()
+    placeholders = ("기사 제목 미확인", "제목 미확인", "제목 없음", "unknown", "untitled", "no title")
+    if any(value in lowered for value in placeholders):
+        return False
+    if any(char == "\ufffd" or unicodedata.category(char) in {"Cc", "Cs", "Co"} for char in title):
+        return False
+    has_hangul = re.search(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", title)
+    if not has_hangul and any(ord(char) > 127 and char.isalpha() for char in title):
+        return False
+    return True
+
+
+def _title_needs_refresh(title: str) -> bool:
+    title = " ".join((title or "").split())
+    if not _is_article_title(title):
+        return True
+    return (len(title) < 20 or title.endswith((",", "，", ":", "：", ";"))
+            or bool(re.fullmatch(r"\[[^\]]{1,24}\]", title)))
+
+
+def _decode_article_page(raw: bytes, header_charset: str) -> str:
+    declared = re.search(rb'<meta[^>]+charset\s*=\s*["\']?\s*([-\w]+)', raw[:4096], re.I)
+    charset = declared.group(1).decode('ascii', 'ignore') if declared else header_charset
+    return raw.decode(charset or 'utf-8', 'replace')
 
 
 def fetch_article_meta(url: str, attempts: int = 3) -> list:
@@ -86,7 +137,8 @@ def fetch_article_meta(url: str, attempts: int = 3) -> list:
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=8 + 6 * i) as resp:
-                page = resp.read(262144).decode(resp.headers.get_content_charset() or 'utf-8', 'ignore')
+                raw = resp.read(262144)
+                page = _decode_article_page(raw, resp.headers.get_content_charset() or 'utf-8')
             break
         except urllib.error.HTTPError as exc:
             if exc.code in (400, 401, 403, 404, 410):   # 다시 해도 같은 결과 — 접근 불가 기사
@@ -96,10 +148,12 @@ def fetch_article_meta(url: str, attempts: int = 3) -> list:
             time.sleep(1 + i)
     if page is None:
         return [url, '', '', '']
-    title = _meta_content(page, 'og:title', 'twitter:title')
+    title = _meta_content(page, 'og:title', 'twitter:title', 'title', 'headline')
     if not title:
         m = re.search(r'<title[^>]*>([^<]+)</title>', page, re.I)
         title = ' '.join(html_mod.unescape(m.group(1)).split()) if m else ''
+    if not _is_article_title(title):
+        title = ''
     press = _meta_content(page, 'og:site_name', 'article:publisher')
     date = _meta_content(page, 'article:published_time', 'og:published_time', 'datePublished')[:10]
     if not re.fullmatch(r'20\d{2}-\d{2}-\d{2}', date or ''):
@@ -115,8 +169,11 @@ def judge_article(case, cache: dict) -> list:
         row = (list(case) + ['', '', '', ''])[:4]
     else:
         row = [str(case), '', '', '']
+    if _title_needs_refresh(row[1]):
+        row[1] = ''
     cached = cache.get(row[0]) or []
-    return [row[0], row[1] or (cached[1] if len(cached) > 1 else ''), row[2] or (cached[2] if len(cached) > 2 else ''), row[3] or (cached[3] if len(cached) > 3 else '')]
+    cached_title = cached[1] if len(cached) > 1 and _is_article_title(cached[1]) else ''
+    return [row[0], row[1] or cached_title, row[2] or (cached[2] if len(cached) > 2 else ''), row[3] or (cached[3] if len(cached) > 3 else '')]
 
 
 def build_judges() -> None:
@@ -138,16 +195,17 @@ def build_judges() -> None:
             try:
                 for old in json.loads(judges_path.read_text(encoding="utf-8")):
                     for a in old[3] or []:
-                        if isinstance(a, list) and a and a[0]:
+                        if (isinstance(a, list) and a and a[0] and len(a) > 1
+                                and _is_article_title(a[1]) and not _title_needs_refresh(a[1])):
                             cache[a[0]] = a
             except Exception:
                 cache = {}
-        missing = sorted({judge_article(c, cache)[0] for v in raw.values() if v.get("name") for c in (v.get("cases") or [])[:6] if not judge_article(c, cache)[1]})
+        missing = sorted({judge_article(c, cache)[0] for v in raw.values() if v.get("name") for c in (v.get("cases") or [])[:6] if _title_needs_refresh(judge_article(c, cache)[1])})
         if missing:
             from concurrent.futures import ThreadPoolExecutor
             with ThreadPoolExecutor(max_workers=8) as pool:
                 for row in pool.map(fetch_article_meta, missing):
-                    if row[1]:
+                    if _is_article_title(row[1]):
                         cache[row[0]] = row
         judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), [judge_article(c, cache) for c in (v.get("cases") or [])[:6]]] for v in raw.values() if v.get("name")]
         # 보도 건수로 줄 세우면 순위처럼 보인다 — 법원 이름순으로만 정렬한다
