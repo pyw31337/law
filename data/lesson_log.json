@@ -31,8 +31,12 @@
   "2026-12-16": {
    "id": "prec:228491",
    "topic": "defamation"
+  },
+  "2026-12-18": {
+   "id": "prec:234385",
+   "topic": "inheritance"
   }
  },
  "notice": "하루 한 건 판례 수업으로 소개한 판례 기록. 지난 날짜는 바꾸지 않는다.",
- "count": 8
+ "count": 9
 }

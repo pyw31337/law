@@ -1,9 +1,9 @@
 {
  "schema": "letslaw.global_crimes.v1",
- "generated_at": "2026-12-16T18:21:39+09:00",
+ "generated_at": "2026-12-18T08:25:58+09:00",
  "source": "한국어·영어 위키백과 분류 + 위키데이터(국가·발생일·공용 이미지)",
  "license_note": "요약은 위키백과 CC BY-SA 4.0, 이미지는 위키미디어 공용 파일만 사용",
- "count": 178,
+ "count": 179,
  "items": [
   {
    "id": "Q141251819",
@@ -1193,6 +1193,20 @@
    "image": "",
    "image_credit": "",
    "wikipedia": "https://en.wikipedia.org/wiki/Killing_of_Scott_Guy",
+   "license": "CC BY-SA 4.0 (위키백과)"
+  },
+  {
+   "id": "Q65292520",
+   "title": "제주 보육교사 살인 사건",
+   "title_en": "",
+   "ko_label": "",
+   "lang": "ko",
+   "year": "2009",
+   "country": "",
+   "summary": "제주 보육교사 살인 사건은 2009년 2월1일 새벽 제주시 용담동에서 어린이집 보육교사 이모씨가 실종된 후 2월 8일 제주시 애월읍 고내봉 인근 배수로에서 숨진 채 발견된 사건이다.",
+   "image": "",
+   "image_credit": "",
+   "wikipedia": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC_%EB%B3%B4%EC%9C%A1%EA%B5%90%EC%82%AC_%EC%82%B4%EC%9D%B8_%EC%82%AC%EA%B1%B4",
    "license": "CC BY-SA 4.0 (위키백과)"
   },
   {

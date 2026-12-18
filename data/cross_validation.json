@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-16T18:00:48+09:00",
+ "generated_at": "2026-12-18T08:06:13+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
@@ -8,8 +8,8 @@
  },
  "summary": {
   "checks": 13,
-  "records": 5047,
-  "passed": 2445,
+  "records": 5050,
+  "passed": 2448,
   "flagged": 32,
   "unverified": 2570
  },
@@ -1496,8 +1496,8 @@
     },
     {
      "type": "bill",
-     "index": 648,
-     "source": 648,
+     "index": 733,
+     "source": 733,
      "status": "ok"
     },
     {
@@ -1517,8 +1517,8 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 12,
-   "passed": 12,
+   "total": 8,
+   "passed": 8,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1536,16 +1536,10 @@
      "role": ""
     },
     {
-     "id": "wd-Q21001",
-     "name": "문재인",
+     "id": "wd-Q496245",
+     "name": "장윤정",
      "status": "ok",
-     "role": "변호사"
-    },
-    {
-     "id": "wd-Q55729828",
-     "name": "문형배",
-     "status": "ok",
-     "role": "판사"
+     "role": "글로벌 인물"
     },
     {
      "id": "wd-Q125449658",
@@ -1576,24 +1570,6 @@
      "name": "김어준",
      "status": "ok",
      "role": "언론인"
-    },
-    {
-     "id": "wd-Q12625765",
-     "name": "황교안",
-     "status": "ok",
-     "role": "정치인, 변호사"
-    },
-    {
-     "id": "wd-Q97199071",
-     "name": "한동훈",
-     "status": "ok",
-     "role": "검사, 공무원"
-    },
-    {
-     "id": "wd-Q16090936",
-     "name": "이상직",
-     "status": "ok",
-     "role": "정치인, 기업가"
     }
    ]
   },
@@ -1605,79 +1581,149 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 31,
-   "passed": 31,
+   "total": 38,
+   "passed": 38,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:i0fca5729",
-     "title": "“내가 설득해 尹탄핵 8대0 만들었다”…문형배 발언에 文까지 고발당해",
-     "press": "매일경제",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i007c9968",
-     "title": "'조희대 탄핵안 가결' 후 법원장 첫 사의…권한대행이 수리 가능?(종합)",
-     "press": "뉴시스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:icb800989",
-     "title": "술 마신뒤 집에서 차례로…20대 소방관 2명, 미성년자 성폭행 혐의 입건",
-     "press": "매일경제",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:헌재내일정기전원재판부평의탄핵진행상",
-     "title": "헌재, 내일 정기 전원재판부 평의...탄핵 진행 상황 논의할 듯",
-     "press": "YTN",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:대법원장탄핵갈등사법부로확산여야여론",
-     "title": "대법원장 탄핵 갈등 사법부로 확산…여야 여론전도 격화",
-     "press": "울산매일UTV",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:보안사불법구금등인정재일동포김병진4",
-     "title": "보안사 불법구금 등 인정…재일동포 김병진, 43년 만의 항소심 일부 승소",
-     "press": "프레시안",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:방미통위SK텔링크에과징금144억S",
-     "title": "방미통위, SK텔링크에 과징금 14.4억…SKB 분할 조건부 승인",
-     "press": "데일리안",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:윤상도서울북부지법원장사의조희대탄핵",
-     "title": "윤상도 서울북부지법원장 사의…조희대 탄핵소추 이후 처음",
-     "press": "한겨레",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:518단체들조희대파면사유차고넘친다",
-     "title": "5·18단체들 “조희대 파면 사유 차고 넘친다···탄핵 전폭 지지”",
+     "id": "news:ib29117fc",
+     "title": "[속보]‘조희대 탄핵소추 규탄’ 고려대 학생총회, 자정까지 정족수 미달 계속",
      "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i44654045",
-     "title": "'뇌물 혐의' 문재인 전 대통령 국민참여재판 취소‥이상직 신청 철회",
-     "press": "MBC",
+     "id": "news:i885c9bb9",
+     "title": "曺탄핵소추 후 첫 헌재 8시간 반 평의…\"탄핵 논의 안 돼\"",
+     "press": "대전일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ieeb9855f",
+     "title": "김민석, 정청래 직격…\"조희대 탄핵, 분위기 형성 차원 아냐\"",
+     "press": "뉴스1",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:id31d70c2",
+     "title": "'조희대 탄핵'에서 민주당이 간과한 세 가지",
+     "press": "오마이뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i81c4f089",
+     "title": "정청래 “조희대 탄핵돼야”…당내 통합 발언에 국힘 “조폭 단합대회인가”",
+     "press": "경기일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:id141c8d2",
+     "title": "\"서울대서 보이더니 오늘은 고대생?\"…탄핵촉구 시국선언 '논란'",
+     "press": "한국경제TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i60bd5861",
+     "title": "“정말 잘못했습니다” 장윤정母 눈물 흘렸지만… 또 징역 10개월 선고되자 ‘한숨’",
+     "press": "서울신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:국힘서울역서曺탄핵기각촉구원내대책회",
+     "title": "국힘, 서울역서 '曺탄핵 기각 촉구' 원내대책회의",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:시민단체들조희대탄핵촉구‥무너진사법",
+     "title": "시민단체들, 조희대 탄핵 촉구‥\"무너진 사법 신뢰에 성찰 없어\"",
+     "press": "MBC 뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:野조희대탄핵시계빨리감기李재판재개구",
+     "title": "野 '조희대 탄핵 시계' 빨리감기…'李 재판 재개' 구실 쌓나",
+     "press": "노컷뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:與청년간부대법원장탄핵왜하는지모르겠",
+     "title": "與 청년간부 “대법원장 탄핵 왜 하는지 모르겠단 청년들 많아”",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:서영교전직헌재소장이曺대리인이라니전",
+     "title": "서영교 “전직 헌재소장이 曺 대리인이라니…전관 특혜”",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:러트닉젠슨황기소안돼트럼프엔비디아주",
+     "title": "러트닉 \"젠슨황 기소 안돼…트럼프 엔비디아 주주인지 몰랐다\"",
+     "press": "미주중앙일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie049d571",
+     "title": "국회 앞서 분신한 '민주당원 출신' 尹 지지자 숨져…SNS에 '조희대 탄핵 반대·尹 석방' 요구",
+     "press": "kbc광주방송",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:민주청년당원간담회지인들다탄핵우려쓴",
+     "title": "민주 청년당원 간담회 “지인들 다 탄핵 우려” 쓴소리만 마주했다",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:전현직검사들조작기소특검법헌법소원유",
+     "title": "전·현직 검사들, ‘조작기소 특검법’ 헌법소원…“유례 없는 불공정”",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:홈플러스전단채사기의혹심의위김병주기",
+     "title": "홈플러스 전단채 사기의혹 … 심의위, 김병주 기소 권고",
+     "press": "매일경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:삼성전자레인보우로보틱스인수미공개정",
+     "title": "삼성전자·레인보우로보틱스 인수 미공개 정보로…24억 챙긴 12명 기소",
+     "press": "이데일리",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i20fbf777",
+     "title": "정청래 \"조희대 탄핵소추, 인용 안 돼도 당 분위기 일신에 좋을 것이라 판단\"",
+     "press": "한국일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i0a5ad943",
+     "title": "'반도체 기술 유출' 제보한 한국인, 中 구금 3년 만에 징역 8년(종합)",
+     "press": "뉴스1",
      "status": "ok",
      "note": ""
     },
@@ -1748,76 +1794,6 @@
      "id": "news:idb0f0ac9",
      "title": "“노소영, 칡 캐고 아프리카 가”…건강상 불출석에 공소청 반발",
      "press": "중앙일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i148dea41",
-     "title": "공소청, 김세의 보석 석방 당일 ‘쯔양 명예훼손’ 사건으로 구속영장 발부 요청",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:id596bf6b",
-     "title": "전국 법원장 \"부당한 탄핵 등 정치적 시도 단호히 반대\"",
-     "press": "머니투데이",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i783cc77f",
-     "title": "세종 중학교 흉기난동 피의자 신상공개…35세 김건학",
-     "press": "국민일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i07a7355e",
-     "title": "윤석열, ‘북한 무인기 작전’ 혐의 2심 징역 23년…7년 감형",
-     "press": "세계일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:iff45e02a",
-     "title": "[속보] 세무사 수석 구속영장 기각…\"증거인멸 염려 적어\"",
-     "press": "부산일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:r6afbc31f",
-     "title": "김건희 여사 '매관매직 의혹 사건' 징역 5년 확정···대법원, 상고 기각",
-     "press": "한국NGO신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i150d5f4c",
-     "title": "김어준 만난 최민희 “정치적 사형 선고…재심 기각시 법적 대응”",
-     "press": "중앙일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ieafa6a2c",
-     "title": "‘제자 성폭행 혐의’ 남경주, 사건 열흘 뒤 편지…“세상에 알리지 말아달라”",
-     "press": "강원일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i20e35e19",
-     "title": "'내란선동 혐의' 황교안에 징역 10년 구형…내년 1월 28일 선고(종합)",
-     "press": "뉴스1",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ic11bd0fa",
-     "title": "카카오 SM엔터 인수부터 김범수 무죄 확정까지 '격랑의 3년 9개월'",
-     "press": "아이뉴스24",
      "status": "ok",
      "note": ""
     }
@@ -2433,17 +2409,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q22686",
-     "value": "도널드 트럼프 230건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 161건",
+     "value": "조희대 160건",
      "status": "ok",
      "note": ""
     },
@@ -2451,8 +2418,17 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q5962488",
-     "value": "신현송 109건",
+     "id": "wd-Q12616083",
+     "value": "정청래 104건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q20995",
+     "value": "안철수 18건",
      "status": "ok",
      "note": ""
     },
@@ -2460,8 +2436,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i0fca5729",
-     "value": "28건",
+     "id": "news:ib29117fc",
+     "value": "24건",
      "status": "ok",
      "note": ""
     },
@@ -2469,8 +2445,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i007c9968",
-     "value": "19건",
+     "id": "news:i885c9bb9",
+     "value": "14건",
      "status": "ok",
      "note": ""
     },
@@ -2478,8 +2454,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:icb800989",
-     "value": "10건",
+     "id": "news:ieeb9855f",
+     "value": "8건",
      "status": "ok",
      "note": ""
     },
@@ -2487,7 +2463,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:헌재내일정기전원재판부평의탄핵진행상",
+     "id": "news:id31d70c2",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i81c4f089",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:id141c8d2",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2496,7 +2490,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:대법원장탄핵갈등사법부로확산여야여론",
+     "id": "news:i60bd5861",
+     "value": "4건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:국힘서울역서曺탄핵기각촉구원내대책회",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2505,25 +2508,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:보안사불법구금등인정재일동포김병진4",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:방미통위SK텔링크에과징금144억S",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:윤상도서울북부지법원장사의조희대탄핵",
+     "id": "news:시민단체들조희대탄핵촉구‥무너진사법",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2532,7 +2517,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:518단체들조희대파면사유차고넘친다",
+     "id": "news:野조희대탄핵시계빨리감기李재판재개구",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:與청년간부대법원장탄핵왜하는지모르겠",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:서영교전직헌재소장이曺대리인이라니전",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2541,8 +2544,71 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i44654045",
-     "value": "32건",
+     "id": "news:러트닉젠슨황기소안돼트럼프엔비디아주",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ie049d571",
+     "value": "8건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:민주청년당원간담회지인들다탄핵우려쓴",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:전현직검사들조작기소특검법헌법소원유",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:홈플러스전단채사기의혹심의위김병주기",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:삼성전자레인보우로보틱스인수미공개정",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i20fbf777",
+     "value": "27건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i0a5ad943",
+     "value": "13건",
      "status": "ok",
      "note": ""
     },
@@ -2606,96 +2672,6 @@
      "field": "mentions",
      "id": "news:i5c8e7e68",
      "value": "8건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i1dc87e77",
-     "value": "47건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i44cf8b82",
-     "value": "15건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:idb0f0ac9",
-     "value": "6건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i148dea41",
-     "value": "10건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:id596bf6b",
-     "value": "41건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i783cc77f",
-     "value": "41건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i07a7355e",
-     "value": "28건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:iff45e02a",
-     "value": "21건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:r6afbc31f",
-     "value": "29건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i150d5f4c",
-     "value": "22건",
      "status": "ok",
      "note": ""
     }
@@ -3337,6 +3313,13 @@
    "date": "2026-12-16",
    "records": 5047,
    "passed": 2445,
+   "flagged": 32,
+   "unverified": 2570
+  },
+  {
+   "date": "2026-12-18",
+   "records": 5050,
+   "passed": 2448,
    "flagged": 32,
    "unverified": 2570
   }
