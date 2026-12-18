@@ -1,20 +1,10 @@
 {
-  "at": "2026-12-16T18:00:12+09:00",
+  "at": "2026-12-18T07:46:03+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9619
   },
   "results": [
-    {
-      "law": "질서위반행위규제법",
-      "status": "unchanged",
-      "articles": 61
-    },
-    {
-      "law": "헌법재판소법",
-      "status": "unchanged",
-      "articles": 86
-    },
     {
       "law": "공직선거법",
       "status": "unchanged",
@@ -97,11 +87,8 @@
     },
     {
       "law": "근로기준법",
-      "status": "ok",
-      "law_id": "001872",
-      "mst": "286771",
-      "articles": 133,
-      "enforced": "20261210"
+      "status": "unchanged",
+      "articles": 133
     },
     {
       "law": "근로자퇴직급여 보장법",
@@ -110,11 +97,13 @@
     },
     {
       "law": "최저임금법",
-      "status": "deferred_budget"
+      "status": "unchanged",
+      "articles": 34
     },
     {
       "law": "임금채권보장법",
-      "status": "deferred_budget"
+      "status": "unchanged",
+      "articles": 41
     },
     {
       "law": "산업안전보건법",
@@ -262,6 +251,14 @@
     },
     {
       "law": "소송촉진 등에 관한 특례법",
+      "status": "deferred_budget"
+    },
+    {
+      "law": "질서위반행위규제법",
+      "status": "deferred_budget"
+    },
+    {
+      "law": "헌법재판소법",
       "status": "deferred_budget"
     }
   ]
