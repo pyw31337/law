@@ -1,10 +1,10 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-18T09:09:58.859981+09:00",
+  "generated_at": "2026-12-19T08:09:01.999395+09:00",
   "sources": {
     "bills_count": 733,
     "bills_catalog_total": 21946,
-    "lawgo_archive_total": 74990,
+    "lawgo_archive_total": 76069,
     "recent_unique_precedents": 123,
     "recent_constitutional": 60,
     "recent_interpretations": 80,

@@ -1,15 +1,10 @@
 {
-  "at": "2026-12-18T07:46:03+09:00",
+  "at": "2026-12-19T07:41:17+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9619
   },
   "results": [
-    {
-      "law": "공직선거법",
-      "status": "unchanged",
-      "articles": 375
-    },
     {
       "law": "자본시장과 금융투자업에 관한 법률",
       "status": "unchanged",
@@ -107,7 +102,8 @@
     },
     {
       "law": "산업안전보건법",
-      "status": "deferred_budget"
+      "status": "unchanged",
+      "articles": 184
     },
     {
       "law": "산업재해보상보험법",
@@ -259,6 +255,10 @@
     },
     {
       "law": "헌법재판소법",
+      "status": "deferred_budget"
+    },
+    {
+      "law": "공직선거법",
       "status": "deferred_budget"
     }
   ]

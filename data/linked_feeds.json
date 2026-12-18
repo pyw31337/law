@@ -1,132 +1,107 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-18T08:06:00+09:00",
+ "generated_at": "2026-12-19T07:55:53+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-18T05:42:54.310037+09:00",
+  "updated_at": "2026-12-19T07:40:08.207911+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 38,
+  "count": 26,
   "items": [
    {
-    "id": "news:ib29117fc",
-    "date": "2026-12-18",
+    "id": "news:i47606179",
+    "date": "2026-12-19",
     "time": "",
-    "title": "[속보]‘조희대 탄핵소추 규탄’ 고려대 학생총회, 자정까지 정족수 미달 계속",
-    "summary": "고려대 총학생회 중앙비상대책위원회가 17일 조희대 대법원장 탄핵소추를 규탄하는 결의안을 낼지 결정하기 위해 학생총회를 소집했으나, 정족수 미달로 소집 마감 시간을 자정까지 재차 연장했다.",
-    "url": "https://n.news.naver.com/article/032/0003489789",
-    "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/f5/a4fe95868c71361c.webp",
-    "section": "issue",
-    "score": 264.4,
-    "mentions": 24,
-    "entities": [
-     "고려대",
-     "조희대"
-    ],
+    "title": "“새벽까지 광장 지켰다”…고려대, 첫 ‘탄핵 규탄’ 결의",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/056/0012316329",
+    "press": "KBS",
+    "image": "https://mimgnews.pstatic.net/image/origin/056/2026/12/18/12316329.jpg?type=nf70_70",
+    "section": "more",
+    "score": 76.0,
+    "mentions": 10,
+    "entities": [],
     "concepts": [
      "impeachment"
     ],
     "topics": [],
-    "related": [],
-    "people": [
-     "wd-Q18733656"
-    ]
+    "related": []
    },
    {
-    "id": "news:i885c9bb9",
-    "date": "2026-12-18",
+    "id": "news:i2d72f7f6",
+    "date": "2026-12-19",
     "time": "",
-    "title": "曺탄핵소추 후 첫 헌재 8시간 반 평의…\"탄핵 논의 안 돼\"",
+    "title": "호남·3040 돌아섰다…지지율 최저 결정타 ‘한준호 임명·조희대 탄핵’",
     "summary": "",
-    "url": "https://n.news.naver.com/article/656/0000195892",
-    "press": "대전일보",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/17/PYH2026121710310001300_P2.jpg",
+    "url": "https://n.news.naver.com/article/028/0002837532",
+    "press": "한겨레",
+    "image": "https://img.sbs.co.kr/newimg/news/20261218/202251503_1280.jpg",
     "section": "more",
-    "score": 127.9,
-    "mentions": 14,
+    "score": 56.3,
+    "mentions": 10,
     "entities": [],
     "concepts": [
-     "impeachment",
-     "constitutional"
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i737f1b8a",
+    "date": "2026-12-19",
+    "time": "",
+    "title": "\"탄핵 기각 땐 어떤 책임지나\"…대학생 질문에 확답 못한 與 소통위",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/448/0000658361",
+    "press": "TV조선",
+    "image": "https://t1.daumcdn.net/news/202612/19/seouleconomy/20261219063210741pduh.jpg",
+    "section": "more",
+    "score": 41.2,
+    "mentions": 7,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:if3934f7b",
+    "date": "2026-12-19",
+    "time": "",
+    "title": "\"장난이었다\" 10대 여성 다리 아래로 던진 20대 구속 송치",
+    "summary": "평소 알고 지내던 10대 여성을 다리 아래로 던져 중상을 입힌 혐의를 받는 20대 남성이 구속 상태로 공소청에 넘겨졌다.",
+    "url": "https://n.news.naver.com/article/654/0000217967",
+    "press": "강원도민일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/01/89b5e2f0343a009f.webp",
+    "section": "issue",
+    "score": 30.6,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "indictment",
+     "arrest"
     ],
     "topics": [],
     "related": [
-     "detc:209461",
-     "detc:209459",
-     "detc:209397",
-     "detc:209377"
+     "prec:623017",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
     ]
    },
    {
-    "id": "news:ieeb9855f",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "김민석, 정청래 직격…\"조희대 탄핵, 분위기 형성 차원 아냐\"",
+    "id": "news:서울대조희대탄핵규탄학생총회초읽기소",
+    "date": "2026-12-19",
+    "time": "2026-12-18T21:31:00+09:00",
+    "title": "서울대, ‘조희대 탄핵 규탄’ 학생총회 초읽기…소집 위한 인원 기준 충족",
     "summary": "",
-    "url": "https://n.news.naver.com/article/421/0009349584",
-    "press": "뉴스1",
-    "image": "https://mimgnews.pstatic.net/image/origin/421/2026/12/17/9349584.jpg?type=nf70_70",
-    "section": "more",
-    "score": 52.3,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:id31d70c2",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "'조희대 탄핵'에서 민주당이 간과한 세 가지",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/047/0002539804",
-    "press": "오마이뉴스",
-    "image": "https://mimgnews.pstatic.net/image/origin/047/2026/12/17/2539804.jpg?type=nf70_70",
-    "section": "more",
-    "score": 39.5,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i81c4f089",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "정청래 “조희대 탄핵돼야”…당내 통합 발언에 국힘 “조폭 단합대회인가”",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/666/0000137054",
-    "press": "경기일보",
-    "image": "https://mimgnews.pstatic.net/image/origin/666/2026/12/16/137054.jpg?type=nf70_70",
-    "section": "more",
-    "score": 34.2,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:id141c8d2",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "\"서울대서 보이더니 오늘은 고대생?\"…탄핵촉구 시국선언 '논란'",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/215/0001276522",
-    "press": "한국경제TV",
-    "image": "https://mimgnews.pstatic.net/image/origin/215/2026/12/17/1276522.jpg?type=nf70_70",
-    "section": "more",
-    "score": 32.3,
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNQzFhTWNBRmRuN01qRWJjbkxvdW1qMldhU0VJQVN1TUwzd0NRLTl5T2FvX2drSDZ5LU00YUJIQVhtZGdTZUFZTUlNWjZnME53THQ0b2l0YXp6U1lyVDFyUXJDNE9vQ3g3b09mZnQ3ZTIzZw?oc=5",
+    "press": "한겨레",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/00/04826ea41abb5261.webp",
+    "section": "정치",
+    "score": 0.0,
     "mentions": 5,
     "entities": [],
     "concepts": [
@@ -136,275 +111,47 @@
     "related": []
    },
    {
-    "id": "news:i60bd5861",
-    "date": "2026-12-18",
+    "id": "news:부동산에서울지지층흔들曺탄핵엔203",
+    "date": "2026-12-19",
     "time": "",
-    "title": "“정말 잘못했습니다” 장윤정母 눈물 흘렸지만… 또 징역 10개월 선고되자 ‘한숨’",
-    "summary": "딸 언급하며 지인에 3100만원 사기 혐의 항소심, 공소청·피고인 항소 모두 기각 가수 장윤정의 모친이 딸의 이름을 앞세워 수천만원대 투자 사기를 저지른 혐의로 항소심에서도 실형을 선고받았다.",
-    "url": "https://n.news.naver.com/article/081/0003709958",
-    "press": "서울신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/38/65a065316a8170fa.webp",
-    "section": "issue",
-    "score": 24.7,
-    "mentions": 4,
-    "entities": [
-     "장윤정"
-    ],
+    "title": "부동산에 서울·지지층 흔들…曺 탄핵엔 2030까지 무너졌다[데이터로 본 정치민심]",
+    "summary": "",
+    "url": "https://v.daum.net/v/20261219070212957",
+    "press": "서울경제",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/93/1f20e550fbb4402c.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
     "concepts": [
-     "indictment",
-     "appeal",
-     "sentence",
-     "fraud"
+     "impeachment"
     ],
-    "topics": [
-     "contract-fraud"
-    ],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623017",
-     "prec:623839"
-    ],
-    "people": [
-     "wd-Q496245"
-    ]
+    "topics": [],
+    "related": []
    },
    {
-    "id": "news:국힘서울역서曺탄핵기각촉구원내대책회",
+    "id": "news:ie57a9810",
     "date": "2026-12-18",
-    "time": "2026-12-18T05:00:02+09:00",
-    "title": "국힘, 서울역서 '曺탄핵 기각 촉구' 원내대책회의",
-    "summary": "",
-    "url": "https://www.yna.co.kr/view/AKR20261217166600001",
+    "time": "",
+    "title": "양산서 술취해 산후조리원 들어가 산모들 추행한 30대 입건",
+    "summary": "경남 양산시 한 산후조리원에서 30대 남성이 산모들을 성추행한 사건이 발생해 경찰이 수사에 나섰다.",
+    "url": "https://n.news.naver.com/article/001/0016507601",
     "press": "연합뉴스",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/47/3dd10f858da5ba5f.webp",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
+    "image": "https://imgnews.pstatic.net/image/001/2026/12/18/AKR20261218094400052_01_i_P4_20261218133613539.jpg?type=w800",
+    "section": "issue",
+    "score": 81.5,
+    "mentions": 9,
+    "entities": [
+     "산후조리원",
+     "양산서"
     ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:시민단체들조희대탄핵촉구‥무너진사법",
-    "date": "2026-12-18",
-    "time": "2026-12-17T14:47:01+09:00",
-    "title": "시민단체들, 조희대 탄핵 촉구‥\"무너진 사법 신뢰에 성찰 없어\"",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SRmJIWGtlRHdMcHJzMEJxUnd1cUw3ZS1hV0YyeXJlRjVmNEVwWlRJWjR0MGgyRDJLRWJ5c0NpQVhMR3VIN3NFZ3R0eldjUXNzMzBCZ2RyWVVPYzdfdTVQVF84aW1MUHVJZ3dpZ0N5TTJQbGRGVTlTcNIBeEFVX3lxTE9YdjJsVm1IVTB2enBEbXhTelNwVno2OGJkck1iZFVWWnRfdHdUZ3FtYzhITzYyMDJnNW1TdnNUbWhYRWFQQXVXelB5enhpRXFHWndocS01ZFNaTFZoa29Mc3Fhc09Qc1VnVkE0NE1TOVNwdmROSWFOaw?oc=5",
-    "press": "MBC 뉴스",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/91/9f97840a5d61d392.webp",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
     "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:野조희대탄핵시계빨리감기李재판재개구",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "野 '조희대 탄핵 시계' 빨리감기…'李 재판 재개' 구실 쌓나",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261218050304859",
-    "press": "노컷뉴스",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/6d/6a4d996ca4fbb5a0.webp",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:與청년간부대법원장탄핵왜하는지모르겠",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "與 청년간부 “대법원장 탄핵 왜 하는지 모르겠단 청년들 많아”",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261218043429579",
-    "press": "동아일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/62/be7c2435b9077e33.webp",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:서영교전직헌재소장이曺대리인이라니전",
-    "date": "2026-12-18",
-    "time": "2026-12-17T14:15:00+09:00",
-    "title": "서영교 “전직 헌재소장이 曺 대리인이라니…전관 특혜”",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9Mbko1ZjFwNjNWbnZEYkFmSlNfbHRPbWNRdEZiRjdINEFua002QUo4cjFhM0lCYV9TUS00TlZLdGU5d19FTEI3cVU2dmFaUC0wWkl2SjN2dFUzS0JubUVQMUcwcWh4NjVHUmZXUWIxdlg1cUNyYnA4?oc=5",
-    "press": "동아일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/dd/f9f3fcaf6c7fae25.webp",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "constitutional"
+     "sexual"
     ],
     "topics": [],
     "related": [
-     "detc:209461",
-     "detc:209459",
-     "detc:209397",
-     "detc:209377"
-    ]
-   },
-   {
-    "id": "news:러트닉젠슨황기소안돼트럼프엔비디아주",
-    "date": "2026-12-18",
-    "time": "2026-12-18T02:26:00+09:00",
-    "title": "러트닉 \"젠슨황 기소 안돼…트럼프 엔비디아 주주인지 몰랐다\"",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GSFhReXVTcFlwdWlETTExTkktLUtPWnFnQnQyaHVuSE9pNUxiNVVVeHJ6T1BtS0VodFRETnN0WmtiUktxN2l2YlplX0ZYeU5UemtMWUpnTzcyV3FoYTVBV1B3?oc=5",
-    "press": "미주중앙일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/0a/41a5dfb4ad9ded35.webp",
-    "section": "경제",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "indictment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
-    ]
-   },
-   {
-    "id": "news:ie049d571",
-    "date": "2026-12-18",
-    "time": "",
-    "title": "국회 앞서 분신한 '민주당원 출신' 尹 지지자 숨져…SNS에 '조희대 탄핵 반대·尹 석방' 요구",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/660/0000123847",
-    "press": "kbc광주방송",
-    "image": "",
-    "section": "more",
-    "score": 55.2,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:민주청년당원간담회지인들다탄핵우려쓴",
-    "date": "2026-12-18",
-    "time": "2026-12-18T00:20:00+09:00",
-    "title": "민주 청년당원 간담회 “지인들 다 탄핵 우려” 쓴소리만 마주했다",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5BTDFRX3hJdUI4YkpPdDRuOUdjQVpDRlRISmhxLTNVUHhpOXJkTVRMcXZsNVNEYzFOV1BxLWdwdGxCY2w3UDVERHNwdGc4UWtyVldBQlZoQW1NN2pYLThoSnlQdHFMNk5mWEE?oc=5",
-    "press": "한겨레",
-    "image": "",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:전현직검사들조작기소특검법헌법소원유",
-    "date": "2026-12-18",
-    "time": "2026-12-17T17:16:00+09:00",
-    "title": "전·현직 검사들, ‘조작기소 특검법’ 헌법소원…“유례 없는 불공정”",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5jRFhZVGhmN0x0bERhTWhvRGpUeVZPRVVsTFFITi1YeGFPQkZtSEJMWm5tbjd1UnZHSHRFZFJRcmIxWTUzZVJvY1VsbzlhSkM4RUtXUC1SMzZHcW44TUdUWmI4RmFLY0dCdFVvZE85d1hudw?oc=5",
-    "press": "한겨레",
-    "image": "",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "indictment",
-     "constitutional"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209461",
-     "detc:209459",
-     "detc:209433"
-    ]
-   },
-   {
-    "id": "news:홈플러스전단채사기의혹심의위김병주기",
-    "date": "2026-12-18",
-    "time": "2026-12-18T08:12:45+09:00",
-    "title": "홈플러스 전단채 사기의혹 … 심의위, 김병주 기소 권고",
-    "summary": "",
-    "url": "https://www.mk.co.kr/news/society/12237254",
-    "press": "매일경제",
-    "image": "",
-    "section": "경제",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "indictment",
-     "fraud"
-    ],
-    "topics": [
-     "contract-fraud"
-    ],
-    "related": [
-     "prec:623017",
-     "prec:623961",
-     "prec:622921",
-     "detc:209433"
-    ]
-   },
-   {
-    "id": "news:삼성전자레인보우로보틱스인수미공개정",
-    "date": "2026-12-18",
-    "time": "2026-12-17T14:43:54+09:00",
-    "title": "삼성전자·레인보우로보틱스 인수 미공개 정보로…24억 챙긴 12명 기소",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcXNHSi0tUk9zV0UxaVU1M3NFU3A3VXJRMXQ0cmNPSkM4ODVrTTlXV3Qwei15NmpCdmJ4Rk9fb29iSl9NdjZIaUs5MWVyY0sxaFUtWFZlVXRhM2J0UXRCcWZMYmxTLWx0T1lOTkpkaWhfRGtzNl8yNU1UTU9tTWpnUQ?oc=5",
-    "press": "이데일리",
-    "image": "",
-    "section": "IT·과학",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "indictment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
+     "prec:623713",
+     "prec:622245"
     ]
    },
    {
@@ -931,31 +678,6 @@
      "wd-Q16092129",
      "wd-Q12587958"
     ]
-   },
-   {
-    "id": "news:ieafa6a2c",
-    "date": "2026-11-28",
-    "time": "",
-    "title": "‘제자 성폭행 혐의’ 남경주, 사건 열흘 뒤 편지…“세상에 알리지 말아달라”",
-    "summary": "제자를 성폭행한 혐의로 재판에 넘겨진 뮤지컬 배우 남경주씨가 사건 발생 열흘 뒤 피해자에게 자신의 행동을 사과하는 취지의 편지를 보내고 사건을 외부에 알리지 말아달라고 요청한 것으로 검찰의 증거 제시 과정에서 드러났…",
-    "url": "https://n.news.naver.com/article/087/0001233958",
-    "press": "강원일보",
-    "image": "https://imgnews.pstatic.net/image/087/2026/11/28/0001233958_001_20261128080811104.jpg?type=w800",
-    "section": "issue",
-    "score": 150.9,
-    "mentions": 15,
-    "entities": [
-     "남경주",
-     "TF사진관"
-    ],
-    "concepts": [
-     "sexual"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623713",
-     "prec:622245"
-    ]
    }
   ]
  },
@@ -963,7 +685,7 @@
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
   "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
-  "count": 8,
+  "count": 7,
   "items": [
    {
     "id": "wd-Q18733656",
@@ -974,7 +696,6 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
-     "news:ib29117fc",
      "news:i20fbf777",
      "news:i73361cb3",
      "news:id3a046b1",
@@ -1004,24 +725,6 @@
      "impeachment",
      "appeal",
      "sentence"
-    ]
-   },
-   {
-    "id": "wd-Q496245",
-    "name": "장윤정",
-    "role": "글로벌 인물",
-    "org": "",
-    "category": "문화·예술",
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Yoon-Jeong.jpg?width=320",
-    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q496245",
-    "news": [
-     "news:i60bd5861"
-    ],
-    "concepts": [
-     "indictment",
-     "appeal",
-     "sentence",
-     "fraud"
     ]
    },
    {
@@ -1626,7 +1329,7 @@
    "detc": 1,
    "expc": 6,
    "bill": 28,
-   "news": 2
+   "news": 0
   },
   "phishing": {
    "prec": 1,

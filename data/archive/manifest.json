@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18T07:46:03+09:00",
+ "generated_at": "2026-12-19T07:41:17+09:00",
  "totals": {
-  "prec": 176147,
+  "prec": 176151,
   "detc": 38795,
   "expc": 9010,
   "decc": 35352,
@@ -9,7 +9,7 @@
   "statutes": 59,
   "articles": 9619
  },
- "sum_lawgo": 259304,
+ "sum_lawgo": 259308,
  "years": {
   "prec": {
    "2016": 4931,
@@ -22,9 +22,9 @@
    "2023": 3569,
    "2024": 4130,
    "2025": 4071,
-   "2026": 2520,
+   "2026": 2523,
    "2015": 4969,
-   "2014": 4805,
+   "2014": 4806,
    "2013": 5125,
    "2012": 4979,
    "2011": 4583,
@@ -195,7 +195,7 @@
   }
  },
  "categories": {
-  "민사·부동산": 104279,
+  "민사·부동산": 104282,
   "행정·조세": 94363,
   "헌법·선거": 28870,
   "형사·반부패": 11451,
@@ -203,7 +203,7 @@
   "복지·보건": 4323,
   "교통·손해배상": 3290,
   "가사·상속": 2719,
-  "IT·지식재산": 1999
+  "IT·지식재산": 2000
  },
  "topics": [
   {
@@ -211,80 +211,80 @@
    "name": "전세사기",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 829,
+    "prec": 834,
     "detc": 1,
     "expc": 19,
-    "decc": 12,
+    "decc": 13,
     "bill": 25
    },
    "loose": {
-    "prec": 857,
+    "prec": 863,
     "detc": 3,
     "expc": 29,
-    "decc": 14,
+    "decc": 15,
     "bill": 25
    },
-   "total": 886
+   "total": 892
   },
   {
    "id": "deposit",
    "name": "보증금 반환",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 1247,
+    "prec": 1257,
     "detc": 43,
     "expc": 74,
     "decc": 19,
     "bill": 25
    },
    "loose": {
-    "prec": 1306,
+    "prec": 1317,
     "detc": 45,
     "expc": 106,
-    "decc": 23,
+    "decc": 25,
     "bill": 25
    },
-   "total": 1408
+   "total": 1418
   },
   {
    "id": "commercial-lease",
    "name": "상가임대차",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 833,
+    "prec": 840,
     "detc": 21,
     "expc": 81,
     "decc": 18,
     "bill": 7
    },
    "loose": {
-    "prec": 948,
+    "prec": 957,
     "detc": 26,
     "expc": 108,
-    "decc": 32,
+    "decc": 33,
     "bill": 7
    },
-   "total": 960
+   "total": 967
   },
   {
    "id": "contract-fraud",
    "name": "계약사기",
    "cat": "형사·반부패",
    "counts": {
-    "prec": 3276,
+    "prec": 3278,
     "detc": 7,
     "expc": 66,
     "decc": 10,
     "bill": 26
    },
    "loose": {
-    "prec": 7775,
+    "prec": 7851,
     "detc": 62,
     "expc": 523,
-    "decc": 173,
+    "decc": 176,
     "bill": 28
    },
-   "total": 3385
+   "total": 3387
   },
   {
    "id": "phishing",
@@ -294,162 +294,162 @@
     "prec": 63,
     "detc": 4,
     "expc": 4,
-    "decc": 49,
+    "decc": 50,
     "bill": 1
    },
    "loose": {
     "prec": 63,
     "detc": 4,
     "expc": 4,
-    "decc": 49,
+    "decc": 50,
     "bill": 1
    },
-   "total": 121
+   "total": 122
   },
   {
    "id": "dismissal",
    "name": "부당해고",
    "cat": "노동·산업안전",
    "counts": {
-    "prec": 1622,
+    "prec": 1632,
     "detc": 43,
     "expc": 130,
     "decc": 213,
     "bill": 6
    },
    "loose": {
-    "prec": 1757,
+    "prec": 1773,
     "detc": 89,
     "expc": 176,
-    "decc": 270,
+    "decc": 271,
     "bill": 6
    },
-   "total": 2014
+   "total": 2024
   },
   {
    "id": "wages",
    "name": "임금체불·퇴직금",
    "cat": "노동·산업안전",
    "counts": {
-    "prec": 2129,
+    "prec": 2133,
     "detc": 11,
     "expc": 52,
     "decc": 91,
     "bill": 3
    },
    "loose": {
-    "prec": 2304,
+    "prec": 2309,
     "detc": 109,
     "expc": 118,
     "decc": 183,
     "bill": 29
    },
-   "total": 2286
+   "total": 2290
   },
   {
    "id": "traffic",
    "name": "교통사고",
    "cat": "교통·손해배상",
    "counts": {
-    "prec": 11086,
+    "prec": 11103,
     "detc": 152,
     "expc": 330,
-    "decc": 3255,
+    "decc": 3256,
     "bill": 4
    },
    "loose": {
-    "prec": 15008,
+    "prec": 15033,
     "detc": 493,
-    "expc": 493,
-    "decc": 5682,
+    "expc": 492,
+    "decc": 5685,
     "bill": 59
    },
-   "total": 14827
+   "total": 14845
   },
   {
    "id": "noise",
    "name": "층간소음",
    "cat": "민사·부동산",
    "counts": {
-    "prec": 529,
+    "prec": 536,
     "detc": 9,
     "expc": 418,
     "decc": 54,
     "bill": 1
    },
    "loose": {
-    "prec": 701,
+    "prec": 709,
     "detc": 11,
     "expc": 451,
-    "decc": 81,
+    "decc": 83,
     "bill": 1
    },
-   "total": 1011
+   "total": 1018
   },
   {
    "id": "inheritance",
    "name": "상속·유류분",
    "cat": "가사·상속",
    "counts": {
-    "prec": 1615,
+    "prec": 1618,
     "detc": 2,
     "expc": 26,
     "decc": 0,
     "bill": 0
    },
    "loose": {
-    "prec": 2660,
+    "prec": 2675,
     "detc": 130,
     "expc": 41,
     "decc": 3,
     "bill": 0
    },
-   "total": 1643
+   "total": 1646
   },
   {
    "id": "defamation",
    "name": "명예훼손·악플",
    "cat": "IT·지식재산",
    "counts": {
-    "prec": 683,
+    "prec": 685,
     "detc": 54,
     "expc": 23,
     "decc": 2,
     "bill": 0
    },
    "loose": {
-    "prec": 817,
+    "prec": 820,
     "detc": 54,
     "expc": 24,
     "decc": 5,
     "bill": 0
    },
-   "total": 762
+   "total": 764
   },
   {
    "id": "insurance",
    "name": "보험금 분쟁",
    "cat": "복지·보건",
    "counts": {
-    "prec": 1225,
+    "prec": 1236,
     "detc": 23,
     "expc": 67,
     "decc": 87,
     "bill": 32
    },
    "loose": {
-    "prec": 3797,
+    "prec": 3815,
     "detc": 228,
     "expc": 137,
     "decc": 2053,
     "bill": 55
    },
-   "total": 1434
+   "total": 1445
   }
  ],
  "cap": 600,
  "search": {
-  "total": 260037,
+  "total": 260041,
   "shards": 175,
   "index": "data/archive/search/index.json"
  },
