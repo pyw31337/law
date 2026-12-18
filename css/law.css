@@ -115,7 +115,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .btn.line:hover { border-color: var(--blue); color: var(--blue-d); }
 .btn.sm { height: 36px; padding: 0 var(--lds-sp-3, 12px); font-size: var(--lds-fs-body, 15px); }
 .hero .rail { display: flex; gap: var(--lds-sp-4, 16px); align-items: flex-end; }
-.hero .rail button { width: 132px; text-align: left; color: rgba(255,255,255,.66); font-size: var(--lds-fs-sm, 13px); font-weight: 600; line-height: 1.4; }
+.hero .rail button { width: 132px; display: flex; flex-direction: column; align-items: stretch; text-align: left; color: rgba(255,255,255,.66); font-size: var(--lds-fs-sm, 13px); font-weight: 600; line-height: 1.4; }
 .hero .rail .im { height: 76px; border-radius: var(--lds-r-md, 10px); overflow: hidden; margin-bottom: var(--lds-sp-3, 12px); background: rgba(255,255,255,.08); opacity: .7; transition: opacity .2s; }
 .hero .rail .im img { width: 100%; height: 100%; object-fit: cover; }
 .hero .rail .bar { height: 2px; background: rgba(255,255,255,.28); margin-bottom: var(--lds-sp-2, 8px); overflow: hidden; }
