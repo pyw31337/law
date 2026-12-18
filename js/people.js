@@ -71,7 +71,7 @@
     const pressName = press || PRESS_BY_HOST[host] || host || '언론사 미확인';
     const m = String(url).match(/(20\d{2})[/_-]?(0[1-9]|1[0-2])[/_-]?([0-3]\d)/);
     const shownDate = date || (m ? m[1] + '-' + m[2] + '-' + m[3] : '');
-    return '<a class="row" href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener"><span class="ri">' + ic('news') + '</span><span class="rm"><span class="rt">' + esc(title || '기사 제목 미확인') + '</span><span class="rs"><span class="tp">' + esc(pressName) + '</span>' + (shownDate ? '<span class="num">' + esc(dotDate(shownDate)) + '</span>' : '<span>날짜 미확인</span>') + '</span></span><span class="rx">' + ic('ext', 'sm') + '</span></a>';
+    return '<a class="row" href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener"><span class="ri">' + ic('news') + '</span><span class="rm"><span class="rt">' + esc(title || (pressName + ' 보도 원문 보기')) + '</span><span class="rs"><span class="tp">' + esc(pressName) + '</span>' + (shownDate ? '<span class="num">' + esc(dotDate(shownDate)) + '</span>' : '<span>날짜 미확인</span>') + '</span></span><span class="rx">' + ic('ext', 'sm') + '</span></a>';
   }
 
   function openJudge(key) {

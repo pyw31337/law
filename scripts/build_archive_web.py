@@ -75,14 +75,26 @@ def _meta_content(page: str, *names: str) -> str:
     return ''
 
 
-def fetch_article_meta(url: str) -> list:
+def fetch_article_meta(url: str, attempts: int = 3) -> list:
+    """기사 제목·언론사·날짜를 원문 페이지에서 읽는다. 일시 오류(시간 초과·429·5xx)는 늘려 가며 재시도한다."""
     import html as html_mod
+    import time
+    import urllib.error
     import urllib.request
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            page = resp.read(262144).decode(resp.headers.get_content_charset() or 'utf-8', 'ignore')
-    except Exception:
+    page = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=8 + 6 * i) as resp:
+                page = resp.read(262144).decode(resp.headers.get_content_charset() or 'utf-8', 'ignore')
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code in (400, 401, 403, 404, 410):   # 다시 해도 같은 결과 — 접근 불가 기사
+                break
+            time.sleep(1 + i)
+        except Exception:
+            time.sleep(1 + i)
+    if page is None:
         return [url, '', '', '']
     title = _meta_content(page, 'og:title', 'twitter:title')
     if not title:
@@ -105,6 +117,43 @@ def judge_article(case, cache: dict) -> list:
         row = [str(case), '', '', '']
     cached = cache.get(row[0]) or []
     return [row[0], row[1] or (cached[1] if len(cached) > 1 else ''), row[2] or (cached[2] if len(cached) > 2 else ''), row[3] or (cached[3] if len(cached) > 3 else '')]
+
+
+def build_judges() -> None:
+    # ---- 재판장 색인(보도 기반) -----------------------------------------
+    judges_path = OUT / "judges.json"
+    src = DATA / "judges_from_news.json"
+    if not src.exists():
+        try:
+            import urllib.request
+            url = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1/people/judges_from_news.json"
+            with urllib.request.urlopen(url, timeout=30) as resp:
+                src.write_bytes(resp.read())
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] judges index: {exc}")
+    if src.exists():
+        raw = json.loads(src.read_text(encoding="utf-8"))
+        cache = {}
+        if judges_path.exists():
+            try:
+                for old in json.loads(judges_path.read_text(encoding="utf-8")):
+                    for a in old[3] or []:
+                        if isinstance(a, list) and a and a[0]:
+                            cache[a[0]] = a
+            except Exception:
+                cache = {}
+        missing = sorted({judge_article(c, cache)[0] for v in raw.values() if v.get("name") for c in (v.get("cases") or [])[:6] if not judge_article(c, cache)[1]})
+        if missing:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                for row in pool.map(fetch_article_meta, missing):
+                    if row[1]:
+                        cache[row[0]] = row
+        judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), [judge_article(c, cache) for c in (v.get("cases") or [])[:6]]] for v in raw.values() if v.get("name")]
+        # 보도 건수로 줄 세우면 순위처럼 보인다 — 법원 이름순으로만 정렬한다
+        judges.sort(key=lambda x: (x[1] or "", x[0]))
+        judges_path.write_text(json.dumps(judges, ensure_ascii=False, separators=(",", ":")) + "\n",
+                               encoding="utf-8")
 
 
 def main() -> int:
@@ -269,40 +318,7 @@ def main() -> int:
     (OUT / "statutes.json").write_text(
         json.dumps(statute_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
-    # ---- 재판장 색인(보도 기반) -----------------------------------------
-    judges_path = OUT / "judges.json"
-    src = DATA / "judges_from_news.json"
-    if not src.exists():
-        try:
-            import urllib.request
-            url = "https://raw.githubusercontent.com/pyw31337/law/legal/legal/v1/people/judges_from_news.json"
-            with urllib.request.urlopen(url, timeout=30) as resp:
-                src.write_bytes(resp.read())
-        except Exception as exc:  # noqa: BLE001
-            print(f"[warn] judges index: {exc}")
-    if src.exists():
-        raw = json.loads(src.read_text(encoding="utf-8"))
-        cache = {}
-        if judges_path.exists():
-            try:
-                for old in json.loads(judges_path.read_text(encoding="utf-8")):
-                    for a in old[3] or []:
-                        if isinstance(a, list) and a and a[0]:
-                            cache[a[0]] = a
-            except Exception:
-                cache = {}
-        missing = sorted({judge_article(c, cache)[0] for v in raw.values() if v.get("name") for c in (v.get("cases") or [])[:6] if not judge_article(c, cache)[1]})
-        if missing:
-            from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=16) as pool:
-                for row in pool.map(fetch_article_meta, missing):
-                    if row[1]:
-                        cache[row[0]] = row
-        judges = [[v["name"], v.get("court", ""), len(v.get("cases") or []), [judge_article(c, cache) for c in (v.get("cases") or [])[:6]]] for v in raw.values() if v.get("name")]
-        # 보도 건수로 줄 세우면 순위처럼 보인다 — 법원 이름순으로만 정렬한다
-        judges.sort(key=lambda x: (x[1] or "", x[0]))
-        judges_path.write_text(json.dumps(judges, ensure_ascii=False, separators=(",", ":")) + "\n",
-                               encoding="utf-8")
+    build_judges()
 
     # ---- 매니페스트 -------------------------------------------------------
     totals = {t: len(by_type[t]) for t in TYPE_ORDER}
