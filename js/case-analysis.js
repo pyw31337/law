@@ -309,7 +309,7 @@
           </div>
         </div>
         <div id="trendChart"></div>
-        <p class="an-note">${ic('info')} 1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 집행유예·무죄는 형량이 아니므로 제외했고, 상고기각처럼 주문에 형량이 없는 사건도 빠집니다. 그래서 연대별 분모(n)를 함께 보여 줍니다. 표본이 10건 미만이면 값을 표시하지 않고, 10~29건이면 * 소표본 참고치로 약하게 표시합니다.</p>
+        <details class="an-note"><summary>통계 기준</summary><p>1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 중앙값은 무기징역(기간으로 환산하지 않고 건수로만 표시)과 집행유예를 제외한 유기 실형만으로 계산하며, 그 표본 수를 분모(n)로 보여 줍니다. 주문에 형량이 없는 사건은 빠집니다. 표본이 10건 미만이면 값을 표시하지 않고, 10~29건이면 * 소표본 참고치로 약하게 표시합니다.</p></details>
       </div>
       <div class="an-card wide"><h3>교통사고 세분류 <span class="an-den">분모 n=${fmtN(denOf(f.traffic || {}))}</span></h3><ul class="fb">${bars(f.traffic || {})}</ul></div>`;
     drawTrend(A.trendCrime);
@@ -440,7 +440,7 @@
       : A.trendMetric === 'suspended' ? (v.suspended_rate || 0) : (v.median || 0);
     const unit = A.trendMetric === 'median' ? '년' : '%';
     const values = keys.map(k => pick(t[k]));
-    const guards = keys.map(k => sampleGuard(t[k].n));
+    const guards = keys.map(k => sampleGuard(A.trendMetric === 'median' ? (t[k].finite_n ?? t[k].n) : t[k].n));
     const shownVals = values.filter((_, i) => guards[i].show);
     /* 축척도 표시 가능한 값만으로 잡는다 — 숨긴 값이 차트 모양으로 새지 않게. */
     const max = A.trendMetric === 'median'
