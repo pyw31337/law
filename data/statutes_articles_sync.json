@@ -1,15 +1,10 @@
 {
-  "at": "2026-12-19T07:41:17+09:00",
+  "at": "2026-12-20T06:56:25+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9619
   },
   "results": [
-    {
-      "law": "자본시장과 금융투자업에 관한 법률",
-      "status": "unchanged",
-      "articles": 599
-    },
     {
       "law": "대한민국헌법",
       "status": "unchanged",
@@ -107,7 +102,8 @@
     },
     {
       "law": "산업재해보상보험법",
-      "status": "deferred_budget"
+      "status": "unchanged",
+      "articles": 161
     },
     {
       "law": "중대재해 처벌 등에 관한 법률",
@@ -259,6 +255,10 @@
     },
     {
       "law": "공직선거법",
+      "status": "deferred_budget"
+    },
+    {
+      "law": "자본시장과 금융투자업에 관한 법률",
       "status": "deferred_budget"
     }
   ]

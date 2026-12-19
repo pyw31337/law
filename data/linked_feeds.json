@@ -1,25 +1,63 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-19T07:55:53+09:00",
+ "generated_at": "2026-12-20T07:11:04+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-19T07:40:08.207911+09:00",
+  "updated_at": "2026-12-20T06:39:42.045325+09:00",
   "source_files": 21,
   "pool_size": 372,
-  "count": 26,
+  "count": 31,
   "items": [
    {
-    "id": "news:i47606179",
-    "date": "2026-12-19",
+    "id": "news:id52b5e1b",
+    "date": "2026-12-20",
     "time": "",
-    "title": "“새벽까지 광장 지켰다”…고려대, 첫 ‘탄핵 규탄’ 결의",
+    "title": "장동혁은 대구, 한동훈은 여의도…'당게' 갈등 속 '조희대 탄핵 반대' 각개전투",
     "summary": "",
-    "url": "https://n.news.naver.com/article/056/0012316329",
-    "press": "KBS",
-    "image": "https://mimgnews.pstatic.net/image/origin/056/2026/12/18/12316329.jpg?type=nf70_70",
+    "url": "https://n.news.naver.com/article/586/0000144716",
+    "press": "시사저널",
+    "image": "https://mimgnews.pstatic.net/image/origin/586/2026/12/19/144716.jpg?type=nf70_70",
     "section": "more",
-    "score": 76.0,
+    "score": 164.6,
+    "mentions": 15,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i010c76f9",
+    "date": "2026-12-20",
+    "time": "",
+    "title": "‘曺 탄핵 논란’ 의식했나…與 김남희 “국민 설득 부족” 사과",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/022/0004184265",
+    "press": "세계일보",
+    "image": "https://mimgnews.pstatic.net/image/origin/022/2026/12/19/4184265.jpg?type=nf70_70",
+    "section": "more",
+    "score": 91.6,
+    "mentions": 11,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i24aa0cf6",
+    "date": "2026-12-20",
+    "time": "",
+    "title": "조희대 탄핵·한준호 임명 후폭풍 일자 與 내부 공개 사과",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/015/0005367577",
+    "press": "한국경제",
+    "image": "https://mimgnews.pstatic.net/image/origin/015/2026/12/19/5367577.jpg?type=nf70_70",
+    "section": "more",
+    "score": 81.3,
     "mentions": 10,
     "entities": [],
     "concepts": [
@@ -29,77 +67,141 @@
     "related": []
    },
    {
-    "id": "news:i2d72f7f6",
-    "date": "2026-12-19",
+    "id": "news:i62ccebe0",
+    "date": "2026-12-20",
     "time": "",
-    "title": "호남·3040 돌아섰다…지지율 최저 결정타 ‘한준호 임명·조희대 탄핵’",
+    "title": "술 취해 선배 성추행·폭행한 30대 경찰, 항소심도 징역 3년",
     "summary": "",
-    "url": "https://n.news.naver.com/article/028/0002837532",
-    "press": "한겨레",
-    "image": "https://img.sbs.co.kr/newimg/news/20261218/202251503_1280.jpg",
+    "url": "https://n.news.naver.com/article/082/0001412522",
+    "press": "부산일보",
+    "image": "https://mimgnews.pstatic.net/image/origin/082/2026/12/19/1412522.jpg?type=nf70_70",
     "section": "more",
-    "score": 56.3,
-    "mentions": 10,
+    "score": 66.9,
+    "mentions": 8,
     "entities": [],
     "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i737f1b8a",
-    "date": "2026-12-19",
-    "time": "",
-    "title": "\"탄핵 기각 땐 어떤 책임지나\"…대학생 질문에 확답 못한 與 소통위",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/448/0000658361",
-    "press": "TV조선",
-    "image": "https://t1.daumcdn.net/news/202612/19/seouleconomy/20261219063210741pduh.jpg",
-    "section": "more",
-    "score": 41.2,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:if3934f7b",
-    "date": "2026-12-19",
-    "time": "",
-    "title": "\"장난이었다\" 10대 여성 다리 아래로 던진 20대 구속 송치",
-    "summary": "평소 알고 지내던 10대 여성을 다리 아래로 던져 중상을 입힌 혐의를 받는 20대 남성이 구속 상태로 공소청에 넘겨졌다.",
-    "url": "https://n.news.naver.com/article/654/0000217967",
-    "press": "강원도민일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/01/89b5e2f0343a009f.webp",
-    "section": "issue",
-    "score": 30.6,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "indictment",
-     "arrest"
+     "appeal",
+     "sentence",
+     "sexual"
     ],
     "topics": [],
     "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
+     "prec:624879",
+     "prec:624961",
+     "prec:623839",
+     "prec:623713"
     ]
    },
    {
-    "id": "news:서울대조희대탄핵규탄학생총회초읽기소",
-    "date": "2026-12-19",
-    "time": "2026-12-18T21:31:00+09:00",
-    "title": "서울대, ‘조희대 탄핵 규탄’ 학생총회 초읽기…소집 위한 인원 기준 충족",
+    "id": "news:ica8bc78f",
+    "date": "2026-12-20",
+    "time": "",
+    "title": "‘고대 선배’ 김상욱 울산시장, 대법원장 탄핵 규탄 결의한 후배들에 “자랑스럽다”[세상&]",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNQzFhTWNBRmRuN01qRWJjbkxvdW1qMldhU0VJQVN1TUwzd0NRLTl5T2FvX2drSDZ5LU00YUJIQVhtZGdTZUFZTUlNWjZnME53THQ0b2l0YXp6U1lyVDFyUXJDNE9vQ3g3b09mZnQ3ZTIzZw?oc=5",
-    "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/00/04826ea41abb5261.webp",
+    "url": "https://n.news.naver.com/article/016/0002739250",
+    "press": "헤럴드경제",
+    "image": "https://mimgnews.pstatic.net/image/origin/016/2026/12/19/2739250.jpg?type=nf70_70",
+    "section": "more",
+    "score": 48.6,
+    "mentions": 9,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i2f44dccf",
+    "date": "2026-12-20",
+    "time": "",
+    "title": "고려대·서울대 이어 연세대도 학생총회…대법원장 탄핵 규탄 논의",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/437/0000526384",
+    "press": "JTBC",
+    "image": "https://mimgnews.pstatic.net/image/origin/437/2026/12/19/526384.jpg?type=nf70_70",
+    "section": "more",
+    "score": 45.2,
+    "mentions": 10,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i74a2aa30",
+    "date": "2026-12-20",
+    "time": "",
+    "title": "고교생 “반복적·무분별 탄핵 방지할 법 필요” 묻자…헌재소장 피했다",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/029/0003065296",
+    "press": "디지털타임스",
+    "image": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/19/135230230.2.jpg",
+    "section": "more",
+    "score": 34.5,
+    "mentions": 7,
+    "entities": [],
+    "concepts": [
+     "impeachment",
+     "constitutional"
+    ],
+    "topics": [],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:최대시험대오른김민석리더십曺탄핵崔재",
+    "date": "2026-12-20",
+    "time": "2026-12-20T06:35:00+09:00",
+    "title": "최대 시험대 오른 김민석 리더십…'曺탄핵·崔재심' 산넘어 산",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261219058700001",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/99/b66e3d46528b2b65.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:필버대결예고에曺탄핵여론전격화연말강",
+    "date": "2026-12-20",
+    "time": "",
+    "title": "필버 대결 예고에 '曺탄핵' 여론전 격화…연말 '강 대 강' 대치",
+    "summary": "",
+    "url": "https://v.daum.net/v/20261220060245953",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/b4/bb5c792bf12468c0.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:민주대학가대법원장탄핵반대확산에쓴소",
+    "date": "2026-12-20",
+    "time": "2026-12-19T18:15:09+09:00",
+    "title": "민주, 대학가 '대법원장 탄핵 반대' 확산에 \"쓴소리 새길 것\"",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1kNmlhYzNlaVVOQVRCQ3RBWlctOUd4QUk3d1EtRFBpN0hpRE9HNmlSeVVUX1ZZcGVNMGVQSWlCVGp2Wl9SbGRGc3VDTGpGSzR3aVREMjNzeUU0ZUJuRHBCRFlDT0UxN3RsTTBvMVpEdzZGeldTS1JpcFVR0gF6QVVfeXFMTjBUbmN6QXV6a1RfWjN0YUJWSVpoam52Q0dMczRYRGtSNG02RXN2cnhNa0FiM0trdUFtWngxeXljWk1nbklWT1JNbXQtNVlvMk95ZTUyNGZVQ3FZM2RLY0Z3d0RkeTM4U0NrMzduN2VfUFc2d2hlUHdHcFE?oc=5",
+    "press": "MBC 뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/06/cd312ab36ff5f5f4.webp",
     "section": "정치",
     "score": 0.0,
     "mentions": 5,
@@ -111,17 +213,17 @@
     "related": []
    },
    {
-    "id": "news:부동산에서울지지층흔들曺탄핵엔203",
-    "date": "2026-12-19",
-    "time": "",
-    "title": "부동산에 서울·지지층 흔들…曺 탄핵엔 2030까지 무너졌다[데이터로 본 정치민심]",
+    "id": "news:與내일탄핵법률대리인단발표조희대대리",
+    "date": "2026-12-20",
+    "time": "2026-12-19T14:23:00+09:00",
+    "title": "與, 내일 탄핵 법률대리인단 발표…조희대 대리인에 \"전관예우 고집\"",
     "summary": "",
-    "url": "https://v.daum.net/v/20261219070212957",
-    "press": "서울경제",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/93/1f20e550fbb4402c.webp",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE55NjhrOU5fQno5YXljeHktR2JXSjdzeXYyWjgtdlFpY0dvVFZkUTNkQmNWTHRRdDRSaUxfdjA0dk0ySGVkYkFtMXNZclNkNFpsT0xZaFFtN1dSb25RV3c2Z2JVbk02Szg?oc=5",
+    "press": "연합뉴스TV",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/17/f8486b574c561e02.webp",
     "section": "정치",
     "score": 0.0,
-    "mentions": 1,
+    "mentions": 5,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -1363,7 +1465,7 @@
    "prec": 0,
    "detc": 0,
    "expc": 3,
-   "bill": 1,
+   "bill": 2,
    "news": 0
   },
   "inheritance": {
