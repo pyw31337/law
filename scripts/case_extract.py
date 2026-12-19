@@ -19,7 +19,12 @@ from __future__ import annotations
 
 import html
 import re
-from typing import Any, Iterable
+from typing import Any
+
+try:
+    from evidence_span import evidence_span
+except ImportError:  # 패키지로 실행될 때
+    from scripts.evidence_span import evidence_span, Iterable
 
 # ------------------------------------------------------------------ 기본 정리
 _TAG = re.compile(r"<[^>]+>")
@@ -697,6 +702,8 @@ def analyse(text: str, case_no: str, court: str, title: str, decided: str,
         "has_order": bool(order),
         "order_excerpt": sent["order"][:420],
         "facts_excerpt": one_line(sections(body).get("이유", "") or "", 200),
+        "order_span": evidence_span(body, sent["order"][:420]),
+        "facts_span": evidence_span(body, (sections(body).get("이유", "") or "")[:200]),
     }
 
 
