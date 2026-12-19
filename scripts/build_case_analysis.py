@@ -368,6 +368,7 @@ def main() -> int:
             "persons": rec.get("persons") or {},
             "instance_sentences": [x for x in (rec.get("instance_sentences") or []) if x.get("instance") in (1, 2)][:5],
             "facts": (rec.get("facts_excerpt") or "")[:300],
+            "order_span": rec.get("order_span"), "facts_span": rec.get("facts_span"),
             "text_len": rec.get("text_len") or 0,
             "news": news.get(rec["seq"]) or [],
             "title": (rec.get("title") or "")[:120], "court": rec.get("court") or "",
