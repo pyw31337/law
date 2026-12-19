@@ -1,0 +1,22 @@
+{
+  "schema": "evidence-span/v1",
+  "additive": true,
+  "missing_reasons": [
+    "SOURCE_ABSENT",
+    "QUOTE_NOT_FOUND",
+    "CONDITION_ABSENT",
+    "FIELD_ABSENT"
+  ],
+  "golden_cases": [
+    {
+      "source": "보험금을 지급한다. 다만 고의인 경우 제외한다.",
+      "quote": "보험금을 지급한다.",
+      "start": 0
+    },
+    {
+      "source": "원문",
+      "quote": "없는 인용",
+      "missing_reason": "QUOTE_NOT_FOUND"
+    }
+  ]
+}

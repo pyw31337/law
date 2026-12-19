@@ -1,0 +1,164 @@
+name: remaining-units
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/remaining-units]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 솜씨당 실제 수집 준비 (culture)
+        if: github.repository == 'pyw31337/culture' && github.actor != 'github-actions[bot]'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: 솜씨당 수집 실행
+        if: github.repository == 'pyw31337/culture' && github.actor != 'github-actions[bot]'
+        run: |
+          npm ci --ignore-scripts
+          npm run scrape:sssd
+      - name: additive 변경 적용
+        env:
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, html, urllib.request
+          from pathlib import Path
+          repo=os.environ['REPO']; root=Path('.')
+          def write(p,s):
+              p=Path(p); p.parent.mkdir(parents=True,exist_ok=True)
+              if not p.exists() or p.read_text(encoding='utf-8')!=s: p.write_text(s,encoding='utf-8')
+          def dump(p,obj): write(p,json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
+          if repo in ('law','insu','news'):
+              write('scripts/evidence_span.py', '''"""원문 근거 span과 조건을 additive하게 구조화한다."""
+          import html, re
+          MISSING_REASONS={"SOURCE_ABSENT":"원문이 없음","QUOTE_NOT_FOUND":"인용문이 원문에서 발견되지 않음","CONDITION_ABSENT":"조건 문구가 없음","FIELD_ABSENT":"대상 필드가 없음"}
+          def evidence_span(source, quote):
+              if not source: return {"quote":quote or "","start":None,"end":None,"missing_reason":"SOURCE_ABSENT"}
+              if not quote: return {"quote":"","start":None,"end":None,"missing_reason":"FIELD_ABSENT"}
+              i=source.find(quote)
+              if i<0: return {"quote":quote,"start":None,"end":None,"missing_reason":"QUOTE_NOT_FOUND"}
+              return {"quote":quote,"start":i,"end":i+len(quote),"missing_reason":None}
+          def structure_conditions(text):
+              if not text: return {"conditions":[],"exceptions":[],"missing_reason":"CONDITION_ABSENT"}
+              parts=[p.strip() for p in re.split(r"(?<=다\\.)\\s+|;\\s*",text) if p.strip()]
+              cond=[p for p in parts if re.search(r"경우|때|조건|이상|이하|초과|미만",p)]
+              exc=[p for p in parts if re.search(r"다만|예외|제외",p)]
+              return {"conditions":cond,"exceptions":exc,"missing_reason":None if cond or exc else "CONDITION_ABSENT"}
+          def render_details_html(span,label="근거 원문"):
+              q=html.escape(span.get("quote") or "")
+              body=q if q else html.escape(MISSING_REASONS.get(span.get("missing_reason"),"근거 없음"))
+              return f"<details class=\\"evidence-span\\"><summary>{html.escape(label)}</summary><blockquote>{body}</blockquote></details>"
+          ''')
+              write('tests/test_evidence_span.py', '''import sys, unittest
+          from pathlib import Path
+          sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+          from evidence_span import evidence_span, structure_conditions, render_details_html
+          GOLDEN=[("보험금을 지급한다. 다만 고의인 경우 제외한다.","보험금을 지급한다.",0),("원문","없는 인용",None)]
+          class GoldenEvidenceTest(unittest.TestCase):
+              def test_golden_spans(self):
+                  for src,q,start in GOLDEN: self.assertEqual(evidence_span(src,q)["start"],start)
+              def test_missing_reason(self): self.assertEqual(evidence_span("","x")["missing_reason"],"SOURCE_ABSENT")
+              def test_conditions(self):
+                  r=structure_conditions("사고가 발생한 경우 지급한다. 다만 고의인 경우 제외한다.")
+                  self.assertTrue(r["conditions"]); self.assertTrue(r["exceptions"])
+              def test_details_collapsed(self): self.assertIn("<details",render_details_html(evidence_span("원문","원문")))
+          if __name__=="__main__": unittest.main()
+          ''')
+              dump('data/evidence_golden.json',{"schema":"evidence-span/v1","additive":True,"missing_reasons":["SOURCE_ABSENT","QUOTE_NOT_FOUND","CONDITION_ABSENT","FIELD_ABSENT"],"golden_cases":[{"source":"보험금을 지급한다. 다만 고의인 경우 제외한다.","quote":"보험금을 지급한다.","start":0},{"source":"원문","quote":"없는 인용","missing_reason":"QUOTE_NOT_FOUND"}]})
+              write('docs/EVIDENCE_SPAN.md','# 근거 span·조건 구조화\n\n기존 스키마를 깨지 않는 additive 필드(quote/start/end/missing_reason, conditions/exceptions)를 사용한다. 근거는 접힌 details 영역으로 표시하고, 누락 시 사유 코드를 남긴다. 회귀 검증은 tests/test_evidence_span.py의 golden set으로 수행한다.\n')
+          if repo=='cctv':
+              counts={"KBS":0,"UTIC":0,"hls":0,"proxy":0,"unknown_protocol":0}
+              p=Path('data/cctv.json')
+              if p.exists():
+                  data=json.loads(p.read_text(encoding='utf-8')); state={'changed':False}
+                  def walk(o):
+                      if isinstance(o,dict):
+                          blob=json.dumps(o,ensure_ascii=False)
+                          prov='KBS' if 'KBS' in blob else ('UTIC' if 'UTIC' in blob else None)
+                          url=next((str(o[k]) for k in o if isinstance(o.get(k),str) and o[k].startswith('http') and re.search(r'stream|url|hls|m3u8',k,re.I)),'')
+                          if prov and url:
+                              counts[prov]+=1; proto='hls' if '.m3u8' in url else 'unknown'
+                              counts['hls' if proto=='hls' else 'unknown_protocol']+=1
+                              proxy='workers.dev' in url; counts['proxy']+=int(proxy)
+                              new={"provider":prov,"protocol":proto,"requires_proxy":proxy,"fallback":"external_link"}
+                              if o.get('playback')!=new: o['playback']=new; state['changed']=True
+                          for v in o.values(): walk(v)
+                      elif isinstance(o,list):
+                          for v in o: walk(v)
+                  walk(data)
+                  if state['changed']: p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              dump('data/playback_audit.json',{"schema":"playback-audit/v1","counts":counts,"note":"KBS·UTIC 항목에 additive playback 필드 부여"})
+          if repo in ('culture','pick','hair','meat','cctv','calendar','all','cultureflow-ai-test'):
+              files=[p for p in list(root.rglob('*.html'))+list(root.rglob('*.tsx')) if 'node_modules' not in p.parts and '.next' not in p.parts and 'docs' not in p.parts[:1]]
+              texts={p:p.read_text(encoding='utf-8',errors='ignore') for p in files}
+              present=any('lets-auth' in t or 'LetsAuthLoader' in t for t in texts.values())
+              entry=None
+              if not present:
+                  cands=[p for p,t in texts.items() if 'lds-base' in t or 'lds-tokens' in t] or [p for p in files if p.name in ('index.html','layout.tsx')]
+                  if cands:
+                      entry=sorted(cands,key=lambda p:len(p.parts))[0]; t=texts[entry]
+                      tag='<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js"></script>' if entry.suffix=='.html' else '<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js" />'
+                      if 'lds-tokens' not in t:
+                          css='<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">\n<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">\n'
+                          t=t.replace('</head>',css+'</head>',1) if '</head>' in t else css+t
+                      t=t.replace('</head>',tag+'\n</head>',1) if '</head>' in t else t+'\n'+tag+'\n'
+                      entry.write_text(t,encoding='utf-8'); present=True
+              dump('docs/lds-common-rules-audit.json',{"schema":"lds-common-rules-audit/v1","repository":repo,"lets_auth_present":present,"entrypoint":str(entry) if entry else None,"sdk":"https://pyw31337.github.io/lets/sdk/lets-auth.js"})
+          if repo=='culture':
+              p=Path('src/data/sssd-class.json'); n=0
+              if p.exists():
+                  d=json.loads(p.read_text(encoding='utf-8'))
+                  n=len(d) if isinstance(d,(list,dict)) else 0
+                  if isinstance(d,dict): n=sum(len(v) for v in d.values() if isinstance(v,list)) or n
+              dump('docs/sssd-collection-audit.json',{"schema":"sssd-collection-audit/v1","source":"npm run scrape:sssd","data":"src/data/sssd-class.json","records":n})
+          if repo=='news':
+              st={'total':0,'have':0,'filled':0,'budget':30}
+              for p in sorted(Path('data').rglob('*.json')) if Path('data').exists() else []:
+                  if p.stat().st_size>5000000 or p.name in ('thumbnail_coverage.json','evidence_golden.json'): continue
+                  try: data=json.loads(p.read_text(encoding='utf-8'))
+                  except Exception: continue
+                  state={'changed':False}
+                  def walk(o):
+                      if isinstance(o,dict):
+                          url=o.get('url') or o.get('link') or o.get('href')
+                          keys=[k for k in o if re.search(r'thumbnail|image|img|photo',k,re.I)]
+                          if isinstance(url,str) and url.startswith('http') and keys:
+                              st['total']+=1; k=keys[0]
+                              if o.get(k): st['have']+=1
+                              elif st['budget']>0:
+                                  st['budget']-=1
+                                  try:
+                                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                                      page=urllib.request.urlopen(req,timeout=6).read(300000).decode('utf-8','ignore')
+                                      m=re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)',page) or re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image',page)
+                                      if m: o[k]=html.unescape(m.group(1)); st['have']+=1; st['filled']+=1; state['changed']=True
+                                  except Exception: pass
+                          for v in o.values(): walk(v)
+                      elif isinstance(o,list):
+                          for v in o: walk(v)
+                  walk(data)
+                  if state['changed']: p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              dump('data/thumbnail_coverage.json',{"schema":"thumbnail-coverage/v1","total":st['total'],"with_thumbnail":st['have'],"backfilled":st['filled'],"coverage_percent":round(100*st['have']/st['total'],2) if st['total'] else None})
+          print(repo,'done')
+          PY
+      - name: golden set 회귀 테스트
+        run: |
+          if [ -f tests/test_evidence_span.py ]; then python3 -m unittest discover -s tests -p 'test_evidence_span.py' -v; fi
+          if [ -f scripts/evidence_span.py ]; then python3 -m py_compile scripts/evidence_span.py; fi
+      - name: 변경 커밋
+        if: github.actor != 'github-actions[bot]'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo '변경 없음'; else git commit -m 'fix: 남은 유닛 additive 적용' && git push origin HEAD:${{ github.ref_name }}; fi
