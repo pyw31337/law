@@ -3,10 +3,10 @@
  "service_id": "law",
  "service_name": "렛츠로",
  "repo": "pyw31337/law",
- "generated_at": "2026-12-19T12:03:41+00:00",
+ "generated_at": "2026-12-19T17:03:35+00:00",
  "build": {
-  "id": "20635c4aa1fb",
-  "built_at": "2026-12-19T12:03:41+00:00"
+  "id": "e08744410ec9",
+  "built_at": "2026-12-19T17:03:35+00:00"
  },
  "overall": {
   "level": "ok",
@@ -60,7 +60,7 @@
    "bytes": 471509,
    "records": 733,
    "last_at": "2026-12-19T07:32:30.639324+09:00",
-   "age_hours": 13.5,
+   "age_hours": 18.5,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -74,7 +74,7 @@
    "bytes": 640568,
    "records": 120,
    "last_at": "2026-12-19T07:32:30.639324+09:00",
-   "age_hours": 13.5,
+   "age_hours": 18.5,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -88,7 +88,7 @@
    "bytes": 324388,
    "records": 66,
    "last_at": "2026-12-19T07:41:27+09:00",
-   "age_hours": 13.4,
+   "age_hours": 18.4,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -102,7 +102,7 @@
    "bytes": 47607808,
    "records": 59,
    "last_at": "2026-12-18T23:09:04Z",
-   "age_hours": 12.9,
+   "age_hours": 17.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -116,7 +116,7 @@
    "bytes": 47607808,
    "records": 9619,
    "last_at": "2026-12-18T23:09:04Z",
-   "age_hours": 12.9,
+   "age_hours": 17.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -130,7 +130,7 @@
    "bytes": 47607808,
    "records": 15,
    "last_at": "2026-12-18T23:09:04Z",
-   "age_hours": 12.9,
+   "age_hours": 17.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -144,7 +144,7 @@
    "bytes": 114163712,
    "records": 259308,
    "last_at": "2026-12-18T23:09:04Z",
-   "age_hours": 12.9,
+   "age_hours": 17.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -158,7 +158,7 @@
    "bytes": 6959,
    "records": 16,
    "last_at": "2026-12-03T09:28:00.900001+09:00",
-   "age_hours": 395.6,
+   "age_hours": 400.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -172,7 +172,7 @@
    "bytes": 21384,
    "records": 8,
    "last_at": "2026-11-18T13:29:00+09:00",
-   "age_hours": 751.6,
+   "age_hours": 756.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -187,7 +187,7 @@
    "bytes": 3541,
    "records": 6,
    "last_at": "2026-12-03T00:22:33.161069+09:00",
-   "age_hours": 404.7,
+   "age_hours": 409.7,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -201,7 +201,7 @@
    "bytes": 1537,
    "records": null,
    "last_at": "2026-12-08T08:15:44+09:00",
-   "age_hours": 276.8,
+   "age_hours": 281.8,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -219,7 +219,7 @@
    "id": "bills-fresh",
    "label": "국회 법안(열린국회정보) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 14시간 전"
+   "detail": "마지막 커밋 18시간 전"
   },
   {
    "id": "lawgo",
@@ -231,7 +231,7 @@
    "id": "lawgo-fresh",
    "label": "법제처 최신 판례(동기화) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 14시간 전"
+   "detail": "마지막 커밋 18시간 전"
   },
   {
    "id": "precedents",
@@ -243,7 +243,7 @@
    "id": "precedents-fresh",
    "label": "판례 모음(precedents_db) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 13시간 전"
+   "detail": "마지막 커밋 18시간 전"
   },
   {
    "id": "db-statutes",
@@ -326,7 +326,7 @@
    }
   },
   "last_success_at": "2026-12-18T23:09:02.087753+00:00",
-  "age_hours": 12.9,
+  "age_hours": 17.9,
   "observed_at": "2026-12-18T23:09:02.087753+00:00",
   "run_id": "law-20261218T230902Z",
   "counts": {
@@ -349,13 +349,13 @@
  "workflow_filter": "Ingestion|Deploy",
  "issues": [],
  "storage": {
-  "bytes": 397996328,
+  "bytes": 397996339,
   "limit_bytes": 1000000000,
   "breakdown": {
    "법령 원장 DB": 114163712,
    "수집 자료(JSON)": 20341922,
    "관측·원본": 4828,
-   "기타": 263485866
+   "기타": 263485877
   }
  },
  "links": {
