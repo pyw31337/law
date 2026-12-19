@@ -2,7 +2,8 @@
 #anTabs { margin-top: var(--lds-sp-6, 24px); }
 /* 심급 목록이 좁은 화면에서 가로로 밀려 나가지 않게 한다 */
 #viewChain, #viewSentence { min-width: 0; }
-.an-tabs-wrap { display: flex; align-items: center; gap: var(--lds-sp-5, 20px); }
+.an-tabs-wrap { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); }
+.an-tabs-wrap button { min-width: 44px; padding-left: var(--lds-sp-2, 8px); padding-right: var(--lds-sp-2, 8px); justify-content: center; }   /* 상단 탭 터치 타깃 44px */
 .an-filters { padding: var(--lds-sp-4, 16px) 0 var(--lds-sp-2, 8px); border-bottom: 1px solid var(--line); }
 .an-grades { display: flex; gap: var(--lds-sp-2, 8px); overflow-x: auto; scrollbar-width: none; padding-bottom: var(--lds-sp-3, 12px); }
 .an-grades::-webkit-scrollbar { display: none; }

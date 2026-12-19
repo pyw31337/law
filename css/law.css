@@ -532,11 +532,24 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
   .fcols { grid-template-columns: 1fr; }
   .tools-tabs button { font-size: var(--lds-fs-body, 15px); flex-direction: column; gap: var(--lds-sp-1, 4px); }
   .scn { grid-template-columns: 1fr; }
+  .scn > button { display: block; width: 100%; min-width: 0; }   /* 좁은 폭에서 분류·제목·설명 3열 압축 붕괴 방지: 세로로 쌓는다 */
   .scn .cases { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
   .cat-bars .mb { grid-template-columns: 104px minmax(0, 1fr) 24px; }
   .mcard .mb-in { padding: var(--lds-sp-6, 24px) var(--lds-sp-5, 20px) var(--lds-sp-5, 20px); }
   .mcard h3 { font-size: var(--lds-fs-h3, 20px); }
   .modal { padding: var(--lds-sp-3, 12px); }
+}
+
+/* 2026-12-19 UI 감사 — 768px(중간 폭)에서도 분쟁 행 버튼이 가로 3열로 찌그러지지 않게 */
+@media (max-width: 960px) {
+  .scn > button { display: block; width: 100%; min-width: 0; }
+  body[data-page="statutes"] .art, body[data-page="statutes"] .law-list button { scroll-margin-top: calc(var(--header-h) + 84px); }
+}
+/* 320px — 비교공시 기준 ⓘ 가 헤더 오른쪽으로 밀려 화면 밖으로 나가지 않게 줄바꿈 */
+@media (max-width: 640px) {
+  .sec-h { flex-wrap: wrap; align-items: flex-start; row-gap: var(--lds-sp-1, 4px); }
+  .sec-h > div { min-width: 0; }
+  .sec-h .more { white-space: normal; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -692,7 +705,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .page-head .counts b { font-size: var(--lds-fs-lg, 17px); color: var(--ink); font-weight: 700; margin-right: 3px; font-variant-numeric: tabular-nums; }
 
 /* 필터 바 */
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px); padding: var(--lds-sp-4, 16px) 0; border-bottom: 1px solid var(--line); position: sticky; top: var(--header-h); background: color-mix(in srgb, var(--bg-page, #fff) 96%, transparent); z-index: 20; backdrop-filter: blur(8px); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px); padding: var(--lds-sp-4, 16px) 0; border-bottom: 1px solid var(--line); position: sticky; top: var(--header-h); background: var(--bg-page, #fff); z-index: 20; }
 .filters .seg { border: 0; margin: 0; gap: var(--lds-sp-5, 20px); flex: 0 0 auto; }
 .filters .seg button { padding: var(--lds-sp-2, 8px) 0 var(--lds-sp-2, 8px); }
 .filters .grow { flex: 1 1 260px; display: flex; align-items: center; gap: var(--lds-sp-2, 8px); min-width: 0; }
