@@ -223,10 +223,13 @@ def trend_table(rows: list[dict]) -> dict:
             continue
         cell = table.setdefault(crime, {}).setdefault(dec, {"n": 0, "years": [], "suspended": 0, "life": 0, "over10": 0})
         cell["n"] += 1
-        cell["years"].append(float(s["years"]))
+        # 무기징역의 내부 표기 99년은 기간이 아니다. 평균·중앙값·최댓값에 섞지 않고 건수(life)로만 센다.
+        is_life = bool(s.get("life")) or float(s["years"]) >= 99
+        if not is_life and not s.get("suspended"):
+            cell["years"].append(float(s["years"]))
         cell["suspended"] += 1 if s.get("suspended") else 0
-        cell["life"] += 1 if s.get("life") else 0
-        cell["over10"] += 1 if float(s["years"]) >= 10 else 0
+        cell["life"] += 1 if is_life else 0
+        cell["over10"] += 1 if is_life or float(s["years"]) >= 10 else 0
     out = {}
     for crime, decades in table.items():
         if sum(v["n"] for v in decades.values()) < 3:
@@ -234,10 +237,10 @@ def trend_table(rows: list[dict]) -> dict:
         out[crime] = {}
         for dec, v in sorted(decades.items()):
             out[crime][dec] = {
-                "n": v["n"],
+                "n": v["n"], "finite_n": len(v["years"]),
                 "median": median(v["years"]),
-                "mean": round(sum(v["years"]) / len(v["years"]), 2),
-                "max": max(v["years"]),
+                "mean": round(sum(v["years"]) / len(v["years"]), 2) if v["years"] else None,
+                "max": max(v["years"]) if v["years"] else None,
                 "suspended_rate": round(100 * v["suspended"] / v["n"], 1) if v["n"] else 0,
                 "over10_rate": round(100 * v["over10"] / v["n"], 1) if v["n"] else 0,
                 "life": v["life"],
@@ -496,7 +499,7 @@ def main() -> int:
         ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "trends.json").write_text(json.dumps({
         "schema": "letslaw.analysis.trends.v1", "generated_at": meta["generated_at"],
-        "basis": "사건별 대표 심급(1심 우선)의 선고형", "trends": trends}, ensure_ascii=False, indent=1),
+        "basis": "사건별 대표 심급(1심 우선) 주문의 최고 선고형 · 평균·중앙값은 무기징역(건수로만 표시)과 집행유예를 제외한 유기 실형(finite_n) 기준", "trends": trends}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     (OUT / "featured.json").write_text(json.dumps({
         "schema": "letslaw.analysis.featured.v1", "generated_at": meta["generated_at"], **featured},
