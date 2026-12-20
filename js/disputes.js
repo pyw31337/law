@@ -62,6 +62,8 @@
 
   async function boot() {
     L.mountChrome('disputes');
+    L.bindPull($('#scnList'));   // §32-7
+    ['#scnList', '#kliaTable', '#insuPrec'].forEach(sel => { const el = $(sel); if (el && !el.children.length && !el.textContent.trim()) el.innerHTML = L.skel(3); });
     const [linked, klia] = await Promise.all([
       json('data/linked_feeds.json').catch(() => null),
       json('data/klia_payout_disclosure.json').catch(() => null),
@@ -69,13 +71,14 @@
     S.insu = linked?.insu || S.insu;
     S.klia = klia;
     const cited = (S.insu.scenarios || []).filter(s => (s.cases || []).length).length;
-    $('#pageCounts').innerHTML = `<span><b class="num">${fmtN((S.insu.scenarios || []).length)}</b>건 분쟁 사례</span><span><b class="num">${fmtN(cited)}</b>건 판례 인용</span><span><b class="num">${fmtN((S.klia?.rows || []).filter(r => r.insurer !== '합계').length)}</b>개사 지급 공시</span><span><b class="num">${fmtN((S.insu.precedents || []).length)}</b>건 보험 관련 판례</span>`;
+    $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${(S.insu.scenarios || []).length}">0</b>건 분쟁 사례</span><span><b class="num" data-roll="${cited}">0</b>건 판례 인용</span><span><b class="num" data-roll="${(S.klia?.rows || []).filter(r => r.insurer !== '합계').length}">0</b>개사 지급 공시</span><span><b class="num" data-roll="${(S.insu.precedents || []).length}">0</b>건 보험 관련 판례</span>`;
+    L.rollNumbers($('#pageCounts'));
     drawCats(); drawScn(); drawKlia(); drawPrec();
     document.addEventListener('click', e => {
       const c = e.target.closest('[data-cat]');
       if (c) { S.cat = c.dataset.cat; S.all = false; drawCats(); drawScn(); return; }
       const s = e.target.closest('[data-scn]');
-      if (s) { openScn(s.dataset.scn); return; }
+      if (s) { L.motionOpen(s, () => openScn(s.dataset.scn)); return; }
       if (e.target.closest('[data-more]')) { S.all = true; drawScn(); }
     });
     L.boot();

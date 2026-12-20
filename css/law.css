@@ -444,8 +444,14 @@ button.tag-c:hover { background: var(--blue); color: #fff; }
 .res-head small { font-size: var(--lds-fs-sm, 13px); color: var(--mute); font-weight: 500; }
 
 /* ------------------------------------------------------------------ modal */
-.modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: var(--lds-sp-6, 24px); background: rgba(15, 23, 42, .5); }
-.modal.on { display: flex; }
+.modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: var(--lds-sp-6, 24px); background: var(--lds-scrim, rgba(15, 23, 42, .5)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); }
+.modal.on { display: flex; animation: lawBdIn var(--lds-dur-micro, 180ms) ease both; }
+@keyframes lawBdIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .modal.on { animation: none; } }
+/* §32-1 좋아요 하트 — 상세 모달 안 버튼은 44px 터치 + 라인 버튼 모양 */
+.mcard .mact .lauth-like { width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: var(--lds-r-sm, 6px); background: var(--surface, #fff); color: var(--ink-2); }
+.mcard .mact .lauth-like .lauth-i { width: 20px; height: 20px; }
+.mcard .mact .lauth-like.on { color: var(--lds-heart, #e0245e); border-color: var(--lds-heart, #e0245e); }
 .mcard { position: relative; width: min(760px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: var(--surface, #fff); border-radius: var(--lds-r-lg, 16px); box-shadow: var(--shadow-float); }
 .mcard .mimg { aspect-ratio: 21 / 9; overflow: hidden; background: var(--blue-50); }
 .mcard .mimg img { width: 100%; height: 100%; object-fit: cover; }
@@ -754,8 +760,9 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .stat-strip .n small { font-size: var(--lds-fs-body, 15px); color: var(--mute); font-weight: 600; margin-left: 3px; }
 
 /* 전체 검색 오버레이 */
-.search-overlay { position: fixed; inset: 0; z-index: 120; display: none; background: rgba(15,23,42,.45); backdrop-filter: blur(2px); padding: 6vh var(--lds-sp-4, 16px) 0; }
-.search-overlay.on { display: block; }
+.search-overlay { position: fixed; inset: 0; z-index: 120; display: none; background: var(--lds-scrim, rgba(15,23,42,.45)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); padding: 6vh var(--lds-sp-4, 16px) 0; }
+.search-overlay.on { display: block; animation: lawBdIn var(--lds-dur-micro, 180ms) ease both; }
+@media (prefers-reduced-motion: reduce) { .search-overlay.on { animation: none; } }
 .search-panel { max-width: 860px; margin: 0 auto; background: var(--surface, #fff); border-radius: var(--lds-r-lg, 16px); box-shadow: var(--shadow-float); overflow: hidden; display: flex; flex-direction: column; max-height: 84vh; }
 .search-bar { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px); border-bottom: 1px solid var(--line); }
 .search-bar .ic { color: var(--blue); width: 20px; height: 20px; }

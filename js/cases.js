@@ -17,7 +17,8 @@
     const t = m.totals;
     $('#pageCounts').innerHTML = [
       ['판례', t.prec], ['헌재 결정', t.detc], ['법령해석', t.expc], ['행정심판', t.decc], ['국회 의안', t.bill],
-    ].map(([k, n]) => `<span><b class="num">${fmtN(n)}</b>${k}</span>`).join('');
+    ].map(([k, n]) => `<span><b class="num" data-roll="${n}">0</b>${k}</span>`).join('');
+    L.rollNumbers($('#pageCounts'));
   }
 
   function renderTabs() {
@@ -86,7 +87,7 @@
     const box = $('#list');
     const html = visible.map(L.rowHTML).join('');
     if (append) box.insertAdjacentHTML('beforeend', html);
-    else if (!html && S.searching) box.innerHTML = `<p class="empty" role="status">‘${esc(S.q)}’을(를) 전체 색인에서 찾는 중입니다…</p>`;
+    else if (!html && S.searching) box.innerHTML = `${L.skel(4)}<p class="empty" role="status">‘${esc(S.q)}’을(를) 전체 색인에서 찾는 중입니다…</p>`;
     else if (!html && S.searchError) box.innerHTML = `<p class="empty" role="alert">검색 색인을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-search>다시 시도</button></p>`;
     else if (!html && S.q) box.innerHTML = `<p class="empty">‘${esc(S.q)}’에 맞는 판례·결정이 없습니다. 단어를 줄이거나 다른 표현으로 찾아보세요(예: 전세금 → 보증금).<br><button type="button" class="btn-retry" data-clear-search>검색어 지우기</button></p>`;
     else box.innerHTML = html || `<p class="empty">조건에 맞는 자료가 없습니다. 검색어를 줄이거나 유형·연도를 바꿔 보세요.</p>`;
@@ -129,7 +130,8 @@
   async function loadAll() {
     if (S.loading) return;
     S.loading = true;
-    $('#list').innerHTML = '<p class="empty">자료를 불러오는 중…</p>';
+    $('#list').innerHTML = L.skel(5);
+    $('#listMeta').innerHTML = '<span role="status">자료를 불러오는 중…</span>';
     try {
       if (S.topic) {
         const data = await json(`data/archive/t/${S.topic.id}.json`);
@@ -198,6 +200,7 @@
 
   async function boot() {
     L.mountChrome('cases');
+    L.bindPull($('#list'));   // §32-7 당기면 늘어나기
     document.addEventListener('click', e => {
       if (e.target.closest('[data-more]')) { S.shown += PAGE; drawList(true); }
       if (e.target.closest('[data-retry-load]')) { loadAll(); return; }

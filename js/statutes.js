@@ -69,7 +69,7 @@
     if (!id) return;
     S.lawId = id; S.artShown = 80; S.artQ = '';
     drawLawList();
-    $('#lawBody').innerHTML = '<p class="empty">조문을 불러오는 중…</p>';
+    $('#lawBody').innerHTML = L.skel(3);
     try {
       if (!S.laws[id]) S.laws[id] = await json(`data/archive/law/${id}.json`);
       S.law = S.laws[id];
@@ -113,6 +113,9 @@
   /* ------------------------------------------------------------ 시작 */
   async function boot() {
     L.mountChrome('statutes');
+    L.bindPull($('#lawBody')); L.bindPull($('#billList'));
+    if ($('#lawList') && !$('#lawList').children.length) $('#lawList').innerHTML = L.skel(5);
+    if ($('#billList')) $('#billList').innerHTML = L.skel(4);
     const [manifest, statutes, bills] = await Promise.all([
       json('data/archive/manifest.json').catch(() => null),
       json('data/archive/statutes.json').catch(() => null),
@@ -122,7 +125,8 @@
     L.showFreshness(S.manifest);
     if (S.manifest) {
       const t = S.manifest.totals;
-      $('#pageCounts').innerHTML = `<span><b class="num">${fmtN(t.statutes)}</b>개 법령</span><span><b class="num">${fmtN(t.articles)}</b>개 조문</span><span><b class="num">${fmtN(t.bill)}</b>건 의안</span>`;
+      $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${t.statutes}">0</b>개 법령</span><span><b class="num" data-roll="${t.articles}">0</b>개 조문</span><span><b class="num" data-roll="${t.bill}">0</b>건 의안</span>`;
+      L.rollNumbers($('#pageCounts'));
     }
     drawLawList();
     setupBillFilters();
@@ -130,7 +134,7 @@
 
     document.addEventListener('click', e => {
       const lb = e.target.closest('[data-law]');
-      if (lb) { selectLaw(lb.dataset.law); return; }
+      if (lb) { L.motionOpen(lb, () => selectLaw(lb.dataset.law), '#lawBody'); return; }
       if (e.target.closest('[data-retry-law]')) { selectLaw(S.lawId, false); return; }
       if (e.target.closest('[data-retry-boot]')) { location.reload(); return; }
       if (e.target.closest('[data-more-arts]')) { S.artShown += 80; drawLaw(); return; }

@@ -15,7 +15,7 @@
     $('#peopleGrid').innerHTML = ppl.map(p => {
       const n = newsById((p.news || [])[0]);
       return `<button class="person" type="button" data-person="${esc(p.id)}">
-        <span class="ph">${p.photo ? `<img src="${esc(safeUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${esc(Array.from(p.name)[0])}'))">` : esc(Array.from(p.name)[0])}</span>
+        <span class="ph">${p.photo ? `<img src="${esc(safeUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" data-lds-blur onerror="this.replaceWith(document.createTextNode('${esc(Array.from(p.name)[0])}'))">` : esc(Array.from(p.name)[0])}</span>
         <span><b>${esc(p.name)}</b><span class="role">${esc((p.role || '').split(',')[0])}</span>
           <span class="hl">${esc(n ? n.title : '')}</span>
           <span class="tags">${(p.concepts || []).slice(0, 3).map(conceptById).filter(Boolean).map(c => `<span class="tag-c">${esc(c.name)}</span>`).join('')}</span></span></button>`;
@@ -28,7 +28,7 @@
     const cs = (p.concepts || []).map(conceptById).filter(Boolean);
     L.openModal(`<div class="mb-in">
       <div style="display:flex;gap:18px;align-items:center;margin-right:40px">
-        <span class="person" style="padding:0;border:0;display:block;width:auto"><span class="ph" style="width:88px;height:88px">${p.photo ? `<img src="${esc(safeUrl(p.photo))}" alt="" referrerpolicy="no-referrer">` : esc(Array.from(p.name)[0])}</span></span>
+        <span class="person" style="padding:0;border:0;display:block;width:auto"><span class="ph" style="width:88px;height:88px">${p.photo ? `<img src="${esc(safeUrl(p.photo))}" alt="" width="88" height="88" referrerpolicy="no-referrer" data-lds-blur>` : esc(Array.from(p.name)[0])}</span></span>
         <div><div class="mk">인물·법조인맥</div><h3 id="mTitle" style="margin:4px 0">${esc(p.name)}</h3><div class="mm"><span>${esc(p.role)}</span>${p.category ? `<span>${esc(p.category)}</span>` : ''}</div></div>
       </div>
       <div class="issue-block"><h4>${ic('news')}관련 기사 ${ns.length}건</h4><div class="rows" style="margin-top:10px">${ns.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener"><span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(n.title)}</span><span class="rs"><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('')}</div></div>
@@ -90,6 +90,9 @@
 
   async function boot() {
     L.mountChrome('people');
+    L.bindPull($('#judgeList'));   // §32-7
+    if ($('#peopleGrid') && !$('#peopleGrid').children.length) $('#peopleGrid').innerHTML = L.skel(3);
+    if ($('#judgeList') && !$('#judgeList').children.length) $('#judgeList').innerHTML = L.skel(4);
     const [linked, concepts, judges] = await Promise.all([
       json('data/linked_feeds.json').catch(() => null),
       json('data/legal_concepts.json').catch(() => null),
@@ -98,15 +101,16 @@
     S.linked = linked || S.linked;
     S.concepts = concepts?.concepts || [];
     S.judges = judges || [];
-    $('#pageCounts').innerHTML = `<span><b class="num">${fmtN((S.linked.people.items || []).length)}</b>명 뉴스 인물</span><span><b class="num">${fmtN(S.judges.length)}</b>명 재판장 색인</span><span>${tip('기준: 공개 보도·공식 프로필', 'tip-d', '인물 기준')}</span>`;
+    $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${(S.linked.people.items || []).length}">0</b>명 뉴스 인물</span><span><b class="num" data-roll="${S.judges.length}">0</b>명 재판장 색인</span><span>${tip('기준: 공개 보도·공식 프로필', 'tip-d', '인물 기준')}</span>`;
+    L.rollNumbers($('#pageCounts'));
     drawPeople(); drawJudges();
     let t = 0;
     $('#judgeQ').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value; S.shown = 40; drawJudges(); }, 180); });
     document.addEventListener('click', e => {
       const p = e.target.closest('[data-person]');
-      if (p) { openPerson(p.dataset.person); return; }
+      if (p) { L.motionOpen(p, () => openPerson(p.dataset.person)); return; }
       const j = e.target.closest('[data-judge]');
-      if (j) { openJudge(j.dataset.judge); return; }
+      if (j) { L.motionOpen(j, () => openJudge(j.dataset.judge)); return; }
       if (e.target.closest('[data-more]')) { S.shown += 40; drawJudges(true); }
     });
     L.boot();

@@ -169,6 +169,7 @@
       ${penaltyBlock}
       ${caseBlock}
       <div class="mb-actions">
+        ${L.likeBtn('bill:' + billNo, { title: name, subtitle: status || '국회 의안', url: location.origin + location.pathname + `#no=${encodeURIComponent(billNo)}` })}
         ${link ? `<a class="btn line sm" href="${esc(link)}" target="_blank" rel="noopener">의안 원문 ${ic('ext', 'sm')}</a>` : ''}
         <a class="btn line sm" href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(promLaw || name)}" target="_blank" rel="noopener">국가법령정보 ${ic('ext', 'sm')}</a>
       </div>
@@ -194,7 +195,7 @@
 
   async function openBill(no) {
     let fallback = findRow(no);
-    L.openModal(`<div class="mb-in"><div class="mm"><span class="tag-c">불러오는 중</span></div><h2 id="mTitle">${esc(fallback ? fallback[1] : '법안')}</h2><p class="mb-sum muted">상세를 불러오고 있습니다…</p></div>`, `#no=${encodeURIComponent(no)}`);
+    L.openModal(`<div class="mb-in"><div class="mm"><span class="tag-c">불러오는 중</span></div><h2 id="mTitle">${esc(fallback ? fallback[1] : '법안')}</h2>${L.skel(3)}</div>`, `#no=${encodeURIComponent(no)}`);
     let d = null;
     try { d = (await ensureDetail(no))[no] || null; } catch (e) { d = null; }
     if (!d && !fallback) {
@@ -245,19 +246,21 @@
   function drawStats() {
     const s = S.summary;
     $('#ledgerStats').innerHTML = `
-      <div><div class="k">역대 법안</div><div class="n">${fmtN(s.bills_total)}<small>건</small></div></div>
-      <div><div class="k">특별법</div><div class="n">${fmtN((s.ages || []).reduce((a, x) => a + (x.special || 0), 0))}<small>건</small></div></div>
-      <div><div class="k">부동산</div><div class="n">${fmtN((s.ages || []).reduce((a, x) => a + (x.re || 0), 0))}<small>건</small></div></div>
-      <div><div class="k">공포</div><div class="n">${fmtN((s.ages || []).reduce((a, x) => a + (x.promulgated || 0), 0))}<small>건</small></div></div>
-      <div><div class="k">법령 요약</div><div class="n">${fmtN(s.digest_laws || 0)}<small>개 법령</small></div></div>`;
+      <div><div class="k">역대 법안</div><div class="n"><span data-roll="${s.bills_total}">0</span><small>건</small></div></div>
+      <div><div class="k">특별법</div><div class="n"><span data-roll="${(s.ages || []).reduce((a, x) => a + (x.special || 0), 0)}">0</span><small>건</small></div></div>
+      <div><div class="k">부동산</div><div class="n"><span data-roll="${(s.ages || []).reduce((a, x) => a + (x.re || 0), 0)}">0</span><small>건</small></div></div>
+      <div><div class="k">공포</div><div class="n"><span data-roll="${(s.ages || []).reduce((a, x) => a + (x.promulgated || 0), 0)}">0</span><small>건</small></div></div>
+      <div><div class="k">법령 요약</div><div class="n"><span data-roll="${s.digest_laws || 0}">0</span><small>개 법령</small></div></div>`;
     $('#ledgerStats').hidden = false;
-    $('#pageCounts').innerHTML = `<span><b class="num">${fmtN(s.bills_total)}</b>건 법안</span>
-      <span><b class="num">${fmtN((s.ages || []).length)}</b>개 대수</span>
-      <span>최근 120일 <b class="num">${fmtN(s.recent_alerts)}</b>건</span>`;
+    $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${s.bills_total}">0</b>건 법안</span>
+      <span><b class="num" data-roll="${(s.ages || []).length}">0</b>개 대수</span>
+      <span>최근 120일 <b class="num" data-roll="${s.recent_alerts}">0</b>건</span>`;
+    L.rollNumbers($('#ledgerStats')); L.rollNumbers($('#pageCounts'));
   }
 
   async function drawHighlights() {
     let data;
+    const hlBox = $('#highlights'); if (hlBox && !hlBox.children.length) hlBox.innerHTML = L.skel(2);
     try { data = await json('data/laws/highlights.json'); } catch (e) { $('#highlights').hidden = true; return; }
     const items = (data.bills || []).slice(0, 6);
     if (!items.length) { $('#highlights').hidden = true; return; }
@@ -285,6 +288,7 @@
 
   async function boot() {
     L.mountChrome('bills');
+    L.bindPull($('#ledgerList'));   // §32-7 당기면 늘어나기
     try {
       S.summary = await json('data/laws_ledger_summary.json');
     } catch (e) {
@@ -309,7 +313,7 @@
         await loadList(); return;
       }
       const row = e.target.closest('[data-no]');
-      if (row && !e.target.closest('a')) { openBill(row.dataset.no); return; }
+      if (row && !e.target.closest('a')) { L.motionOpen(row, () => openBill(row.dataset.no)); return; }
       if (e.target.closest('[data-more]')) { S.shown += 60; draw(); return; }
       if (e.target.closest('[data-close]')) { L.closeModal(); return; }
     });
@@ -337,6 +341,8 @@
   }
 
   async function loadList() {
+    const box = $('#ledgerList');
+    if (box && !(S.rows || []).length) box.innerHTML = L.skel(5);
     if (S.ageF !== 'all') await ensureAge(S.ageF);
     else if (S.scope === 'recent') await ensureRecent();
     else await ensureCore();

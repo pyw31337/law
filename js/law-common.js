@@ -10,6 +10,61 @@ window.LAW = (() => {
   const fmtN = n => Number(n || 0).toLocaleString('ko-KR');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------------------------------------------------------------- LDS v5.9 §32 마이크로인터랙션
+     애니메이션 CSS/JS 는 서비스에 복제하지 않고 공용 SDK(window.LDSMotion)만 부른다. */
+  const motion = () => window.LDSMotion || window.LdsMotion || null;
+  /* 32-2 그 자리에서 펼치기 — 누른 항목의 자리에서 상세 모달(#mcard)이 이어서 펼쳐진다. */
+  function motionOpen(src, fn, target = '#mcard') {
+    const m = motion();
+    if (m && m.expandInPlace && src && src.getBoundingClientRect) {
+      try { return m.expandInPlace(src, fn, { target }); } catch (e) { /* SDK 오류 시 바로 연다 */ }
+    }
+    return Promise.resolve().then(fn);
+  }
+  /* 32-5 숫자 굴리기 — data-roll="1234" 자리의 숫자를 0 에서 목표값으로 굴린다. */
+  function rollNumbers(root = document) {
+    const m = motion(); if (!m || !m.rollNumber) return;
+    root.querySelectorAll('[data-roll]').forEach(el => {
+      if (el.dataset.rolled) return;
+      el.dataset.rolled = '1';
+      const to = el.getAttribute('data-roll');
+      if (to == null || to === '') return;
+      const raw = String(to).replace(/,/g, '');
+      const n = Number(raw);
+      el.textContent = '0';
+      if (raw !== '' && isFinite(n)) m.rollNumber(el, n, { group: true });
+      else m.rollNumber(el, to);
+    });
+  }
+  /* 32-7 당기면 늘어나기 — 목록 컨테이너 전체를 내용으로 바인딩한다. */
+  function bindPull(el) {
+    const m = motion();
+    if (!el || !m || !m.bindPull || el.__ldsPullBound) return;
+    el.classList.add('lds-pull__content');
+    el.setAttribute('data-lds-pull', '64');
+    m.bindPull(el, { threshold: 64, content: el });
+  }
+  /* 32-6 뼈대 먼저 보이기 — 공용 .lds-skeleton 그룹 마크업 */
+  const skel = (rows = 4) => `<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">`
+    + `<span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>`
+    + Array.from({ length: rows }, () => `<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>`).join('')
+    + `</div>`;
+  /* 32-1 하트 터뜨리기 — 통합 로그인 SDK 좋아요 버튼에 공용 하트 버스트 훅을 붙인다. */
+  function likeBtn(key, opts = {}) {
+    const A = window.LetsAuth;
+    if (!A || typeof A.likeButton !== 'function' || !key) return '';
+    return A.likeButton(key, opts).replace('<button ', '<button data-lds-heart="true" ');
+  }
+  /* 로그인 상태에서 좋아요를 새로 누를 때 공용 하트 버스트를 띄운다.
+     lets-auth 의 좋아요 클릭 처리(캡처 단계)가 전파를 멈추므로 캡처 단계에서 먼저 터뜨린다. */
+  document.addEventListener('click', e => {
+    const hb = e.target && e.target.closest ? e.target.closest('[data-lds-heart]') : null;
+    if (!hb || hb.getAttribute('aria-pressed') === 'true') return;
+    if (window.LetsAuth && !window.LetsAuth.token) return;
+    const m = motion();
+    if (m && m.heartBurst) m.heartBurst(hb, { size: 60 });
+  }, true);
+
   /* 분석 정직 표기 가드 — 통계값(중앙값·비율 등)은 표본이 받쳐 줄 때만 보여 준다.
      n<10: 값 표시 금지(표본 부족만 표기) · 10≤n<30: 소표본 참고치로 약화 표시
      · 모든 값에 분모(n=) 병기. 원건수 자체는 사실값이라 이 가드 대상이 아니다. */
@@ -226,12 +281,12 @@ window.LAW = (() => {
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       ${caseFactsHTML(it)}
-      <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button></div>
+      <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button>${likeBtn(`${it.t}:${it.seq}`, { title: it.hl || it.title || '', subtitle: it.org || TYPE[it.t] || '', url: location.origin + location.pathname + `#item=${it.t}:${it.seq}` })}</div>
       ${it.t !== 'bill' ? `<div class="mact" style="margin-top:12px"><a class="btn line" href="tel:132">${ic('phone', 'sm')}무료 법률상담 132</a><a class="btn line" href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단 ${ic('ext', 'sm')}</a></div>` : ''}
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다</p>
     </div>`;
   }
-  function openItem(it) { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); }
+  function openItem(it, srcEl) { return motionOpen(srcEl, () => openModal(itemBody(it), `#item=${it.t}:${it.seq}`)); }
 
   /* ------------------------------------------------------------------ 목록 렌더 */
   /* 원문 죄명 나열 → 사람이 읽는 제목 (분석 화면과 같은 규칙) */
@@ -317,7 +372,7 @@ window.LAW = (() => {
     let el = $('#searchOverlay');
     if (el) return el;
     document.body.insertAdjacentHTML('beforeend', `
-      <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+      <div class="search-overlay lds-bd" id="searchOverlay" aria-hidden="true">
         <div class="search-panel" role="dialog" aria-modal="true" aria-label="판례·법령 검색">
           <div class="search-bar">${ic('search')}
             <input type="search" id="searchQ" placeholder="사건명·키워드로 찾기 — 전세사기, 보증금, 부당해고" aria-label="검색어">
@@ -335,13 +390,16 @@ window.LAW = (() => {
   async function openSearch(preset) {
     const el = searchShell();
     el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+    if (!el.dataset.loaded) $('#searchBody').innerHTML = skel(4);
     document.body.classList.add('no-scroll');
     const q = $('#searchQ');
     q.focus();
     if (preset) { q.value = preset; runSearch(preset); }
     try {
       const [meta] = await Promise.all([loadSearchIndex(), loadTopicIndex()]);
-      $('#searchNote').textContent = `전체 ${fmtN(meta.total || 0)}건에서 찾습니다`;
+      el.dataset.loaded = '1';
+      $('#searchNote').innerHTML = `전체 <b class="num" data-roll="${Number(meta.total || 0)}">0</b>건에서 찾습니다`;
+      rollNumbers($('#searchNote'));
     } catch {
       $('#searchNote').textContent = '검색 색인을 불러오지 못했습니다';
     }
@@ -371,14 +429,17 @@ window.LAW = (() => {
     syncQueryParam(raw);
     if (!q) { body.innerHTML = '<p class="empty">검색어를 입력하세요.</p>'; return; }
     const token = ++searchToken;
-    body.innerHTML = `<p class="empty" role="status">‘${esc(raw)}’을(를) 색인에서 찾는 중입니다…</p>`;
+    body.innerHTML = `${skel(4)}<p class="empty" role="status">‘${esc(raw)}’을(를) 색인에서 찾는 중입니다…</p>`;
     let out;
     try {
       out = await searchAll(raw, { limit: 60, onProgress: (n, shard) => {
         if (token !== searchToken) return;
         // 진행 중 '0건'은 결과 없음처럼 읽히므로, 찾은 것이 생긴 뒤에만 숫자를 보인다.
+        const st = body.querySelector('[role="status"]');
+        if (!st) return;
         const where = shard ? `${esc(shard.y)}년 ${esc(TYPE[shard.t] || '')}까지 살펴보는 중` : '찾는 중';
-        body.innerHTML = `<p class="empty" role="status">${where}${n ? ` · ${fmtN(n)}건 찾음` : '…'}</p>`;
+        st.innerHTML = `${where}${n ? ` · <b class="num" data-roll="${n}">0</b>건 찾음` : '…'}`;
+        if (n) rollNumbers(st);
       } });
     } catch (e) {
       if (token !== searchToken) return;
@@ -440,14 +501,15 @@ window.LAW = (() => {
     const c = e.target.closest('[data-copy]');
     if (c) {
       navigator.clipboard?.writeText(location.origin + location.pathname + c.dataset.copy).then(() => {
-        if (window.LetsAuth?.toast) window.LetsAuth.toast('링크를 복사했습니다'); else c.textContent = '복사됨';
+        const m = motion(); if (m && m.setButtonDone) m.setButtonDone(c, { resetAfter: 1600 });
+        if (window.LetsAuth?.toast) window.LetsAuth.toast('링크를 복사했습니다'); else if (!m) c.textContent = '복사됨';
       });
       return;
     }
     if (e.target.closest('[data-close]')) { closeModal(); return; }
     if (e.target.closest('[data-close-search]')) { closeSearch(); return; }
     const it = e.target.closest('[data-item]');
-    if (it) { try { openItem(JSON.parse(it.dataset.item)); } catch { /* noop */ } }
+    if (it) { try { const data = JSON.parse(it.dataset.item); motionOpen(it, () => openModal(itemBody(data), `#item=${data.t}:${data.seq}`)); } catch { /* noop */ } }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeSearch(); closeModal(); }
@@ -592,6 +654,7 @@ window.LAW = (() => {
     showFreshness,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,
     brand, loadBrands, brandSrc,
+    motion, motionOpen, rollNumbers, bindPull, skel, likeBtn,
   };
 })();
 

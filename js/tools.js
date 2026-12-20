@@ -56,6 +56,7 @@
     const warn = $('#amountWarn');
     if (warn) {
       if (mw >= AMOUNT_WARN_AT) {
+        if (warn.hidden && window.LDSMotion) window.LDSMotion.shake($('#crimeAmount').closest('.field') || $('#crimeAmount'));
         warn.hidden = false;
         warn.textContent = `입력한 금액이 ${fmtWon(mw)}입니다. 만 원 단위로 입력한 값이 맞는지 확인해 주세요. 원 단위 금액을 그대로 입력했다면 10,000으로 나눈 값을 입력하세요.`;
       } else { warn.hidden = true; warn.textContent = ''; }
@@ -164,12 +165,16 @@
     if (fbar) fbar.setAttribute('aria-label', `과실 비율: ${$('#lblA')?.textContent || '차량 A'} ${a}%, ${$('#lblB')?.textContent || '차량 B'} ${100 - a}%`);
   }
   function findTraffic() {
-    const text = $('#trafficInput').value.trim();
-    if (!text) { $('#trafficMatchHint').textContent = '사고 상황을 짧게 적어 주세요'; return; }
+    const inp = $('#trafficInput'), btn = $('#trafficFind');
+    const text = inp.value.trim();
+    const m = window.LDSMotion;
+    const field = inp.closest('.field') || inp;
+    if (!text) { $('#trafficMatchHint').textContent = '사고 상황을 짧게 적어 주세요'; if (m) m.shake(field); inp.focus(); return; }
     const s = (S.traffic.scenarios || []).map(x => ({ x, n: (x.keywords || []).filter(k => text.includes(k)).length })).sort((a, b) => b.n - a.n);
-    if (!s.length || !s[0].n) { $('#trafficMatchHint').textContent = '맞는 유형을 찾지 못했습니다. 대표 유형에서 직접 골라 보세요'; return; }
+    if (!s.length || !s[0].n) { $('#trafficMatchHint').textContent = '맞는 유형을 찾지 못했습니다. 대표 유형에서 직접 골라 보세요'; if (m) m.shake(field); return; }
     $('#trafficMatchHint').textContent = `키워드 ${s[0].n}개 일치 · ${s[0].x.title}`;
     loadPreset(s[0].x.id); playT();
+    if (m && btn) m.setButtonDone(btn, { resetAfter: 1600 });
   }
   function renderTrafficFrame(p) {
     const cv = $('#trafficCanvas'); if (!cv || !curT) return;
@@ -214,24 +219,37 @@
     employment: `제4조 (포괄임금 및 연장근로)\n월 급여 250만원에는 주휴수당, 연장근로수당(월 50시간), 야간 및 휴일근로수당이 일체 포함된 것으로 간주하며, 근로자는 일체의 추가 수당을 청구하지 아니한다.\n\n제9조 (퇴직금 포기)\n근로자는 1년 이상 근무 후 퇴사 시에도 퇴직금을 지급받지 않기로 합의하며, 이를 위반하여 노동청에 진정 시 위약금 500만원을 배상한다.`,
   };
   function initContract() {
-    $('#ruleCount').textContent = (S.rules.rules || []).length;
+    const rc = $('#ruleCount'), rn = (S.rules.rules || []).length;
+    if (rc) { if (window.LDSMotion) { rc.textContent = '0'; window.LDSMotion.rollNumber(rc, rn); } else rc.textContent = rn; }
     $$('[data-sample]').forEach(b => b.addEventListener('click', () => { $('#contractInput').value = SAMPLES[b.dataset.sample] || ''; $$('[data-sample]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); scanContract(); }));
-    $('#contractScan').addEventListener('click', scanContract);
+    $('#contractScan').addEventListener('click', () => {
+      const btn = $('#contractScan'), m = window.LDSMotion;
+      if (!m) { scanContract(); return; }
+      m.setButtonLoading(btn, true);
+      setTimeout(() => {
+        let ok = false;
+        try { ok = scanContract(); } finally {
+          m.setButtonLoading(btn, false);
+          if (ok) m.setButtonDone(btn, { resetAfter: 1600 });
+        }
+      }, 140);
+    });
   }
   function scanContract() {
-    const text = $('#contractInput').value.trim();
+    const inp = $('#contractInput'), text = inp.value.trim();
     const area = $('#contractResultArea');
-    if (!text) { area.innerHTML = '<p class="empty">계약서 문장을 먼저 붙여 넣어 주세요.</p>'; return; }
+    if (!text) { area.innerHTML = '<p class="empty">계약서 문장을 먼저 붙여 넣어 주세요.</p>'; if (window.LDSMotion) window.LDSMotion.shake(inp.closest('.field') || inp); inp.focus(); return false; }
     const rules = S.rules.rules || [];
     const sents = text.split(/\n+|(?<=[.다])\s+/).filter(Boolean);
     const hits = [];
     rules.forEach(r => { const ps = r.patterns.map(p => new RegExp(p)); const s = sents.find(x => ps.some(p => p.test(x))); if (s) hits.push({ r, q: s.trim() }); });
-    if (!hits.length) { area.innerHTML = `<div class="res-head">해당 문구 없음<small>규칙 ${rules.length}개 기준</small></div><p class="empty">규칙에 없는 위험 조항이 있을 수 있습니다. 중요한 계약은 전문가 검토를 받으세요.</p>`; return; }
+    if (!hits.length) { area.innerHTML = `<div class="res-head">해당 문구 없음<small>규칙 ${rules.length}개 기준</small></div><p class="empty">규칙에 없는 위험 조항이 있을 수 있습니다. 중요한 계약은 전문가 검토를 받으세요.</p>`; return true; }
     const SV = { high: '높음', medium: '중간', low: '낮음' };
     area.innerHTML = `<div class="res-head">확인이 필요한 문구 <span class="num" style="color:var(--red)">${hits.length}건</span><small>규칙 ${rules.length}개 기준</small></div>` +
       hits.map(({ r, q }) => `<div class="clause"><div class="top"><b>${esc(r.name)}</b><span class="sev ${esc(r.severity)}"><i></i>위험도 ${SV[r.severity] || '낮음'}</span></div>
         <blockquote>${esc(q)}</blockquote><p class="r"><b>문제</b>${esc(r.risk)}</p><p class="r"><b>근거</b>${esc(r.basis)}</p><p class="fix"><b>수정 예시</b>${esc(r.redline)}</p></div>`).join('') +
       `<p class="note">${ic('info')}${esc(S.rules.notice || '')}</p>`;
+    return true;
   }
 
   async function boot() {

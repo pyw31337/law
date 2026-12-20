@@ -218,7 +218,7 @@
     if (g) { A.grade = g.dataset.grade; A.shown = 60; $('#anFilters').innerHTML = filterBar(); drawRows(); return; }
     if (e.target.closest('[data-an-more]')) { A.shown += 60; drawRows(true); return; }
     const row = e.target.closest('[data-seq]');
-    if (row) openCase(row.dataset.seq);
+    if (row) L.motionOpen(row, () => openCase(row.dataset.seq));
   }
 
   /* ------------------------------------------------------------ 심급 체인 */
@@ -238,7 +238,7 @@
       });
       box.addEventListener('click', e => {
         const r = e.target.closest('[data-seq]');
-        if (r) openCase(r.dataset.seq);
+        if (r) L.motionOpen(r, () => openCase(r.dataset.seq));
       });
     }
     drawChains();
@@ -247,14 +247,15 @@
   async function drawChains() {
     const slug = A.chainCrime === 'all' ? 'top' : (CRIME_SLUG[A.chainCrime] || 'etc');
     if (A.chainLoaded !== slug) {
-      $('#chList').innerHTML = '<p class="empty">심급 기록을 불러오는 중…</p>';
+      $('#chList').innerHTML = L.skel(4);
       const d = await json(`data/analysis/chains/${slug}.json`).catch(() => null);
       A.chains = (d && d.chains) || [];
       A.chainLoaded = slug;
       A.chainTotal = (d && d.total) || A.chains.length;
     }
     const rows = A.chains;
-    $('#chMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>개 사건${A.chainCrime === 'all' ? ` (전체 ${fmtN(A.chainTotal)}개 중 형량 변화 큰 순 160개)` : ''}</span><span>막대 길이는 선고형</span>`;
+    $('#chMeta').innerHTML = `<span><b class="num" style="color:var(--ink)" data-roll="${rows.length}">0</b>개 사건${A.chainCrime === 'all' ? ` (전체 ${fmtN(A.chainTotal)}개 중 형량 변화 큰 순 160개)` : ''}</span><span>막대 길이는 선고형</span>`;
+    L.rollNumbers($('#chMeta'));
     const max = Math.max(1, ...rows.flatMap(c => c.nodes.map(n => n.years >= 99 ? 30 : n.years)));
     $('#chList').innerHTML = rows.map(c => {
       const nodes = c.nodes.map(n => `
@@ -472,7 +473,7 @@
   async function loadGlobalView() {
     const box = $('#viewGlobal');
     if (A.global) { drawGlobal(); return; }
-    box.innerHTML = '<p class="empty">세계 사례를 불러오는 중…</p>';
+    box.innerHTML = L.skel(4);
     A.global = await json('data/analysis/global_crimes.json').catch(() => null);
     drawGlobal();
   }
@@ -480,7 +481,7 @@
     const box = $('#viewGlobal');
     const d = A.global;
     if (!d || !d.items) { box.innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>'; return; }
-    box.innerHTML = `<div class="an-meta"><span><b class="num" style="color:var(--ink)">${fmtN(d.count)}</b>건</span></div>
+    box.innerHTML = `<div class="an-meta"><span><b class="num" style="color:var(--ink)" data-roll="${d.count}">0</b>건</span></div>
       <div class="gl-grid">${d.items.map(it => {
         const q = encodeURIComponent(`${it.title} 판결`);
         return `<article class="gl-card">
@@ -494,6 +495,7 @@
           </div>
         </article>`;
       }).join('')}</div>`;
+    L.rollNumbers(box);
   }
 
   /* ------------------------------------------------------------ 사건 상세 */
@@ -501,7 +503,7 @@
     const block = String(Math.floor(Number(seq) / 1000));
     let detail = A.detailCache.get(block);
     if (!detail) {
-      L.openModal(`<div class="mb-in"><p class="empty">사건 상세를 불러오는 중…</p></div>`);
+      L.openModal(`<div class="mb-in">${L.skel(3)}</div>`);
       detail = await json(`data/analysis/detail/${block}.json`).catch(() => ({}));
       A.detailCache.set(block, detail);
     }

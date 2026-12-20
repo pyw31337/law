@@ -108,9 +108,9 @@
       const m = document.querySelector('.hero .meta'); if (m) m.hidden = true;
       return;
     }
-    $('#heroBgs').innerHTML = heroItems.map((n, i) => `<div class="bg${i ? '' : ' on'}"><img src="${esc(safeUrl(n.image))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;></div>'"></div>`).join('');
+    $('#heroBgs').innerHTML = heroItems.map((n, i) => `<div class="bg${i ? '' : ' on'}"><img src="${esc(safeUrl(n.image))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer" data-lds-blur onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;></div>'"></div>`).join('');
     $('#heroRail').innerHTML = heroItems.map((n, i) => `<button type="button" role="tab" aria-current="${i === 0}" data-i="${i}" style="--dur:${HERO_MS}ms">
-      <div class="im"><img src="${esc(safeUrl(n.image))}" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div>
+      <div class="im"><img src="${esc(safeUrl(n.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur></div><div class="bar"><i></i></div>
       <span class="t">${esc(n.title)}</span><small>${esc(n.press || '')}</small></button>`).join('');
     $('#heroTotal').textContent = String(heroItems.length).padStart(2, '0');
     $('#heroRail').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) showHero(+b.dataset.i, true); });
@@ -147,7 +147,11 @@
     $('#quick').insertAdjacentHTML('beforeend', S.topics.slice(0, 9).map(t => `<button type="button" data-topic="${esc(t.id)}">${esc(t.name)}</button>`).join(''));
     const form = $('#searchForm');
     const input = $('#q');
-    form.addEventListener('submit', e => { e.preventDefault(); L.openSearch(input.value); });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!input.value.trim()) { if (window.LDSMotion) window.LDSMotion.shake(input); input.focus(); return; }
+      L.openSearch(input.value);
+    });
     input.addEventListener('focus', () => { if (input.value.trim().length > 1) L.openSearch(input.value); });
   }
 
@@ -174,7 +178,7 @@
     S.topic = t;
     $$('#tiles .tile').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === id)));
     history.replaceState(null, '', '#topic=' + id);
-    $('#explorer').innerHTML = `<p class="empty">‘${esc(t.name)}’ 자료를 불러오는 중…</p>`;
+    $('#explorer').innerHTML = L.skel(4);
     let data;
     try { data = await json(`data/archive/t/${id}.json`); } catch { $('#explorer').innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>'; return; }
     S.topicData.set(id, data);
@@ -250,11 +254,12 @@
     const t = c.totals;
     const billsWeek = (S.content.week?.bills || 0);
     $('#briefBox').innerHTML = `<div class="home-brief">
-      <div><span class="k">보유 자료</span><div class="n num">${fmtN(c.sum_lawgo)}</div><span class="s">판례·헌재·해석·행정심판</span></div>
-      <div><span class="k">법령 조문</span><div class="n num">${fmtN(t.articles)}</div><span class="s">${fmtN(t.statutes)}개 법령 현행 조문</span></div>
-      <div><span class="k">국회 의안</span><div class="n num">${fmtN(t.bill)}</div><span class="s">22대 국회 생활법안</span></div>
-      <div><span class="k">상황별 안내</span><div class="n num">${fmtN((S.topics || []).length)}</div><span class="s">법조문·판례·대응 순서</span></div>
+      <div><span class="k">보유 자료</span><div class="n num"><span data-roll="${c.sum_lawgo}">0</span></div><span class="s">판례·헌재·해석·행정심판</span></div>
+      <div><span class="k">법령 조문</span><div class="n num"><span data-roll="${t.articles}">0</span></div><span class="s">${fmtN(t.statutes)}개 법령 현행 조문</span></div>
+      <div><span class="k">국회 의안</span><div class="n num"><span data-roll="${t.bill}">0</span></div><span class="s">22대 국회 생활법안</span></div>
+      <div><span class="k">상황별 안내</span><div class="n num"><span data-roll="${(S.topics || []).length}">0</span></div><span class="s">법조문·판례·대응 순서</span></div>
     </div>`;
+    L.rollNumbers($('#briefBox'));
   }
 
   /* ---------------------------------------------------------------- 숫자 띠 + 메뉴 */
@@ -267,7 +272,8 @@
       ['landmark', '헌법재판소 결정', t.detc, '헌법재판소'],
       ['scroll', '법령해석', t.expc, '법제처 회답'],
       ['bill', '행정심판', t.decc, '재결례'],
-    ].map(([i, l, n, s]) => `<div><div class="k">${l}</div><div class="n">${fmtN(n)}<small>건</small></div><div class="s">${esc(s)}</div></div>`).join('');
+    ].map(([i, l, n, s]) => `<div><div class="k">${l}</div><div class="n"><span data-roll="${n}">0</span><small>건</small></div><div class="s">${esc(s)}</div></div>`).join('');
+    L.rollNumbers($('#statsTop'));
     const tcount = k => (c.topics || []).reduce((a, x) => a + (x.counts[k] || 0), 0);
     $('#menuCards').innerHTML = [
       ['cases.html', 'gavel', '판례·결정·해석', c.sum_lawgo],
@@ -275,7 +281,8 @@
       ['people.html', 'users', '인물·법조인맥', (S.linked.people.items || []).length],
       ['disputes.html', 'shield', '보험·생활분쟁', (S.linked.insu.scenarios || []).length],
       ['tools.html', 'calc', '계산기', 3],
-    ].map(([href, icon, title, n]) => `<a href="${href}"><span class="ico">${ic(icon, 'lg')}</span><b>${title}</b><span class="n">자료 <b class="num">${fmtN(n)}</b></span></a>`).join('');
+    ].map(([href, icon, title, n]) => `<a href="${href}"><span class="ico">${ic(icon, 'lg')}</span><b>${title}</b><span class="n">자료 <b class="num" data-roll="${n}">0</b></span></a>`).join('');
+    L.rollNumbers($('#menuCards'));
   }
 
   /* ---------------------------------------------------------------- 판례 심층 분석(홈)
@@ -396,10 +403,14 @@ function renderNewsStrip() {
       const tl = e.target.closest('[data-topic]');
       if (tl) { const id = tl.dataset.topic; if (id) openTopic(id); return; }
       const lw = e.target.closest('[data-law]');
-      if (lw) { openStatute(lw.dataset.law, lw.dataset.art || ''); return; }
+      if (lw) { L.motionOpen(lw, () => openStatute(lw.dataset.law, lw.dataset.art || '')); return; }
       const rs = e.target.closest('[data-retry-statute]');
       if (rs) { L.closeModal(); openStatute(rs.dataset.law, rs.dataset.art || ''); return; }
       if (e.target.closest('[data-retry-boot]')) { location.reload(); return; }
+    });
+    // 초기 빈 영역에 뼈대를 채운다(§32-6) — 데이터가 오면 각 렌더 함수가 교체한다.
+    ['#tiles', '#lessonBox', '#briefBox', '#statsTop', '#newsStrip'].forEach(sel => {
+      const el = $(sel); if (el && !el.children.length && !el.textContent.trim()) el.innerHTML = L.skel(3);
     });
     const [topics, manifest, linked, content, concepts] = await Promise.all([
       json('data/topics.json').catch(() => null),
