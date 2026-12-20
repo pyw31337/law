@@ -13,6 +13,24 @@ window.LAW = (() => {
   /* ---------------------------------------------------------------- LDS v5.9 §32 마이크로인터랙션
      애니메이션 CSS/JS 는 서비스에 복제하지 않고 공용 SDK(window.LDSMotion)만 부른다. */
   const motion = () => window.LDSMotion || window.LdsMotion || null;
+  /* 공용 SDK(lds-motion.js)는 lets-auth.js 가 뒤늦게 싣는다. 그 전에 부른 요청은 SDK 가 오면 이어서 실행한다. */
+  const motionWaiters = [];
+  let motionTimer = 0;
+  function whenMotion(fn) {
+    const m = motion();
+    if (m) { fn(m); return; }
+    motionWaiters.push(fn);
+    if (motionTimer) return;
+    let tries = 0;
+    motionTimer = setInterval(() => {
+      const mm = motion();
+      if (mm || ++tries > 100) {
+        clearInterval(motionTimer); motionTimer = 0;
+        if (!mm) return;
+        motionWaiters.splice(0).forEach(f => { try { f(mm); } catch (e) { /* noop */ } });
+      }
+    }, 60);
+  }
   /* 32-2 그 자리에서 펼치기 — 누른 항목의 자리에서 상세 모달(#mcard)이 이어서 펼쳐진다. */
   function motionOpen(src, fn, target = '#mcard') {
     const m = motion();
@@ -23,26 +41,30 @@ window.LAW = (() => {
   }
   /* 32-5 숫자 굴리기 — data-roll="1234" 자리의 숫자를 0 에서 목표값으로 굴린다. */
   function rollNumbers(root = document) {
-    const m = motion(); if (!m || !m.rollNumber) return;
-    root.querySelectorAll('[data-roll]').forEach(el => {
-      if (el.dataset.rolled) return;
-      el.dataset.rolled = '1';
-      const to = el.getAttribute('data-roll');
-      if (to == null || to === '') return;
-      const raw = String(to).replace(/,/g, '');
-      const n = Number(raw);
-      el.textContent = '0';
-      if (raw !== '' && isFinite(n)) m.rollNumber(el, n, { group: true });
-      else m.rollNumber(el, to);
+    whenMotion(m => {
+      if (!m.rollNumber) return;
+      root.querySelectorAll('[data-roll]').forEach(el => {
+        if (el.dataset.rolled) return;
+        el.dataset.rolled = '1';
+        const to = el.getAttribute('data-roll');
+        if (to == null || to === '') return;
+        const raw = String(to).replace(/,/g, '');
+        const n = Number(raw);
+        el.textContent = '0';
+        if (raw !== '' && isFinite(n)) m.rollNumber(el, n, { group: true });
+        else m.rollNumber(el, to);
+      });
     });
   }
   /* 32-7 당기면 늘어나기 — 목록 컨테이너 전체를 내용으로 바인딩한다. */
   function bindPull(el) {
-    const m = motion();
-    if (!el || !m || !m.bindPull || el.__ldsPullBound) return;
-    el.classList.add('lds-pull__content');
-    el.setAttribute('data-lds-pull', '64');
-    m.bindPull(el, { threshold: 64, content: el });
+    if (!el) return;
+    whenMotion(m => {
+      if (!m.bindPull || el.__ldsPullBound) return;
+      el.classList.add('lds-pull__content');
+      el.setAttribute('data-lds-pull', '64');
+      m.bindPull(el, { threshold: 64, content: el });
+    });
   }
   /* 32-6 뼈대 먼저 보이기 — 공용 .lds-skeleton 그룹 마크업 */
   const skel = (rows = 4) => `<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">`
