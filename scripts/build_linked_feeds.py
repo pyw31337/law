@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import urlparse
 import re
 import sys
 import urllib.request
@@ -77,13 +78,26 @@ def best_link(item: dict) -> tuple[str, str]:
     return url, press
 
 
+def hires_image(url: str) -> str:
+    """네이버 뉴스 이미지는 `?type=nf70_70`(70px 썸네일)·`w800` 등 축소본 주소로 온다.
+    히어로처럼 넓게 쓰는 곳에서 깨지지 않도록 원본 쪽(w1200)으로 바꾼다. 다른 호스트는 그대로 둔다."""
+    try:
+        u = urlparse(url)
+    except Exception:
+        return url
+    host = u.hostname or ""
+    if host in ("imgnews.pstatic.net", "mimgnews.pstatic.net") and u.path.startswith("/image/"):
+        return f"https://imgnews.pstatic.net{u.path}?type=w1200"
+    return url
+
+
 def best_image(item: dict) -> str:
     img = item.get("image") or item.get("img") or ""
     if img:
-        return img
+        return hires_image(img)
     for s in item.get("sources") or []:
         if s.get("img"):
-            return s["img"]
+            return hires_image(s["img"])
     return ""
 
 

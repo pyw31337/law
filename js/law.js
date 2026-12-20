@@ -99,9 +99,30 @@
   /* ---------------------------------------------------------------- 히어로 */
   let heroI = 0, heroTimer = null, heroItems = [], heroPaused = L.reduced;
   const HERO_MS = 7000;
-  function renderHero() {
+  /* 히어로는 화면 전체 폭으로 늘려 쓰므로, 폭이 모자란 기사 사진은 깨져 보인다.
+     후보 사진을 미리 불러 실제 가로 픽셀을 재고, 충분히 큰 것만 앞쪽에 쓴다(브라우저가 캐시하므로 추가 전송 없음). */
+  const HERO_MIN_W = 1000, HERO_OK_W = 700;
+  function probeWidth(src) {
+    return new Promise(res => {
+      const im = new Image(); const t = setTimeout(() => res(0), 4500);
+      im.referrerPolicy = 'no-referrer';
+      im.onload = () => { clearTimeout(t); res(im.naturalWidth || 0); };
+      im.onerror = () => { clearTimeout(t); res(0); };
+      im.src = src;
+    });
+  }
+  async function pickHeroItems(news) {
+    const cand = news.slice(0, 8);
+    const w = await Promise.all(cand.map(n => probeWidth(safeUrl(n.image))));
+    const by = min => cand.filter((n, i) => w[i] >= min);
+    let pick = by(HERO_MIN_W);
+    if (pick.length < 3) pick = by(HERO_OK_W);
+    if (pick.length < 3) return news.slice(0, 5);   // 큰 사진이 거의 없으면 예전처럼 앞에서부터
+    return pick.slice(0, 5);
+  }
+  async function renderHero() {
     const news = (S.linked.news.items || []).filter(n => n.image);
-    heroItems = news.slice(0, 5);
+    heroItems = news.length ? await pickHeroItems(news) : [];
     if (!heroItems.length) {
       $('#heroText').innerHTML = `<div class="k"><span class="tag"><i class="live"></i>렛츠로</span></div><h1>판례로 미리 보는 내 상황</h1>`;
       $('#heroBgs').innerHTML = `<div class="bg on"><div class="ph">${ic('scale')}</div></div>`;
