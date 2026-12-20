@@ -118,12 +118,25 @@ def main() -> int:
     return 0
 
 
+def _details_ran_recently(hours: float = 6) -> bool:
+    """판례 전문 수집(collect_precedent_details)이 최근에 끝났는지 — 상태 파일의 at 으로 판단."""
+    import os
+    if os.environ.get("LETSLAW_DETAILS_DONE") == "1":
+        return True
+    try:
+        at = json.loads((Path(__file__).resolve().parents[1] / "data" / "collect_state.json")
+                        .read_text(encoding="utf-8")).get("detail_analysis", {}).get("at", "")
+        return (datetime.now(KST) - datetime.fromisoformat(at)).total_seconds() < hours * 3600
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def run_case_analysis_pipeline() -> None:
     """판례 심층 분석(RULE #78)을 같은 일일 작업 안에서 갱신한다.
 
     워크플로 YAML 은 GitHub App 의 `workflows` 권한이 있어야 고칠 수 있어서,
     이미 매일 도는 이 스크립트에서 전문 수집 → 구조화 → 화면 색인 생성을 이어서 돌린다.
-    실패는 숨기지 않는다(로그에 그대로 남고 종료 코드가 0이 아니면 워크플로가 실패한다).
+    실패·시간 초과는 ::warning:: 으로 로그에 남기고 다음 단계로 넘어간다(하루치 수집 결과는 커밋되게).
     """
     import os
     import subprocess
@@ -131,22 +144,35 @@ def run_case_analysis_pipeline() -> None:
     from pathlib import Path
 
     here = Path(__file__).resolve().parent
-    steps = [
+    # (명령, 제한 시간 초). 한 단계가 늘어져도 하루치 수집 전체가 240분 한도에 걸려 버려지지 않게 끊고 다음으로 간다.
+    # 2026-12-15·17: 이 단계가 214분 걸려 작업 전체가 취소됐다.
+    steps = [(cmd, 1800) for cmd in ([
         [sys.executable, str(here / "collect_precedent_details.py"),
          "--limit", os.environ.get("LETSLAW_DETAIL_LIMIT", "700"), "--workers", "3",
          "--scope", os.environ.get("LETSLAW_DETAIL_SCOPE", "auto")],
-        [sys.executable, str(here / "build_case_analysis.py")],
-    ]
+    ] if not _details_ran_recently() else [])]   # 워크플로우의 앞 단계(funnel)에서 방금 수집했으면 다시 돌지 않는다
+    steps.append(([sys.executable, str(here / "build_case_analysis.py")], 900))
     # 뉴스·세계 사례는 하루 걸러 한 번(외부 요청이 많은 단계)
     day_of_year = datetime.now(KST).timetuple().tm_yday
     if os.environ.get("LETSLAW_ANALYSIS_EXTRAS", "1") == "1" and day_of_year % 2 == 0:
         # 요청 간격 3.5초·동시 1개 — 구글 뉴스 RSS 가 짧은 간격에 429/503 을 준다(2026-12-08 실측)
-        steps.insert(1, [sys.executable, str(here / "build_case_news.py"),
-                         "--limit", "120", "--min-years", "5", "--workers", "1", "--interval", "3.5"])
-        steps.insert(1, [sys.executable, str(here / "build_global_crimes.py")])
-    for cmd in steps:
-        print(f"[analysis] {' '.join(cmd[1:])}", flush=True)
-        subprocess.run(cmd, check=True)
+        at = len(steps) - 1   # 사례 분석 전에 넣는다
+        steps.insert(at, ([sys.executable, str(here / "build_case_news.py"),
+                           "--limit", "120", "--min-years", "5", "--workers", "1", "--interval", "3.5"], 1500))
+        steps.insert(at, ([sys.executable, str(here / "build_global_crimes.py")], 600))
+    failed = []
+    for cmd, limit in steps:
+        name = Path(cmd[1]).name
+        print(f"[analysis] {' '.join(cmd[1:])} (최대 {limit // 60}분)", flush=True)
+        try:
+            r = subprocess.run(cmd, timeout=limit)
+            if r.returncode:
+                failed.append(f"{name} exit {r.returncode}")
+        except subprocess.TimeoutExpired:
+            # 각 수집기는 중간 저장(체크포인트)을 하므로 다음 실행에서 이어 간다
+            failed.append(f"{name} 시간 초과({limit // 60}분)")
+    if failed:
+        print("::warning::분석 단계 일부 중단 — " + ", ".join(failed), flush=True)
 
 
 if __name__ == "__main__":

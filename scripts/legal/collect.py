@@ -85,9 +85,15 @@ def lawgo(oc):
     BUDGET = {'prec': 2100, 'detc': 240, 'expc': 120, 'decc': 420}
     for target, idkey in (('prec', '판례일련번호'), ('detc', '헌재결정례일련번호'), ('expc', '법령해석례일련번호'), ('decc', '행정심판재결례일련번호')):
         st = STATE.setdefault('law_' + target, {'page': 1, 'ids': []}); ids = set(st['ids']); added = 0; t0 = time.time()
-        for _ in range(60):
+        # 목록은 최신순(ddes)이고 st['page'] 는 과거로만 나아간다. 그대로 두면 새로 선고된 판례를 다시는 보지 못한다
+        # (2026-12-04 이후 2026년 판례 0건). 그래서 매 회차 1쪽부터 이미 받은 건만 나오는 쪽까지 먼저 훑고(head),
+        # 남은 시간에 과거 채우기(backfill)를 이어 간다. head 는 예산의 1/4 까지만 쓴다.
+        head_page, head_added, in_head = 1, 0, True
+        for _ in range(80):
             if time.time() - t0 > BUDGET[target]: break
-            base = f'http://www.law.go.kr/DRF/lawSearch.do?OC={up.quote(oc)}&target={target}&type=JSON&display=100&page={st["page"]}'
+            if in_head and time.time() - t0 > BUDGET[target] / 4: in_head = False
+            page = head_page if in_head else st['page']
+            base = f'http://www.law.go.kr/DRF/lawSearch.do?OC={up.quote(oc)}&target={target}&type=JSON&display=100&page={page}'
             try:
                 r = json.loads(get(base + '&sort=ddes'))
                 if isinstance(r, dict) and 'result' in r and 'msg' in r: r = json.loads(get(base + '&search=2&query=' + up.quote('*')))   # 필수값 오류 시 다른 형식으로 한 번 더
@@ -101,7 +107,10 @@ def lawgo(oc):
             rows = body.get(target) or body.get(target.capitalize()) or body.get(target.upper()) or next((v for k, v in body.items() if k.lower() == target and v), None) or []   # 헌재결정례 응답은 'Detc' 대문자 키
             if isinstance(rows, dict): rows = [rows]
             if not rows:
-                LOG['sources']['law.go.kr'][target + '_keys'] = list(body.keys())[:12]; st['page'] = 1; break
+                LOG['sources']['law.go.kr'][target + '_keys'] = list(body.keys())[:12]
+                if in_head: in_head = False; continue
+                st['page'] = 1; break
+            page_new = 0
             for row in rows:
                 i = str(row.get(idkey) or (row.get('행정심판례일련번호') if target == 'decc' else '') or row.get('id') or next((v for k, v in row.items() if k.endswith('일련번호')), '') or '')
                 if not i or i in ids: continue
@@ -118,9 +127,15 @@ def lawgo(oc):
                 rec['counsel'] = list(dict.fromkeys(re.findall(r'(?:소송대리인|변호인)\s*(?:법무법인[^\s]*\s*(?:담당\s*)?)?변호사\s+' + NAME_RX, txt[:4000])))[:6]
                 y = str(row.get('선고일자') or row.get('종국일자') or row.get('회신일자') or row.get('해석일자') or '0000').replace('.', '')[:4]
                 p = f'{OUT}/lawgo/{target}/{y}.json.gz'; cur = jload(p, []); cur.append(rec); jsave(p, cur)
-                ids.add(i); added += 1; time.sleep(.3)
-            st['page'] += 1
+                ids.add(i); added += 1; page_new += 1; time.sleep(.3)
+                if in_head: head_added += 1
+            if in_head:
+                if page_new == 0: in_head = False   # 이 쪽에 새 건이 없다 → 최신분을 따라잡음, 과거 채우기로
+                else: head_page += 1
+            else:
+                st['page'] += 1
         st['ids'] = sorted(ids); LOG['sources']['law.go.kr'][target + '_added'] = added
+        LOG['sources']['law.go.kr'][target + '_new_decisions'] = head_added
 
 # 3) 공공데이터포털(data.go.kr) — 서비스별 활용신청 승인된 것만 동작. 엔드포인트는 state의 dgk_endpoints로 관리
 def datagokr(key):

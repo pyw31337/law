@@ -28,6 +28,9 @@ def flagged(doc: dict) -> dict[str, tuple[str, dict]]:
         for it in c.get("items", []):
             st = it.get("status")
             if st not in ("ok", "n/a") and st not in unver:
+                # 50년 초과 보도 형량(외국 법원 판결 등)은 통계에서 자동 제외되는 알려진 유형 — 알림 대상 아님
+                if c["id"] == "news_case_bounds" and "50년 초과" in (it.get("note") or ""):
+                    continue
                 out[key(c["id"], it)] = (c["title"], it)
     return out
 

@@ -255,11 +255,24 @@ def news_cases(months: int = 2) -> list[dict]:
     now = datetime.now(KST)
     out = []
     y, m = now.year, now.month
+    seen = set()
     for _ in range(months):
-        raw = legal_file(f"news/cases/{y}-{m:02d}.json.gz", timeout=60)
-        if raw:
+        rel = f"news/cases/{y}-{m:02d}.json.gz"
+        # 보도 판결은 뉴스보드(legal.yml --articles-only)가 매일 수집하고, 렛츠로 legal 브랜치는 공식 원장만 받는다
+        # (--official-only). 렛츠로 쪽 파일은 2026-12-05 에 멈춰 있으므로 두 원장을 합치고 출처 URL 로 중복을 없앤다.
+        blobs = [legal_file(rel, timeout=60),
+                 cached(f"legal/newsboard_{rel.replace('/', '_')}", f"{LEGAL_REMOTES[1]}/{rel}", 60)]
+        for raw in blobs:
+            if not raw:
+                continue
             try:
                 for c in json.loads(gzip.decompress(raw)):
+                    key = c.get("id") or ((c.get("sources") or [""])[0])
+                    srcs = set(c.get("sources") or [])
+                    if key in seen or (srcs and srcs & seen):
+                        continue
+                    seen.add(key)
+                    seen |= srcs
                     c["_month"] = f"{y}-{m:02d}"
                     out.append(c)
             except Exception as e:  # noqa: BLE001

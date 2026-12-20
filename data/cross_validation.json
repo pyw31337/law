@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-20T07:11:11+09:00",
+ "generated_at": "2026-12-20T11:21:25+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 3089건"
+  "news_cases": "뉴스보드 언론 보도 판결 4438건"
  },
  "summary": {
   "checks": 13,
-  "records": 5042,
-  "passed": 2440,
-  "flagged": 32,
-  "unverified": 2570
+  "records": 7038,
+  "passed": 3307,
+  "flagged": 35,
+  "unverified": 3696
  },
  "corrections": [
   {
@@ -1533,7 +1533,7 @@
      "id": "wd-Q16090635",
      "name": "윤석열",
      "status": "ok",
-     "role": ""
+     "role": "검사, 변호사"
     },
     {
      "id": "wd-Q125449658",
@@ -1800,10 +1800,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 3089,
-   "passed": 521,
+   "total": 4438,
+   "passed": 744,
    "flagged": 0,
-   "unverified": 2568,
+   "unverified": 3694,
    "skipped": 0,
    "items": [
     {
@@ -2056,9 +2056,9 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 1483,
-   "passed": 1451,
-   "flagged": 32,
+   "total": 2130,
+   "passed": 2095,
+   "flagged": 35,
    "unverified": 0,
    "skipped": 0,
    "items": [
@@ -2111,6 +2111,36 @@
      "url": "https://www.donga.com/news/Society/article/all/20261204/135147028/2",
      "status": "exceeds_statutory_max",
      "note": "공무집행방해 보도 형량 276개월 > 법정형 기준 상한 135개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
+    },
+    {
+     "id": "nacb87559fbec",
+     "charge": "마약",
+     "months": 1140,
+     "cap": 600,
+     "date": "2026-12-05",
+     "url": "https://www.yna.co.kr/view/AKR20261206005800087",
+     "status": "exceeds_statutory_max",
+     "note": "보도 형량 1140개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n6f759370fe16",
+     "charge": "마약",
+     "months": 1140,
+     "cap": 600,
+     "date": "2026-12-05",
+     "url": "https://www.fnnews.com/news/202612060702402659",
+     "status": "exceeds_statutory_max",
+     "note": "보도 형량 1140개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
+    },
+    {
+     "id": "n367d65a3e3c0",
+     "charge": "살인",
+     "months": 720,
+     "cap": 600,
+     "date": "2026-12-06",
+     "url": "https://news.jtbc.co.kr/article/NB12115787",
+     "status": "exceeds_statutory_max",
+     "note": "보도 형량 720개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
     },
     {
      "id": "n66897f69554f",
@@ -2403,8 +2433,17 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q22686",
-     "value": "도널드 트럼프 195건",
+     "id": "wd-Q56226",
+     "value": "김정은 142건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": null,
+     "value": "남경주 125건",
      "status": "ok",
      "note": ""
     },
@@ -2413,16 +2452,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 155건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
-     "id": "wd-Q16080838",
-     "value": "남경주 15건",
+     "value": "조희대 113건",
      "status": "ok",
      "note": ""
     },
@@ -3326,10 +3356,10 @@
   },
   {
    "date": "2026-12-20",
-   "records": 5042,
-   "passed": 2440,
-   "flagged": 32,
-   "unverified": 2570
+   "records": 7038,
+   "passed": 3307,
+   "flagged": 35,
+   "unverified": 3696
   }
  ]
 }

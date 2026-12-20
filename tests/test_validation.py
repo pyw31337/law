@@ -93,5 +93,27 @@ class Content(unittest.TestCase):
         self.assertEqual(bc.fmt_date("2026.9.1"), "2026-09-01")
 
 
+class Extractor(unittest.TestCase):
+    """판결 보도 죄명 추출 (scripts/legal_extract.mjs — 뉴스보드와 같은 파일)."""
+
+    def test_charge_severity_and_foreign(self):
+        import json, shutil, subprocess, tempfile
+        if not shutil.which("node"):
+            self.skipTest("node 없음")
+        cand = [{"u": "a", "t": "전 총리 내란 중요임무종사·위증 1심 징역 23년 선고", "d": "2026-12-04"},
+                {"u": "b", "t": "케냐 법원, 사이비 교주에 징역 200년 선고", "d": "2026-11-06"},
+                {"u": "c", "t": "경찰관 폭행 공무집행방해 30대 징역 1년6개월 선고", "d": "2026-12-01"}]
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "c.json").write_text(json.dumps(cand, ensure_ascii=False))
+            (d / "b.json").write_text("{}")
+            subprocess.run(["node", str(Path(__file__).resolve().parents[1] / "scripts" / "legal_extract.mjs"),
+                            str(d / "c.json"), str(d / "b.json"), str(d / "o.json")], check=True, capture_output=True)
+            got = {c["sources"][0]: (c["charge"], c.get("sentenceMonths")) for c in json.loads((d / "o.json").read_text())["cases"]}
+        self.assertEqual(got.get("a"), ("내란", 276))
+        self.assertEqual(got.get("c"), ("공무집행방해", 18))
+        self.assertNotIn("b", got)
+
+
 if __name__ == "__main__":
     unittest.main()
