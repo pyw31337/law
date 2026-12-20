@@ -97,6 +97,8 @@
   window.openStatute = openStatute;
 
   /* ---------------------------------------------------------------- 히어로 */
+  /* 기사 제목 끝에 붙는 지면·섹션 표기(예: “…자랑스럽다”[세상&])는 화면에서 뺀다. 앞쪽 [속보]·[단독]은 의미가 있어 둔다. */
+  const cleanTitle = t => String(t || '').replace(/\s*\[[^\]]{1,12}\]\s*$/, '').trim() || String(t || '');
   let heroI = 0, heroTimer = null, heroItems = [], heroPaused = L.reduced;
   const HERO_MS = 7000;
   /* 히어로는 화면 전체 폭으로 늘려 쓰므로, 폭이 모자란 기사 사진은 깨져 보인다.
@@ -132,7 +134,7 @@
     $('#heroBgs').innerHTML = heroItems.map((n, i) => `<div class="bg${i ? '' : ' on'}"><img src="${esc(safeUrl(n.image))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer" data-lds-blur onerror="this.parentNode.innerHTML='<div class=&quot;ph&quot;></div>'"></div>`).join('');
     $('#heroRail').innerHTML = heroItems.map((n, i) => `<button type="button" role="tab" aria-current="${i === 0}" data-i="${i}" style="--dur:${HERO_MS}ms">
       <div class="im"><img src="${esc(safeUrl(n.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur></div><div class="bar"><i></i></div>
-      <span class="t">${esc(n.title)}</span><small>${esc(n.press || '')}</small></button>`).join('');
+      <span class="t">${esc(cleanTitle(n.title))}</span><small>${esc(n.press || '')}</small></button>`).join('');
     $('#heroTotal').textContent = String(heroItems.length).padStart(2, '0');
     $('#heroRail').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) showHero(+b.dataset.i, true); });
     $('#heroToggle').addEventListener('click', () => { heroPaused = !heroPaused; syncHeroToggle(); heroPaused ? clearTimeout(heroTimer) : schedHero(); });
@@ -154,7 +156,7 @@
     const cname = n.concepts && S.concepts ? (n.concepts[0] && S.concepts.find(c => c.id === n.concepts[0])) : null;
     $('#heroText').innerHTML = `
       <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span>${esc(n.time ? relTime(n.time) : dotDate(n.date))}</span></div>
-      <h1>${esc(n.title)}</h1>
+      <h1>${esc(cleanTitle(n.title))}</h1>
       ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : ''}
       ${cname ? `<div class="issues"><em>법률 쟁점</em><button type="button" data-topic="${esc(cname.topic || '')}">${esc(cname.name)}</button></div>` : ''}
       <div class="cta"><a class="btn wht" href="cases.html">판례·결정 찾아보기 ${ic('arrow', 'sm')}</a>${n.url ? `<a class="btn ghost" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">기사 원문 ${ic('ext', 'sm')}</a>` : ''}</div>`;
@@ -263,7 +265,7 @@
       </div>
       <div>
         <h4 class="h4" style="margin-top:0">이번 주 판례 <small>날짜를 누르면 그날의 판례</small></h4>
-        <div class="week">${week.map((w, k) => `<button type="button" data-lesson-day="${k}" aria-current="${w.l === l}"><b>${w.d.getDate()}</b>${['일', '월', '화', '수', '목', '금', '토'][w.d.getDay()]}<span>${esc(w.l.topic_name || '')}</span></button>`).join('')}</div>
+        <div class="week">${week.map((w, k) => `<button type="button" data-lesson-day="${k}" aria-current="${w.l === l}"><b>${w.d.getDate()}<small>${['일', '월', '화', '수', '목', '금', '토'][w.d.getDay()]}</small></b><span>${esc(w.l.topic_name || '')}</span></button>`).join('')}</div>
         <p class="src-line">${ic('info')}상황 탐색 12개 주제에 대법원 판례를 하루 한 건씩 배정합니다 · 법제처 판결요지</p>
       </div></div>`;
   }
@@ -410,7 +412,7 @@ function renderNewsStrip() {
     const items = (S.linked.news.items || []).slice(0, 4);
     if (!items.length) { $('#newsStripSection').hidden = true; return; }
     $('#newsStrip').innerHTML = items.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
-      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(n.title)}</span>
+      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(cleanTitle(n.title))}</span>
       <span class="rs"><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
     $('#newsNotice').textContent = `뉴스보드가 모은 기사 ${fmtN(S.linked.news.pool_size)}건 중 법률 쟁점이 있는 ${fmtN((S.linked.news.items || []).length)}건 · 갱신 ${relTime(S.linked.generated_at)}`;
   }
