@@ -763,7 +763,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 
 /* 지표 띠 */
 .stat-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
-.stat-strip div { padding: var(--lds-sp-5, 20px) var(--lds-sp-5, 20px) var(--lds-sp-5, 20px) 0; }
+.stat-strip > div { padding: var(--lds-sp-5, 20px) var(--lds-sp-5, 20px) var(--lds-sp-5, 20px) 0; }
 .stat-strip .k { font-size: var(--lds-fs-sm, 13px); color: var(--mute); }
 .stat-strip .n { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: var(--lds-sp-1, 4px); }
 .stat-strip .n small { font-size: var(--lds-fs-body, 15px); color: var(--mute); font-weight: 600; margin-left: 3px; }
@@ -811,8 +811,8 @@ body.no-scroll { overflow: hidden; }
   .law-layout { grid-template-columns: minmax(0, 1fr); gap: var(--lds-sp-6, 24px); }
   .law-list { position: static; max-height: 320px; }
   .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stat-strip div:nth-child(3) { border-right: 0; }
-  .stat-strip div:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .stat-strip > div:nth-child(3) { border-right: 0; }
+  .stat-strip > div:nth-child(n+4) { border-top: 1px solid var(--line); }
   .home-brief { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-brief > div:nth-child(2n) { border-right: 0; }
   .home-brief > div:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -822,7 +822,8 @@ body.no-scroll { overflow: hidden; }
 @media (max-width: 640px) {
   .menu-cards { grid-template-columns: minmax(0, 1fr); }
   .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat-strip div:nth-child(2n) { border-right: 0; }
+  .stat-strip > div:nth-child(2n) { border-right: 0; }
+  .stat-strip > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .filters { position: static; }
   .filters .grow { flex-basis: 100%; flex-wrap: wrap; }
   .filters input[type="search"] { flex: 1 1 100%; }
