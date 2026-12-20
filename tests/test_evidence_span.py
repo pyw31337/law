@@ -6,6 +6,10 @@ GOLDEN=[("보험금을 지급한다. 다만 고의인 경우 제외한다.","보
 class GoldenEvidenceTest(unittest.TestCase):
     def test_golden_spans(self):
         for src,q,start in GOLDEN: self.assertEqual(evidence_span(src,q)["start"],start)
+    def test_whitespace_only_difference(self):
+        src="주문\n피고는 원고에게\n  1,000원을 지급하라."
+        r=evidence_span(src,"피고는 원고에게 1,000원을 지급하라.")
+        self.assertEqual(src[r["start"]:r["end"]],"피고는 원고에게\n  1,000원을 지급하라.")
     def test_missing_reason(self): self.assertEqual(evidence_span("","x")["missing_reason"],"SOURCE_ABSENT")
     def test_conditions(self):
         r=structure_conditions("사고가 발생한 경우 지급한다. 다만 고의인 경우 제외한다.")
