@@ -1,14 +1,14 @@
 {
   "schema": "letslaw.api_sync.v1",
-  "updated_at": "2026-12-20T06:47:43+09:00",
+  "updated_at": "2026-12-21T07:01:13+09:00",
   "last": {
-    "at": "2026-12-20T06:47:43+09:00",
+    "at": "2026-12-21T07:01:13+09:00",
     "targets": {
       "prec": {
         "pages": 20,
-        "inserted": 52,
-        "refreshed": 2148,
-        "in_db": 176203,
+        "inserted": 2,
+        "refreshed": 2198,
+        "in_db": 176205,
         "catalog": 176417,
         "details": 0
       },
@@ -21,24 +21,24 @@
         "details": 10
       },
       "expc": {
-        "pages": 20,
+        "pages": 1,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 100,
         "in_db": 9010,
         "catalog": 9009,
         "details": 10
       },
       "decc": {
         "pages": 20,
-        "inserted": 1,
-        "refreshed": 2199,
+        "inserted": 0,
+        "refreshed": 2200,
         "in_db": 35353,
         "catalog": 35402,
         "details": 10
       }
     },
-    "classified": 53,
-    "total_rows": 259361
+    "classified": 2,
+    "total_rows": 259363
   },
   "history": [
     {
@@ -591,6 +591,45 @@
       },
       "classified": 53,
       "total_rows": 259361
+    },
+    {
+      "at": "2026-12-21T07:01:13+09:00",
+      "targets": {
+        "prec": {
+          "pages": 20,
+          "inserted": 2,
+          "refreshed": 2198,
+          "in_db": 176205,
+          "catalog": 176417,
+          "details": 0
+        },
+        "detc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 38795,
+          "catalog": 38795,
+          "details": 10
+        },
+        "expc": {
+          "pages": 1,
+          "inserted": 0,
+          "refreshed": 100,
+          "in_db": 9010,
+          "catalog": 9009,
+          "details": 10
+        },
+        "decc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 35353,
+          "catalog": 35402,
+          "details": 10
+        }
+      },
+      "classified": 2,
+      "total_rows": 259363
     }
   ]
 }
