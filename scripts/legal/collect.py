@@ -126,15 +126,21 @@ def lawgo(oc):
                 rec['judges'] = re.findall(r'(?:재판장\s*)?판사\s+' + NAME_RX, tail)[:5]
                 rec['counsel'] = list(dict.fromkeys(re.findall(r'(?:소송대리인|변호인)\s*(?:법무법인[^\s]*\s*(?:담당\s*)?)?변호사\s+' + NAME_RX, txt[:4000])))[:6]
                 y = str(row.get('선고일자') or row.get('종국일자') or row.get('회신일자') or row.get('해석일자') or '0000').replace('.', '')[:4]
-                p = f'{OUT}/lawgo/{target}/{y}.json.gz'; cur = jload(p, []); cur.append(rec); jsave(p, cur)
+                key = f'{target}:{i}'
+                p = f'{OUT}/lawgo/{target}/{y}.json.gz'
+                # 같은 ID가 이미 있으면 교체한다(앞선 실행이 시간 초과로 state.json 을 저장하지 못하고 끝나도 중복이 남지 않게).
+                cur = [r for r in jload(p, []) if r.get('id') != key]; cur.append(rec); jsave(p, cur)
                 ids.add(i); added += 1; page_new += 1; time.sleep(.3)
                 if in_head: head_added += 1
+                if added % 25 == 0:   # 작업이 중간에 끊겨도 진행분을 잃지 않게 상태를 주기적으로 저장
+                    st['ids'] = sorted(ids); jsave(f'{OUT}/state.json', STATE)
             if in_head:
                 if page_new == 0: in_head = False   # 이 쪽에 새 건이 없다 → 최신분을 따라잡음, 과거 채우기로
                 else: head_page += 1
             else:
                 st['page'] += 1
-        st['ids'] = sorted(ids); LOG['sources']['law.go.kr'][target + '_added'] = added
+        st['ids'] = sorted(ids); jsave(f'{OUT}/state.json', STATE)
+        LOG['sources']['law.go.kr'][target + '_added'] = added
         LOG['sources']['law.go.kr'][target + '_new_decisions'] = head_added
 
 # 3) 공공데이터포털(data.go.kr) — 서비스별 활용신청 승인된 것만 동작. 엔드포인트는 state의 dgk_endpoints로 관리
