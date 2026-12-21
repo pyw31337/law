@@ -926,3 +926,30 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#
   .lds-i.tip-d { padding: 13px; margin: -13px; box-sizing: content-box; }
   .lds-i.tip-d::after { content: none; }
 }
+
+/* 판례 페이지 아래 — 보도 판결 결과 · 교차검증 추이 (js/case-stats.js) */
+.case-stats { margin-top: var(--lds-sp-12, 48px); padding-top: var(--lds-sp-8, 32px); border-top: 1px solid var(--line); }
+.cst-block + .cst-block { margin-top: var(--lds-sp-12, 48px); }
+.case-stats .h4 { margin-top: 0; }
+.cst-note { font-size: var(--lds-fs-sm, 13px); color: var(--mute); margin: calc(-1 * var(--lds-sp-2, 8px)) 0 var(--lds-sp-5, 20px); line-height: 1.6; }
+.cst-note.sm { font-size: var(--lds-fs-caption, 12px); margin: var(--lds-sp-3, 12px) 0 0; }
+.cst-stack { display: grid; gap: var(--lds-sp-3, 12px); max-width: 880px; }
+.cst-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 64px; align-items: center; gap: var(--lds-sp-4, 16px); }
+.cst-name { font-size: var(--lds-fs-body, 15px); color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.cst-name small { color: var(--faint); font-size: var(--lds-fs-caption, 12px); margin-left: 6px; }
+.cst-bar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; }
+.cst-bar i { display: block; height: 100%; }
+.cst-bar i + i { margin-left: 1px; }
+.cst-med { text-align: right; font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--ink); }
+.k-prison { background: #1d4ed8; }
+.k-suspended { background: #60a5fa; }
+.k-fine { background: #bfdbfe; }
+.k-acquitted { background: #cbd5e1; }
+.case-stats .legend { max-width: 880px; }
+@media (max-width: 640px) {
+  .cst-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .cst-bar { grid-column: 1 / -1; grid-row: 2; }
+  .cst-med { grid-row: 1; grid-column: 2; }
+  .case-stats .h4 { flex-wrap: wrap; justify-content: flex-start; gap: 4px 8px; }
+  .case-stats .h4 small { flex-basis: 100%; order: 2; }
+}
