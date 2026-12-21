@@ -76,10 +76,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build_content.py
 
-      - name: Build analytics & observability
-        run: |
-          python3 scripts/build_integrated_legal_analytics.py
-          python3 scripts/record_observability.py
+      # 외부 요청이 많은 단계라 상한을 둔다(2026-12-15·17 에 214분 걸려 작업 전체가 취소됨).
+      # 넘겨도 아래 커밋 단계는 실행되어 하루치 수집이 보존된다.
+      - name: Build analytics
+        continue-on-error: true
+        timeout-minutes: 90
+        env:
+          LETSLAW_DETAILS_DONE: '1'
+        run: python3 scripts/build_integrated_legal_analytics.py
+
+      - name: Record observability
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 scripts/record_observability.py
 
       - name: Commit & Push Incremental Data
         run: |
