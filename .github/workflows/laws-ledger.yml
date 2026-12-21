@@ -69,5 +69,15 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "chore(ledger): 역대 법안 원장 증분 $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            for i in 1 2 3 4 5; do
+              if git push origin main; then exit 0; fi
+              echo "::warning::push 거부 ($i/5) — 원격이 앞서 있어 재기반 후 재시도"
+              if ! git pull --rebase origin main; then
+                git rebase --abort 2>/dev/null || true
+                git pull --rebase -X theirs origin main || { git rebase --abort 2>/dev/null || true; }
+              fi
+              sleep $((i * 4))
+            done
+            echo "::error::push 5회 모두 실패 — 원장 증분이 반영되지 않았습니다"
+            exit 1
           fi
