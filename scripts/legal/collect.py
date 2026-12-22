@@ -88,6 +88,13 @@ def record(target, i, row, det):
     rec['counsel'] = list(dict.fromkeys(re.findall(r'(?:소송대리인|변호인)\s*(?:법무법인[^\s]*\s*(?:담당\s*)?)?변호사\s+' + NAME_RX, txt[:4000])))[:6]
     return rec
 
+def head_streak(streak, known, todo):
+    """최신분 훑기를 끝내도 되는지 세는 값. '받을 것이 없고 이미 받은 건이 있는' 쪽이 이어진 수를 돌려준다(2 이상이면 끝).
+    새로 받은 건수로 판단하면 안 된다: 최신 쪽은 본문을 주지 않는 국세청 판례가 90%를 넘어(2026-12-22 실측 1쪽 91/100)
+    받은 건이 0이어도 따라잡은 것이 아니다."""
+    if todo: return 0
+    return streak + 1 if known else streak
+
 def year_of(row):
     """연도 묶음. 행정심판은 '의결일자'를 봐야 한다(빠뜨려 한 파일에 몰리던 것: 100MB 제한에 닿기 전에 나눈다)."""
     y = re.sub(r'\D', '', str(row.get('선고일자') or row.get('종국일자') or row.get('회신일자') or row.get('해석일자') or row.get('의결일자') or ''))[:4]
@@ -118,7 +125,7 @@ def lawgo(oc):
         # 목록은 최신순(ddes)이고 st['page'] 는 과거로만 나아간다. 그대로 두면 새로 선고된 판례를 다시는 보지 못한다
         # (2026-12-04 이후 2026년 판례 0건). 그래서 매 회차 1쪽부터 이미 받은 건만 나오는 쪽까지 먼저 훑고(head),
         # 남은 시간에 과거 채우기(backfill)를 이어 간다. head 는 예산의 1/4 까지만 쓴다.
-        head_page, head_added, in_head = 1, 0, True
+        head_page, head_added, in_head, streak = 1, 0, True, 0
         for _ in range(600):
             if time.time() - t0 > BUDGET[target]: break
             if in_head and time.time() - t0 > BUDGET[target] / 4: in_head = False
@@ -144,10 +151,11 @@ def lawgo(oc):
                 LOG['sources']['law.go.kr'][target + '_keys'] = list(body.keys())[:12]
                 if in_head: in_head = False; continue
                 st['page'] = 1; break
-            todo = []
+            todo, known = [], 0
             for row in rows:
                 i = str(row.get(idkey) or (row.get('행정심판례일련번호') if target == 'decc' else '') or row.get('id') or next((v for k, v in row.items() if k.endswith('일련번호')), '') or '')
-                if i and i not in ids and row.get('데이터출처명') not in NO_BODY: todo.append((i, row))
+                if i in ids: known += 1
+                elif i and row.get('데이터출처명') not in NO_BODY: todo.append((i, row))
             def fetch(job):
                 if time.time() - t0 > BUDGET[target]: return None   # 한 페이지(100건) 안에서도 시간 예산을 지킨다
                 for wait in (1, 3, 0):
@@ -160,13 +168,14 @@ def lawgo(oc):
             if page_new: st['ids'] = sorted(ids); jsave(f'{OUT}/state.json', STATE)   # 작업이 중간에 끊겨도 진행분을 잃지 않게
             if len(got) < len(todo) and time.time() - t0 > BUDGET[target]: break      # 덜 받은 쪽은 다음 실행에서 다시 본다
             if in_head:
-                if page_new == 0: in_head = False   # 이 쪽에 새 건이 없다 → 최신분을 따라잡음, 과거 채우기로
-                else: head_page += 1
+                streak = head_streak(streak, known, todo); head_page += 1
+                if streak >= 2: in_head = False   # 최신분을 따라잡음 → 과거 채우기로
             else:
                 st['page'] += 1
         st['ids'] = sorted(ids); jsave(f'{OUT}/state.json', STATE)
         LOG['sources']['law.go.kr'][target + '_added'] = added
         LOG['sources']['law.go.kr'][target + '_new_decisions'] = head_added
+        LOG['sources']['law.go.kr'][target + '_head_pages'] = head_page - 1
 
 # 3) 공공데이터포털(data.go.kr) — 서비스별 활용신청 승인된 것만 동작. 엔드포인트는 state의 dgk_endpoints로 관리
 def datagokr(key):
