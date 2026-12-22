@@ -48,10 +48,10 @@ categories = {
 }
 EXTRA_LABEL = {'nlrc': '노동위원회 결정', 'ftc': '공정거래위원회 결정', 'ppc': '개인정보보호위원회 결정', 'nhrck': '국가인권위원회 결정', 'iaciac': '산재재심사위원회 재결',
                'sfc': '증권선물위원회 의결', 'kcc': '방송미디어통신위원회 의결', 'fsc': '금융위원회 의결', 'acr': '국민권익위원회 결정', 'ecc': '환경분쟁조정위원회 결정',
-               'eiac': '고용보험심사위원회 재결', 'oclt': '중앙토지수용위원회 재결', 'admrul': '행정규칙', 'kmstSpecialDecc': '해양안전심판 재결', 'ttSpecialDecc': '조세심판 재결'}
-for key, label in EXTRA_LABEL.items():       # current 는 요지까지 확인한 건수, listed 는 목록 건수
+               'eiac': '고용보험심사위원회 재결', 'oclt': '중앙토지수용위원회 재결', 'admrul': '행정규칙', 'ordin': '자치법규', 'licbyl': '법령 별표·서식', 'admbyl': '행정규칙 별표·서식', 'ordinbyl': '자치법규 별표·서식', 'kmstSpecialDecc': '해양안전심판 재결', 'ttSpecialDecc': '조세심판 재결'}
+for key, label in EXTRA_LABEL.items():       # current 는 요지까지 확인한 건수, listed 는 목록 건수. 별표·서식과 자치법규는 목록만 받는다
     st = extra.get(key) or {}
-    categories[key] = {'label': label, 'current': int(st.get('checked', 0)), 'listed': int(st.get('listed', 0)), 'official_catalog': st.get('official'), 'status': 'collecting'}
+    categories[key] = {'label': label, 'current': int(st.get('listed' if key.endswith('byl') or key == 'ordin' else 'checked', 0)), 'listed': int(st.get('listed', 0)), 'official_catalog': st.get('official'), 'status': 'collecting'}
 for key, item in categories.items():
     target = item['official_catalog']
     item['coverage_pct'] = round(item['current'] / target * 100, 2) if target else None
@@ -59,8 +59,6 @@ for key, item in categories.items():
 
 planned = [
     {'key': 'law_history', 'label': '법령 연혁', 'priority': 'P1', 'reason': '당시 조문을 재현'},
-    {'key': 'ordin', 'label': '자치법규·조례', 'priority': 'P1', 'reason': '지역별 생활·부동산·영업 규정'},
-    {'key': 'byl', 'label': '별표·별지·법정 서식', 'priority': 'P1', 'reason': '개인 문서 초안의 근거와 제출 형식'},
     {'key': 'term', 'label': '법령용어·일상용어·관련법령 그래프', 'priority': 'P1', 'reason': '일반어 질문을 법률어로 연결'},
 ]
 out = {

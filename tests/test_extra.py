@@ -2,14 +2,17 @@
 import json
 import sys
 import tempfile
+import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "legal")]
 import extra  # noqa: E402
 import publish_extra  # noqa: E402
+import statutes as st  # noqa: E402
 
 
 class FakeApi:
@@ -41,6 +44,49 @@ class RowTest(unittest.TestCase):
         self.assertEqual(extra.text_of("admrul", {"a": {"조문": {"조문내용": ["제1조(목적) 이 훈령은", ["정한다"]]}}}), "제1조(목적) 이 훈령은 정한다")
         self.assertEqual(extra.text_of("ftc", {"a": "일치하는 결정문이 없습니다."}), "")
         self.assertIsNone(extra.text_of("ftc", {"a": "점검 중입니다"}))      # 모르는 응답은 '없음'으로 적지 않는다
+
+
+    def test_form_and_ordin(self):
+        seq, rec = extra.list_row("ordinbyl", {"관련자치법규일련번호": "1", "별표일련번호": "21200419", "별표명": "[별지 제10호서식] 자료출납대장", "별표종류": "서식",
+                                               "별표번호": "001300", "관련자치법규명": "김해시 박물관 조례", "공포일자": "20251217", "전체기관명": "경상남도 김해시",
+                                               "별표서식파일링크": "/LSW/flDownload.do?gubun=ELIS&flSeq=159307511&flNm=x"})
+        self.assertEqual((seq, rec), ("21200419", ["자료출납대장", "별지 제10호서식", "2025.12.17", "경상남도 김해시", "159307511", "김해시 박물관 조례"]))
+        self.assertEqual(extra.list_row("ordinbyl", {"별표일련번호": "3", "별표명": "(별지 제2호서식)", "관련자치법규명": "가 조례"})[1][:2], ["가 조례 별지 제2호서식", "별지 제2호서식"])
+        self.assertEqual(extra.list_row("licbyl", {"별표일련번호": "4", "별표명": "(폐업, 휴업) 신고서"})[1][0], "(폐업, 휴업) 신고서")
+        self.assertEqual(extra.list_row("admbyl", {"별표일련번호": "2", "별표명": "", "별표종류": "양식", "별표번호": "000102", "관련행정규칙명": "가족관계 지침"})[1][:2],
+                         ["가족관계 지침 양식 1의2", "양식 1의2"])
+
+
+    def test_list_key_and_empty_page(self):
+        api = mock.Mock(get=lambda *a, **k: {"OrdinSearch": {"totalCnt": "101", "law": {"자치법규일련번호": "5", "자치법규명": "가 조례"}} if k["page"] == 2 else {"totalCnt": "101"}})
+        self.assertEqual(extra.fetch_page(api, "ordin", 2)[1][0][0], "5")
+        with self.assertRaises(extra.Unreachable):
+            extra.fetch_page(api, "ordin", 1)
+
+
+class RescanTest(unittest.TestCase):
+    def test_rescan_drops_gone_rows_but_keeps_list_when_short(self):
+        for official, left in ((1, {"2"}), (100, {"1", "2"})):
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                extra.add_rows(folder, [("1", ["옛", "", "2020.01.01"])])
+                extra.add_rows(folder, [("2", ["새", "", "2026.01.01"])], "next")
+                extra.swap(folder, official)
+                self.assertEqual({s for p in (folder / "list").glob("*.gz") for s in extra.load(p)}, left)
+                self.assertFalse((folder / "next").exists())
+
+    def test_waits_out_an_outage(self):
+        api, calls = extra.Api(time.monotonic() + 9999), []
+
+        def work():
+            calls.append(1)
+            if len(calls) < 3:
+                raise st.Outage("끊김")
+        with mock.patch.object(st.time, "sleep"):
+            self.assertEqual(st.patient(api, work), "")
+            self.assertEqual(len(calls), 3)
+            api.deadline, calls[:] = time.monotonic() + 10, []
+            self.assertEqual(st.patient(api, work), "끊김")
 
 
 class CollectTest(unittest.TestCase):
@@ -80,9 +126,8 @@ class PublishTest(unittest.TestCase):
                 "3": ["폐지된 훈령", "", "2026.03.01", "국방부", "Q", "연혁"]})
             done = publish_extra.merge(root, data)
             self.assertEqual((done["comm"], done["rule"]), (2, 1))
-            comm = json.loads((data / "archive/type/comm/2026.json").read_text())
-            self.assertEqual({r[0] for r in comm}, {"nlrc-7", "kcc-8-88"})
-            self.assertEqual(json.loads((data / "archive/type/rule/2026.json").read_text())[0][1], "새 고시")
+            got = {r[1]: r[2] for r in publish_extra.rows(root)}
+            self.assertEqual(got, {"nlrc-7": "부당해고", "kcc-8-88": "가", "admrul-2": "새 고시"})
             manifest = json.loads((data / "archive/manifest.json").read_text())
             self.assertEqual(manifest["years"]["comm"], {"2026": 2})
             self.assertEqual(json.loads((data / "archive/search/index.json").read_text())["total"], 4)
@@ -90,7 +135,7 @@ class PublishTest(unittest.TestCase):
     def test_every_target_has_official_link(self):
         js = (ROOT / "js" / "law-common.js").read_text(encoding="utf-8")
         for target in extra.TARGETS:
-            self.assertRegex(js, rf"\b{target}: '\w+InfoP\.do\?")
+            self.assertRegex(js, rf"\b{target}: '(\w+InfoP|flDownload)\.do\?")
 
 
 if __name__ == "__main__":

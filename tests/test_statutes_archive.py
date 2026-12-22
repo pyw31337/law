@@ -92,6 +92,13 @@ class CollectTest(unittest.TestCase):
         self.run_with(api)
         self.assertEqual(api.calls, before)      # 같은 날, 바뀐 것 없음 → 호출 0회
 
+    def test_rescans_when_todays_list_is_incomplete(self):
+        rows, bodies = [row("1", "관세법", "11"), row("2", "의료법", "12")], {"11": detail("1", 3), "12": detail("2", 2)}
+        ix = self.run_with(FakeApi(rows, bodies))
+        del ix["laws"]["2"]                       # 핵심 법령만 적던 이전 판이 오늘 남긴 색인
+        (self.out / "index.json").write_text(json.dumps(ix), encoding="utf-8")
+        self.assertEqual(self.run_with(FakeApi(rows, bodies))["laws"]["2"]["articles"], 2)
+
     def test_only_amended_law_is_fetched_again(self):
         self.run_with(FakeApi([row("1", "관세법", "11"), row("2", "의료법", "12")],
                               {"11": detail("1", 3), "12": detail("2", 2)}))

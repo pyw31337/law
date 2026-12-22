@@ -43,6 +43,29 @@ class Stop(Exception):
     """시간 예산 소진 또는 연속 접속 실패."""
 
 
+class Outage(Stop):
+    """연속 접속 실패. GitHub 러너에서 국내 기관 접속이 통째로 끊기는 때가 있어 기다렸다 다시 해 본다."""
+
+
+OUTAGE_WAIT = 180
+
+
+def patient(api: "Api", work) -> str:
+    """work() 를 끝까지 한다. 접속이 끊기면 시간이 남아 있는 동안 기다렸다 이어서 한다. 멈춘 까닭을 돌려준다."""
+    while True:
+        try:
+            work()
+            return ""
+        except Outage as exc:
+            if time.monotonic() + OUTAGE_WAIT + 60 > api.deadline:
+                return str(exc)
+            warn(f"{exc} — {OUTAGE_WAIT}초 뒤 다시 시도합니다")
+            time.sleep(OUTAGE_WAIT)
+            api.streak = 0
+        except Stop as exc:
+            return str(exc)
+
+
 def warn(msg: str) -> None:
     print(f"::warning::{msg}")
 
@@ -82,7 +105,7 @@ class Api:
         with self.lock:
             self.streak += 1
         if self.streak >= self.fail_limit:
-            raise Stop(f"연속 접속 실패 {self.streak}회({last})")
+            raise Outage(f"연속 접속 실패 {self.streak}회({last})")
         raise Unreachable(last)
 
 
@@ -114,7 +137,10 @@ def entry(row: dict) -> dict:
 def scan(api: Api, index: dict, rescan: bool = False) -> None:
     """현행 목록 전체를 훑어 모든 법령의 최신 MST·시행일과 공식 건수를 적는다."""
     today = now()[:10]
-    if index.get("official", {}).get("scanned_at", "")[:10] == today and not rescan:
+    official = index.get("official", {})
+    listed = sum(1 for h in index["laws"].values() if h.get("want"))
+    # 오늘 훑었어도 목록이 색인에 다 들어 있지 않으면(핵심 법령만 적던 이전 판) 다시 훑는다
+    if official.get("scanned_at", "")[:10] == today and listed >= official.get("total", 0) * 0.99 and not rescan:
         return
     part = index.get("scan") or {}
     if part.get("day") != today or rescan:
@@ -251,34 +277,37 @@ def main() -> int:
     core = {law_names.key(n): i for i, n in enumerate(law_names.CORE)}
     api = Api(time.monotonic() + args.deadline_minutes * 60, args.workers)
     done = {"ok": 0, "rejected": 0, "empty": 0, "unreachable": 0}
-    stopped = ""
-    try:
+    note = ""
+
+    def one(law_id: str):
+        try:
+            return fetch(api, out, index, law_id, law_id == args.accept)
+        except Unreachable:
+            return "unreachable"
+        except Stop as exc:
+            return exc
+
+    def work() -> None:
+        nonlocal note
+        note = ""
         for step in (lambda: scan(api, index, args.rescan), lambda: scan_upcoming(api, index)):
             try:
                 step()
             except Unreachable as exc:
-                stopped = f"목록 접속 실패({exc})"
-        def one(law_id: str) -> str:
-            try:
-                return fetch(api, out, index, law_id, law_id == args.accept)
-            except Unreachable:
-                return "unreachable"
-            except Stop as exc:
-                return f"stop:{exc}"
-
+                note = f"목록 접속 실패({exc})"
         todo = queue(index, core)
         with ThreadPoolExecutor(max(1, args.workers)) as pool:
             for at in range(0, len(todo), 60):       # 60건씩 끊어 받고, 중간에 끊겨도 잃지 않게 색인을 저장한다
                 results = list(pool.map(one, todo[at:at + 60]))
                 for r in results:
-                    if not r.startswith("stop:"):
+                    if isinstance(r, str):
                         done[r] += 1
                 dump(path, index)
-                halted = next((r for r in results if r.startswith("stop:")), "")
+                halted = next((r for r in results if isinstance(r, Stop)), None)
                 if halted:
-                    raise Stop(halted[5:])
-    except Stop as exc:
-        stopped = str(exc)
+                    raise halted
+
+    stopped = patient(api, work) or note
     index["laws"] = dict(sorted(index["laws"].items()))
     pending = queue(index, core)
     index["updated"] = now()

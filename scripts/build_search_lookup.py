@@ -7,7 +7,7 @@
 화면(js/law-search.js)은 이 색인이 없으면 예전 방식(search/<유형>-<연도>.json 순차 읽기)으로 찾는다.
 
 구조
-  index.json      현재 묶음 폴더 이름(build)·유형별 문서 번호 구간·묶음 크기. 문서 번호는 유형별 → 최신순이라 번호 순서가 곧 최신순이다
+  index.json      현재 묶음 폴더 이름(build)·유형별(ranges)·연도별(years) 문서 번호 구간·묶음 크기. 문서 번호는 유형별 → 최신순이라 번호 순서가 곧 최신순이다
   <build>/d/<n>.json  문서 DOC_CHUNK 건씩 [유형, 일련번호, 제목, 사건번호, 날짜, 기관, 분야, 요지 앞부분, 헤드라인]
   <build>/p/<n>.json  {두 글자: 문서 번호 목록}. 't가나'=제목, 'b가나'=요지, '#사건번호'=정확한 번호
                   번호 목록은 앞 번호와의 차이를 7비트씩 이어 쓴 뒤(varint) base64 로 적는다
@@ -33,10 +33,11 @@ import lawdb  # noqa: E402
 import publish_extra  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-KINDS = ("prec", "detc", "expc", "decc", "comm", "spec", "rule", "bill")
+KINDS = ("prec", "detc", "expc", "decc", "comm", "spec", "rule", "ordin", "form", "bill")
 DOC_CHUNK = 64
 SHARDS = 2048
 BODY_MAX = 400
+EXTRA_BODY = 200          # 배포 때 합치는 유형은 자료가 많아 요지를 짧게 싣는다(사이트 한도 1GB)
 _KEEP = re.compile(r"[^0-9a-z가-힣]+")
 
 
@@ -89,12 +90,15 @@ def build(rows, heads: dict[str, str], base: Path, build_id: str) -> tuple[dict,
     store: dict[str, bytearray] = {}
     last: dict[str, int] = {}
     ranges: dict[str, list[int]] = {}
+    years: dict[str, dict[str, list[int]]] = {}      # 연도별 목록 파일이 없는 유형은 화면이 이 구간으로 목록을 만든다
     chunk: list = []
     for doc, (kind, seq, title, no, decided, court, cat, summary) in enumerate(rows):
         ranges.setdefault(kind, [doc, doc])[1] = doc + 1
+        if kind in publish_extra.KINDS:
+            years.setdefault(kind, {}).setdefault((decided or "")[:4] or "0000", [doc, doc])[1] = doc + 1
         t = squash(title)
         head = heads.get(seq, "") if kind == "prec" else ""
-        b = squash(f"{head} {(summary or '')[:BODY_MAX]}")
+        b = squash(f"{head} {(summary or '')[:EXTRA_BODY if kind in publish_extra.KINDS else BODY_MAX]}")
         for key in {"t" + t[i:i + 2] for i in range(len(t) - 1)}:
             put(store, last, key, doc)
         for key in {"b" + b[i:i + 2] for i in range(len(b) - 1)}:
@@ -114,7 +118,7 @@ def build(rows, heads: dict[str, str], base: Path, build_id: str) -> tuple[dict,
         shards[shard_of(key)][key] = base64.b64encode(buf).decode("ascii")
     for i, shard in enumerate(shards):
         write(out / "p" / f"{i}.json", shard)
-    index = {"schema": "letslaw.lookup.v1", "build": build_id, "total": len(rows), "chunk": DOC_CHUNK, "shards": SHARDS, "ranges": ranges}
+    index = {"schema": "letslaw.lookup.v1", "build": build_id, "total": len(rows), "chunk": DOC_CHUNK, "shards": SHARDS, "ranges": ranges, "years": years}
     write(base / "index.json", index)
     return index, out
 

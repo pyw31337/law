@@ -97,9 +97,9 @@ window.LAW = (() => {
     return { n: c, level: 'ok', show: true, weak: false, label: `n=${fmtN(c)}` };
   }
 
-  const TYPE = { prec: '판례', detc: '헌재 결정', expc: '법령해석', decc: '행정심판', comm: '위원회 결정', spec: '조세·해양심판', rule: '행정규칙', bill: '국회 의안' };
-  const TYPE_SHORT = { prec: '판례', detc: '헌재', expc: '해석', decc: '행정심판', comm: '위원회', spec: '특별심판', rule: '행정규칙', bill: '의안' };
-  const TYPE_IC = { prec: 'gavel', detc: 'landmark', expc: 'scroll', decc: 'landmark', comm: 'landmark', spec: 'landmark', rule: 'scroll', bill: 'bill' };
+  const TYPE = { prec: '판례', detc: '헌재 결정', expc: '법령해석', decc: '행정심판', comm: '위원회 결정', spec: '조세·해양심판', rule: '행정규칙', ordin: '자치법규', form: '별표·서식', bill: '국회 의안' };
+  const TYPE_SHORT = { prec: '판례', detc: '헌재', expc: '해석', decc: '행정심판', comm: '위원회', spec: '특별심판', rule: '행정규칙', ordin: '자치법규', form: '서식', bill: '의안' };
+  const TYPE_IC = { prec: 'gavel', detc: 'landmark', expc: 'scroll', decc: 'landmark', comm: 'landmark', spec: 'landmark', rule: 'scroll', ordin: 'scroll', form: 'scroll', bill: 'bill' };
   const TYPE_PATH = { prec: 'precInfoP.do?precSeq=', detc: 'detcInfoP.do?detcSeq=', expc: 'expcInfoP.do?expcSeq=', decc: 'deccInfoP.do?deccSeq=' };
 
   /* 위원회 결정 등은 seq 가 '<대상>-<일련번호>[-<원문 화면 번호>]' 다(scripts/publish_extra.py) */
@@ -109,8 +109,12 @@ window.LAW = (() => {
     oclt: 'ocltInfoP.do?mode=6&cmtClsCd=460106&decsnDocDatSeq=', eiac: 'eiacInfoP.do?mode=6&cmtClsCd=460107&decsnDocDatSeq=', iaciac: 'iaciacInfoP.do?mode=6&cmtClsCd=460108&decsnDocDatSeq=', ecc: 'eccInfoP.do?mode=6&cmtClsCd=460109&decsnDocDatSeq=',
     ttSpecialDecc: 'specialDeccInfoP.do?mode=3&trbClsCd=360101&specialDeccSeq=', kmstSpecialDecc: 'specialDeccInfoP.do?mode=3&trbClsCd=360103&specialDeccSeq=',
     admrul: 'admRulLsInfoP.do?chrClsCd=010202&urlMode=admRulLsInfoP&admRulSeq=',
+    ordin: 'ordinInfoP.do?urlMode=ordinScJoRltInfoR&viewCls=ordinInfoP&chrClsCd=010202&gubun=ELIS&ordinSeq=',
+    licbyl: 'flDownload.do?flSeq=', admbyl: 'flDownload.do?flSeq=', ordinbyl: 'flDownload.do?gubun=ELIS&flSeq=',
   };
 
+  const EXTRA = ['comm', 'spec', 'rule', 'ordin', 'form'];   // 연도별 목록 파일 없이 검색 색인만 있는 유형
+  const yearList = (kind, y) => engine.year({ kind, y });
   function itemUrl(t, seq) {
     if (t === 'bill' || /^https?:/.test(seq)) return safeUrl(seq);
     const x = /^([a-zA-Z]+)-(\d+)(?:-(\d+))?$/.exec(seq);
@@ -335,7 +339,7 @@ window.LAW = (() => {
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       ${caseFactsHTML(it)}
-      <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button>${likeBtn(`${it.t}:${it.seq}`, { title: it.hl || it.title || '', subtitle: it.org || TYPE[it.t] || '', url: location.origin + location.pathname + `#item=${it.t}:${it.seq}` })}</div>
+      <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${it.t === 'form' ? '공식 파일 받기' : '공식 원문'} ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button>${likeBtn(`${it.t}:${it.seq}`, { title: it.hl || it.title || '', subtitle: it.org || TYPE[it.t] || '', url: location.origin + location.pathname + `#item=${it.t}:${it.seq}` })}</div>
       ${it.t !== 'bill' ? `<div class="mact" style="margin-top:12px"><a class="btn line" href="tel:132">${ic('phone', 'sm')}무료 법률상담 132</a><a class="btn line" href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단 ${ic('ext', 'sm')}</a></div>` : ''}
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다</p>
     </div>`;
@@ -520,11 +524,11 @@ window.LAW = (() => {
     const more = `<a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a>`;
     body.innerHTML = topicCard
       + (lawCards ? `<div class="search-group"><div class="search-gh">${ic('scroll')}법령</div>${lawCards}</div>` : '')
-      + (r.total ? `<div class="search-count">${r.relaxed ? '모든 단어가 들어간 자료가 없어 <b>일부 단어만 맞는 자료</b>' : `‘${esc(q)}’ 판례·결정`} <b class="num">${fmtN(r.total)}</b>건</div>`
+      + (r.total ? `<div class="search-count">${r.relaxed ? '모든 단어가 들어간 자료가 없어 <b>일부 단어만 맞는 자료</b>' : `‘${esc(q)}’ 자료`} <b class="num">${fmtN(r.total)}</b>건</div>`
         : `<p class="empty">${topicCard || lawCards ? '이 말이 들어간 판례·결정은 없습니다.' : `‘${esc(q)}’에 맞는 자료가 없습니다. 짧은 단어로 바꿔 보세요(예: 보증금, 해고, 이혼).`}<br>${more}</p>`)
       + groups.map(([t, rows]) => `<div class="search-group">
           <div class="search-gh">${ic(TYPE_IC[t] || 'scroll')}${esc(TYPE[t])} <span class="num">${fmtN(r.counts[t])}</span></div>
-          ${rows.map(x => `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '0000').slice(0, 4))}">
+          ${rows.map(x => EXTRA.includes(t) ? `<button type="button" class="search-row" data-item='${esc(JSON.stringify(x))}'><span class="st">${esc(x.title)}${t === 'form' && x.snip ? ` <span class="sd">${esc(x.snip)}</span>` : ''}</span><span class="sd num">${esc(dotDate(x.date))}</span></button>` : `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '0000').slice(0, 4))}">
             <span class="st">${esc(x.hl || x.title)}</span><span class="sd num">${esc(dotDate(x.date))}</span></a>`).join('')}
           ${r.counts[t] > rows.length ? `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&q=${encodeURIComponent(q)}"><span class="st" style="color:var(--blue-d);font-weight:600">${esc(TYPE[t])} ${fmtN(r.counts[t])}건 모두 보기</span></a>` : ''}
         </div>`).join('');
@@ -570,7 +574,7 @@ window.LAW = (() => {
     if (e.target.closest('[data-close]')) { closeModal(); return; }
     if (e.target.closest('[data-close-search]')) { closeSearch(); return; }
     const it = e.target.closest('[data-item]');
-    if (it) { try { const data = JSON.parse(it.dataset.item); motionOpen(it, () => openModal(itemBody(data), `#item=${data.t}:${data.seq}`)); } catch { /* noop */ } }
+    if (it) { try { const data = JSON.parse(it.dataset.item); if (it.closest('#searchOverlay')) { closeSearch(); openItem(data); return; } motionOpen(it, () => openModal(itemBody(data), `#item=${data.t}:${data.seq}`)); } catch { /* noop */ } }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeSearch(); closeModal(); }
@@ -710,7 +714,7 @@ window.LAW = (() => {
   }
 
   return {
-    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, TYPE, TYPE_SHORT, TYPE_IC,
+    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, EXTRA, yearList, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
     showFreshness,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,

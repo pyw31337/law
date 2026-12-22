@@ -2,7 +2,7 @@
    색인은 배포할 때 scripts/build_search_lookup.py 가 만든다(구조 설명도 그 파일에). */
 (root => {
   'use strict';
-  const KINDS = ['prec', 'detc', 'expc', 'decc', 'comm', 'spec', 'rule', 'bill'];
+  const KINDS = ['prec', 'detc', 'expc', 'decc', 'comm', 'spec', 'rule', 'ordin', 'form', 'bill'];
 
   /* 띄어쓰기·기호를 없앤 비교용 글(색인을 만들 때와 같은 규칙) */
   const squash = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, '');
@@ -155,7 +155,12 @@
         return { t, seq, title, no, date, org, cat, snip, ...(hl ? { hl } : {}) };
       }));
     }
-    return { meta, find: fresh(find), docs, laws: fresh(async () => load(`${await dir()}laws.json`)) };
+    /* 한 유형의 한 연도 목록(최신순). 연도별 목록 파일이 없는 유형이 쓴다 */
+    async function year({ kind, y }) {
+      const [from, to] = ((await meta()).years?.[kind] || {})[y] || [0, 0];
+      return { total: to - from, page: (at, n) => docs(Array.from({ length: Math.max(0, Math.min(n, to - from - at)) }, (_, i) => from + at + i)) };
+    }
+    return { meta, find: fresh(find), docs, year: fresh(year), laws: fresh(async () => load(`${await dir()}laws.json`)) };
   }
 
   const api = { KINDS, squash, shardOf, decode, intersect, parse, findLaws, create };
