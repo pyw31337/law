@@ -5,7 +5,7 @@
   "with_text": 0,
   "official": 46603,
   "page": 469,
-  "complete": "2026-12-22T15:09:56+09:00"
+  "complete": "2026-12-22T14:17:00+09:00"
  },
  "ftc": {
   "listed": 8345,
@@ -13,23 +13,23 @@
   "with_text": 0,
   "official": 8345,
   "page": 85,
-  "complete": "2026-12-22T15:13:24+09:00"
+  "complete": "2026-12-22T14:17:19+09:00"
  },
  "ppc": {
   "listed": 4365,
   "checked": 0,
   "with_text": 0,
   "official": 4365,
-  "page": 45,
-  "complete": "2026-12-22T15:14:28+09:00"
+  "page": 49,
+  "complete": "2026-12-22T14:17:29+09:00"
  },
  "nhrck": {
   "listed": 4094,
   "checked": 0,
   "with_text": 0,
   "official": 4094,
-  "page": 45,
-  "complete": "2026-12-22T15:15:36+09:00"
+  "page": 43,
+  "complete": "2026-12-22T14:17:39+09:00"
  },
  "iaciac": {
   "listed": 934,
@@ -37,7 +37,7 @@
   "with_text": 0,
   "official": 934,
   "page": 13,
-  "complete": "2026-12-22T15:15:40+09:00"
+  "complete": "2026-12-22T14:17:41+09:00"
  },
  "sfc": {
   "listed": 868,
@@ -45,7 +45,7 @@
   "with_text": 0,
   "official": 868,
   "page": 13,
-  "complete": "2026-12-22T15:15:48+09:00"
+  "complete": "2026-12-22T14:17:44+09:00"
  },
  "kcc": {
   "listed": 811,
@@ -53,62 +53,71 @@
   "with_text": 0,
   "official": 811,
   "page": 13,
-  "complete": "2026-12-22T15:15:56+09:00"
+  "complete": "2026-12-22T14:17:46+09:00"
  },
  "fsc": {
   "listed": 711,
   "checked": 0,
   "with_text": 0,
   "official": 711,
-  "page": 9,
-  "complete": "2026-12-22T15:15:58+09:00"
+  "page": 13,
+  "complete": "2026-12-22T14:17:48+09:00"
  },
  "acr": {
   "listed": 683,
   "checked": 0,
   "with_text": 0,
   "official": 683,
-  "page": 9,
-  "complete": "2026-12-22T15:16:11+09:00"
+  "page": 13,
+  "complete": "2026-12-22T14:17:51+09:00"
  },
  "ecc": {
   "listed": 358,
   "checked": 0,
   "with_text": 0,
   "official": 358,
-  "page": 5,
-  "complete": "2026-12-22T15:16:17+09:00"
+  "page": 7,
+  "complete": "2026-12-22T14:17:52+09:00"
  },
  "eiac": {
   "listed": 118,
   "checked": 0,
   "with_text": 0,
   "official": 118,
-  "page": 5,
-  "complete": "2026-12-22T15:16:38+09:00"
+  "page": 7,
+  "complete": "2026-12-22T14:17:53+09:00"
  },
  "oclt": {
   "listed": 23,
   "checked": 0,
   "with_text": 0,
   "official": 23,
-  "page": 5,
-  "complete": "2026-12-22T15:16:43+09:00"
+  "page": 7,
+  "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 0,
+  "listed": 24441,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 24441,
+  "page": 247,
+  "complete": "2026-12-22T15:21:03+09:00"
  },
  "kmstSpecialDecc": {
-  "listed": 0,
+  "listed": 13966,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 13966,
+  "page": 145,
+  "complete": "2026-12-22T15:21:39+09:00"
  },
  "ttSpecialDecc": {
-  "listed": 0,
+  "listed": 141956,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 141956,
+  "page": 1423,
+  "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
   "at": "2026-12-22T14:57:29+09:00",
@@ -133,27 +142,34 @@
  },
  "licbyl": {
   "official": 40152,
-  "page": 405,
-  "complete": "2026-12-22T15:26:12+09:00",
+  "page": 403,
+  "complete": "2026-12-22T14:20:51+09:00",
   "listed": 40152,
   "checked": 0,
   "with_text": 0
  },
  "admbyl": {
   "official": 85081,
-  "page": 373,
-  "listed": 37200,
+  "page": 853,
+  "listed": 85081,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "complete": "2026-12-22T14:28:39+09:00"
  },
  "ordin": {
-  "listed": 0,
+  "listed": 162651,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 162652,
+  "page": 1633,
+  "complete": "2026-12-22T14:42:22+09:00"
  },
  "ordinbyl": {
-  "listed": 0,
+  "listed": 285578,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 285582,
+  "page": 2857,
+  "complete": "2026-12-22T15:19:30+09:00"
  }
 }
