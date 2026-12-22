@@ -34,11 +34,14 @@ def count_dir(path):
 
 idx = load(os.path.join(BASE, 'index.json'), {})
 lawgo = idx.get('lawgo', {})
+law_index = load(os.path.join(BASE, 'statutes', 'index.json'), {})
+# official_catalog: 공식 목록 API 의 totalCnt 실측값(2026-12-22). 판례는 176,417건 중 본문을 주지 않는 국세법령정보시스템 50,863건을 뺀 수. 법령은 매일 훑은 값을 쓴다
 categories = {
-    'court_precedent': {'label': '법원 판례', 'current': int(lawgo.get('prec', 0)), 'official_catalog': 90000, 'status': 'collecting'},
-    'constitutional': {'label': '헌재 결정례', 'current': int(lawgo.get('detc', 0)), 'official_catalog': 34000, 'status': 'collecting'},
-    'interpretation': {'label': '법령해석례', 'current': int(lawgo.get('expc', 0)), 'official_catalog': 8300, 'status': 'collecting'},
-    'administrative_appeal': {'label': '행정심판례', 'current': int(lawgo.get('decc', 0)), 'official_catalog': 550000, 'status': 'new_target'},
+    'statute': {'label': '현행 법령 조문', 'current': sum(1 for h in (law_index.get('laws') or {}).values() if h.get('mst')), 'official_catalog': (law_index.get('official') or {}).get('total'), 'status': 'collecting'},
+    'court_precedent': {'label': '법원 판례', 'current': int(lawgo.get('prec', 0)), 'official_catalog': 125554, 'status': 'collecting'},
+    'constitutional': {'label': '헌재 결정례', 'current': int(lawgo.get('detc', 0)), 'official_catalog': 38795, 'status': 'collecting'},
+    'interpretation': {'label': '법령해석례', 'current': int(lawgo.get('expc', 0)), 'official_catalog': 9009, 'status': 'collecting'},
+    'administrative_appeal': {'label': '행정심판례', 'current': int(lawgo.get('decc', 0)), 'official_catalog': 35422, 'status': 'collecting'},
     'news_cases': {'label': '판결 보도 구조화', 'current': int(idx.get('news_cases', 0)), 'official_catalog': None, 'status': 'supplemental'},
     'judges_from_news': {'label': '판사·재판관 색인', 'current': int(idx.get('judges_from_news', 0)), 'official_catalog': None, 'status': 'supplemental'},
 }

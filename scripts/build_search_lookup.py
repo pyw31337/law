@@ -16,7 +16,10 @@
 from __future__ import annotations
 
 import base64
+import gzip
+import html
 import json
+import os
 import re
 import shutil
 import sqlite3
@@ -115,18 +118,35 @@ def build(rows, heads: dict[str, str], base: Path, build_id: str) -> tuple[dict,
     return index, out
 
 
+def archive_summaries(root: str) -> dict[str, str]:
+    """원장(legal 브랜치)의 요지. DB 에 요지가 없는 판례·행정심판을 본문 검색에 넣는다."""
+    out: dict[str, str] = {}
+    fields = {"prec": ("판결요지", "판시사항"), "detc": ("결정요지", "판시사항"), "decc": ("재결요지", "이유")}
+    for kind, names in fields.items():
+        for path in sorted((Path(root) / "lawgo" / kind).glob("*.json.gz")) if root else []:
+            with gzip.open(path, "rt", encoding="utf-8") as fh:
+                for item in json.load(fh):
+                    summary = item.get("summary") or {}
+                    text = next((summary[n] for n in names if summary.get(n)), "")
+                    if text:
+                        out[item["id"]] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(str(text)))).strip()[:BODY_MAX]
+    return out
+
+
 def build_laws(data: Path, out: Path) -> int:
     """법령·조문 바로가기. 조문은 [법령 순번, 조문 표기, 제목]."""
     rows = json.loads((data / "archive" / "statutes.json").read_text(encoding="utf-8"))
     arts = []
     for i, row in enumerate(rows):
+        if len(row) > 7:       # 배포 때 합친 법령은 이름만 싣는다(조문 제목까지 넣으면 검색 한 번에 수 MB)
+            continue
         law = json.loads((data / "archive" / "law" / f"{row[0]}.json").read_text(encoding="utf-8"))
         arts += [[i, a[0], a[1]] for a in law["articles"]]
     ids = {law_names.key(r[1]): i for i, r in enumerate(rows)}
     alias = {law_names.key(k): ids[law_names.key(v)]
              for k, v in {**law_names.ABBR, **law_names.RENAMED, "헌법": "대한민국헌법"}.items()
              if law_names.key(v) in ids}
-    write(out / "laws.json", {"laws": [[r[0], r[1]] for r in rows], "alias": alias, "arts": arts})
+    write(out / "laws.json", {"laws": [[r[0], r[1], *r[7:8]] for r in rows], "alias": alias, "arts": arts})
     return len(arts)
 
 
@@ -136,13 +156,15 @@ def main() -> int:
         sql = lawdb.all_rows_sql(conn)
         rows = [(r[0], r[1].split(":", 1)[-1], *r[2:]) for r in conn.execute(
             f"SELECT kind, id, title, case_no, decided, court, cat, summary FROM ({sql})")]
+    extra = archive_summaries(os.environ.get("LETSLAW_LEGAL_ROOT", ""))
+    rows = [r if r[7] else (*r[:7], extra.get(f"{r[0]}:{r[1]}", "")) for r in rows]
     bills = json.loads((DATA / "archive" / "search" / "bill-all.json").read_text(encoding="utf-8"))
     rows += [("bill", no, name, no, day, "국회", "", "") for no, name, day in bills]
     # 폴더 이름을 배포마다 바꿔, 새 목차와 옛 조각이 섞여 엉뚱한 문서를 가리키지 않게 한다
     index, made = build(rows, headlines(DATA), out, time.strftime("%Y%m%d%H%M%S", time.gmtime()))
     arts = build_laws(DATA, made)
     size = sum(p.stat().st_size for p in out.rglob("*.json"))
-    print(json.dumps({"docs": index["total"], "ranges": index["ranges"], "articles": arts,
+    print(json.dumps({"docs": index["total"], "ranges": index["ranges"], "articles": arts, "with_summary": sum(1 for r in rows if r[7]),
                       "mb": round(size / 1e6, 1)}, ensure_ascii=False))
     return 0
 

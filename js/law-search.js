@@ -70,6 +70,7 @@
     if (m) {
       const label = `제${+m[1]}조${m[2] ? `의${+m[2]}` : ''}`;
       if (law < 0) return [];
+      if (laws.laws[law][2]) return [{ law: laws.laws[law][1], art: label, title: '', href: link(law, label) }];   // 조문 목록을 싣지 않은 법령
       const art = laws.arts.find(a => a[0] === law && a[1] === label);
       return art ? [{ law: laws.laws[law][1], art: label, title: art[2], href: link(law, label) }]
         : [{ law: laws.laws[law][1], art: '', title: `현행 법령에 없는 조문입니다(${label})`, href: link(law) }];

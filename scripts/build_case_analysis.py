@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 import statistics
@@ -67,7 +68,16 @@ def load_laws() -> tuple[dict[str, str], dict[str, str], dict[str, set]]:
         path = STATUTES.parent / "law" / f"{r[0]}.json"
         if path.exists():
             present[r[0]] = {a[0] for a in json.loads(path.read_text(encoding="utf-8"))["articles"]}
-    return {law_names.key(r[1]): r[0] for r in rows}, {r[0]: r[3] for r in rows}, present
+    names, enforced = {law_names.key(r[1]): r[0] for r in rows}, {r[0]: r[3] for r in rows}
+    # 배포 때 합치는 나머지 현행 법령(legal 브랜치)도 잇는다. 원장이 없으면 화면용 법령만으로 만든다
+    root = os.environ.get("LETSLAW_LEGAL_ROOT", "")
+    for path in sorted((Path(root) / "statutes").glob("[0-9]*.json")) if root else []:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        if d["id"] not in enforced and d.get("articles"):
+            names.setdefault(law_names.key(d["name"]), d["id"])
+            enforced[d["id"]] = d["enforced"]
+            present[d["id"]] = {a[0] for a in d["articles"]}
+    return names, enforced, present
 
 
 def link_statutes(cited: list[dict], decided: str, laws: dict, enforced: dict,

@@ -329,6 +329,9 @@ def update_sqlite_fts(bills: list[dict], prec_rows: list[dict], expc_rows: list[
         conn.commit()
 
 
+PREC_DB_LIMIT = 88_000_000   # GitHub 파일 한도 100MB 에 닿기 전에 요지를 더 넣지 않는다
+
+
 def collect_lawgo_archive(db_path: Path) -> dict:
     """공식 원장에 있는 연도별 자료를 로컬 검색 SQLite에 반영한다."""
     counts = {"prec": 0, "detc": 0, "expc": 0}
@@ -361,6 +364,7 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                         errors.append(f"{kind} {yr}: {str(e)[:80]}")
                     continue
                 rows = []
+                full = kind == "prec" and db_path.with_name(lawdb.PREC_DB.name).stat().st_size > PREC_DB_LIMIT
                 for item in arr:
                     m = item.get("meta") or {}
                     sm = item.get("summary") or {}
@@ -369,6 +373,8 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                         continue
                     court = "헌법재판소" if kind == "detc" else (m.get(k_court) or ("법제처" if kind == "expc" else "법원"))
                     summ = clean_html_text(sm.get(k_sum) or sm.get("판시사항") or sm.get("질의요지") or "")[:600] if k_sum else ""
+                    if full:
+                        summ = ""            # 요지는 배포 때 원장에서 바로 읽는다(build_search_lookup.py)
                     rows.append((f"{kind}:{seq}", kind, m.get(k_no, ""), clean_html_text(m.get(k_title, "")), court,
                                  m.get(k_date, ""), summ, f"https://www.law.go.kr/LSW/{path}{seq}"))
                 store.executemany("""
@@ -376,10 +382,10 @@ def collect_lawgo_archive(db_path: Path) -> dict:
                     VALUES (?,?,?,?,?,?,?,?)
                     ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, case_no=excluded.case_no,
                         title=excluded.title, court=excluded.court, decided=excluded.decided,
-                        summary=excluded.summary, official_url=excluded.official_url
+                        summary=COALESCE(NULLIF(excluded.summary,''), summary), official_url=excluded.official_url
                     WHERE (kind, case_no, title, court, decided, summary, official_url)
                         IS NOT (excluded.kind, excluded.case_no, excluded.title, excluded.court,
-                                excluded.decided, excluded.summary, excluded.official_url)
+                                excluded.decided, COALESCE(NULLIF(excluded.summary,''), summary), excluded.official_url)
                 """, rows)
         for kind in counts:
             store = prec_conn if kind == "prec" else conn

@@ -5,7 +5,7 @@
   const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
   const S = {
-    manifest: null, statutes: [], law: null, lawId: '', laws: {}, artShown: 80, artQ: '', cites: null, lawCat: '',
+    manifest: null, statutes: [], law: null, lawId: '', laws: {}, artShown: 80, lawShown: 60, lawKind: '', artQ: '', cites: null, lawCat: '',
     bills: [], billQ: '', billDomain: 'all', billResult: 'all', billShown: 40,
   };
 
@@ -17,11 +17,15 @@
     }
     const q = $('#lawQ').value.trim().toLowerCase();
     const plain = s => s.toLowerCase().replace(/[\sㆍ·]/g, '');
-    const rows = S.statutes.filter(s => (!q || plain(s[1]).includes(plain(q))) && (!S.lawCat || s[6] === S.lawCat))
-      .sort((a, b) => citedCases(b[0]) - citedCases(a[0]));
+    const pq = plain(q);
+    const KIND = { 헌법: 0, 법률: 1, 대통령령: 2 };
+    const kind = s => KIND[s[5]] ?? 3;
+    const rows = S.statutes.filter(s => (!q || plain(s[1]).includes(pq)) && (!S.lawKind || (S.lawKind === '3' ? kind(s) === 3 : String(kind(s)) === S.lawKind)) && (!S.lawCat || s[6] === S.lawCat))
+      .sort((a, b) => (q ? (plain(b[1]) === pq) - (plain(a[1]) === pq) : 0) || citedCases(b[0]) - citedCases(a[0]) || kind(a) - kind(b));
     if (rows.length) {
-      $('#lawList').innerHTML = rows.map(([id, name, n]) =>
-        `<button role="option" type="button" data-law="${esc(id)}" aria-current="${id === S.lawId}"><b>${esc(name)}</b><span>${citedCases(id) ? `판례 ${fmtN(citedCases(id))} · ` : ''}${fmtN(n)}조</span></button>`).join('');
+      $('#lawList').innerHTML = rows.slice(0, S.lawShown).map(([id, name, n]) =>
+        `<button role="option" type="button" data-law="${esc(id)}" aria-current="${id === S.lawId}"><b>${esc(name)}</b><span>${citedCases(id) ? `판례 ${fmtN(citedCases(id))} · ` : ''}${fmtN(n)}조</span></button>`).join('')
+        + (rows.length > S.lawShown ? `<button type="button" class="more" data-more-laws>${fmtN(rows.length)}개 중 ${fmtN(S.lawShown)}개 표시 · 더 보기</button>` : '');
       return;
     }
     $('#lawList').innerHTML = q
@@ -157,6 +161,7 @@
       if (lb) { S.artFocus = ''; L.motionOpen(lb, () => selectLaw(lb.dataset.law), '#lawBody'); return; }
       if (e.target.closest('[data-retry-law]')) { selectLaw(S.lawId, false); return; }
       if (e.target.closest('[data-retry-boot]')) { location.reload(); return; }
+      if (e.target.closest('[data-more-laws]')) { S.lawShown += 60; drawLawList(); return; }
       if (e.target.closest('[data-more-arts]')) { S.artShown += 80; drawLaw(); return; }
       if (e.target.closest('[data-more-bills]')) { S.billShown += 40; drawBills(true); return; }
       const v = e.target.closest('[data-view]');
@@ -167,8 +172,9 @@
         $('#view-bill').hidden = view !== 'bill';
       }
     });
-    $('#lawQ').addEventListener('input', drawLawList);
-    $('#lawCat').addEventListener('change', e => { S.lawCat = e.target.value; drawLawList(); });
+    $('#lawQ').addEventListener('input', () => { S.lawShown = 60; drawLawList(); });
+    $('#lawKind').addEventListener('change', e => { S.lawKind = e.target.value; S.lawShown = 60; drawLawList(); });
+    $('#lawCat').addEventListener('change', e => { S.lawCat = e.target.value; S.lawShown = 60; drawLawList(); });
     let bt = 0;
     $('#billQ').addEventListener('input', e => { clearTimeout(bt); bt = setTimeout(() => { S.billQ = e.target.value; S.billShown = 40; drawBills(); }, 200); });
     $('#billDomain').addEventListener('change', e => { S.billDomain = e.target.value; S.billShown = 40; drawBills(); });

@@ -83,6 +83,7 @@ jobs:
         timeout-minutes: 90
         env:
           LETSLAW_DETAILS_DONE: '1'
+          LETSLAW_LEGAL_ROOT: ${{ github.workspace }}/official-law/legal/v1
         run: python3 scripts/build_integrated_legal_analytics.py
 
       - name: Record observability

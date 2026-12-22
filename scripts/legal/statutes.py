@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""scripts/legal/statutes.py — 핵심 법령의 현행 조문을 legal 브랜치에 법령별 파일로 보관한다.
+"""scripts/legal/statutes.py — 현행 법령 전체(법률·시행령·시행규칙 등)의 조문을 legal 브랜치에 법령별 파일로 보관한다.
 
-  python scripts/legal/statutes.py <legal 체크아웃> [--deadline-minutes 5] [--rescan] [--accept 법령ID]
+  python scripts/legal/statutes.py <legal 체크아웃> [--deadline-minutes 5] [--workers 6] [--rescan] [--accept 법령ID]
 
 설계: docs/STATUTE_EXPANSION.md
 1) 법령마다 검색하지 않고 공식 현행 목록 전체를 하루 한 번 훑어 일련번호(MST)·시행일을 비교한다.
-2) 바뀐 법령만 본문을 받는다. 목록 훑기와 대기열은 index.json 에 남아, 끊겨도 다음 실행이 잇는다.
+2) 바뀐 법령만 본문을 받는다(핵심 법령 → 법률 → 시행령 → 나머지 순, 여러 건을 동시에). 목록 훑기와 대기열은 index.json 에 남아, 끊겨도 다음 실행이 잇는다.
 3) 접속 실패는 '자료 없음'으로 적지 않는다. 조문이 없거나 30% 넘게 줄면 직전 파일을 지킨다.
 4) 시행 예정 개정은 upcoming 에만 적고 현행 조문을 덮지 않는다.
 """
@@ -15,9 +15,11 @@ import argparse
 import json
 import os
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -29,6 +31,7 @@ KST = timezone(timedelta(hours=9))
 BASE = "http://www.law.go.kr/DRF"      # collect.py 와 같은 주소
 PAGE = 100
 SHRINK = 0.7                           # 직전 조문 수의 70% 미만이면 저장하지 않는다
+EMPTY_RETRY_DAYS = 14                  # 조문이 없는 법령(서식뿐인 규칙 등)은 개정되거나 이만큼 지나면 다시 본다
 FAIL_LIMIT = 4                         # 연속 접속 실패가 이만큼이면 이번 실행을 접는다
 
 
@@ -51,13 +54,15 @@ class Api:
         self.deadline = deadline
         self.streak = 0
         self.calls = 0
+        self.lock = threading.Lock()
 
     def get(self, service: str, **params) -> dict:
         url = f"{BASE}/{service}.do?" + urllib.parse.urlencode({"OC": self.oc, "type": "JSON", **params})
         for attempt in range(4):
             if time.monotonic() > self.deadline:
                 raise Stop("시간 예산 소진")
-            self.calls += 1
+            with self.lock:
+                self.calls += 1
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20) as r:
                     data = json.loads(r.read().decode("utf-8", "replace"))
@@ -66,7 +71,8 @@ class Api:
             except (OSError, ValueError) as exc:
                 last = type(exc).__name__   # 주소에 OC 가 있어 예외 전문은 출력하지 않는다
                 time.sleep(1 + attempt)
-        self.streak += 1
+        with self.lock:
+            self.streak += 1
         if self.streak >= FAIL_LIMIT:
             raise Stop(f"연속 접속 실패 {self.streak}회({last})")
         raise Unreachable(last)
@@ -76,10 +82,10 @@ def now() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
 
 
-def dump(path: Path, data: dict, indent: int | None = None) -> None:
+def dump(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent,
-                              separators=None if indent else (",", ":")) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -97,8 +103,8 @@ def entry(row: dict) -> dict:
             "promulgated": str(row.get("공포일자") or ""), "enforced": str(row.get("시행일자") or "")}
 
 
-def scan(api: Api, index: dict, core: dict[str, int], rescan: bool = False) -> None:
-    """현행 목록 전체를 훑어 핵심 법령의 최신 MST·시행일과 공식 건수를 적는다."""
+def scan(api: Api, index: dict, rescan: bool = False) -> None:
+    """현행 목록 전체를 훑어 모든 법령의 최신 MST·시행일과 공식 건수를 적는다."""
     today = now()[:10]
     if index.get("official", {}).get("scanned_at", "")[:10] == today and not rescan:
         return
@@ -116,8 +122,7 @@ def scan(api: Api, index: dict, core: dict[str, int], rescan: bool = False) -> N
             kind = str(row.get("법령구분명") or "기타")
             part["by_type"][kind] = part["by_type"].get(kind, 0) + 1
             law_id = str(row.get("법령ID") or "")
-            # 제명이 바뀌어도 놓치지 않게 이미 받은 법령은 ID 로 알아본다
-            if law_id in known_ids or law_names.key(row.get("법령명한글")) in core:
+            if law_id:
                 part["hits"][law_id] = entry(row)
         part["page"] += 1
         if (part["page"] - 1) * PAGE >= total:
@@ -159,11 +164,21 @@ def is_current(have: dict) -> bool:
     return (have.get("mst"), have.get("enforced"), have.get("fmt")) == (want.get("mst"), want.get("enforced"), FORMAT)
 
 
+def resting(have: dict) -> bool:
+    """한 번도 받은 적 없고 본문에 조문이 없던 법령은 같은 판본인 동안 매번 다시 묻지 않는다."""
+    empty = have.get("empty") or {}
+    if have.get("mst") or empty.get("mst") != have["want"].get("mst"):
+        return False
+    return (datetime.now(KST) - datetime.fromisoformat(empty["at"])).days < EMPTY_RETRY_DAYS
+
+
 def queue(index: dict, core: dict[str, int]) -> list[str]:
-    """이미 보관 중인데 개정된 법령 먼저, 그다음 인용이 많은 순."""
-    todo = [i for i, h in index["laws"].items() if h.get("want") and not is_current(h)]
+    """이미 보관 중인데 개정된 법령 먼저, 그다음 인용이 많은 순, 법률 → 시행령 → 나머지."""
+    todo = [i for i, h in index["laws"].items() if h.get("want") and not is_current(h) and not resting(h)]
+    kinds = {"헌법": 0, "법률": 1, "대통령령": 2}
     return sorted(todo, key=lambda i: (not index["laws"][i].get("mst"),
-                                       core.get(law_names.key(index["laws"][i]["want"]["name"]), 999)))
+                                       core.get(law_names.key(index["laws"][i]["want"]["name"]), 999),
+                                       kinds.get(index["laws"][i]["want"].get("type"), 3)))
 
 
 def parse(detail: dict) -> tuple[dict, list[list[str]]]:
@@ -197,6 +212,9 @@ def fetch(api: Api, out: Path, index: dict, law_id: str, accept: bool = False) -
         problem = f"조문이 {have['articles']}개에서 {len(arts)}개로 줄어듦"
     if problem:
         have["problem"] = problem
+        if not have.get("mst") and not arts:
+            have["empty"] = {"mst": want["mst"], "at": now()}
+            return "empty"
         warn(f"{want['name']}: {problem} — 직전 자료를 유지합니다")
         return "rejected"
     path = out / f"{law_id}.json"
@@ -211,6 +229,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--deadline-minutes", type=float, default=5)
+    ap.add_argument("--workers", type=int, default=6, help="동시에 받는 법령 수")
     ap.add_argument("--rescan", action="store_true", help="오늘 이미 훑었어도 목록을 다시 훑는다")
     ap.add_argument("--accept", default="", help="조문이 크게 줄어든 개정을 확인했을 때 받아들일 법령ID")
     args = ap.parse_args()
@@ -223,26 +242,40 @@ def main() -> int:
     index.setdefault("laws", {})
     core = {law_names.key(n): i for i, n in enumerate(law_names.CORE)}
     api = Api(time.monotonic() + args.deadline_minutes * 60)
-    done = {"ok": 0, "rejected": 0, "unreachable": 0}
+    done = {"ok": 0, "rejected": 0, "empty": 0, "unreachable": 0}
     stopped = ""
     try:
-        for step in (lambda: scan(api, index, core, args.rescan), lambda: scan_upcoming(api, index)):
+        for step in (lambda: scan(api, index, args.rescan), lambda: scan_upcoming(api, index)):
             try:
                 step()
             except Unreachable as exc:
                 stopped = f"목록 접속 실패({exc})"
-        for law_id in queue(index, core):
+        def one(law_id: str) -> str:
             try:
-                done[fetch(api, out, index, law_id, law_id == args.accept)] += 1
+                return fetch(api, out, index, law_id, law_id == args.accept)
             except Unreachable:
-                done["unreachable"] += 1
+                return "unreachable"
+            except Stop as exc:
+                return f"stop:{exc}"
+
+        todo = queue(index, core)
+        with ThreadPoolExecutor(max(1, args.workers)) as pool:
+            for at in range(0, len(todo), 60):       # 60건씩 끊어 받고, 중간에 끊겨도 잃지 않게 색인을 저장한다
+                results = list(pool.map(one, todo[at:at + 60]))
+                for r in results:
+                    if not r.startswith("stop:"):
+                        done[r] += 1
+                dump(path, index)
+                halted = next((r for r in results if r.startswith("stop:")), "")
+                if halted:
+                    raise Stop(halted[5:])
     except Stop as exc:
         stopped = str(exc)
     index["laws"] = dict(sorted(index["laws"].items()))
     pending = queue(index, core)
     index["updated"] = now()
     index["last_run"] = {**done, "pending": len(pending), "calls": api.calls, "stopped": stopped}
-    dump(path, index, indent=1)
+    dump(path, index)
     if stopped:
         warn(f"법령 수집이 중간에 멈춤: {stopped}. 다음 실행에서 이어 받습니다")
     if index.get("missing"):
