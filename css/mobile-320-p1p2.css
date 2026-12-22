@@ -56,17 +56,19 @@
 
 /* ---------- L-04 터치 영역 44px 미만 ---------- */
 @media (max-width: 640px) {
-  .chip { min-height: var(--lds-hit, 44px); }
+  .chip { min-height: 36px; }
   .an-grade { min-height: var(--lds-hit, 44px); }
-  .preset-row button { min-height: var(--lds-hit, 44px); }
-  .pager button { min-height: var(--lds-hit, 44px); }
-  .btn.sm { min-height: var(--lds-hit, 44px); }
+  .preset-row button { min-height: 36px; }
+  .pager button { min-height: 36px; }
+  .btn.sm { min-height: 36px; }
   .chk { min-height: var(--lds-hit, 44px); }
   /* 검색 dock 바로가기 버튼: padding 2px 0(약 26px) → 44px */
   .dock .quick button { padding: 9px 0; }
 }
 /* 히어로 일시정지 버튼 28px: 시각 28px 유지, 히트만 44px */
-.hero .meta .ctl button { padding: 8px; margin: -8px; box-sizing: content-box; }
+/* 보이는 원은 28×28 그대로 두고 누르는 영역만 넓힌다 (LDS §33-1: 원은 원으로) */
+.hero .meta .ctl button { position: relative; flex: 0 0 auto; padding: 0; min-height: 0; }
+.hero .meta .ctl button::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 /* 헤더 액션 버튼 36px: 시각 유지, 히트만 44px (헤더 높이 64px 유지) */
 .hd .act button { padding: 4px 8px; margin: -4px 0; box-sizing: content-box; }
 

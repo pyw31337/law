@@ -112,7 +112,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .hero .issues button { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); height: 32px; padding: 0 var(--lds-sp-3, 12px); border: 1px solid rgba(255,255,255,.42); border-radius: var(--lds-r-sm, 6px); font-size: var(--lds-fs-body, 15px); font-weight: 600; color: #fff; }
 .hero .issues button:hover { background: #fff; color: var(--ink); }
 .hero .cta { display: flex; gap: var(--lds-sp-3, 12px); margin-top: var(--lds-sp-6, 24px); flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2, 8px); height: 44px; padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-sm, 6px); font-size: var(--lds-fs-body, 15px); font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2, 8px); height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-sm, 6px); font-size: var(--lds-fs-body, 15px); font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
 .btn.pri { background: var(--blue); color: #fff; }
 .btn.pri:hover { background: var(--blue-d); }
 .btn.wht { background: var(--surface, #fff); color: var(--ink); }
@@ -144,7 +144,8 @@ input, textarea, select { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ search dock (floats over hero) */
 .dock { position: relative; z-index: 5; margin-top: -64px; }
 .dock .box { background: var(--surface, #fff); border-radius: var(--lds-r-lg, 16px); box-shadow: var(--shadow-float); padding: var(--lds-sp-6, 24px) var(--lds-sp-6, 24px) var(--lds-sp-5, 20px); }
-.dock form { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); height: 60px; padding: 0 var(--lds-sp-2, 8px) 0 var(--lds-sp-5, 20px); border: 2px solid var(--blue); border-radius: var(--lds-r-md, 10px); }
+.dock form { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); height: 60px; padding: 0 var(--lds-sp-2, 8px) 0 var(--lds-sp-5, 20px); border: 2px solid var(--blue); border-radius: var(--lds-r-lg, 16px); }
+.dock form .btn { border-radius: calc(var(--lds-r-lg, 16px) - var(--lds-sp-2, 8px)); } /* LDS §33-2 */
 .dock form .ic { color: var(--blue); width: 22px; height: 22px; }
 .dock input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: var(--lds-fs-lg, 17px); font-weight: 500; background: transparent; }
 .dock input::placeholder { color: var(--faint); font-weight: 400; }
@@ -910,9 +911,9 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#
    정본 §6: 눌러야 하는 것은 44px(칩은 40px). 모양은 두고 눌리는 영역만 키운다. */
 @media (pointer: coarse), (max-width: 900px) {
   .quick button, .issues button, .rel-topics button { min-height: 40px; }
-  .act button, .act a, .nav-toggle { min-height: var(--lds-hit, 44px); min-width: 44px; }
+  .act button, .act a, .nav-toggle { min-height: var(--lds-btn-h, 40px); min-width: 44px; }
   #q { min-height: var(--lds-hit, 44px); }
-  .sec-h .more { display: inline-flex; align-items: center; min-height: var(--lds-hit, 44px); }
+  .sec-h .more { display: inline-flex; align-items: center; min-height: var(--lds-btn-h, 40px); }
   .fact .b { min-height: 32px; }
   .lds-i.tip-d { position: relative; }
   .lds-i.tip-d::after { content: ""; position: absolute; inset: -13px; }

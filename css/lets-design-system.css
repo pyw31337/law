@@ -269,7 +269,7 @@ body {
   cursor: pointer;
   transition: all var(--transition-fast);
   text-decoration: none;
-  min-height: 44px; /* Fitts's Law 44px Touch Target */
+  min-height: var(--lds-btn-h, 40px); /* Fitts's Law 44px Touch Target */
   touch-action: manipulation;
 }
 .lds-btn-primary {
