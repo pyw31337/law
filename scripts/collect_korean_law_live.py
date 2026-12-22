@@ -507,8 +507,9 @@ def run_web_pipeline(now_kst: str) -> None:
         ("ingest_legal_archive", ["ingest_legal_archive.py"], True),
         ("collect_lawgo_api", ["collect_lawgo_api.py", "--pages", "20", "--detail", "10",
                                "--deadline-minutes", "35"], False),
-        ("collect_statutes_articles", ["collect_statutes_articles.py", "--limit", "12",
-                                       "--search-budget", "20", "--deadline-minutes", "20"], False),
+        # 59종을 매일 모두 확인한다(약 5분). 느린 날은 마감 시각에서 멈추고 다음 날 오래된 것부터 잇는다.
+        ("collect_statutes_articles", ["collect_statutes_articles.py", "--limit", "60",
+                                       "--search-budget", "60", "--deadline-minutes", "20"], False),
         ("build_archive_web", ["build_archive_web.py"], True),
     ]
     failed = []

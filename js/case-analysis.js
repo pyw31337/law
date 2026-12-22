@@ -545,7 +545,7 @@
 
       ${(d.instance_sentences || []).length ? `<div class="an-block"><h4>판결문에 나온 다른 심급의 형량</h4><ul class="an-sents">${d.instance_sentences.map(x => `<li><span>${INST[x.instance] || ''}</span><b>${x.life ? '무기' : fmtYears(x.years)}</b><em>판결문 본문에 나온 언급</em></li>`).join('')}</ul></div>` : ''}
 
-      ${s.length ? `<div class="an-block"><h4>이 사건에 적용된 법조문</h4><div class="an-laws">${s.map(x => x.law_id ? `<a href="statutes.html?law=${encodeURIComponent(x.law_id)}&art=${x.article}" target="_blank" rel="noopener">${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</a>` : `<span>${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</span>`).join('')}</div></div>` : ''}
+      ${s.length ? `<div class="an-block"><h4>이 사건에 적용된 법조문</h4><div class="an-laws">${s.map(x => x.law_id ? `<a href="statutes.html?law=${encodeURIComponent(x.law_id)}&art=${x.article}${x.sub ? `-${x.sub}` : ''}" target="_blank" rel="noopener">${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</a>` : `<span>${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</span>`).join('')}</div>${s.some(x => x.past) ? `<p class="an-note">${ic('info')} 링크는 현행 조문입니다. 판결 당시 조문과 다를 수 있습니다.</p>` : ''}</div>` : ''}
 
       ${(persons.judges || []).length || (persons.prosecutors || []).length || (persons.counsel || []).length ? `<div class="an-block"><h4>이 사건을 맡은 사람들</h4><ul class="an-people">${roleNames(persons.judges, '재판부')}${roleNames(persons.prosecutors, '검사')}${roleNames(persons.counsel, '변호인')}</ul></div>` : ''}
 

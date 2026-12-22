@@ -69,10 +69,10 @@
       const law = await lawFile(lawName);
       if (!law) {
         L.openModal(`<div class="mb-in"><div class="mk"><span>근거 조문</span></div><h3 id="mTitle">${esc(lawName)} ${esc(artLabel || '')}</h3>
-          <p class="mbody">이 법령은 렛츠로가 현행 조문을 받아 둔 59개 생활법령에 아직 없어요. 원문에서 확인하거나, 관련 법령·판례에서 이어서 찾아보세요.</p>
+          <p class="mbody">이 법령은 렛츠로가 현행 조문을 받아 둔 ${fmtN(S.statutes.length)}개 법령에 아직 없어요. 원문에서 확인하거나, 관련 법령·판례에서 이어서 찾아보세요.</p>
           <ol class="msteps">
             <li><b>원문으로 가기</b> — <a href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(lawName)}" target="_blank" rel="noopener">국가법령정보센터에서 ‘${esc(lawName)}’ 찾기</a></li>
-            <li><b>관련 법령 보기</b> — <a href="statutes.html">렛츠로가 가진 59개 법령 목록</a>에서 비슷한 법령을 찾습니다</li>
+            <li><b>관련 법령 보기</b> — <a href="statutes.html">렛츠로가 가진 ${fmtN(S.statutes.length)}개 법령 목록</a>에서 비슷한 법령을 찾습니다</li>
             <li><b>판례·의안에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(lawName)}">판례·결정·해석에서 ‘${esc(lawName)}’ 찾기</a></li>
           </ol></div>`);
         return;

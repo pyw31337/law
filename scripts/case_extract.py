@@ -19,7 +19,12 @@ from __future__ import annotations
 
 import html
 import re
+import sys
+from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import law_names  # noqa: E402
 
 try:
     from evidence_span import evidence_span
@@ -393,18 +398,7 @@ KNOWN_LAWS = [
     "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법", "전기통신사업법", "전기통신기본법",
     "주민등록법", "출입국관리법", "국적법", "병역법", "환경범죄 처벌법", "폐기물관리법", "수질 및 수생태계 보전에 관한 법률",
 ]
-LAW_ALIAS = {
-    "특가법": "특정범죄 가중처벌 등에 관한 법률", "특정범죄가중처벌법": "특정범죄 가중처벌 등에 관한 법률",
-    "특경법": "특정경제범죄 가중처벌 등에 관한 법률", "특경가법": "특정경제범죄 가중처벌 등에 관한 법률",
-    "성폭력처벌법": "성폭력범죄의 처벌 등에 관한 특례법", "성폭법": "성폭력범죄의 처벌 등에 관한 특례법",
-    "아청법": "아동·청소년의 성보호에 관한 법률", "폭처법": "폭력행위 등 처벌에 관한 법률",
-    "가폭법": "가정폭력범죄의 처벌 등에 관한 특례법", "아동학대처벌법": "아동학대범죄의 처벌 등에 관한 특례법",
-    "교특법": "교통사고처리 특례법", "산안법": "산업안전보건법", "중처법": "중대재해 처벌 등에 관한 법률",
-    "정자법": "정치자금법", "공선법": "공직선거법", "마약법": "마약류 관리에 관한 법률",
-    "스토킹처벌법": "스토킹범죄의 처벌 등에 관한 법률", "정보통신망법": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-    "자통법": "자본시장과 금융투자업에 관한 법률", "자본시장법": "자본시장과 금융투자업에 관한 법률",
-    "부정경쟁방지법": "부정경쟁방지 및 영업비밀보호에 관한 법률",
-}
+LAW_ALIAS = dict(law_names.ABBR)   # 단일 원본: scripts/reference/law_alias.json
 _LAW_NORM = {re.sub(r"\s+", "", n): n for n in KNOWN_LAWS}
 _LAW_NORM.update({k: v for k, v in LAW_ALIAS.items() if v})
 _LAW_NORM_KEYS = sorted(_LAW_NORM, key=len, reverse=True)

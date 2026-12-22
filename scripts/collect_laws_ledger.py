@@ -55,7 +55,7 @@ _lock = threading.Lock()
 
 
 # ---------------------------------------------------------------- API 호출
-def api(svc: str, params: dict, tries: int = 4):
+def api(svc: str, params: dict, tries: int = 4, timeout: int = 40):
     q = {"Type": "json", "pIndex": params.pop("pIndex", 1), "pSize": params.pop("pSize", PAGE)}
     q.update(params)
     if KEY:
@@ -65,7 +65,7 @@ def api(svc: str, params: dict, tries: int = 4):
     for n in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=40) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8", "replace"))
             if svc in data:
                 head = data[svc][0]["head"][0]
@@ -155,6 +155,7 @@ def save_state(state: dict) -> None:
 def set_meta(conn: sqlite3.Connection, key: str, value) -> None:
     conn.execute("INSERT INTO bill_meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                  (key, json.dumps(value, ensure_ascii=False)))
+    conn.commit()   # 커밋하지 않고 닫으면 기록이 통째로 사라진다(2026-12-22 실측: bill_meta 0행)
 
 
 def get_meta(conn: sqlite3.Connection, key: str, default=None):
@@ -214,59 +215,147 @@ BILL_RANGES = {
 }
 
 
+CURRENT_AGE = max(BILL_RANGES)
+NEW_BACKTRACK = 300     # 늦게 등록되는 의안을 놓치지 않게 마지막 번호보다 이만큼 앞에서 시작
+NEW_END_GAP = 200       # '자료 없음'이 이만큼 이어지면 끝으로 본다(22대 실측 최대 빈 구간 24)
+FAIL_BATCHES = 2        # 묶음 전체가 이만큼 연속 실패하면 API 장애로 보고 접는다
+
+
 def _bill_by_no(age: int, no: int):
-    """의안번호 하나를 정확히 조회. 없으면 None. (키 없이도 페이지 이동은 안 되지만
-    BILL_NO 필터는 동작한다 — 실측 확인)"""
-    try:
-        total, rows = api("TVBPMBILL11", {"AGE": age, "BILL_NO": no, "pIndex": 1, "pSize": PAGE}, tries=3)
-        return rows[0] if rows else None
-    except Exception:  # noqa: BLE001
-        return None
+    """의안번호 하나를 정확히 조회. 자료가 없으면 None, 호출이 실패하면 예외.
+    (키 없이도 페이지 이동은 안 되지만 BILL_NO 필터는 동작한다 — 실측 확인)"""
+    _, rows = api("TVBPMBILL11", {"AGE": age, "BILL_NO": no, "pIndex": 1, "pSize": PAGE}, tries=2, timeout=15)
+    return rows[0] if rows else None
 
 
-def stage_list(ages: list[int], budget_s: int, workers: int = 48) -> dict:
-    """의안번호를 1씩 올리며 전수 조회한다(키 없는 호출에서는 pIndex 가 무시되어
-    페이지 이동이 불가능하기 때문). 커서를 state 에 남겨 중단 후 이어받는다."""
+def _fetch_batch(age: int, nos: list[int], workers: int) -> tuple[list[dict], list[int]]:
+    """(받은 행, 호출에 실패한 번호). '자료 없음'과 '호출 실패'를 섞지 않는다."""
+    def job(no: int):
+        try:
+            return no, _bill_by_no(age, no), False
+        except Exception:  # noqa: BLE001 — 실패 번호는 호출한 쪽이 기록하고 다시 시도한다
+            return no, None, True
+    with ThreadPoolExecutor(workers) as ex:
+        got = list(ex.map(job, nos))
+    return [r for _, r, _ in got if r], [no for no, _, bad in got if bad]
+
+
+def _save_rows(conn: sqlite3.Connection, rows: list[dict], now: str) -> None:
+    if rows:
+        with conn:
+            conn.executemany(UPSERT, [bill_tuple(r, now) for r in rows])
+
+
+def refresh_current(conn: sqlite3.Connection, age: int, deadline: float, workers: int, now: str) -> dict:
+    """현재 국회: 새 의안을 먼저 받고, 남은 시간에 계류 의안의 처리결과를 이어서 갱신한다.
+
+    상한을 숫자로 고정하지 않는다(2224028 고정 때문에 2026-12-16 이후 의안이 빠졌다).
+    실패한 번호와 갱신 커서는 bill_meta 에 남겨 다음 실행이 이어받는다.
+    """
+    lo = BILL_RANGES[age][0]
+    known = conn.execute("SELECT max(CAST(bill_no AS INTEGER)) FROM bills WHERE age=?", (age,)).fetchone()[0]
+    retry = [int(n) for n in get_meta(conn, "list_failed_nos", [])]
+    info = {"known_max": known, "new": 0, "refreshed": 0, "stopped": None}
+    before = conn.execute("SELECT count(*) FROM bills WHERE age=?", (age,)).fetchone()[0]
+    failed_nos: set[int] = set(retry)
+    size, streak = workers * 4, 0
+
+    def run(nos: list[int]) -> list[dict] | None:
+        """한 묶음 처리. 더 진행하면 안 될 때(시간·장애) None."""
+        nonlocal streak
+        if time.time() > deadline:
+            info["stopped"] = "budget"
+            return None
+        rows, failed = _fetch_batch(age, nos, workers)
+        _save_rows(conn, rows, now)
+        failed_nos.difference_update(nos)
+        failed_nos.update(failed)
+        streak = streak + 1 if len(failed) == len(nos) else 0
+        if streak >= FAIL_BATCHES:
+            info["stopped"] = "api_unavailable"
+            return None
+        return rows
+
+    ok = all(run(retry[i:i + size]) is not None for i in range(0, len(retry), size))
+    cursor = max(lo, (known or lo) - NEW_BACKTRACK)
+    last_hit = known or lo
+    while ok and cursor <= last_hit + NEW_END_GAP:
+        batch = list(range(cursor, cursor + size))
+        rows = run(batch)
+        if rows is None:
+            ok = False
+            break
+        hits = [int(r["BILL_NO"]) for r in rows if str(r.get("BILL_NO") or "").isdigit()]
+        # 실패한 번호가 있으면 '끝'이라고 단정하지 않고 그 번호까지는 있는 것으로 본다
+        last_hit = max([last_hit] + hits + [n for n in failed_nos if n in range(batch[0], batch[-1] + 1)])
+        cursor = batch[-1] + 1
+    info["new"] = conn.execute("SELECT count(*) FROM bills WHERE age=?", (age,)).fetchone()[0] - before
+    info["max_after"] = conn.execute(
+        "SELECT max(CAST(bill_no AS INTEGER)) FROM bills WHERE age=?", (age,)).fetchone()[0]
+
+    if ok:
+        pending = [r[0] for r in conn.execute(
+            "SELECT CAST(bill_no AS INTEGER) n FROM bills WHERE age=? AND COALESCE(proc_result,'')='' ORDER BY n", (age,))]
+        start = int(get_meta(conn, "list_refresh_cursor", 0) or 0)
+        queue = [n for n in pending if n > start] + [n for n in pending if n <= start]
+        info["pending"] = len(pending)
+        for i in range(0, len(queue), size):
+            batch = queue[i:i + size]
+            rows = run(batch)
+            if rows is None:
+                break
+            info["refreshed"] += len(rows)
+            set_meta(conn, "list_refresh_cursor", batch[-1])
+    info["failed_nos"] = len(failed_nos)
+    set_meta(conn, "list_failed_nos", sorted(failed_nos))
+    if info["stopped"] == "api_unavailable":
+        print("::warning::열린국회정보 API 응답 없음 — 의안 갱신을 중단하고 직전 원장을 유지합니다", flush=True)
+    return info
+
+
+def scan_age(conn: sqlite3.Connection, age: int, deadline: float, workers: int, now: str, state: dict) -> dict:
+    """지난 국회 전수 조회(최초 구축용). 커서를 state 에 남겨 이어받는다."""
+    lo, hi = BILL_RANGES[age]
+    st = state["list"].setdefault(str(age), {"cursor": lo, "found": 0, "done": False})
+    cursor, found, streak, failed_all = max(lo, int(st.get("cursor") or lo)), 0, 0, []
+    while cursor <= hi:
+        if time.time() > deadline:
+            return {"range": [lo, hi], "found": found, "stopped": "budget", "stopped_at": cursor}
+        batch = list(range(cursor, min(cursor + workers * 4, hi + 1)))
+        rows, failed = _fetch_batch(age, batch, workers)
+        _save_rows(conn, rows, now)
+        found += len(rows)
+        streak = streak + 1 if len(failed) == len(batch) else 0
+        if streak >= FAIL_BATCHES:
+            return {"range": [lo, hi], "found": found, "stopped": "api_unavailable", "stopped_at": cursor}
+        failed_all += failed
+        if streak == 0:
+            cursor = batch[-1] + 1
+            st.update(cursor=cursor, found=st.get("found", 0) + len(rows))
+            save_state(state)
+    st["done"] = True
+    save_state(state)
+    return {"range": [lo, hi], "found": found, "failed_nos": len(failed_all)}
+
+
+def stage_list(ages: list[int], budget_s: int, workers: int = 48, full: bool = False) -> dict:
+    """의안 목록 갱신. 현재 국회는 새 의안 → 계류 의안 순서로, 지난 국회는 원장에 없을 때만 전수 조회한다.
+    (끝난 국회의 의안은 더 바뀌지 않으므로 매일 다시 받지 않는다. 다시 받으려면 --full)"""
     state = load_state()
     conn = db()
     now = datetime.now(KST).isoformat(timespec="seconds")
-    started = time.time()
+    deadline = time.time() + budget_s
     summary = {}
     for age in ages:
-        lo, hi = BILL_RANGES.get(age, (age * 10000 + 1, age * 100000 + 1))
-        st = state["list"].setdefault(str(age), {"cursor": lo, "found": 0, "done": False})
-        if st.get("done"):
-            summary[age] = {"skipped": True, "found": st.get("found", 0)}
-            continue
-        cursor = max(lo, int(st.get("cursor") or lo))
-        found = 0
-        while cursor <= hi:
-            if time.time() - started > budget_s:
-                st["cursor"] = cursor
-                st["found"] = st.get("found", 0) + found
-                save_state(state)
-                summary[age] = {"range": [lo, hi], "found": found, "stopped_at": cursor}
-                conn.close()
-                return {"budget_exhausted": True, "ages": summary}
-            batch = list(range(cursor, min(cursor + workers * 4, hi + 1)))
-            with ThreadPoolExecutor(workers) as ex:
-                rows = list(ex.map(lambda n: _bill_by_no(age, n), batch))
-            rows = [r for r in rows if r]
-            if rows:
-                with conn:
-                    conn.executemany(UPSERT, [bill_tuple(r, now) for r in rows])
-            found += len(rows)
-            cursor = batch[-1] + 1
-            st["cursor"] = cursor
-            st["found"] = st.get("found", 0) + len(rows)
-            save_state(state)
-        st["done"] = True
-        save_state(state)
-        summary[age] = {"range": [lo, hi], "found": found}
-        print(f"[list] {age}대 {lo}~{hi} 수집 {found}건", flush=True)
-
-    set_meta(conn, "last_list_run", {"at": now, "ages": summary})
+        have = conn.execute("SELECT count(*) FROM bills WHERE age=?", (age,)).fetchone()[0]
+        if age == CURRENT_AGE:
+            summary[age] = refresh_current(conn, age, deadline, workers, now)
+        elif have and not full:
+            summary[age] = {"skipped": "종료된 국회", "in_db": have}
+        else:
+            summary[age] = scan_age(conn, age, deadline, workers, now, state)
     total_rows = conn.execute("SELECT count(*) FROM bills").fetchone()[0]
+    set_meta(conn, "last_list_run", {"at": now, "ages": summary})
     set_meta(conn, "bills_total", total_rows)
     conn.close()
     return {"ages": summary, "bills_total": total_rows}
@@ -280,15 +369,18 @@ def stage_prom(budget_s: int, limit: int | None = None, workers: int = 24) -> di
     state = load_state()
     conn = db()
     started = time.time()
-    where = ("prom_dt IS NULL AND (proc_result IN (%s) OR law_proc_result IN (%s))"
+    # 확인했지만 아직 공포 전이던 법안은 prom_dt='' 로 남는다. 현재 국회분은 매번 다시 확인해야
+    # '공포 대기'에 멈추지 않는다. 지난 국회분은 더 바뀌지 않으므로 다시 묻지 않는다.
+    where = ("(prom_dt IS NULL OR (prom_dt='' AND age=?)) AND (proc_result IN (%s) OR law_proc_result IN (%s))"
              % (",".join("?" * len(PASSED)), ",".join("?" * len(PASSED))))
-    rows = conn.execute(f"SELECT bill_no, bill_id FROM bills WHERE {where} ORDER BY age DESC, bill_no DESC",
-                        PASSED + PASSED).fetchall()
+    rows = conn.execute(f"SELECT bill_no, bill_id, prom_dt IS NOT NULL FROM bills WHERE {where} "
+                        "ORDER BY prom_dt IS NOT NULL, age DESC, bill_no DESC",
+                        (CURRENT_AGE,) + PASSED + PASSED).fetchall()
     if limit:
         rows = rows[:limit]
     st = state["prom"]
     done_ids = set(st.get("done_ids") or [])
-    todo = [(no, bid) for no, bid in rows if bid not in done_ids]
+    todo = [(no, bid) for no, bid, recheck in rows if recheck or bid not in done_ids]
     print(f"[prom] 대상 {len(rows)}건 (완료 {len(done_ids)}건 제외, 이번 {len(todo)}건)", flush=True)
     now = datetime.now(KST).isoformat(timespec="seconds")
     written = 0
@@ -837,6 +929,7 @@ def main() -> None:
     ap.add_argument("--budget", type=int, default=240)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--full", action="store_true", help="지난 국회도 전수 다시 조회")
     args = ap.parse_args()
     if args.stage in ("list", "all"):
         ages = []
@@ -846,7 +939,7 @@ def main() -> None:
                 ages += list(range(int(a), int(b) + 1))
             else:
                 ages.append(int(part))
-        print(json.dumps(stage_list(ages, args.budget, args.workers), ensure_ascii=False, indent=1))
+        print(json.dumps(stage_list(ages, args.budget, args.workers, args.full), ensure_ascii=False, indent=1))
     if args.stage in ("prom", "all"):
         print(json.dumps(stage_prom(args.budget, args.limit, args.workers), ensure_ascii=False, indent=1))
     if args.stage in ("enrich", "all"):
