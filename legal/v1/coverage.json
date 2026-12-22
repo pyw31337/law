@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T16:24+09:00",
+  "updated": "2026-12-22T20:24+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -124,66 +124,66 @@
     },
     "fsc": {
       "label": "금융위원회 의결",
-      "current": 0,
+      "current": 416,
       "listed": 711,
       "official_catalog": 711,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 711
+      "coverage_pct": 58.51,
+      "remaining": 295
     },
     "acr": {
       "label": "국민권익위원회 결정",
-      "current": 0,
+      "current": 683,
       "listed": 683,
       "official_catalog": 683,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 683
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "ecc": {
       "label": "환경분쟁조정위원회 결정",
-      "current": 0,
+      "current": 358,
       "listed": 358,
       "official_catalog": 358,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 358
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "eiac": {
       "label": "고용보험심사위원회 재결",
-      "current": 0,
+      "current": 118,
       "listed": 118,
       "official_catalog": 118,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 118
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "oclt": {
       "label": "중앙토지수용위원회 재결",
-      "current": 0,
+      "current": 23,
       "listed": 23,
       "official_catalog": 23,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 23
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "admrul": {
       "label": "행정규칙",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 24441,
+      "official_catalog": 24441,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 24441
     },
     "ordin": {
       "label": "자치법규",
-      "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "current": 162651,
+      "listed": 162651,
+      "official_catalog": 162650,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "licbyl": {
       "label": "법령 별표·서식",
@@ -196,39 +196,39 @@
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 37200,
-      "listed": 37200,
+      "current": 85081,
+      "listed": 85081,
       "official_catalog": 85081,
       "status": "collecting",
-      "coverage_pct": 43.72,
-      "remaining": 47881
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
-      "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "current": 285578,
+      "listed": 285578,
+      "official_catalog": 285582,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 100.0,
+      "remaining": 4
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 13966,
+      "official_catalog": 13966,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 13966
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 141956,
+      "official_catalog": 141956,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 141956
     }
   },
   "planned_sources": [
