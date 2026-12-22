@@ -468,9 +468,13 @@
       ],
       "agencies": [
         {
-          "name": "중앙행정심판위원회 온라인 행정심판",
-          "tel": "110",
+          "name": "온라인 행정심판",
           "url": "https://www.simpan.go.kr/"
+        },
+        {
+          "name": "국민콜 110(정부 민원 안내)",
+          "tel": "110",
+          "url": "https://www.110.go.kr/"
         },
         {
           "name": "대한법률구조공단",
@@ -2773,9 +2777,13 @@
       ],
       "agencies": [
         {
-          "name": "중앙행정심판위원회 온라인 행정심판",
-          "tel": "110",
+          "name": "온라인 행정심판",
           "url": "https://www.simpan.go.kr/"
+        },
+        {
+          "name": "국민콜 110(정부 민원 안내)",
+          "tel": "110",
+          "url": "https://www.110.go.kr/"
         },
         {
           "name": "대한법률구조공단",
