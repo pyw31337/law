@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T20:59+09:00",
+  "updated": "2026-12-23T05:14+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -79,57 +79,57 @@
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 0,
+      "current": 4005,
       "listed": 4365,
       "official_catalog": 4365,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 4365
+      "coverage_pct": 91.75,
+      "remaining": 360
     },
     "nhrck": {
       "label": "국가인권위원회 결정",
-      "current": 0,
+      "current": 4094,
       "listed": 4094,
       "official_catalog": 4094,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 4094
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "iaciac": {
       "label": "산재재심사위원회 재결",
-      "current": 0,
+      "current": 934,
       "listed": 934,
       "official_catalog": 934,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 934
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "sfc": {
       "label": "증권선물위원회 의결",
-      "current": 0,
+      "current": 868,
       "listed": 868,
       "official_catalog": 868,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 868
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "kcc": {
       "label": "방송미디어통신위원회 의결",
-      "current": 0,
+      "current": 811,
       "listed": 811,
       "official_catalog": 811,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 811
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "fsc": {
       "label": "금융위원회 의결",
-      "current": 416,
+      "current": 711,
       "listed": 711,
       "official_catalog": 711,
       "status": "collecting",
-      "coverage_pct": 58.51,
-      "remaining": 295
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "acr": {
       "label": "국민권익위원회 결정",
