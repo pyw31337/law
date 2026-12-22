@@ -17,48 +17,48 @@
  },
  "ppc": {
   "listed": 4365,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 4005,
+  "with_text": 4002,
   "official": 4365,
   "page": 49,
   "complete": "2026-12-22T14:17:29+09:00"
  },
  "nhrck": {
   "listed": 4094,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 4094,
+  "with_text": 4034,
   "official": 4094,
   "page": 43,
   "complete": "2026-12-22T14:17:39+09:00"
  },
  "iaciac": {
   "listed": 934,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 934,
+  "with_text": 934,
   "official": 934,
   "page": 13,
   "complete": "2026-12-22T14:17:41+09:00"
  },
  "sfc": {
   "listed": 868,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 868,
+  "with_text": 868,
   "official": 868,
   "page": 13,
   "complete": "2026-12-22T14:17:44+09:00"
  },
  "kcc": {
   "listed": 811,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 811,
+  "with_text": 811,
   "official": 811,
   "page": 13,
   "complete": "2026-12-22T14:17:46+09:00"
  },
  "fsc": {
   "listed": 711,
-  "checked": 416,
-  "with_text": 416,
+  "checked": 711,
+  "with_text": 711,
   "official": 711,
   "page": 13,
   "complete": "2026-12-22T14:17:48+09:00"
@@ -120,7 +120,7 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-22T15:37:06+09:00",
+  "at": "2026-12-22T21:35:46+09:00",
   "list": {
    "nlrc": 0,
    "ftc": 0,
@@ -143,14 +143,19 @@
    "ttSpecialDecc": 0
   },
   "text": {
-   "oclt": 23,
-   "eiac": 118,
-   "ecc": 358,
-   "acr": 683,
-   "fsc": 416
+   "oclt": 0,
+   "eiac": 0,
+   "ecc": 0,
+   "acr": 0,
+   "fsc": 295,
+   "kcc": 811,
+   "sfc": 868,
+   "iaciac": 934,
+   "nhrck": 4094,
+   "ppc": 4005
   },
   "stopped": "시간 예산 소진",
-  "calls": 2604
+  "calls": 13989
  },
  "licbyl": {
   "official": 40152,
