@@ -28,7 +28,7 @@
       const b = e.target.closest('[data-type]'); if (!b) return;
       /* 상황별 목록(?topic=)에서 유형 탭을 누르면 상황 필터를 풀고 그 유형 목록으로 간다.
          예전에는 S.topic이 남아 있어 탭의 선택 표시만 바뀌고 목록은 그대로였다. */
-      if (S.topic) { S.topic = null; $('#pageTitle').textContent = '판례·결정·해석'; }
+      if (S.topic) { S.topic = null; $('#pageTitle').textContent = '판례·결정·해석'; const d = $('#pageDesc'); if (d) d.hidden = true; }
       S.type = b.dataset.type; S.cat = 'all'; S.shown = PAGE; S.q = ''; $('#listQ').value = '';
       history.replaceState(null, '', `cases.html?t=${S.type}${S.year !== 'latest' ? `&y=${S.year}` : ''}`);
       renderTabs(); renderYears(); loadAll();
@@ -240,6 +240,11 @@
     if (topicId) {
       S.topic = S.topics.find(t => t.id === topicId) || { id: topicId, name: topicId };
       $('#pageTitle').textContent = `${S.topic.name} — 판례·결정·해석`;
+      const desc = $('#pageDesc');
+      if (desc && S.topic.steps) {
+        desc.innerHTML = `${esc(S.topic.steps.map(s => s.t).join(' → '))} <a href="index.html#topic=${encodeURIComponent(S.topic.id)}" style="color:var(--blue-d);font-weight:600;white-space:nowrap">대응 순서·근거 조문 보기</a>`;
+        desc.hidden = false;
+      }
       S.type = '';
     } else {
       S.type = TABS.some(([k]) => k === params.get('t')) ? params.get('t') : 'prec';

@@ -39,6 +39,9 @@
   const citedCases = id => (S.cites && S.cites.laws[id] && S.cites.laws[id].n) || 0;
   const citedArt = no => (S.cites && S.law && S.cites.laws[S.law.id] && S.cites.laws[S.law.id].a[no]) || 0;
 
+  /* 이 조문을 근거로 쓰는 상황 안내 */
+  const topicsOf = label => (S.topics || []).filter(t => (t.statutes || []).some(x => x.art === label && S.law && x.law === S.law.name));
+
   function artHTML(a, q) {
     let text = esc(a[2]);
     if (q) {
@@ -46,7 +49,7 @@
       text = text.replace(rx, '<mark>$1</mark>');
     }
     const no = artKey(a[0]), cited = citedArt(no);
-    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p><a class="art-cases" href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0] + ' ' + (a[1] || ''))}">${cited ? `이 조문을 인용한 판례 ${fmtN(cited)}건 · ` : ''}판례·사건사고 모아보기 →</a></div>`;
+    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p><a class="art-cases" href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0] + ' ' + (a[1] || ''))}">${cited ? `이 조문을 인용한 판례 ${fmtN(cited)}건 · ` : ''}판례·사건사고 모아보기 →</a>${topicsOf(a[0]).map(t => `<a class="art-cases" href="index.html#topic=${esc(t.id)}">‘${esc(t.name)}’ 상황 안내 →</a>`).join('')}</div>`;
   }
 
   function drawLaw() {
@@ -127,12 +130,14 @@
     L.bindPull($('#lawBody')); L.bindPull($('#billList'));
     if ($('#lawList') && !$('#lawList').children.length) $('#lawList').innerHTML = L.skel(5);
     if ($('#billList')) $('#billList').innerHTML = L.skel(4);
-    const [manifest, statutes, bills, cites] = await Promise.all([
+    const [manifest, statutes, bills, cites, topics] = await Promise.all([
       json('data/archive/manifest.json').catch(() => null),
       json('data/archive/statutes.json').catch(() => null),
       json('data/archive/bills.json').catch(() => []),
       json('data/analysis/law_cites.json').catch(() => null),
+      json('data/topics.json').catch(() => null),
     ]);
+    S.topics = (topics && topics.topics) || [];
     S.manifest = manifest; S.statutes = statutes || []; S.statutesFailed = !statutes; S.bills = bills || []; S.cites = cites && cites.laws ? cites : null;
     L.showFreshness(S.manifest);
     if (S.manifest) {

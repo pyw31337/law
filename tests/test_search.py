@@ -77,7 +77,7 @@ class SearchTest(unittest.TestCase):
     def test_topic_without_result(self):
         self.assertEqual(self.out["층간소음"]["seqs"], [])
         self.assertEqual(self.out["층간소음"]["topic"], "noise")
-        self.assertEqual(self.out["음주운전 벌금"]["topic"], "traffic")
+        self.assertEqual(self.out["음주운전 벌금"]["topic"], "drunk-driving")
 
     def test_topics_exist(self):
         ids = {t["id"] for t in json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))["topics"]}

@@ -277,10 +277,9 @@
     const aqv = aq === null ? NaN : Math.floor(Number(aq));
     if (Number.isFinite(aqv) && aqv > 0) { $('#crimeAmount').value = String(aqv); updSent(); }
     /* 상황 카드에서 넘어온 상황 id (?topic=jeonse-fraud). 결과 아래 '실제 판례 보기'
-       링크를 이 상황의 판례 목록으로 연결한다. data/topics.json의 12개 id만 허용한다. */
-    const TOPIC_IDS = ['jeonse-fraud', 'deposit', 'commercial-lease', 'contract-fraud', 'phishing', 'dismissal', 'wages', 'traffic', 'noise', 'inheritance', 'defamation', 'insurance'];
+       링크를 이 상황의 판례 목록으로 연결한다. 목록 화면이 모르는 id 는 빈 목록이 되므로 글자 형식만 확인한다. */
     const tq = new URLSearchParams(location.search).get('topic');
-    if (tq && TOPIC_IDS.includes(tq)) { S.topicId = tq; updSent(); }
+    if (/^[a-z-]{3,30}$/.test(tq || '')) { S.topicId = tq; updSent(); }
     const h = location.hash.slice(1);
     if (['sentencing', 'traffic', 'contract'].includes(h)) showTool(h);
     L.boot();
