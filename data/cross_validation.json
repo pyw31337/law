@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-21T07:39:04+09:00",
+ "generated_at": "2026-12-22T10:34:20+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,666건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 4511건"
+  "news_cases": "뉴스보드 언론 보도 판결 4615건"
  },
  "summary": {
   "checks": 13,
-  "records": 7141,
-  "passed": 3347,
+  "records": 7313,
+  "passed": 3434,
   "flagged": 35,
-  "unverified": 3759
+  "unverified": 3844
  },
  "corrections": [
   {
@@ -1496,8 +1496,8 @@
     },
     {
      "type": "bill",
-     "index": 767,
-     "source": 767,
+     "index": 808,
+     "source": 808,
      "status": "ok"
     },
     {
@@ -1517,8 +1517,8 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 7,
-   "passed": 7,
+   "total": 6,
+   "passed": 6,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1536,16 +1536,10 @@
      "role": ""
     },
     {
-     "id": "wd-Q97199071",
-     "name": "한동훈",
+     "id": "wd-Q12612463",
+     "name": "이재명",
      "status": "ok",
-     "role": "검사, 공무원"
-    },
-    {
-     "id": "wd-Q494239",
-     "name": "오세훈",
-     "status": "ok",
-     "role": "정치인, 변호사"
+     "role": ""
     },
     {
      "id": "wd-Q125449658",
@@ -1575,107 +1569,170 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 34,
-   "passed": 34,
+   "total": 43,
+   "passed": 43,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:i1d5db64b",
-     "title": "전국대학 총학생회, 모레 ‘대법원장 탄핵 규탄’ 총궐기…국회로 행진",
-     "press": "KBS",
+     "id": "news:ic6b98c49",
+     "title": "[속보] 들불처럼 번지는 탄핵 규탄… 중앙대 이어 부산대·연세대까지",
+     "press": "국민일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i05c809d9",
-     "title": "조희대 탄핵 반대여론 커져도… 김민석 “민주주의 성장통”",
-     "press": "동아일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i0d5c55d6",
-     "title": "시국선언 이어 줄줄이 '학생총회' 예고‥조희대 탄핵에 들끓는 대학가",
+     "id": "news:i99cb3046",
+     "title": "연세대도 '탄핵 규탄' 가결‥내일 총궐기 \"국회로\"",
      "press": "MBC",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i5b4edc49",
-     "title": "서울 넘어 부산·대구까지…전국 대학가로 번지는 '조희대 탄핵' 규탄 움직임",
-     "press": "주간조선",
+     "id": "news:ib5e875d5",
+     "title": "김민석, '조희대 탄핵 규탄집회' 대학 총학에 \"진지하게 대화하겠다\"",
+     "press": "SBS",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i9066df70",
-     "title": "중앙대·부산대 이어 연세대·서울대로...'대법원장 탄핵' 반발 확산",
-     "press": "YTN",
+     "id": "news:i723c5eea",
+     "title": "[속보] 김민석, 대학 공동행동에 “曺탄핵 소통 부족 지적 받아들여”",
+     "press": "중앙일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i627b1641",
-     "title": "김민석 \"탄핵은 민주주의 성장통\"…국회 측 대리인단에 한동수·서상범 등 9인",
-     "press": "TV조선",
+     "id": "news:i2ee509b6",
+     "title": "[속보] 與이언주, '曺탄핵 공개 반성' \"이쯤되면 2030과 영원히 대립…현실 직시해야\"",
+     "press": "프레시안",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i2f570850",
-     "title": "“명백 증거로 탄핵” 국회 대리인단 발표…“사회 피멍” 조희대, 각하에 사활",
-     "press": "KBS",
+     "id": "news:i440cfb3d",
+     "title": "한준호 장관 고발 7건 병합 수사…경찰 “법에 따라 할 일 할 것”",
+     "press": "중앙일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:오늘답변서내는조희대측사회피멍들것헌",
-     "title": "오늘 답변서 내는 조희대 측 “사회 피멍들 것”…헌재 재판관회의",
-     "press": "KBS 뉴스",
+     "id": "news:ib23abb17",
+     "title": "전국 법관 “조희대 대법원장 탄핵소추·직무정지 깊은 우려와 유감”",
+     "press": "강원일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:김민석탄핵은대한민국민주주의성장통",
-     "title": "김민석 “탄핵은 대한민국 민주주의 성장통”",
-     "press": "경향신문",
+     "id": "news:iec56c570",
+     "title": "중대·부산대·연대 학생총회서 曺탄핵소추 규탄결의 채택…확산세",
+     "press": "연합뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:고대학생총회가불붙인조희대탄핵규탄전",
-     "title": "고대 학생총회가 불붙인 ‘조희대 탄핵 규탄’…전국 대학가 확산",
+     "id": "news:ief0146d2",
+     "title": "캄보디아서 마약·사기 한국인 피의자 46명 송환…인천공항 도착",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:iaf7650f1",
+     "title": "[르포] 밤샘 총회 나선 연세대생 2714명 찬성…‘대법원장 탄핵 규탄안’ 가결",
+     "press": "서울경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ib9dca2de",
+     "title": "학생총회 지켜본 이언주 \"탄핵당론 못막아 부끄러워, 민주당과 2030 영원히 대립할수도\"",
+     "press": "매일신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:연세대학생총회도조희대탄핵규탄결의밤",
+     "title": "연세대 학생총회도 ‘조희대 탄핵 규탄’ 결의…밤샘 끝 가결",
      "press": "한겨레",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:조희대탄핵국회대리인단에한동수서상범",
-     "title": "[속보] ‘조희대 탄핵’ 국회 대리인단에 한동수·서상범·이금규 등 9명",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:탄핵반대여론확산민심못담는국민의힘",
-     "title": "'탄핵 반대' 여론 확산…'민심' 못 담는 국민의힘[여의뷰]",
-     "press": "아이뉴스24",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:id910fbaf",
-     "title": "5000명 서강대교 건너 국회로…대학가 '曺탄핵 규탄' 슈퍼위크",
-     "press": "뉴시스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:대학총학연합23일탄핵규탄총궐기행진",
-     "title": "대학 총학 연합 \"23일 탄핵규탄 총궐기 행진\"",
+     "id": "news:우리도거리로진영대결땐해볼만탄핵반전",
+     "title": "\"우리도 거리로\" \"진영 대결 땐 해볼만\"… 탄핵 반전 노리는 여권",
      "press": "조선일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:조희대측김상환헌재소장오영준재판관기",
+     "title": "조희대 측, 김상환 헌재소장·오영준 재판관 기피 신청 검토",
+     "press": "조선일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:계엄때도못열었던총회가열렸다李모교중",
+     "title": "계엄 때도 못 열었던 총회가 열렸다… 李 모교 중앙대까지, 대학생 1만 1,419명 ‘조희대 탄핵  규탄’",
+     "press": "JIBS",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:민주조희대탄핵민심달래기고심국힘장외",
+     "title": "민주, '조희대 탄핵' 민심 달래기 고심...국힘, 장외투쟁 계속",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:신지원조희대탄핵소추규탄대학생들에용",
+     "title": "신지원, ‘조희대 탄핵소추 규탄’ 대학생들에 “용기와 노력에 존경”",
+     "press": "매일경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i00dce81d",
+     "title": "에코백에 맞은 한동훈 \"70대 여성 처벌해달라\"… 경찰, 압수수색 등 수사 착수",
+     "press": "파이낸셜뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i1abc6ff7",
+     "title": "[속보] 반말에 무시한다는 이유로 함께 술 마시던 여성 2명 흉기 휘둘러 살해한 50대 공소청 송치",
+     "press": "강원일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i8e1a8225",
+     "title": "'해남 절임배추는 중국산' 루머 유포 유튜버들 경찰 고발…농민들 \"민·형사 대응\"",
+     "press": "이코노미스트",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i6e79553b",
+     "title": "국회, 오늘 '조희대 탄핵소추' 후 첫 본회의",
+     "press": "국제신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ibe8be4d5",
+     "title": "‘이 대통령 모교’ 중앙대 학생총회 개의…조희대 탄핵 논의",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:iecda05ce",
+     "title": "'200억 횡령' 홍원식 전 남양유업 회장 법정구속",
+     "press": "한스경제",
      "status": "ok",
      "note": ""
     },
@@ -1727,69 +1784,6 @@
      "press": "중앙일보",
      "status": "ok",
      "note": ""
-    },
-    {
-     "id": "news:i578a067a",
-     "title": "약수역 사거리서 급가속 사고로 2명 숨지게 한 60대 운전자 구속영장",
-     "press": "강원일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i600e125a",
-     "title": "'노무현 사위' 곽상언, 조희대 탄핵에 반대표…\"역사 앞에 책임져야\"",
-     "press": "한국경제",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ia328ca84",
-     "title": "조희대 탄핵안 통과...헌정사 첫 대법원장 탄핵소추",
-     "press": "YTN",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i5c8e7e68",
-     "title": "아내 성관계 거부에 흉기로 “니 가족·친구들 다 죽인다” 협박한 남편에···벌금 500만원",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i1dc87e77",
-     "title": "[속보] 민주, 이번주 조희대 탄핵소추안 처리하기로",
-     "press": "연합뉴스TV",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i44cf8b82",
-     "title": "'중학교 흉기난동 살인' 김건학 구속적부심 청구…\"병원 가야\"",
-     "press": "kbc광주방송",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:idb0f0ac9",
-     "title": "“노소영, 칡 캐고 아프리카 가”…건강상 불출석에 공소청 반발",
-     "press": "중앙일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i148dea41",
-     "title": "공소청, 김세의 보석 석방 당일 ‘쯔양 명예훼손’ 사건으로 구속영장 발부 요청",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:id596bf6b",
-     "title": "전국 법원장 \"부당한 탄핵 등 정치적 시도 단호히 반대\"",
-     "press": "머니투데이",
-     "status": "ok",
-     "note": ""
     }
    ]
   },
@@ -1800,10 +1794,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 4511,
-   "passed": 754,
+   "total": 4615,
+   "passed": 773,
    "flagged": 0,
-   "unverified": 3757,
+   "unverified": 3842,
    "skipped": 0,
    "items": [
     {
@@ -2056,8 +2050,8 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 2157,
-   "passed": 2122,
+   "total": 2217,
+   "passed": 2182,
    "flagged": 35,
    "unverified": 0,
    "skipped": 0,
@@ -2434,7 +2428,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 151건",
+     "value": "조희대 185건",
      "status": "ok",
      "note": ""
     },
@@ -2442,8 +2436,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q6956410",
-     "value": "나경원 22건",
+     "id": null,
+     "value": "이재명 77건",
      "status": "ok",
      "note": ""
     },
@@ -2451,8 +2445,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q494190",
-     "value": "장나라 17건",
+     "id": "wd-Q305177",
+     "value": "젠슨 황 55건",
      "status": "ok",
      "note": ""
     },
@@ -2460,8 +2454,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i1d5db64b",
-     "value": "33건",
+     "id": "news:ic6b98c49",
+     "value": "46건",
      "status": "ok",
      "note": ""
     },
@@ -2469,8 +2463,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i05c809d9",
-     "value": "27건",
+     "id": "news:i99cb3046",
+     "value": "28건",
      "status": "ok",
      "note": ""
     },
@@ -2478,8 +2472,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i0d5c55d6",
-     "value": "14건",
+     "id": "news:ib5e875d5",
+     "value": "17건",
      "status": "ok",
      "note": ""
     },
@@ -2487,7 +2481,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i5b4edc49",
+     "id": "news:i723c5eea",
      "value": "9건",
      "status": "ok",
      "note": ""
@@ -2496,7 +2490,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i9066df70",
+     "id": "news:i2ee509b6",
      "value": "9건",
      "status": "ok",
      "note": ""
@@ -2505,70 +2499,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i627b1641",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i2f570850",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:오늘답변서내는조희대측사회피멍들것헌",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:김민석탄핵은대한민국민주주의성장통",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:고대학생총회가불붙인조희대탄핵규탄전",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:조희대탄핵국회대리인단에한동수서상범",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:탄핵반대여론확산민심못담는국민의힘",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:id910fbaf",
+     "id": "news:i440cfb3d",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2577,7 +2508,151 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:대학총학연합23일탄핵규탄총궐기행진",
+     "id": "news:ib23abb17",
+     "value": "3건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:iec56c570",
+     "value": "3건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ief0146d2",
+     "value": "4건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:iaf7650f1",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ib9dca2de",
+     "value": "3건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:연세대학생총회도조희대탄핵규탄결의밤",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:우리도거리로진영대결땐해볼만탄핵반전",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:조희대측김상환헌재소장오영준재판관기",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:계엄때도못열었던총회가열렸다李모교중",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:민주조희대탄핵민심달래기고심국힘장외",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:신지원조희대탄핵소추규탄대학생들에용",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i00dce81d",
+     "value": "4건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i1abc6ff7",
+     "value": "3건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i8e1a8225",
+     "value": "2건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i6e79553b",
+     "value": "2건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ibe8be4d5",
+     "value": "91건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:iecda05ce",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2615,87 +2690,6 @@
      "field": "mentions",
      "id": "news:i0a5ad943",
      "value": "13건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i73361cb3",
-     "value": "33건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:id3a046b1",
-     "value": "20건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i43243803",
-     "value": "21건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i578a067a",
-     "value": "9건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i600e125a",
-     "value": "19건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ia328ca84",
-     "value": "37건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i5c8e7e68",
-     "value": "8건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i1dc87e77",
-     "value": "47건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i44cf8b82",
-     "value": "15건",
      "status": "ok",
      "note": ""
     }
@@ -3367,6 +3361,13 @@
    "passed": 3347,
    "flagged": 35,
    "unverified": 3759
+  },
+  {
+   "date": "2026-12-22",
+   "records": 7313,
+   "passed": 3434,
+   "flagged": 35,
+   "unverified": 3844
   }
  ]
 }
