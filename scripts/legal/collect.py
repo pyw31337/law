@@ -230,7 +230,7 @@ def guide():
     m = re.search(r'export const GUIDE = (\{.*?\n\});', open(f'{SCR}/legal_extract.mjs').read(), re.S)
     if m: jsave(f'{OUT}/guide/sentencing.json', {'note': '양형위원회 기본 영역(개월). 권고 기준.', 'raw_js': m.group(1)})
 
-tasks = [(lawgo, (os.environ.get('LAW_OC', ''),)), (datagokr, (os.environ.get('DATA_GO_KR_KEY', ''),)),
+tasks = [(lawgo, (os.environ.get('LAW_OC') or 'pyw31337',)), (datagokr, (os.environ.get('DATA_GO_KR_KEY', ''),)),
          (press, ()), (wikidata, ()), (guide, ())]
 if '--official-only' not in sys.argv[2:]:
     article_dir = sys.argv[2] if len(sys.argv) > 2 else None
