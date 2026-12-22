@@ -21,7 +21,7 @@ import html
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import law_names  # noqa: E402
@@ -29,7 +29,7 @@ import law_names  # noqa: E402
 try:
     from evidence_span import evidence_span
 except ImportError:  # 패키지로 실행될 때
-    from scripts.evidence_span import evidence_span, Iterable
+    from scripts.evidence_span import evidence_span
 
 # ------------------------------------------------------------------ 기본 정리
 _TAG = re.compile(r"<[^>]+>")
