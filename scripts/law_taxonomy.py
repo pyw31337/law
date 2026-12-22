@@ -84,6 +84,11 @@ _COMMITTEE_HINT = {
 }
 
 
+def by_title(title: str) -> str:
+    """제목만으로 분야가 정해지는 사건. 학교폭력 '가해학생 징계'는 '징계' 때문에 노동 분야로 갔다."""
+    return "복지·보건" if re.search(r"학교\s*폭력|가해\s*학생", title or "") else ""
+
+
 def _score(text: str, weight: int, scores: dict[str, int]) -> None:
     if not text:
         return
@@ -101,6 +106,8 @@ def classify(
     committee: str = "",
     default: str = "민사·부동산",
 ) -> str:
+    if by_title(title):
+        return by_title(title)
     scores: dict[str, int] = {}
     _score(title, 3, scores)
     _score(statutes, 2, scores)

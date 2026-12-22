@@ -159,8 +159,8 @@ class NameTest(unittest.TestCase):
             self.assertEqual(law_names.resolve(raw, self.known), ("", False), raw)
 
     def test_core_list_is_complete(self):
-        self.assertEqual(len(law_names.CORE), 54)
-        self.assertEqual(len({law_names.key(n) for n in law_names.CORE}), 54)
+        self.assertEqual(len(law_names.CORE), 57)
+        self.assertEqual(len({law_names.key(n) for n in law_names.CORE}), 57)
         self.assertFalse({law_names.key(n) for n in law_names.CORE} & {law_names.key(n) for n in arts.LAWS})
         for name in law_names.CORE + arts.LAWS:
             self.assertIn(law_names.key(name), law_names.CATEGORY, name)
