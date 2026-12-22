@@ -8,7 +8,7 @@
   const PAGE = 40;
   const S = {
     manifest: null, topics: [], type: 'prec', year: 'latest', cat: new URLSearchParams(location.search).get('cat') || 'all', q: '',
-    rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false, searchToken: 0,
+    rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false, searchToken: 0, found: null,
   };
   const params = new URLSearchParams(location.search);
 
@@ -65,13 +65,14 @@
     const counts = {};
     S.rows.forEach(r => { const c = r.cat || ''; if (c) counts[c] = (counts[c] || 0) + 1; });
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    if (!top.length) { $('#catChips').innerHTML = ''; return; }
+    if (!top.length || S.source === 'search') { $('#catChips').innerHTML = ''; return; }
     $('#catChips').innerHTML = [`<button class="chip" type="button" data-cat="all" aria-pressed="${S.cat === 'all'}">분야 전체</button>`]
       .concat(top.map(([c, n]) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${esc(c)} <span class="num" style="opacity:.6">${n}</span></button>`)).join('');
   }
 
   function filtered() {
     let rows = S.rows;
+    if (S.source === 'search') return S.rows;      // 색인이 이미 골라 순서를 매긴 결과
     if (S.type && S.source !== 'topic' && S.type !== 'bill') rows = rows.filter(r => r.t === S.type);
     if (S.cat !== 'all') rows = rows.filter(r => r.cat === S.cat);
     if (S.q) {
@@ -83,6 +84,7 @@
 
   function drawList(append = false) {
     const rows = filtered();
+    const total = S.source === 'search' && S.found && rows.length ? S.found.r.counts[S.found.kind] : rows.length;
     const visible = rows.slice(0, S.shown);
     const box = $('#list');
     const html = visible.map(L.rowHTML).join('');
@@ -95,10 +97,10 @@
     // 찾는 동안에는 '0건 중 0건'을 보이지 않는다 — 결과가 없는 것처럼 읽힌다.
     if (!S.searching && !rows.length && S.q) { $('#listMeta').innerHTML = `<span>${S.source === 'search' ? '전체 색인에서도' : '이 목록에서'} 찾지 못했습니다</span>`; $('#pager').innerHTML = ''; return; }
     if (S.searching && !rows.length) { $('#listMeta').innerHTML = `<span>${S.seenNote || '찾는 중…'}</span>`; $('#pager').innerHTML = ''; return; }
-    $('#listMeta').innerHTML = `<span>${demo}${S.source === 'search' ? '전체 색인에서 ' : ''}<b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>건 표시</span>
+    $('#listMeta').innerHTML = `<span>${demo}${S.source === 'search' ? '전체 색인에서 ' : ''}<b class="num" style="color:var(--ink)">${fmtN(total)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>건 표시</span>
       <span>${S.seenNote || ''}</span>`;
-    $('#pager').innerHTML = rows.length > S.shown
-      ? `<button type="button" data-more>${fmtN(Math.min(PAGE, rows.length - S.shown))}건 더 보기</button>`
+    $('#pager').innerHTML = total > Math.min(S.shown, rows.length)
+      ? `<button type="button" data-more>${fmtN(Math.min(PAGE, total - Math.min(S.shown, rows.length)))}건 더 보기</button>`
       : '';
   }
 
@@ -157,34 +159,39 @@
     S.shown = PAGE;
     S.searching = false; S.searchError = false;
     if (!S.q) { S.source = S.topic ? 'topic' : S.type; S.seenNote = ''; loadAll(); return; }
-    // 1) 지금 보고 있는 목록 안에서 먼저 찾는다 — 네트워크 없이 바로 걸러진다(입력창 이름 그대로 '이 목록에서 찾기').
-    S.source = 'local';
-    S.seenNote = '지금 목록에서 찾기 · 다른 연도는 상단 검색';
-    renderCats(); drawList();
-    if (filtered().length) return;
-    // 2) 이 목록에 없을 때만 전체 색인(유형·연도 묶음)을 최신 연도부터 읽는다.
     const token = ++S.searchToken;
-    S.source = 'search';
-    S.seenNote = '목록에 없어 전체 색인에서 찾는 중…';
-    S.searching = true; S.searchError = false;
-    drawList();
-    let hits;
+    // 상황별 목록·의안은 이미 다 받아 둔 목록 안에서 먼저 찾는다
+    if (S.topic || S.type === 'bill') {
+      S.source = 'local'; S.seenNote = '지금 목록에서 찾기';
+      renderCats(); drawList();
+      if (filtered().length || S.type === 'bill') return;
+    }
+    S.source = 'search'; S.rows = []; S.cat = 'all'; S.seenNote = '전체 연도에서 찾는 중…';
+    S.searching = true;
+    renderCats(); drawList();
     try {
-      hits = await L.searchAll(S.q, { type: S.type, limit: 600, onProgress: (n, shard) => {
-        if (token !== S.searchToken) return;
-        S.seenNote = `전체 색인 ${shard ? `${shard.y === '0000' ? '연도 미상' : shard.y + '년'}까지 ` : ''}살펴보는 중${n ? ` · ${fmtN(n)}건 찾음` : '…'}`;
-        drawList();
-      } });
+      const r = await L.searchAll(S.q, { type: S.type, cancelled: () => token !== S.searchToken });
+      if (token !== S.searchToken) return;
+      const kind = S.type || Object.keys(r.counts).find(k => r.counts[k]) || 'prec';
+      const rows = await r.page(kind, 0, PAGE);
+      if (token !== S.searchToken) return;
+      const others = Object.entries(r.counts).filter(([k, n]) => k !== kind && n)
+        .map(([k, n]) => `<a href="cases.html?t=${k}&q=${encodeURIComponent(S.q)}">${esc(L.TYPE[k])} ${fmtN(n)}건</a>`).join(' · ');
+      S.found = { r, kind }; S.searching = false; S.rows = rows;
+      S.seenNote = [r.relaxed ? '일부 단어만 맞는 자료' : '전체 연도', others].filter(Boolean).join(' · ');
     } catch (e) {
       if (token !== S.searchToken) return;
+      console.error(e);
       S.searching = false; S.searchError = true; S.rows = []; S.seenNote = '';
-      drawList(); return;
     }
+    drawList();
+  }
+  async function moreFound() {
+    const { r, kind } = S.found, token = S.searchToken;
+    const next = await r.page(kind, S.rows.length, PAGE).catch(() => []);
     if (token !== S.searchToken) return;
-    S.searching = false;
-    S.rows = hits.map(h => ({ t: h.t, seq: h.seq, title: h.title, date: h.date, no: '', org: '', cat: '', snip: '' }));
-    S.seenNote = hits.length >= 600 ? '전체 색인 — 앞 600건 표시' : '전체 색인 검색';
-    renderCats(); drawList();
+    S.rows = S.rows.concat(next); S.shown = S.rows.length;
+    drawList();
   }
 
   async function openDeepLink() {
@@ -202,7 +209,7 @@
     L.mountChrome('cases');
     L.bindPull($('#list'));   // §32-7 당기면 늘어나기
     document.addEventListener('click', e => {
-      if (e.target.closest('[data-more]')) { S.shown += PAGE; drawList(true); }
+      if (e.target.closest('[data-more]')) { if (S.source === 'search') { moreFound(); return; } S.shown += PAGE; drawList(true); }
       if (e.target.closest('[data-retry-load]')) { loadAll(); return; }
       const c = e.target.closest('[data-cat]');
       if (c) { S.cat = c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }

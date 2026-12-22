@@ -28,12 +28,14 @@ KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_headline  # noqa: E402
+from case_extract import civil_instance, is_criminal  # noqa: E402
 import law_names  # noqa: E402
 DATA = ROOT / "data"
 OUT = DATA / "analysis"
 SOURCE_DB = DATA / "lawgo_prec.db"
 STATUTES = DATA / "archive" / "statutes.json"      # 화면에 조문이 있는 법령 전체
 
+CIVIL = "민사·행정"      # 형사가 아닌 사건. 범죄 분류·형량 통계에 넣지 않는다
 CRIME_ORDER = ["살인", "성폭력", "상해·폭행", "절도·강도", "사기·횡령·배임", "마약",
                "교통사고", "뇌물·공직", "조세·경제", "사이버·명예", "공안·국가", "기타"]
 GRADES = ["20년 이상", "15년 이상", "10년 이상", "5년 이상", "3년 이상", "3년 미만"]
@@ -108,12 +110,25 @@ def cite_table(linked: list[list[dict]]) -> dict:
             "laws": {k: {"n": v["n"], "a": dict(v["a"])} for k, v in sorted(laws.items())}}
 
 
+def neutralize(rec: dict) -> dict:
+    """형사가 아닌 사건에서 본문 단어로 잘못 뽑힌 죄명·형량을 지운다(관세법을 다룬 손해배상 ≠ 관세 포탈)."""
+    rec["crime"] = {"primary": CIVIL, "cats": [], "traffic": []}
+    rec["sentence"] = {**(rec.get("sentence") or {}), "years": 0, "life": False, "suspended": False, "fine": 0,
+                       "source": "주문"}
+    rec["instance"] = civil_instance(rec.get("case_no") or "") or rec.get("instance") or 0
+    rec.update(grade="", instance_sentences=[], places=[], targets=[])
+    rec["persons"] = {**(rec.get("persons") or {}), "prosecutors": []}
+    return rec
+
+
 def load_records() -> list[dict]:
     import case_store
     out = []
     for seq, rec in case_store.load_all().items():
         rec["seq"] = seq
         rec["id"] = rec.get("id") or f"prec:{seq}"
+        if rec.get("case_no") and not is_criminal(rec["case_no"]):
+            neutralize(rec)
         rec["year"] = int(rec.get("case_year") or (rec.get("decided") or "")[:4] or 0) or 0
         out.append(rec)
     # 같은 (법원, 사건번호, 심급)은 한 건만 — 판례가 중복 등재된 경우가 있다
@@ -367,7 +382,9 @@ def main() -> int:
         if y:
             with_sentence += 1
         grade = rec.get("grade") or ""
-        facet["crime"][crime] += 1
+        criminal = crime != CIVIL
+        if criminal:
+            facet["crime"][crime] += 1
         facet["region"][rec.get("region") or "미상"] += 1
         facet["decade"][decade(rec.get("year") or 0) or "연도 미상"] += 1
         facet["instance"][f"{rec.get('instance') or 0}심" if rec.get("instance") else "미상"] += 1
@@ -398,14 +415,16 @@ def main() -> int:
             1 if chain else 0, (chain["id"] if chain else ""),
             story["headline"], story["summary"][:120], 1 if story["source"] == "news" else 0,
         ]
-        index_buckets[slug(crime)].append(row)
-        all_rows.append(row)
+        if criminal:                    # 형량·범죄별 목록은 형사 사건만
+            index_buckets[slug(crime)].append(row)
+            all_rows.append(row)
         if story["headline"]:
             head_by_year[(rec.get("decided") or "")[:4] or "0000"][str(rec["seq"])] = [
                 story["headline"], 1 if story["source"] == "news" else 0]
         block = str(int(rec["seq"]) // 1000) if str(rec["seq"]).isdigit() else "x"
         detail_buckets[block][rec["seq"]] = {
-            "id": rec["id"], "order": (rec.get("order_excerpt") or "")[:420],
+            "id": rec["id"], "kind": "criminal" if criminal else "civil",
+            "result": case_headline.sentence_label(rec), "order": (rec.get("order_excerpt") or "")[:420],
             "appeal": rec.get("appeal") or {}, "statutes": statutes[:24],
             "persons": rec.get("persons") or {},
             "instance_sentences": [x for x in (rec.get("instance_sentences") or []) if x.get("instance") in (1, 2)][:5],
@@ -461,6 +480,10 @@ def main() -> int:
         (OUT / "detail" / f"{name}.json").write_text(
             json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    for stale in (OUT / "detail").glob("*.json"):   # 예전 방식(범죄별)으로 만든 파일이 옛 내용으로 남지 않게
+        if stale.stem not in detail_buckets:
+            stale.unlink()
+
     reps = rep_sentences(records, chains)
     trends = trend_table(reps)
     chain_map = {c["id"]: c for c in chains}
@@ -484,6 +507,7 @@ def main() -> int:
         "source": "법제처 국가법령정보센터 OPEN API 판례 전문(lawService.do)",
         "total_precedents": total_prec,
         "analysed": len(records),
+        "criminal": sum(1 for r in records if r["crime"].get("primary") != CIVIL),
         "with_order": sum(1 for r in records if r.get("has_order")),
         "with_sentence": with_sentence,
         "with_statutes": sum(1 for r in records if r.get("statutes")),

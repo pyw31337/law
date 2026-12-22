@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from case_extract import is_criminal  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -35,6 +39,31 @@ def collect_uk_feed() -> tuple[list[dict], bytes]:
     raw_path.parent.mkdir(parents=True, exist_ok=True)
     raw_path.write_bytes(raw_bytes + b"\n")
     return records, raw_bytes
+
+
+def measure_quality(data: Path) -> dict:
+    """화면에 나가는 파일을 직접 열어 잘못된 표기를 센다(RULE #75: 고정값 금지)."""
+    issues = {"civil_with_crime_words": 0, "civil_with_sentence": 0, "empty_headline": 0, "unreadable_file": 0}
+    checked = 0
+    for path in sorted((data / "analysis" / "detail").glob("*.json")):
+        try:
+            cases = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            issues["unreadable_file"] += 1
+            continue
+        for case in cases.values():
+            checked += 1
+            head = case.get("hl") or ""
+            if not head:
+                issues["empty_headline"] += 1
+            if case.get("case_no") and not is_criminal(case["case_no"]):
+                # 사건명·법원 요지에 원래 들어 있는 말은 오류가 아니다. 덧붙인 말만 센다.
+                title = case.get("title") or ""
+                if any(w in head and w not in title for w in ("혐의", "피고인")):
+                    issues["civil_with_crime_words"] += 1
+                if case.get("years"):
+                    issues["civil_with_sentence"] += 1
+    return {"checked": checked, "issues": issues, "total": sum(issues.values())}
 
 
 def main():
@@ -77,6 +106,9 @@ def main():
             pass
     increment = max(0, external_fetched - int(prev_external)) if isinstance(prev_external, (int, float)) else 0
 
+    quality = measure_quality(DATA)
+    published = bills_path.exists() and lawgo_path.exists() and published_total > 0
+
     payload = {
         "schema": "lets_observability_v1",
         "run_id": f"law-{now.strftime('%Y%m%dT%H%M%SZ')}",
@@ -97,11 +129,13 @@ def main():
                 "detail": "Domain classification & FTS5 SQLite index",
             },
             "quality": {
-                "status": "success",
-                "quality_issue_count": 0,
-                "detail": "Official bill_id / law.go.kr seq provenance separated from curated_seed",
+                "status": "not_started" if not quality["checked"] else "partial" if quality["total"] else "success",
+                "quality_issue_count": quality["total"],
+                "checked": quality["checked"],
+                "issues": quality["issues"],
+                "detail": "판례 상세 파일을 열어 센 표기 오류(민사·행정에 붙은 혐의·피고인·형량, 빈 제목, 깨진 파일)",
             },
-            "publish": {"status": "success", "artifact": True},
+            "publish": {"status": "success" if published else "partial", "artifact": published},
         },
         "counts": {
             "records": external_fetched,

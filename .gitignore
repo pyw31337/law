@@ -3,3 +3,5 @@ work/
 __pycache__/
 data/laws_ledger.db
 data/laws_ledger_state.json
+# 배포 때 만드는 검색 색인(scripts/build_search_lookup.py)
+data/archive/lookup/

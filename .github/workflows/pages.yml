@@ -37,6 +37,11 @@ jobs:
           # workflow_run checks out the triggering commit by default, which
           # predates the ingestion commit. Always deploy the latest main.
           ref: main
+      # 검색 색인은 커밋하지 않고 배포할 때 만든다. 실패해도 화면은 예전 방식으로 찾으므로 배포는 계속한다.
+      - name: Build search lookup
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/build_search_lookup.py || { rm -rf data/archive/lookup; echo "::warning::검색 색인을 만들지 못해 예전 방식으로 검색합니다"; exit 1; }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

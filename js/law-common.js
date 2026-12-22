@@ -288,18 +288,25 @@ window.LAW = (() => {
   }
 
   /* ------------------------------------------------------------------ 항목 상세 */
+  /* 사건부호로 형사 사건인지 가린다(scripts/case_extract.py is_criminal 과 같은 규칙). 번호를 모르면 null */
+  const CRIMINAL_CODES = new Set('도 노 고단 고합 고정 고약 감도 감노 감고 전도 전노 전고 보도 보노 모 로 오 초기 초재 노합 노형공 형상 형공 형항 치도 치노 치고 도형상'.split(' '));
+  function isCriminalNo(no) {
+    const m = /\d{2,4}\s*-?\s*([가-힣]+)\s*-?\s*\d/.exec(no || '');
+    return m ? CRIMINAL_CODES.has(m[1]) || CRIMINAL_CODES.has(m[1].replace(/^(?:준재|재)/, '')) : null;
+  }
   function caseFactsHTML(it) {
     if (it.t !== 'prec') return '';
+    const crim = isCriminalNo(it.no);
     const unknown = '판결문 상세에서 확인';
-    const rows = [['법조항·죄명', it.title || unknown], ['처벌', unknown], ['심급', unknown], ['기간·선고일', dotDate(it.date) || unknown], ['법원', it.org || unknown], ['변호사', unknown], ['검사', unknown], ['심리결과', it.snip || '요지는 공식 원문에서 확인']];
-    return `<dl class="case-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="case-process"><b>결과 과정</b><span>사건 접수·기소</span><span>→</span><span>심리</span><span>→</span><span>${esc(it.org || '법원')} 선고 ${esc(dotDate(it.date))}</span><span>→</span><span>상소·확정 여부는 원문 확인</span></div><p><a href="cases.html?view=sentence">형량·심급 상세에서 실제 법조항·처벌·변호사·검사·심리결과 보기 →</a></p>`;
+    const rows = [[crim ? '법조항·죄명' : '사건명', it.title || unknown], ...(crim ? [['처벌', unknown]] : []), ['심급', unknown], ['기간·선고일', dotDate(it.date) || unknown], ['법원', it.org || unknown], ['변호사', unknown], ...(crim ? [['검사', unknown]] : []), ['심리결과', it.snip || '요지는 공식 원문에서 확인']];
+    return `<dl class="case-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="case-process"><b>결과 과정</b><span>${crim ? '사건 접수·기소' : '소 제기·접수'}</span><span>→</span><span>심리</span><span>→</span><span>${esc(it.org || '법원')} 선고 ${esc(dotDate(it.date))}</span><span>→</span><span>상소·확정 여부는 원문 확인</span></div>${crim ? '<p><a href="cases.html?view=sentence">형량·심급 상세에서 실제 법조항·처벌·변호사·검사·심리결과 보기 →</a></p>' : ''}`;
   }
   function itemBody(it) {
     const url = it.url || itemUrl(it.t, it.seq);
     return `<div class="mb-in">
       <div class="mk"><span>${esc(TYPE[it.t] || '')}</span>${it.cat ? `<span style="color:var(--mute);font-weight:500">${esc(it.cat)}</span>` : ''}</div>
       <h3 id="mTitle">${esc(it.hl || it.title)}</h3>
-      ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:12px;color:var(--faint)">원문 죄명 · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
+      ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:12px;color:var(--faint)">${isCriminalNo(it.no) ? '원문 죄명' : '사건명'} · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
       <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       ${caseFactsHTML(it)}
@@ -359,36 +366,52 @@ window.LAW = (() => {
 
   /* ------------------------------------------------------------------ 전체 검색 */
   // 색인은 유형·연도 묶음으로 나뉘어 있다 — 목차(search/index.json) + 묶음(search/<t>-<연도>.json).
-  // 한 파일 수십 MB 를 통째로 파싱하지 않도록, 검색어가 들어오면 최신 연도 묶음부터 차례로 읽는다.
+  // 한 파일 수십 MB 를 통째로 파싱하지 않도록, 검색어가 들어오면 연도 묶음을 8개씩 읽는다.
   let searchMeta = null;
   async function loadSearchIndex() {
     if (searchMeta) return searchMeta;
     searchMeta = await json('data/archive/search/index.json');
     return searchMeta;
   }
-  async function searchAll(raw, opts = {}) {
-    const q = (raw || '').trim().toLowerCase();
-    if (!q) return [];
-    const words = q.split(/\s+/).filter(Boolean);
-    const want = opts.type || '';
-    const limit = opts.limit || 60;
-    let meta;
-    try { meta = await loadSearchIndex(); } catch { return []; }
+  /* 예전 방식: 연도 묶음을 8개씩 읽는다. 배포용 검색 색인(lookup)이 없을 때만 쓴다. */
+  async function scanShards(words, opts) {
+    const meta = await loadSearchIndex();
     const out = [];
-    for (const shard of meta.shards || []) {
-      if (want && shard.t !== want) continue;
-      let rows;
-      try { rows = await json(`data/archive/search/${shard.f}`); } catch { continue; }
-      for (const [seq, title, date] of rows) {
+    const shards = (meta.shards || []).filter(x => !opts.type || x.t === opts.type);
+    for (let i = 0; i < shards.length; i += 8) {
+      if (opts.cancelled && opts.cancelled()) return out;
+      const part = shards.slice(i, i + 8);
+      const loaded = await Promise.all(part.map(x => json(`data/archive/search/${x.f}`).catch(() => [])));
+      loaded.forEach((rows, k) => rows.forEach(([seq, title, date]) => {
         const hay = (title || '').toLowerCase();
-        if (words.every(w => hay.includes(w))) {
-          out.push({ t: shard.t, seq, title, date });
-          if (out.length >= limit) return out;
-        }
-      }
-      if (opts.onProgress) opts.onProgress(out.length, shard);
+        if (words.every(w => hay.includes(w))) out.push({ t: part[k].t, seq, title, date, no: '', org: '', cat: '', snip: '' });
+      }));
+      if (out.length >= 300) break;
     }
     return out;
+  }
+  const engine = window.LawSearch ? window.LawSearch.create(json) : null;
+  /* 전체 검색 → {counts:{유형:건수}, total, relaxed, laws, topic, page(유형, 시작, 개수)}
+     검색어 해석(일상어·조사·서술어)과 색인 조회는 js/law-search.js 가 한다. */
+  async function searchAll(raw, opts = {}) {
+    const q = (raw || '').trim();
+    const kinds = ['prec', 'detc', 'expc', 'decc', 'bill'];
+    let parsed = null;
+    if (engine) {
+      const dict = await json('data/search_terms.json').catch(() => ({}));
+      parsed = window.LawSearch.parse(q, dict);
+      try {
+        const [r, laws] = await Promise.all([engine.find(parsed), engine.laws()]);
+        return { counts: Object.fromEntries(kinds.map(k => [k, r.ids[k].length])), total: r.total, relaxed: r.relaxed,
+          laws: window.LawSearch.findLaws(q, laws, parsed), topic: parsed.topic,
+          page: (t, from, n) => engine.docs(r.ids[t].slice(from, from + n)) };
+      } catch (e) { console.warn('검색 색인을 쓰지 못해 순차 검색으로 찾습니다', e); }
+    }
+    const words = parsed && parsed.words.length ? parsed.words.filter(w => !w.soft).map(w => w.any[0]) : q.toLowerCase().split(/\s+/).filter(Boolean);
+    const rows = await scanShards(words, opts);
+    const by = Object.fromEntries(kinds.map(k => [k, rows.filter(r => r.t === k)]));
+    return { counts: Object.fromEntries(kinds.map(k => [k, by[k].length])), total: rows.length, relaxed: false,
+      laws: [], topic: parsed ? parsed.topic : '', page: async (t, from, n) => by[t].slice(from, from + n) };
   }
   function searchShell() {
     let el = $('#searchOverlay');
@@ -397,7 +420,7 @@ window.LAW = (() => {
       <div class="search-overlay lds-bd" id="searchOverlay" aria-hidden="true">
         <div class="search-panel" role="dialog" aria-modal="true" aria-label="판례·법령 검색">
           <div class="search-bar">${ic('search')}
-            <input type="search" id="searchQ" placeholder="사건명·키워드로 찾기 — 전세사기, 보증금, 부당해고" aria-label="검색어">
+            <input type="search" id="searchQ" placeholder="보증금을 못 받았어요, 형법 347조" aria-label="검색어">
             <kbd>ESC</kbd>
           </div>
           <div class="search-body" id="searchBody"></div>
@@ -406,7 +429,8 @@ window.LAW = (() => {
       </div>`);
     el = $('#searchOverlay');
     el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-close-search]')) closeSearch(); });
-    $('#searchQ').addEventListener('input', e => runSearch(e.target.value));
+    let typing = 0;   // 글자마다 찾지 않고 입력이 잠깐 멈추면 찾는다
+    $('#searchQ').addEventListener('input', e => { clearTimeout(typing); const v = e.target.value; typing = setTimeout(() => runSearch(v), 220); });
     return el;
   }
   async function openSearch(preset) {
@@ -446,55 +470,46 @@ window.LAW = (() => {
   }
   let searchToken = 0;
   async function runSearch(raw) {
-    const q = (raw || '').trim().toLowerCase();
     const body = $('#searchBody');
-    syncQueryParam(raw);
-    if (!q) { body.innerHTML = '<p class="empty">검색어를 입력하세요.</p>'; return; }
     const token = ++searchToken;
-    body.innerHTML = `${skel(4)}<p class="empty" role="status">‘${esc(raw)}’을(를) 색인에서 찾는 중입니다…</p>`;
-    let out;
+    const q = (raw || '').trim();
+    syncQueryParam(raw);
+    if (!q) { body.innerHTML = '<p class="empty">겪고 있는 일이나 법령 이름을 입력하세요.</p>'; return; }
+    body.innerHTML = `${skel(4)}<p class="empty" role="status">‘${esc(q)}’을(를) 찾는 중입니다…</p>`;
+    let r, groups;
     try {
-      out = await searchAll(raw, { limit: 60, onProgress: (n, shard) => {
-        if (token !== searchToken) return;
-        // 진행 중 '0건'은 결과 없음처럼 읽히므로, 찾은 것이 생긴 뒤에만 숫자를 보인다.
-        const st = body.querySelector('[role="status"]');
-        if (!st) return;
-        const where = shard ? `${esc(shard.y)}년 ${esc(TYPE[shard.t] || '')}까지 살펴보는 중` : '찾는 중';
-        st.innerHTML = `${where}${n ? ` · <b class="num" data-roll="${n}">0</b>건 찾음` : '…'}`;
-        if (n) rollNumbers(st);
-      } });
+      r = await searchAll(q, { cancelled: () => token !== searchToken });
+      const kinds = Object.keys(r.counts).filter(k => r.counts[k]);
+      groups = await Promise.all(kinds.map(async k => [k, await r.page(k, 0, 8)]));
+      await loadTopicIndex();
     } catch (e) {
       if (token !== searchToken) return;
-      body.innerHTML = `<p class="empty" role="alert">검색 색인을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" id="searchRetry">다시 시도</button></p>`;
+      console.error(e);
+      body.innerHTML = '<p class="empty" role="alert">검색 색인을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" id="searchRetry">다시 시도</button></p>';
       const b = $('#searchRetry'); if (b) b.addEventListener('click', () => runSearch(raw));
       return;
     }
     if (token !== searchToken) return;
-    if (!out.length) {
-      body.innerHTML = `<p class="empty">‘${esc(raw)}’에 맞는 자료가 없습니다. <a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(raw)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a></p>`;
-      return;
-    }
-    const topicCard = topicHit(q, raw);
-    const byType = {};
-    out.forEach(x => { (byType[x.t] = byType[x.t] || []).push(x); });
-    body.innerHTML = `${topicCard}<div class="search-count">‘${esc(raw)}’ 제목·사건명에서 <b class="num">${fmtN(out.length)}${out.length >= 60 ? '+' : ''}</b>건</div>` +
-      Object.entries(byType).map(([t, rows]) => {
-        const seen = new Map();
-        rows.forEach(x => { const k = x.title; const cur = seen.get(k); if (cur) cur.n += 1; else seen.set(k, { ...x, n: 1 }); });
-        const uniq = [...seen.values()];
-        return `<div class="search-group">
-          <div class="search-gh">${ic(TYPE_IC[t] || 'scroll')}${esc(TYPE[t])} <span class="num">${rows.length}</span></div>
-          ${uniq.slice(0, 10).map(x => `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '').slice(0, 4))}">
-            <span class="st">${esc(x.title)}${x.n > 1 ? ` <b class="num" style="color:var(--blue-d)">외 ${x.n - 1}</b>` : ''}</span><span class="sd num">${esc(dotDate(x.date))}</span></a>`).join('')}
-        </div>`;
-      }).join('');
+    const lawCards = r.laws.map(x => `<a class="search-row" href="${esc(x.href)}"><span class="st"><b>${esc(x.law)}${x.art ? ` ${esc(x.art)}` : ''}</b>${x.title ? ` ${esc(x.title)}` : ''}</span><span class="sd">조문 보기</span></a>`).join('');
+    const topicCard = topicHit(r.topic, q.toLowerCase());
+    const more = `<a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a>`;
+    body.innerHTML = topicCard
+      + (lawCards ? `<div class="search-group"><div class="search-gh">${ic('scroll')}법령</div>${lawCards}</div>` : '')
+      + (r.total ? `<div class="search-count">${r.relaxed ? '모든 단어가 들어간 자료가 없어 <b>일부 단어만 맞는 자료</b>' : `‘${esc(q)}’ 판례·결정`} <b class="num">${fmtN(r.total)}</b>건</div>`
+        : `<p class="empty">${topicCard || lawCards ? '이 말이 들어간 판례·결정은 없습니다.' : `‘${esc(q)}’에 맞는 자료가 없습니다. 짧은 단어로 바꿔 보세요(예: 보증금, 해고, 이혼).`}<br>${more}</p>`)
+      + groups.map(([t, rows]) => `<div class="search-group">
+          <div class="search-gh">${ic(TYPE_IC[t] || 'scroll')}${esc(TYPE[t])} <span class="num">${fmtN(r.counts[t])}</span></div>
+          ${rows.map(x => `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '').slice(0, 4))}">
+            <span class="st">${esc(x.hl || x.title)}</span><span class="sd num">${esc(dotDate(x.date))}</span></a>`).join('')}
+          ${r.counts[t] > rows.length ? `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&q=${encodeURIComponent(q)}"><span class="st" style="color:var(--blue-d);font-weight:600">${esc(TYPE[t])} ${fmtN(r.counts[t])}건 모두 보기</span></a>` : ''}
+        </div>`).join('');
   }
 
   /* 검색어가 상황(토픽)과 맞으면 상황 자료 카드를 먼저 보여 준다 */
   let topicIndex = null;
-  function topicHit(q, raw) {
+  function topicHit(id, q) {
     if (!topicIndex) return '';
-    const hit = topicIndex.topics.find(t => {
+    const hit = topicIndex.topics.find(t => t.id === id) || topicIndex.topics.find(t => {
       const words = [t.name, ...(t.keywords || [])];
       return words.some(w => w && (w.toLowerCase() === q || (q.length >= 2 && w.toLowerCase().includes(q))));
     });
