@@ -1,0 +1,84 @@
+{
+ "nlrc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "ftc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "ppc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "nhrck": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "iaciac": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "sfc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "kcc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "fsc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "acr": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "ecc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "eiac": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "oclt": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "admrul": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "kmstSpecialDecc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "ttSpecialDecc": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "last_run": {
+  "at": "2026-12-22T14:00:49+09:00",
+  "list": {},
+  "text": {},
+  "stopped": "연속 접속 실패 17회(URLError)",
+  "calls": 80
+ }
+}
