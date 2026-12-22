@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_content  # noqa: E402
 import check_topics  # noqa: E402
+import law_taxonomy  # noqa: E402
 
 DOC = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))
 TOPICS = DOC["topics"]
@@ -42,6 +43,11 @@ class Topics(unittest.TestCase):
             self.assertRegex(icons, rf"(?m)^    '?{re.escape(t['icon'])}'?: '<")
             self.assertTrue(t["group"])
             self.assertEqual(len(t["steps"]), 4)
+
+    def test_school_violence_is_not_labor(self):
+        for title in ("학교폭력 가해학생 징계(전학) 처분 취소청구", "가해학생징계처분취소"):
+            self.assertEqual(law_taxonomy.classify(title), "복지·보건")
+        self.assertEqual(law_taxonomy.classify("부당징계 구제 재심판정취소"), "노동·산업안전")
 
     def test_case_topic_ids(self):
         js = (ROOT / "js/case-analysis.js").read_text(encoding="utf-8")

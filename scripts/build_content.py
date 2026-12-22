@@ -42,6 +42,7 @@ CORE = {
     "child-support": r"양육|친권|면접교섭",
     "drunk-driving": r"음주|혈중알코올|주취|술에 취한",
     "assault": r"폭행|상해|정당방위|협박",
+    "school-violence": r"학교폭력|가해학생|피해학생",
     "stalking": r"스토킹",
     "domestic-violence": r"가정폭력|피해자보호명령",
     "sex-crime": r"추행|강간|촬영|성폭력|간음",

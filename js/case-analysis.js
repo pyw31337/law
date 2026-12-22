@@ -52,6 +52,7 @@
   function topicOf(crime, title, statutes) {
     const text = `${title} ${(statutes || []).map(s => s.law).join(' ')}`;
     if (/음주/.test(title)) return ['drunk-driving', '음주운전'];
+    if (/학교\s*폭력|가해\s*학생/.test(text)) return ['school-violence', '학교폭력'];
     if (/스토킹/.test(text)) return ['stalking', '스토킹'];
     if (/가정폭력/.test(text)) return ['domestic-violence', '가정폭력'];
     if (/이혼|재산분할/.test(title)) return ['divorce', '이혼·재산분할'];

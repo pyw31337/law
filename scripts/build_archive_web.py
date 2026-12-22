@@ -34,7 +34,8 @@ DATA = ROOT / "data"
 OUT = DATA / "archive"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import law_names  # noqa: E402
+import law_names
+import law_taxonomy  # noqa: E402
 import lawdb  # noqa: E402  판례는 data/lawgo_prec.db 에 있다(100MB 파일 제한)
 
 DB = lawdb.MAIN_DB
@@ -303,7 +304,7 @@ def main() -> int:
         seq = row["id"].split(":", 1)[1]
         date = (row["decided"] or "").strip()
         rec = [seq, row["title"] or row["case_no"] or "", row["case_no"] or "", date,
-               row["court"] or "", row["cat"] or "", snip_of(row["summary"])]
+               row["court"] or "", law_taxonomy.by_title(row["title"]) or row["cat"] or "", snip_of(row["summary"])]
         by_type[kind].append(rec)
         year = year_of(date, "0000")
         year_index[kind].setdefault(year, []).append(rec)
