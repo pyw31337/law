@@ -18,11 +18,17 @@ from law_taxonomy import _RULES, classify  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 SITE_LIMIT = 900_000_000        # GitHub Pages 사이트 한도(1GB)에 닿기 전에 멈춘다
+# 빌드·수집에만 쓰고 화면은 읽지 않는 파일. pages.yml 이 배포본에서만 지우므로(저장소에는 그대로) 용량에도 넣지 않는다
+BUILD_ONLY = ("lawgo_prec.db", "statutes_master.db", "laws_ledger.db.gz", "cross_real_estate_laws.json")
 # 이름에 단서가 없는 법령은 소관부처로 분야를 정한다(RULE #77)
 MINISTRY = (("고용노동", "노동·산업안전"), ("국토교통", "민사·부동산"), ("법무부", "형사·반부패"), ("경찰", "형사·반부패"),
             ("보건복지", "복지·보건"), ("교육부", "복지·보건"), ("식품의약품", "복지·보건"), ("성평등", "복지·보건"),
             ("질병관리", "복지·보건"), ("과학기술정보", "IT·지식재산"), ("지식재산", "IT·지식재산"), ("개인정보", "IT·지식재산"),
             ("선거관리", "헌법·선거"), ("헌법재판소", "헌법·선거"), ("국회", "헌법·선거"))
+
+
+def site_size(data: Path) -> int:
+    return sum(p.stat().st_size for p in data.rglob("*") if p.is_file() and p.name not in BUILD_ONLY)
 
 
 def category(name: str, ministry: str) -> str:
@@ -39,7 +45,7 @@ def merge(root: Path, data: Path = DATA) -> dict:
     rows = json.loads((web / "statutes.json").read_text(encoding="utf-8"))
     index = json.loads((root / "statutes" / "index.json").read_text(encoding="utf-8"))
     have = {r[0] for r in rows}
-    size = sum(p.stat().st_size for p in data.rglob("*") if p.is_file())
+    size = site_size(data)
     added, articles, skipped = [], 0, 0
     for path in sorted((root / "statutes").glob("[0-9]*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
