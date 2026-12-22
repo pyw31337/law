@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T05:52+09:00",
+  "updated": "2026-12-23T06:44+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -13,11 +13,11 @@
     },
     "court_precedent": {
       "label": "법원 판례",
-      "current": 44754,
+      "current": 53884,
       "official_catalog": 125554,
       "status": "collecting",
-      "coverage_pct": 35.65,
-      "remaining": 80800
+      "coverage_pct": 42.92,
+      "remaining": 71670
     },
     "constitutional": {
       "label": "헌재 결정례",
@@ -37,11 +37,11 @@
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 15597,
+      "current": 19800,
       "official_catalog": 35422,
       "status": "collecting",
-      "coverage_pct": 44.03,
-      "remaining": 19825
+      "coverage_pct": 55.9,
+      "remaining": 15622
     },
     "news_cases": {
       "label": "판결 보도 구조화",
@@ -70,21 +70,21 @@
     },
     "ftc": {
       "label": "공정거래위원회 결정",
-      "current": 0,
+      "current": 1483,
       "listed": 8345,
       "official_catalog": 8345,
       "status": "collecting",
-      "coverage_pct": 0.0,
-      "remaining": 8345
+      "coverage_pct": 17.77,
+      "remaining": 6862
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 4005,
+      "current": 4365,
       "listed": 4365,
       "official_catalog": 4365,
       "status": "collecting",
-      "coverage_pct": 91.75,
-      "remaining": 360
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "nhrck": {
       "label": "국가인권위원회 결정",
@@ -170,11 +170,11 @@
     "admrul": {
       "label": "행정규칙",
       "current": 0,
-      "listed": 24441,
-      "official_catalog": 24441,
+      "listed": 24495,
+      "official_catalog": 24466,
       "status": "collecting",
       "coverage_pct": 0.0,
-      "remaining": 24441
+      "remaining": 24466
     },
     "ordin": {
       "label": "자치법규",
@@ -187,30 +187,30 @@
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 40152,
-      "listed": 40152,
-      "official_catalog": 40152,
+      "current": 40177,
+      "listed": 40177,
+      "official_catalog": 40154,
       "status": "collecting",
-      "coverage_pct": 100.0,
+      "coverage_pct": 100.06,
       "remaining": 0
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
       "current": 85081,
       "listed": 85081,
-      "official_catalog": 85081,
+      "official_catalog": 85121,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 0
+      "coverage_pct": 99.95,
+      "remaining": 40
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
-      "current": 285578,
-      "listed": 285578,
-      "official_catalog": 285582,
+      "current": 285696,
+      "listed": 285696,
+      "official_catalog": 285549,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 4
+      "coverage_pct": 100.05,
+      "remaining": 0
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
@@ -246,7 +246,7 @@
     }
   ],
   "local_counts": {
-    "lawgo_files": 108156,
+    "lawgo_files": 121489,
     "news_case_files": 3521,
     "press_items": 83
   },
