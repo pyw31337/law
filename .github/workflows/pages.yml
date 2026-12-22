@@ -64,7 +64,7 @@ jobs:
       - name: Leave build-only files out of the site
         run: cd data && rm -f lawgo_prec.db statutes_master.db laws_ledger.db.gz cross_real_estate_laws.json && cd .. && du -sm data
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - id: deployment
