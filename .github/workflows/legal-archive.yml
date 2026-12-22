@@ -12,12 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: legal 브랜치 가져오기
         run: git clone --depth 1 --branch legal "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lg
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: '20' }
       - name: 법령(현행 목록 확인 + 바뀐 법령 조문)
         continue-on-error: true

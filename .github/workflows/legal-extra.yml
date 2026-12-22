@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: legal 브랜치 가져오기
         run: git clone --depth 1 --branch legal "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lg
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - name: 수집
         timeout-minutes: 42

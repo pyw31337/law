@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from legal_sources import (KST, ROOT, mirror_index, cached, law_key, log, news_cases,  # noqa: E402
+from legal_sources import (KST, ROOT, appendix, mirror_index, cached, law_key, log, news_cases,  # noqa: E402
                            norm_title, parse_refs, prec_archive, sentence_cap, sentence_status, statute)
 
 DATA = ROOT / "data"
@@ -99,8 +99,6 @@ SPECIAL_TOKENS = {
     "50억+": [["50억"]],
     "5억+": [["5억"]],
     "3기": [["3기"]],
-    "39dB": [["39"]],
-    "34dB": [["34"]],
 }
 NUM_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:억|천만|백만|만|년|개월|월|일|시간)")
 
@@ -109,6 +107,8 @@ def fact_tokens(fact: dict) -> list[list[str]] | None:
     n = fact.get("n", "")
     if n in SPECIAL_TOKENS:
         groups = [list(g) for g in SPECIAL_TOKENS[n]]
+    elif db := re.fullmatch(r"(\d+(?:\.\d+)?)\s*dB", n):   # 표에는 단위 없이 숫자만 적는다
+        groups = [[db.group(1)]]
     else:
         m = NUM_RE.findall(n)
         if not m:
@@ -130,6 +130,12 @@ SUB_ALIASES = {"7억": ["2억원의범위에서"]}
 EXTRA_TOKENS: dict[str, list] = {}
 
 
+def in_appendix(group: list, text: str) -> bool:
+    """표 안의 숫자 대조. '39'가 '139'나 '2039'의 일부로 걸리지 않게 앞뒤 숫자를 막는다."""
+    text = re.sub(r"\s+", " ", text)
+    return any(re.search(rf"(?<![\d.]){re.escape(t)}(?![\d.]*\d)", text) for t in group)
+
+
 def fact_status(topic_id: str, i: int, fact: dict) -> dict:
     basis = fact.get("basis", "")
     m = re.match(r"^(.*?)\s*(제\d+조(?:의\d+)?)$", basis)
@@ -148,6 +154,9 @@ def fact_status(topic_id: str, i: int, fact: dict) -> dict:
         text = re.sub(r"\s+", "", st.get("body", ""))
         missing = [g[0] for g in groups if not any(re.sub(r"\s+", "", t) in text for t in g)]
         if missing and "별표" in text and st.get("attachments"):
+            for item in appendix(basis.strip(), st["meta"].get("시행일자", "")):
+                if all(in_appendix(g, item["text"]) for g in groups):
+                    return {**base, "status": "ok", "scope": "appendix", "note": f"별표 ‘{item['title']}’ 본문에서 대조"}
             return {**base, "status": "in_attachment", "missing": missing,
                     "note": f"기준이 별표(‘{st['attachments'][0][:30]}’) PDF에 있어 본문 대조 불가 — 원문 별표 확인 필요",
                     "url": st["meta"].get("출처", "")}

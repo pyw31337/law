@@ -61,6 +61,14 @@ r = json.load(open(sys.argv[1]))[-1]['sources'].get('law.go.kr', {})
 sys.exit(0 if r.get('reachable') is True and 'prec_head_pages' in r else 1)
 P
 python3 "$CODE/scripts/legal/catalog.py" "$LG" >/dev/null || fail "범주별 현황"
-git -C "$LG" add -A && git -C "$LG" commit -qm "legal $(date -u +%FT%H:%MZ) (iMac)" || fail "커밋"
-push || fail "올리기(결과는 $LG 에 커밋으로 남음, 다음 실행에서 다시 올림)"
+save() {
+  git -C "$LG" add -A
+  git -C "$LG" diff --cached --quiet && return 0
+  git -C "$LG" commit -qm "$1 $(date -u +%FT%H:%MZ) (iMac)" || fail "커밋"
+  push || fail "올리기(결과는 $LG 에 커밋으로 남음, 다음 실행에서 다시 올림)"
+}
+save legal
+# 법령 조문도 같은 접속 문제를 겪으므로 이어서 확인한다. 실패해도 위에서 올린 판례는 그대로다.
+log "법령 확인"
+if python3 "$CODE/scripts/legal/statutes.py" "$LG" --deadline-minutes 15; then save "legal statutes"; else log "법령 확인 실패(다음 실행에서 다시 시도)"; fi
 log "완료 $(git -C "$LG" rev-parse --short HEAD)"

@@ -20,7 +20,7 @@ KINDS = ("prec", "detc", "expc", "decc")
 
 def git(repository, *args, **kwargs):
     return subprocess.run(["/usr/bin/git", "--git-dir", str(repository), *args], check=True,
-                          timeout=120, **kwargs)
+                          timeout=600, **kwargs)
 
 
 def sha256(path):
@@ -56,7 +56,7 @@ def update(root):
         if not repository.exists():
             staged_repo = staging / "owner.git"
             subprocess.run(["/usr/bin/git", "clone", "--quiet", "--single-branch", "--branch", "legal",
-                            "--depth", "1", "--bare", ORIGIN, str(staged_repo)], check=True, timeout=120)
+                            "--depth", "1", "--bare", ORIGIN, str(staged_repo)], check=True, timeout=600)
             os.rename(staged_repo, repository)
         else:
             origin = git(repository, "remote", "get-url", "origin", capture_output=True, text=True).stdout.strip()

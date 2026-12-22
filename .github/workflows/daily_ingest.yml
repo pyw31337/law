@@ -22,10 +22,10 @@ jobs:
     timeout-minutes: 240
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -34,7 +34,7 @@ jobs:
         run: python3 -m unittest discover -s tests
 
       - name: Checkout one official archive revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: legal
           path: official-law

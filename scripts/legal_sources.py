@@ -317,3 +317,59 @@ def sentence_status(charge: str, months: int) -> str:
     if months > GENERIC_CAP_MONTHS:
         return "exceeds"
     return "ok" if months <= sentence_cap(charge) else "exceeds"
+
+
+# ----------------------------------------------------------------------------- 별표
+# 조문이 '별표'로 넘긴 기준(예: 층간소음 39dB)은 법령 미러에 PDF 이름만 있다. 법제처 API 는 별표 본문을 글자로 준다.
+# 받은 본문은 data/ 에 남겨, 법제처에 접속하지 못하는 GitHub 러너에서도 같은 근거로 대조한다.
+APPENDIX = ROOT / "data" / "statute_appendix.json"
+DRF = "http://www.law.go.kr/DRF"
+
+
+def _digits(v) -> str:
+    return re.sub(r"\D", "", str(v or ""))
+
+
+def _drf(path: str) -> dict:
+    import os
+    oc = (os.environ.get("LAW_OC") or "pyw31337").strip().split("@")[0]
+    # law.go.kr DRF 는 등록 도메인을 Referer 로 확인한다(legal/collect.py 와 같음)
+    req = urllib.request.Request(f"{DRF}/{path}&type=JSON&OC={oc}",
+                                 headers={**UA, "Referer": "https://pyw31337.github.io/"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def _flat(v) -> str:
+    return "\n".join(_flat(x) for x in v) if isinstance(v, list) else str(v or "")
+
+
+def _fetch_appendix(name: str) -> dict | None:
+    from urllib.parse import quote
+    rows = _drf(f"lawSearch.do?target=law&query={quote(name)}").get("LawSearch", {}).get("law") or []
+    rows = [rows] if isinstance(rows, dict) else rows
+    row = next((r for r in rows if law_key(r.get("법령명한글", "")) == law_key(name)), None)
+    if not row:
+        return None
+    units = (_drf(f"lawService.do?target=law&MST={row['법령일련번호']}").get("법령", {}).get("별표") or {}).get("별표단위") or []
+    units = [units] if isinstance(units, dict) else units
+    items = [{"title": _flat(u.get("별표제목")), "text": _flat(u.get("별표내용"))} for u in units if u.get("별표구분") == "별표"]
+    return {"enforced": _digits(row.get("시행일자")), "mst": str(row["법령일련번호"]), "items": items,
+            "fetched_at": datetime.now(KST).date().isoformat()} if items else None
+
+
+def appendix(name: str, enforced: str) -> list[dict]:
+    """법령 별표 본문. enforced(미러의 현행 시행일)와 같은 판만 돌려준다 — 개정 전 별표로 '일치'라고 하지 않는다."""
+    saved = json.loads(APPENDIX.read_text(encoding="utf-8")) if APPENDIX.exists() else {}
+    want = _digits(enforced)
+    got = saved.get(name)
+    if not got or got["enforced"] != want:
+        try:
+            got = _fetch_appendix(name)
+        except Exception as e:  # noqa: BLE001 — 접속 실패면 '확인 불가'로 남긴다
+            log("appendix", name, type(e).__name__)
+            return []
+        if got:
+            saved[name] = got
+            APPENDIX.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return got["items"] if got and want and got["enforced"] == want else []
