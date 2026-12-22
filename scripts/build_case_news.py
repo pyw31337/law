@@ -41,10 +41,11 @@ def load_json(path: Path, default):
         return default
 
 
-def rss(query: str, timeout: int = 20) -> list[dict]:
+def rss(query: str, timeout: int = 20) -> list[dict] | None:
     """구글 뉴스 RSS 한 번. 차단(429/503)이면 20초 쉬고 한 번만 다시 본다.
 
     같은 IP가 짧은 간격으로 몰아치면 429/503이 오기 때문에 호출 간격은 3.5초 이상을 지킨다
+    차단·접속 오류면 None(확인 못 함), 정상 응답인데 보도가 없으면 [].
     (2026-12-08 실측: 4초 간격 12회 중 1회 429, 0.9초 간격에서는 50회 부근에서 차단).
     """
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
@@ -54,12 +55,12 @@ def rss(query: str, timeout: int = 20) -> list[dict]:
             raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
             root = ET.fromstring(raw)
             break
-        except Exception as exc:  # noqa: BLE001 — 차단·일시 오류는 결과 없음으로 남긴다
+        except Exception as exc:  # noqa: BLE001 — 차단·일시 오류는 '확인 못 함'으로 돌려준다
             code = getattr(exc, "code", None)
             if attempt == 0 and code in (429, 500, 502, 503, 504):
                 time.sleep(20)
                 continue
-            return []
+            return None
     out = []
     for item in root.findall(".//item")[:8]:
         title = (item.findtext("title") or "").strip()
@@ -95,27 +96,55 @@ def candidates(limit: int, min_years: float) -> list[tuple[str, str, str, float]
     return rows
 
 
+RECHECK_DAYS = 90       # 보도가 없던 사건은 이 기간이 지나야 다시 검색한다
+
+
+def pick(rows: list[tuple], items: dict, checked: dict, limit: int, today: str) -> list[tuple]:
+    """이번에 검색할 사건. 한 번도 안 본 사건 → 확인한 지 오래된 사건 순서.
+    (보도 없음을 기록하지 않아 매번 같은 120건만 검색하던 문제를 막는다)"""
+    cutoff = (datetime.fromisoformat(today) - timedelta(days=RECHECK_DAYS)).date().isoformat()
+    seen, todo = set(), []
+    for r in rows:
+        no = r[1]
+        if no in items or no in seen or checked.get(no, "") > cutoff:
+            continue
+        seen.add(no)
+        todo.append(r)
+    todo.sort(key=lambda r: checked.get(r[1], ""))   # 안정 정렬 — 같은 조건에서는 형량 큰 순서 유지
+    return todo[:limit]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=400)
     ap.add_argument("--min-years", type=float, default=3)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--interval", type=float, default=3.5, help="요청 사이 간격(초). 3.5초 미만은 차단 위험")
+    ap.add_argument("--deadline-minutes", type=float, default=20,
+                    help="이 시간이 지나면 남은 사건을 접고 저장한다(호출한 쪽 상한 25분보다 짧게)")
     args = ap.parse_args()
+    deadline = time.monotonic() + args.deadline_minutes * 60
     OUT.mkdir(parents=True, exist_ok=True)
 
     cache = load_json(CACHE_PATH, {"items": {}})
     items: dict = cache.get("items") or {}
-    todo = [r for r in candidates(args.limit * 4, args.min_years) if r[1] and r[1] not in items][: args.limit]
-    print(f"[news] 대상 {len(todo)}건 (캐시 {len(items)}건)")
+    checked: dict = cache.get("checked") or {}      # 보도가 없던 사건번호 → 확인한 날짜
+    today = datetime.now(KST).date().isoformat()
+    todo = pick(candidates(args.limit, args.min_years), items, checked, args.limit, today)
+    print(f"[news] 대상 {len(todo)}건 (보도 있음 {len(items)}건 · 보도 없음 확인 {len(checked)}건)")
 
     lock_holder = {"n": 0}
 
-    def job(row: tuple) -> tuple[str, list[dict]]:
+    def job(row: tuple) -> tuple[str, list[dict] | None]:
         ident, case_no, decided, years = row
+        if time.monotonic() > deadline:
+            return case_no, None
         hits = rss(f'"{case_no}"')
-        if not hits:
+        if hits == []:
             hits = rss(f'"{case_no}" 판결')  # 사건번호만으로 안 걸릴 때 한 번 더
+        if hits is None:
+            time.sleep(max(3.5, args.interval))
+            return case_no, None
         # 판결일 ±18개월 밖의 기사는 다른 사건일 수 있으니 버린다
         year = int((decided or "0")[:4] or 0)
         filtered = []
@@ -134,18 +163,21 @@ def main() -> int:
     def save_cache() -> None:
         CACHE_PATH.write_text(json.dumps(
             {"schema": "letslaw.analysis.news.v1",
-             "updated_at": datetime.now(KST).isoformat(timespec="seconds"), "items": items},
+             "updated_at": datetime.now(KST).isoformat(timespec="seconds"),
+             "items": items, "checked": checked},
             ensure_ascii=False), encoding="utf-8")
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         for i, (case_no, hits) in enumerate(pool.map(job, todo), 1):
-            if hits:                 # 빈 결과는 캐시하지 않는다(차단·일시 오류일 수 있어 다음 실행에서 다시 본다)
+            if hits:
                 items[case_no] = hits
+                checked.pop(case_no, None)
+            elif hits is not None:   # 정상 응답인데 보도가 없음 — 기록해 두고 다음 사건으로 넘어간다
+                checked[case_no] = today
+            # None(차단·접속 오류·시간 초과)은 남기지 않는다 → 다음 실행에서 다시 본다
             if i % 50 == 0:          # 중간에 끊겨도 여기까지는 남는다
                 save_cache()
 
-    cache = {"schema": "letslaw.analysis.news.v1",
-             "updated_at": datetime.now(KST).isoformat(timespec="seconds"), "items": items}
     save_cache()
 
     # 판례 seq 기준으로 다시 묶는다(화면은 seq 로 찾는다)
@@ -154,9 +186,9 @@ def main() -> int:
     out = {seq_of[no]: hits for no, hits in items.items() if no in seq_of and hits}
     (OUT / "news.json").write_text(json.dumps(
         {"schema": "letslaw.analysis.newsindex.v1",
-         "updated_at": cache["updated_at"], "cases": len(out), "items": out},
+         "updated_at": datetime.now(KST).isoformat(timespec="seconds"), "cases": len(out), "items": out},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(json.dumps({"cached_cases": len(items), "with_news": len(out)}, ensure_ascii=False))
+    print(json.dumps({"cached_cases": len(items), "with_news": len(out), "no_news": len(checked)}, ensure_ascii=False))
     return 0
 
 

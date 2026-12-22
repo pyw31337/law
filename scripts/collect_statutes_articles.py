@@ -273,6 +273,15 @@ def ingest_law(conn: sqlite3.Connection, name: str, info: dict) -> dict:
             "articles": len(rows), "enforced": str(info.get("시행일자") or "")}
 
 
+def by_oldest_check(names: list[str], book: dict) -> list[str]:
+    """확인한 지 가장 오래된 법령부터. 59종 ÷ 예산 20이면 3일에 전체를 한 번 확인한다.
+    (시작 위치를 날짜로 하루 한 칸씩 돌리던 방식은 최대 39일 동안 확인하지 않는 법령을 만들었다)"""
+    def last(name: str) -> str:
+        entry = book.get(norm(name)) or {}
+        return entry.get("checked_at") or entry.get("at") or ""
+    return sorted(names, key=last)
+
+
 def rebuild_fts(conn: sqlite3.Connection) -> None:
     try:
         conn.executescript("""
@@ -302,10 +311,7 @@ def main() -> int:
     state = load_state()
     book = state.setdefault("statutes", {})
     if not args.only and len(names) > 1:
-        # 매일 같은 앞부분만 검색하지 않도록 시작 위치를 날짜 기준으로 돌린다.
-        # 법령 58종 ÷ 예산 20이면 약 3일 주기로 전체를 한 번씩 확인한다.
-        offset = datetime.now(KST).timetuple().tm_yday % len(names)
-        names = names[offset:] + names[:offset]
+        names = by_oldest_check(names, book)
     results = []
     with sqlite3.connect(DB) as conn:
         ensure_schema(conn)
@@ -322,8 +328,12 @@ def main() -> int:
                 continue
             searched += 1
             info = find_law(name)
+            if info or FAIL_STREAK == 0:
+                # 공식 표기가 LAWS 의 이름과 달라도(특례법/특별법) 확인 순서가 돌아가게 LAWS 이름으로도 남긴다.
+                # 호출 실패는 확인한 것이 아니므로 남기지 않는다.
+                book.setdefault(norm(name), {})["checked_at"] = datetime.now(KST).isoformat(timespec="seconds")
             if not info:
-                results.append({"law": name, "status": "not_found"})
+                results.append({"law": name, "status": "not_found" if FAIL_STREAK == 0 else "fetch_failed"})
                 continue
             key = norm(info.get("법령명한글") or name)
             prev = book.get(key) or {}
@@ -336,8 +346,9 @@ def main() -> int:
                 continue
             res = ingest_law(conn, name, info)
             if res.get("status") == "ok":
+                stamp = datetime.now(KST).isoformat(timespec="seconds")
                 book[key] = {"mst": res["mst"], "enforced": res["enforced"], "articles": res["articles"],
-                             "at": datetime.now(KST).isoformat(timespec="seconds")}
+                             "at": stamp, "checked_at": stamp}
                 save_state(state)
             results.append(res)
             done += 1
