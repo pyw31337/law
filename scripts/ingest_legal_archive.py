@@ -19,6 +19,7 @@ import os
 import re
 import sqlite3
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -73,8 +74,23 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
-def ingest_decc(conn: sqlite3.Connection) -> dict:
+def decc_rows() -> list:
+    """행정심판 원장. 0000 은 연도를 나누기 전에 모은 묶음, 나머지는 의결 연도별 묶음이다."""
+    if ARCHIVE_ROOT is not None:
+        names = sorted(p.name for p in (ARCHIVE_ROOT / "lawgo" / "decc").glob("*.json.gz"))
+        return [r for n in names for r in archive_json(f"lawgo/decc/{n}")]
     rows = archive_json("lawgo/decc/0000.json.gz")
+    for year in range(datetime.now(KST).year, 1984, -1):
+        try:
+            rows += archive_json(f"lawgo/decc/{year}.json.gz")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+    return rows
+
+
+def ingest_decc(conn: sqlite3.Connection) -> dict:
+    rows = decc_rows()
     inserted = updated = 0
     for item in rows:
         m = item.get("meta") or {}

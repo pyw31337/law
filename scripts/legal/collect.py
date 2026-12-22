@@ -3,6 +3,7 @@
 # 안전장치(docs/LEGAL_ARCHIVE.md): 사건 당사자 이름·기사 제목 저장 안 함, 판사·변호사 순위/승소율 없음, 성범죄 피해 관련 상세 제외.
 import json, os, sys, re, gzip, time, html, subprocess, urllib.request as ur, urllib.parse as up, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+from concurrent.futures import ThreadPoolExecutor
 ROOT = sys.argv[1]; OUT = os.path.join(ROOT, 'legal', 'v1'); os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__)); SCR = os.path.dirname(HERE)
 UA = {'User-Agent': 'Mozilla/5.0 (LetsLaw legal archive; +https://pyw31337.github.io/law/)'}
@@ -72,6 +73,35 @@ def news(datadir):
             if c['sources'][0] not in e['cases']: e['cases'].append(c['sources'][0])
     jsave(f'{OUT}/people/judges_from_news.json', idx)
 
+# 목록에는 있지만 본문을 API 로 주지 않는 출처(2026-12-22 실측: 판례 176,417건 중 50,863건). 화면은 공식 원문 링크로 잇는다
+NO_BODY = {'국세법령정보시스템'}
+WORKERS = 6   # 동시에 받는 본문 수(공식 API 를 과하게 두드리지 않는 선)
+
+def record(target, i, row, det):
+    d = next(iter(det.values())) if isinstance(det, dict) and det else {}
+    if not isinstance(d, dict): return None
+    txt = re.sub(r'<[^>]+>', ' ', html.unescape(str(d.get('판례내용') or d.get('전문') or d.get('회답') or '')))
+    rec = {'id': f'{target}:{i}', 'meta': row, 'summary': {k: d.get(k) for k in ('판시사항', '판결요지', '참조조문', '참조판례', '결정요지', '질의요지', '회답', '사건명', '처분청', '재결청', '청구취지', '재결요지', '주문', '이유') if d.get(k)}}
+    tail = txt[-1500:]
+    rec['justices'] = re.findall(NAME_RX + r'\s*\(?(?:재판장|주심)?\)?\s*(?=대법관|재판관)', tail)[:14] or re.findall(r'(?:대법관|재판관)\s+' + NAME_RX, tail)[:14]
+    rec['judges'] = re.findall(r'(?:재판장\s*)?판사\s+' + NAME_RX, tail)[:5]
+    rec['counsel'] = list(dict.fromkeys(re.findall(r'(?:소송대리인|변호인)\s*(?:법무법인[^\s]*\s*(?:담당\s*)?)?변호사\s+' + NAME_RX, txt[:4000])))[:6]
+    return rec
+
+def year_of(row):
+    """연도 묶음. 행정심판은 '의결일자'를 봐야 한다(빠뜨려 한 파일에 몰리던 것: 100MB 제한에 닿기 전에 나눈다)."""
+    y = re.sub(r'\D', '', str(row.get('선고일자') or row.get('종국일자') or row.get('회신일자') or row.get('해석일자') or row.get('의결일자') or ''))[:4]
+    return y if len(y) == 4 else '0000'
+
+def store(target, recs):
+    """받은 기록을 연도 묶음에 넣는다. 같은 ID 는 바꿔 넣어 중복이 남지 않게 한다. 넣은 건수를 돌려준다."""
+    by = {}
+    for r in recs: by.setdefault(year_of(r['meta']), {})[r['id']] = r
+    for y, new in by.items():
+        p = f'{OUT}/lawgo/{target}/{y}.json.gz'
+        jsave(p, [r for r in jload(p, []) if r.get('id') not in new] + list(new.values()))
+    return sum(len(v) for v in by.values())
+
 # 2) 국가법령정보센터 Open API (OC 필요): 판례(prec)·헌재결정례(detc)·법령해석례(expc) 증분 수집
 def lawgo(oc):
     raw_oc = oc or ''; oc = raw_oc.strip().split('@')[0]   # OC는 이메일 아이디 부분만(예: abc@naver.com → abc)
@@ -81,21 +111,25 @@ def lawgo(oc):
     # 다른 대상과 같은 증분 페이지 방식으로 보관하되, 원문 개인정보는 공식 비실명화 결과만 사용한다.
     # 행정심판례 목록 API의 실제 필드명은 '행정심판재결례일련번호'다
     # (본문 가이드의 '행정심판례일련번호'와 표기가 다르므로 별도 매핑).
-    # 대상별 시간 예산(초, 합계 43분 — 앞 단계 '법령'이 5분을 쓴다): 판례(prec)는 목표 9만 건 중 19%라 가장 길게, 목표를 넘긴 헌재·해석례는 신규분만 훑게 짧게 둔다.
-    BUDGET = {'prec': 1800, 'detc': 240, 'expc': 120, 'decc': 420}
+    # 대상별 시간 예산(초, 합계 26분 — 앞 단계 '법령'이 최대 25분을 쓴다): 본문이 많이 남은 판례·행정심판을 길게, 거의 다 받은 헌재·해석례는 신규분만 훑게 짧게 둔다.
+    BUDGET = {'prec': 960, 'detc': 120, 'expc': 60, 'decc': 420}
     for target, idkey in (('prec', '판례일련번호'), ('detc', '헌재결정례일련번호'), ('expc', '법령해석례일련번호'), ('decc', '행정심판재결례일련번호')):
         st = STATE.setdefault('law_' + target, {'page': 1, 'ids': []}); ids = set(st['ids']); added = 0; t0 = time.time()
         # 목록은 최신순(ddes)이고 st['page'] 는 과거로만 나아간다. 그대로 두면 새로 선고된 판례를 다시는 보지 못한다
         # (2026-12-04 이후 2026년 판례 0건). 그래서 매 회차 1쪽부터 이미 받은 건만 나오는 쪽까지 먼저 훑고(head),
         # 남은 시간에 과거 채우기(backfill)를 이어 간다. head 는 예산의 1/4 까지만 쓴다.
         head_page, head_added, in_head = 1, 0, True
-        for _ in range(80):
+        for _ in range(600):
             if time.time() - t0 > BUDGET[target]: break
             if in_head and time.time() - t0 > BUDGET[target] / 4: in_head = False
             page = head_page if in_head else st['page']
             base = f'http://www.law.go.kr/DRF/lawSearch.do?OC={up.quote(oc)}&target={target}&type=JSON&display=100&page={page}'
             try:
-                r = json.loads(get(base + '&sort=ddes'))
+                for wait in (2, 6, 0):   # 목록이 한 번 끊겼다고 그 대상을 통째로 건너뛰지 않는다
+                    try: r = json.loads(get(base + '&sort=ddes')); break
+                    except Exception:
+                        if not wait: raise
+                        time.sleep(wait)
                 if isinstance(r, dict) and 'result' in r and 'msg' in r: r = json.loads(get(base + '&search=2&query=' + up.quote('*')))   # 필수값 오류 시 다른 형식으로 한 번 더
             except Exception as e: LOG['sources']['law.go.kr'][target] = f'err {type(e).__name__}'; break
             body = next(iter(r.values())) if isinstance(r, dict) and r else {}
@@ -110,30 +144,21 @@ def lawgo(oc):
                 LOG['sources']['law.go.kr'][target + '_keys'] = list(body.keys())[:12]
                 if in_head: in_head = False; continue
                 st['page'] = 1; break
-            page_new = 0
+            todo = []
             for row in rows:
                 i = str(row.get(idkey) or (row.get('행정심판례일련번호') if target == 'decc' else '') or row.get('id') or next((v for k, v in row.items() if k.endswith('일련번호')), '') or '')
-                if not i or i in ids: continue
-                if time.time() - t0 > BUDGET[target]: break   # 한 페이지(100건) 안에서도 시간 예산을 지킨다
-                try: det = json.loads(get(f'http://www.law.go.kr/DRF/lawService.do?OC={oc}&target={target}&ID={i}&type=JSON'))
-                except Exception: continue
-                d = next(iter(det.values())) if isinstance(det, dict) and det else {}
-                if not isinstance(d, dict): continue
-                txt = re.sub(r'<[^>]+>', ' ', html.unescape(str(d.get('판례내용') or d.get('전문') or d.get('회답') or '')))
-                rec = {'id': f'{target}:{i}', 'meta': row, 'summary': {k: d.get(k) for k in ('판시사항', '판결요지', '참조조문', '참조판례', '결정요지', '질의요지', '회답', '사건명', '처분청', '재결청', '청구취지', '재결요지', '주문', '이유') if d.get(k)}}
-                tail = txt[-1500:]
-                rec['justices'] = re.findall(NAME_RX + r'\s*\(?(?:재판장|주심)?\)?\s*(?=대법관|재판관)', tail)[:14] or re.findall(r'(?:대법관|재판관)\s+' + NAME_RX, tail)[:14]
-                rec['judges'] = re.findall(r'(?:재판장\s*)?판사\s+' + NAME_RX, tail)[:5]
-                rec['counsel'] = list(dict.fromkeys(re.findall(r'(?:소송대리인|변호인)\s*(?:법무법인[^\s]*\s*(?:담당\s*)?)?변호사\s+' + NAME_RX, txt[:4000])))[:6]
-                y = str(row.get('선고일자') or row.get('종국일자') or row.get('회신일자') or row.get('해석일자') or '0000').replace('.', '')[:4]
-                key = f'{target}:{i}'
-                p = f'{OUT}/lawgo/{target}/{y}.json.gz'
-                # 같은 ID가 이미 있으면 교체한다(앞선 실행이 시간 초과로 state.json 을 저장하지 못하고 끝나도 중복이 남지 않게).
-                cur = [r for r in jload(p, []) if r.get('id') != key]; cur.append(rec); jsave(p, cur)
-                ids.add(i); added += 1; page_new += 1; time.sleep(.3)
-                if in_head: head_added += 1
-                if added % 25 == 0:   # 작업이 중간에 끊겨도 진행분을 잃지 않게 상태를 주기적으로 저장
-                    st['ids'] = sorted(ids); jsave(f'{OUT}/state.json', STATE)
+                if i and i not in ids and row.get('데이터출처명') not in NO_BODY: todo.append((i, row))
+            def fetch(job):
+                if time.time() - t0 > BUDGET[target]: return None   # 한 페이지(100건) 안에서도 시간 예산을 지킨다
+                for wait in (1, 3, 0):
+                    try: return record(target, *job, json.loads(get(f'http://www.law.go.kr/DRF/lawService.do?OC={oc}&target={target}&ID={job[0]}&type=JSON')))
+                    except Exception: time.sleep(wait)
+            with ThreadPoolExecutor(WORKERS) as pool: got = [r for r in pool.map(fetch, todo) if r]
+            page_new = store(target, got)      # 한 쪽을 다 받은 뒤 연도 묶음마다 한 번만 쓴다(건마다 쓰면 묶음이 클수록 느려진다)
+            ids.update(r['id'].split(':', 1)[1] for r in got); added += page_new
+            if in_head: head_added += page_new
+            if page_new: st['ids'] = sorted(ids); jsave(f'{OUT}/state.json', STATE)   # 작업이 중간에 끊겨도 진행분을 잃지 않게
+            if len(got) < len(todo) and time.time() - t0 > BUDGET[target]: break      # 덜 받은 쪽은 다음 실행에서 다시 본다
             if in_head:
                 if page_new == 0: in_head = False   # 이 쪽에 새 건이 없다 → 최신분을 따라잡음, 과거 채우기로
                 else: head_page += 1

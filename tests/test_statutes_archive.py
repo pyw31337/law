@@ -16,6 +16,7 @@ import build_archive_web as web  # noqa: E402
 import build_case_analysis as analysis  # noqa: E402
 import collect_statutes_articles as arts  # noqa: E402
 import law_names  # noqa: E402
+import publish_statutes as publish  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("legal_statutes", ROOT / "scripts/legal/statutes.py")
 st = importlib.util.module_from_spec(spec)
@@ -73,13 +74,16 @@ class CollectTest(unittest.TestCase):
         self.log = log.getvalue()
         return json.loads((self.out / "index.json").read_text(encoding="utf-8"))
 
-    def test_stores_core_laws_and_counts_whole_list(self):
+    def test_stores_every_law_and_counts_whole_list(self):
         api = FakeApi([row("1", "관세법", "11"), row("2", "의료법", "12"), row("3", "수산업법 시행령", "13", kind="대통령령")],
-                      {"11": detail("1", 3), "12": detail("2", 2)}, upcoming=[row("1", "관세법", "19", "20270101")])
+                      {"11": detail("1", 3), "12": detail("2", 2), "13": detail("3", 0)},
+                      upcoming=[row("1", "관세법", "19", "20270101")])
         ix = self.run_with(api)
         self.assertEqual(ix["official"]["total"], 3)
         self.assertEqual(ix["official"]["by_type"], {"법률": 2, "대통령령": 1})
-        self.assertEqual(sorted(ix["laws"]), ["1", "2"])
+        self.assertEqual(sorted(ix["laws"]), ["1", "2", "3"])       # 핵심 목록에 없는 시행령도 대상이다
+        self.assertEqual((ix["last_run"]["ok"], ix["last_run"]["empty"], ix["last_run"]["pending"]), (2, 1, 0))
+        self.assertFalse((self.out / "3.json").exists())
         self.assertEqual(ix["upcoming"]["1"][0]["enforced"], "20270101")
         self.assertIn("약사법", ix["missing"])
         saved = json.loads((self.out / "1.json").read_text(encoding="utf-8"))
@@ -102,7 +106,7 @@ class CollectTest(unittest.TestCase):
         self.assertEqual((ix["scan"]["page"], ix["laws"]), (2, {}))
         self.assertNotIn("official", ix)          # 덜 훑은 건수를 공식 건수로 적지 않는다
         self.assertIn("::warning::", self.log)
-        api = FakeApi(rows, {"11": detail("900", 3)})
+        api = FakeApi(rows, {"11": detail("900", 3), "1": detail("0", 0)})
         ix = self.run_with(api)
         self.assertEqual(api.pages, [2])
         self.assertEqual(ix["official"]["total"], 101)
@@ -125,6 +129,16 @@ class CollectTest(unittest.TestCase):
         ix = self.run_with(FakeApi(new, {"21": detail("1", 5, "20260601")}), "--accept", "1")
         self.assertEqual(ix["laws"]["1"]["articles"], 5)
         self.assertNotIn("problem", ix["laws"]["1"])
+
+    def test_queue_order_and_partial_progress(self):
+        want = lambda name, kind="법률", mst="9": {"want": {"name": name, "type": kind, "mst": mst, "enforced": "1"}}  # noqa: E731
+        core = {law_names.key("관세법"): 0}
+        laws = {"a": want("어떤 규칙", "총리령"), "b": want("어떤법 시행령", "대통령령"), "c": want("어떤법"), "d": want("관세법"),
+                "e": {**want("개정된 규칙", "총리령"), "mst": "8"}}
+        self.assertEqual(st.queue({"laws": laws}, core), ["e", "d", "c", "b", "a"])
+        laws["a"]["empty"] = {"mst": "9", "at": st.now()}
+        laws["b"]["empty"] = {"mst": "7", "at": st.now()}           # 그 뒤 개정됐으면 다시 본다
+        self.assertEqual(st.queue({"laws": laws}, core), ["e", "d", "c", "b"])
 
     def test_error_page_is_not_read_as_empty_list(self):
         api = FakeApi([])
@@ -202,6 +216,42 @@ class WebTest(unittest.TestCase):
                 with mock.patch.dict("os.environ", {"LETSLAW_LEGAL_ROOT": str(legal)}):
                     got = web.extended_statutes({"9"})[0]
             self.assertEqual((got[0]["articles"][0][2], got[0]["upcoming"]), ("새 글", ["20270101"]))
+
+
+class PublishTest(unittest.TestCase):
+    def test_merges_remaining_laws_only_into_deploy_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data, legal = Path(tmp) / "data", Path(tmp) / "legal"
+            (data / "archive/law").mkdir(parents=True)
+            (legal / "statutes").mkdir(parents=True)
+            put = lambda p, v: p.write_text(json.dumps(v), encoding="utf-8")  # noqa: E731
+            core = ["5", "관세법", 1, "20260101", "", "법률", "행정·조세"]
+            put(data / "archive/statutes.json", [core])
+            put(data / "archive/manifest.json", {"totals": {"statutes": 1, "articles": 1}})
+            put(legal / "statutes/index.json", {"upcoming": {"7": [{"enforced": "20270101"}]}})
+            for i, name, ministry in (("5", "관세법", ""), ("7", "선박안전법 시행규칙", "해양수산부"), ("8", "어떤 규정", "고용노동부")):
+                put(legal / f"statutes/{i}.json", {"id": i, "name": name, "enforced": "20260101", "ministry": ministry,
+                                                  "type": "법률", "articles": [["제1조", "목적", "글"]]})
+            got = publish.merge(legal, data)
+            rows = json.loads((data / "archive/statutes.json").read_text(encoding="utf-8"))
+            self.assertEqual((got["added"], got["articles"], rows[0]), (2, 3, core))
+            self.assertEqual([(r[0], r[6], r[7]) for r in rows[1:]], [("7", "행정·조세", 1), ("8", "노동·산업안전", 1)])
+            self.assertFalse((data / "archive/law/5.json").exists())       # 핵심 법령은 건드리지 않는다
+            self.assertEqual(json.loads((data / "archive/law/7.json").read_text(encoding="utf-8"))["upcoming"], ["20270101"])
+
+
+class CollectStoreTest(unittest.TestCase):
+    def test_year_shards_replace_without_duplicates(self):
+        src = (ROOT / "scripts/legal/collect.py").read_text(encoding="utf-8")
+        part = src[src.index("def year_of"):src.index("# 2) 국가법령정보센터 Open API")]
+        saved = {}
+        ns = {"re": __import__("re"), "OUT": "o", "jload": lambda p, d: saved.get(p, d), "jsave": saved.__setitem__}
+        exec(part, ns)
+        rec = lambda i, **m: {"id": f"decc:{i}", "meta": m}  # noqa: E731
+        self.assertEqual(ns["store"]("decc", [rec(1, 의결일자="2025.09.22"), rec(2, 의결일자=""), rec(3, 의결일자="2025.01.02")]), 3)
+        ns["store"]("decc", [rec(1, 의결일자="2025.09.22")])
+        self.assertEqual({k: [r["id"] for r in v] for k, v in saved.items()},
+                         {"o/lawgo/decc/2025.json.gz": ["decc:3", "decc:1"], "o/lawgo/decc/0000.json.gz": ["decc:2"]})
 
 
 class ComposeTest(unittest.TestCase):

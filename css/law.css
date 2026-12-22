@@ -954,3 +954,4 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#
   .case-stats .h4 { flex-wrap: wrap; justify-content: flex-start; gap: 4px 8px; }
   .case-stats .h4 small { flex-basis: 100%; order: 2; }
 }
+.law-list button.more { justify-content: center; color: var(--blue-d); font-weight: 600; }

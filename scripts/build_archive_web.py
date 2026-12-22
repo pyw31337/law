@@ -232,6 +232,7 @@ def extended_statutes(db_ids: set[str]) -> tuple[list[dict], dict]:
     root = os.environ.get("LETSLAW_LEGAL_ROOT", "")
     src = Path(root) / "statutes" if root else None
     index = _read_json(src / "index.json", {}) if src else {}
+    core = {law_names.key(n) for n in law_names.CORE}
     laws = {}
     for row in _read_json(OUT / "statutes.json", []):
         if row[0] not in db_ids:
@@ -242,6 +243,8 @@ def extended_statutes(db_ids: set[str]) -> tuple[list[dict], dict]:
         d = _read_json(path, None)
         if not d or not d.get("articles") or d["id"] in db_ids:
             continue
+        if law_names.key(d["name"]) not in core and d["id"] not in laws:
+            continue                       # 나머지 법령은 배포할 때 합친다(scripts/publish_statutes.py)
         laws[d["id"]] = {"id": d["id"], "name": d["name"], "enforced": d["enforced"], "ministry": d["ministry"],
                          "type": d["type"], "count": len(d["articles"]), "articles": d["articles"]}
         soon = (index.get("upcoming") or {}).get(d["id"]) or []
@@ -260,7 +263,7 @@ def write_statute_observability(index: dict, stored: int) -> None:
         laws = index.get("laws") or {}
         run = index.get("last_run") or {}
         out["official"] = index["official"]
-        out["archive"] = {"stored": sum(1 for h in laws.values() if h.get("mst")), "target": len(law_names.CORE),
+        out["archive"] = {"stored": sum(1 for h in laws.values() if h.get("mst")), "target": len(laws),
                           "pending": run.get("pending"), "missing": index.get("missing") or [],
                           "gone": index.get("gone") or [],
                           "problems": {h.get("name") or i: h["problem"] for i, h in laws.items() if h.get("problem")},
