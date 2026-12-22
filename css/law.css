@@ -749,7 +749,7 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .law-list { position: sticky; top: calc(var(--header-h) + 16px); max-height: calc(100vh - var(--header-h) - 40px); overflow: auto; border-top: 1px solid var(--line); }
 .law-list button { display: flex; justify-content: space-between; gap: var(--lds-sp-3, 12px); width: 100%; text-align: left; padding: var(--lds-sp-3, 12px) var(--lds-sp-1, 4px); border-bottom: 1px solid var(--line); font-size: var(--lds-fs-body, 15px); }
 .law-list button b { font-weight: 600; }
-.law-list button span { font-size: var(--lds-fs-caption, 12px); color: var(--faint); font-variant-numeric: tabular-nums; }
+.law-list button span { font-size: var(--lds-fs-caption, 12px); color: var(--faint); font-variant-numeric: tabular-nums; flex: none; white-space: nowrap; }
 .law-list button[aria-current="true"] { color: var(--blue-d); }
 .law-list button[aria-current="true"] b { color: var(--blue-d); }
 .law-body h2 { font-size: var(--lds-fs-h2, 24px); font-weight: 700; letter-spacing: -.03em; }

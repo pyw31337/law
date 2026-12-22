@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -33,6 +34,7 @@ DATA = ROOT / "data"
 OUT = DATA / "archive"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import law_names  # noqa: E402
 import lawdb  # noqa: E402  판례는 data/lawgo_prec.db 에 있다(100MB 파일 제한)
 
 DB = lawdb.MAIN_DB
@@ -214,6 +216,58 @@ def build_judges() -> None:
                                encoding="utf-8")
 
 
+def _read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def extended_statutes(db_ids: set[str]) -> tuple[list[dict], dict]:
+    """legal 브랜치가 보관하는 핵심 법령(scripts/legal/statutes.py)을 화면 형식으로 읽는다.
+
+    원장을 읽지 못한 법령은 이미 공개한 화면 파일을 그대로 유지한다(RULE #79 직전 결과 유지).
+    """
+    root = os.environ.get("LETSLAW_LEGAL_ROOT", "")
+    src = Path(root) / "statutes" if root else None
+    index = _read_json(src / "index.json", {}) if src else {}
+    laws = {}
+    for row in _read_json(OUT / "statutes.json", []):
+        if row[0] not in db_ids:
+            kept = _read_json(OUT / "law" / f"{row[0]}.json", None)
+            if kept:
+                laws[row[0]] = kept
+    for path in sorted(src.glob("[0-9]*.json")) if src and src.is_dir() else []:
+        d = _read_json(path, None)
+        if not d or not d.get("articles") or d["id"] in db_ids:
+            continue
+        laws[d["id"]] = {"id": d["id"], "name": d["name"], "enforced": d["enforced"], "ministry": d["ministry"],
+                         "type": d["type"], "count": len(d["articles"]), "articles": d["articles"]}
+        soon = (index.get("upcoming") or {}).get(d["id"]) or []
+        if soon:
+            laws[d["id"]]["upcoming"] = [u["enforced"] for u in soon]
+    return list(laws.values()), index
+
+
+def write_statute_observability(index: dict, stored: int) -> None:
+    """법령 수집 실측(RULE #75). 원장 색인을 읽지 못하면 직전 값을 둔다."""
+    path = DATA / "observability" / "statutes.json"
+    out = _read_json(path, {})
+    out["schema"] = "letslaw.observability.statutes.v1"
+    out["published_laws"] = stored
+    if index.get("official"):
+        laws = index.get("laws") or {}
+        run = index.get("last_run") or {}
+        out["official"] = index["official"]
+        out["archive"] = {"stored": sum(1 for h in laws.values() if h.get("mst")), "target": len(law_names.CORE),
+                          "pending": run.get("pending"), "missing": index.get("missing") or [],
+                          "gone": index.get("gone") or [],
+                          "problems": {h.get("name") or i: h["problem"] for i, h in laws.items() if h.get("problem")},
+                          "updated": index.get("updated")}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=int, default=TOPIC_CAP)
@@ -371,8 +425,17 @@ def main() -> int:
             }
             (OUT / "law" / f"{law['law_id']}.json").write_text(
                 json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    extra, legal_index = extended_statutes({s["law_id"] for s in statutes})
+    for payload in extra:
+        (OUT / "law" / f"{payload['id']}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # [법령ID, 이름, 조문 수, 시행일, 소관부처, 종류, 분야]
     statute_index = [[s["law_id"], s["law_name"], s["total_articles"] or 0, s["enforced_at"] or "",
                       s["ministry"] or "", s["law_type"] or ""] for s in statutes]
+    statute_index += [[p["id"], p["name"], p["count"], p["enforced"], p["ministry"], p["type"]] for p in extra]
+    statute_index = [r + [law_names.CATEGORY.get(law_names.key(r[1]), "")]
+                     for r in sorted(statute_index, key=lambda r: r[1])]
+    write_statute_observability(legal_index, len(statute_index))
     (OUT / "statutes.json").write_text(
         json.dumps(statute_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
@@ -381,8 +444,8 @@ def main() -> int:
     # ---- 매니페스트 -------------------------------------------------------
     totals = {t: len(by_type[t]) for t in TYPE_ORDER}
     totals["bill"] = len(bill_recs)
-    totals["statutes"] = len(statutes)
-    totals["articles"] = article_total
+    totals["statutes"] = len(statute_index)
+    totals["articles"] = article_total + sum(p["count"] for p in extra)
     manifest = {
         "generated_at": now,
         "totals": totals,

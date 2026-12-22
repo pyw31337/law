@@ -186,6 +186,13 @@ def find_law(name: str) -> dict | None:
     return None
 
 
+def _flat(value) -> list[str]:
+    """법제처 응답의 목내용은 문자열이거나 (중첩) 문자열 목록이다."""
+    if isinstance(value, list):
+        return [t for v in value for t in _flat(v)]
+    return [str(value)] if value else []
+
+
 def compose_article(unit: dict) -> tuple[str, str]:
     """조문단위 → (조문제목, 본문). 항·호를 순서대로 붙인다."""
     title = clean(unit.get("조문제목") or "")
@@ -204,7 +211,16 @@ def compose_article(unit: dict) -> tuple[str, str]:
             subs = [subs]
         lines.append(content)
         for ho in subs:
-            lines.append(clean(ho) if isinstance(ho, str) else clean(ho.get("호내용") or ""))
+            if isinstance(ho, str):
+                lines.append(clean(ho))
+                continue
+            lines.append(clean(ho.get("호내용") or ""))
+            moks = ho.get("목") or []
+            if isinstance(moks, (str, dict)):
+                moks = [moks]
+            for mok in moks:   # 가·나·다목. 빠뜨리면 '다음 각 목의 어느 하나'에서 조문이 끊긴다
+                text = mok if isinstance(mok, str) else mok.get("목내용")
+                lines.extend(clean(t) for t in _flat(text))
     body = "\n".join(x for x in lines if x)
     if not body:
         body = head
@@ -217,11 +233,15 @@ def compose_article(unit: dict) -> tuple[str, str]:
 
 def ingest_law(conn: sqlite3.Connection, name: str, info: dict) -> dict:
     mst = str(info.get("법령일련번호") or "")
-    detail = fetch_json(f"https://www.law.go.kr/DRF/lawService.do?OC={quote(OC)}&target=law&MST={mst}&type=JSON")
+    enforced = str(info.get("시행일자") or "")
+    # target=law 는 여러 날로 나눠 시행되는 개정에서 아직 시행 전인 조문을 돌려준다. 시행일을 지정해 받는다.
+    detail = fetch_json(f"https://www.law.go.kr/DRF/lawService.do?OC={quote(OC)}&target=eflaw&MST={mst}&efYd={enforced}&type=JSON")
     if not detail:
         return {"law": name, "status": "fetch_failed"}
     law = detail.get("법령") or {}
     basic = law.get("기본정보") or {}
+    if str(basic.get("시행일자") or "") != enforced:
+        return {"law": name, "status": "enforced_mismatch", "want": enforced, "got": basic.get("시행일자")}
     ministry = basic.get("소관부처") or {}
     if isinstance(ministry, dict):
         ministry = ministry.get("content") or ""
@@ -271,6 +291,10 @@ def ingest_law(conn: sqlite3.Connection, name: str, info: dict) -> dict:
     conn.commit()
     return {"law": name, "status": "ok", "law_id": law_id, "mst": mst,
             "articles": len(rows), "enforced": str(info.get("시행일자") or "")}
+
+
+# 조문 조립 방식의 판. 바꾸면 시행일이 같아도 한 번 다시 받는다(2: 목 포함·시행일 기준 본문).
+FORMAT = 2
 
 
 def by_oldest_check(names: list[str], book: dict) -> list[str]:
@@ -338,6 +362,7 @@ def main() -> int:
             key = norm(info.get("법령명한글") or name)
             prev = book.get(key) or {}
             same = (prev.get("mst") == str(info.get("법령일련번호"))) and (prev.get("enforced") == str(info.get("시행일자")))
+            same = same and prev.get("fmt") == FORMAT
             have = conn.execute("SELECT count(*) FROM articles WHERE law_id=?", (str(info.get("법령ID") or ""),)).fetchone()[0]
             book.setdefault(key, {})["checked_at"] = datetime.now(KST).isoformat(timespec="seconds")
             if same and have and not args.force:
@@ -347,7 +372,7 @@ def main() -> int:
             res = ingest_law(conn, name, info)
             if res.get("status") == "ok":
                 stamp = datetime.now(KST).isoformat(timespec="seconds")
-                book[key] = {"mst": res["mst"], "enforced": res["enforced"], "articles": res["articles"],
+                book[key] = {"mst": res["mst"], "enforced": res["enforced"], "articles": res["articles"], "fmt": FORMAT,
                              "at": stamp, "checked_at": stamp}
                 save_state(state)
             results.append(res)

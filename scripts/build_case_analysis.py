@@ -2,7 +2,7 @@
 """scripts/build_case_analysis.py — 판례 심층 분석 산출물 (RULE #78).
 
 `data/prec_analysis.db`(판례별 구조화 레코드)와 `data/lawgo_prec.db`(전체 색인),
-`data/statutes_master.db`(조문)를 읽어 화면이 바로 쓰는 정적 JSON을 만든다.
+`data/archive/statutes.json`(현행 조문 목록)를 읽어 화면이 바로 쓰는 정적 JSON을 만든다.
 
 산출물 (`data/analysis/`)
 - meta.json          : 수집·분석 커버리지 실측치(화면 상단 수치의 근거)
@@ -28,10 +28,11 @@ KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_headline  # noqa: E402
+import law_names  # noqa: E402
 DATA = ROOT / "data"
 OUT = DATA / "analysis"
 SOURCE_DB = DATA / "lawgo_prec.db"
-STATUTE_DB = DATA / "statutes_master.db"
+STATUTES = DATA / "archive" / "statutes.json"      # 화면에 조문이 있는 법령 전체
 
 CRIME_ORDER = ["살인", "성폭력", "상해·폭행", "절도·강도", "사기·횡령·배임", "마약",
                "교통사고", "뇌물·공직", "조세·경제", "사이버·명예", "공안·국가", "기타"]
@@ -54,6 +55,57 @@ def decade(year: int) -> str:
 
 def median(values: list[float]) -> float | None:
     return round(statistics.median(values), 2) if values else None
+
+
+def load_laws() -> tuple[dict[str, str], dict[str, str], dict[str, set]]:
+    """({정규화한 이름: 법령ID}, {법령ID: 현행 시행일 YYYYMMDD}, {법령ID: 현행 조문 표기})"""
+    rows = json.loads(STATUTES.read_text(encoding="utf-8")) if STATUTES.exists() else []
+    present = {}
+    for r in rows:
+        path = STATUTES.parent / "law" / f"{r[0]}.json"
+        if path.exists():
+            present[r[0]] = {a[0] for a in json.loads(path.read_text(encoding="utf-8"))["articles"]}
+    return {law_names.key(r[1]): r[0] for r in rows}, {r[0]: r[3] for r in rows}, present
+
+
+def link_statutes(cited: list[dict], decided: str, laws: dict, enforced: dict,
+                  present: dict) -> list[dict]:
+    """판결문이 인용한 조문을 현행 법령에 잇는다. past=1 은 지금 조문이 판결 뒤에 시행된 것이라
+    판결 당시와 내용이 다를 수 있다는 뜻이다(화면에 표시한다).
+    gone=1 은 법령은 찾았지만 현행에 그 조문이 없다는 뜻이다(삭제·이동 또는 판독 오류). 링크를 걸지 않는다."""
+    day = re.sub(r"\D", "", decided or "")[:8]
+    out = []
+    for st in cited:
+        law_id, old = law_names.resolve(st["law"], laws)
+        row = {"law": st["law"], "article": st["article"], "sub": st["sub"], "law_id": law_id}
+        label = f"제{st['article']}조" + (f"의{st['sub']}" if st["sub"] else "")
+        if law_id and label not in present.get(law_id, ()):
+            row.update(law_id="", gone=1)
+        elif law_id and (old or not day or day < enforced.get(law_id, "")):
+            row["past"] = 1
+        out.append(row)
+    return out
+
+
+def cite_table(linked: list[list[dict]]) -> dict:
+    """조문별 인용 판례 수. 한 판례가 같은 조문을 여러 번 적어도 한 건으로 센다."""
+    laws: dict[str, dict] = {}
+    total = hit = gone = 0
+    for statutes in linked:
+        total += len(statutes)
+        by_law: dict[str, set] = defaultdict(set)
+        for s in statutes:
+            gone += s.get("gone", 0)
+            if s["law_id"]:
+                hit += 1
+                by_law[s["law_id"]].add(f"{s['article']}-{s['sub']}" if s["sub"] else str(s["article"]))
+        for law_id, arts in by_law.items():
+            row = laws.setdefault(law_id, {"n": 0, "a": Counter()})
+            row["n"] += 1
+            row["a"].update(arts)
+    return {"schema": "letslaw.analysis.law_cites.v1", "cases": len(linked), "citations": total,
+            "linked": hit + gone, "linked_article": hit,
+            "laws": {k: {"n": v["n"], "a": dict(v["a"])} for k, v in sorted(laws.items())}}
 
 
 def load_records() -> list[dict]:
@@ -297,14 +349,8 @@ def main() -> int:
     facts_src = facts_source(records, chains)
 
     # 법조문 이름 정규화(자체 조문 DB 와 맞추기)
-    laws = {}
-    try:
-        con = sqlite3.connect(STATUTE_DB)
-        for law_id, name in con.execute("SELECT law_id, law_name FROM statutes"):
-            laws[re.sub(r"\s+", "", name)] = (law_id, name)
-        con.close()
-    except sqlite3.Error:
-        pass
+    laws, enforced, present = load_laws()
+    linked: list[list[dict]] = []
 
     index_buckets: dict[str, list] = defaultdict(list)
     detail_buckets: dict[str, dict] = defaultdict(dict)
@@ -336,12 +382,8 @@ def main() -> int:
         for t in (rec.get("crime") or {}).get("traffic") or []:
             facet["traffic"][t] += 1
 
-        statutes = []
-        for st in rec.get("statutes") or []:
-            key = re.sub(r"\s+", "", st["law"])
-            hit = laws.get(key)
-            statutes.append({"law": st["law"], "article": st["article"], "sub": st["sub"],
-                             "law_id": hit[0] if hit else ""})
+        statutes = link_statutes(rec.get("statutes") or [], rec.get("decided") or "", laws, enforced, present)
+        linked.append(statutes)
         chain = chain_by_id.get(chain_of.get(rec["id"], ""))
         story = case_headline.compose(rec, facts_src.get(rec["id"]), news.get(rec["seq"]),
                                       chain_nodes_for(chain))
@@ -389,6 +431,20 @@ def main() -> int:
             seen.add(key)
             out.append(r)
         return out
+
+    cites = cite_table(linked)
+    (OUT / "law_cites.json").write_text(json.dumps(cites, ensure_ascii=False, separators=(",", ":")),
+                                        encoding="utf-8")
+    obs_path = DATA / "observability" / "statutes.json"
+    try:
+        obs = json.loads(obs_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        obs = {}
+    obs["citations"] = {"cases": cites["cases"], "total": cites["citations"], "linked": cites["linked"],
+                        "linked_article": cites["linked_article"],
+                        "note": "linked=법령까지 확인, linked_article=현행 조문까지 연결",
+                        "linked_pct": round(cites["linked"] / cites["citations"] * 100, 1) if cites["citations"] else None}
+    obs_path.write_text(json.dumps(obs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     index_buckets = {k: dedupe(v) for k, v in index_buckets.items()}
     all_rows = dedupe(all_rows)

@@ -18,6 +18,9 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import law_names  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 KST = timezone(timedelta(hours=9))
@@ -90,19 +93,7 @@ def cached(name: str, url: str, timeout: int = 60) -> bytes | None:
 
 
 # ----------------------------------------------------------------------------- 법령
-LAW_ALIAS = {
-    "전세사기피해자법": "전세사기피해자 지원 및 주거안정에 관한 특별법",
-    "특정경제범죄법": "특정경제범죄 가중처벌 등에 관한 법률",
-    "정보통신망법": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-    "통신사기피해환급법": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
-    # 2026.3.31 개정으로 제명 변경(피해금 → 피해자산). 예전 판례 참조조문의 옛 이름도 새 법으로 잇는다.
-    "전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
-    "금융소비자보호법": "금융소비자 보호에 관한 법률",
-    "약관법": "약관의 규제에 관한 법률",
-    "퇴직급여법": "근로자퇴직급여 보장법",
-    "주임법": "주택임대차보호법",
-    "상임법": "상가건물 임대차보호법",
-}
+LAW_ALIAS = {**law_names.ABBR, **law_names.RENAMED}   # 단일 원본: scripts/reference/law_alias.json
 ART_RE = re.compile(r"^#{2,6}\s*(제\d+조(?:의\d+)?)\s*(?:\(([^)]*)\))?\s*(.*)$")
 
 
