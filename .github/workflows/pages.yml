@@ -60,9 +60,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python3 scripts/build_search_lookup.py || { rm -rf data/archive/lookup; echo "::warning::검색 색인을 만들지 못해 예전 방식으로 검색합니다"; exit 1; }
-      # 판례 DB 는 빌드에만 쓰고 화면은 읽지 않는다. 사이트 한도(1GB)를 아끼려고 배포본에서만 뺀다(저장소에는 그대로 있다).
-      - name: Leave build-only database out of the site
-        run: rm -f data/lawgo_prec.db && du -sm data
+      # 아래 파일은 빌드·수집에만 쓰고 화면은 읽지 않는다(목록은 publish_statutes.py BUILD_ONLY 와 같게). 사이트 한도(1GB)를 아끼려고 배포본에서만 뺀다(저장소에는 그대로 있다).
+      - name: Leave build-only files out of the site
+        run: cd data && rm -f lawgo_prec.db statutes_master.db laws_ledger.db.gz cross_real_estate_laws.json && cd .. && du -sm data
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

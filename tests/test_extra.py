@@ -138,5 +138,24 @@ class PublishTest(unittest.TestCase):
             self.assertRegex(js, rf"\b{target}: '(\w+InfoP|flDownload)\.do\?")
 
 
+class SiteSize(unittest.TestCase):
+    def test_build_only_files_not_counted_and_removed_by_workflow(self):
+        import tempfile
+        import publish_statutes as ps
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "archive").mkdir()
+            (Path(tmp) / "archive" / "a.json").write_bytes(b"12345")
+            for name in ps.BUILD_ONLY:
+                (Path(tmp) / name).write_bytes(b"x" * 100)
+            self.assertEqual(ps.site_size(Path(tmp)), 5)
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        line = next(x for x in workflow.splitlines() if "rm -f lawgo_prec.db" in x)
+        self.assertEqual(line.split("rm -f ")[1].split(" && ")[0].split(), list(ps.BUILD_ONLY))
+        screens = "".join(p.read_text(encoding="utf-8") for g in ("*.html", "js/*.js") for p in root.glob(g))
+        for name in ps.BUILD_ONLY:
+            self.assertNotIn(name, screens)
+
+
 if __name__ == "__main__":
     unittest.main()

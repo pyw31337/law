@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "legal")]
 from extra import DOC_LINK, TARGETS, load  # noqa: E402
-from publish_statutes import DATA, SITE_LIMIT, category  # noqa: E402
+from publish_statutes import DATA, SITE_LIMIT, category, site_size  # noqa: E402
 
 KINDS = ("comm", "spec", "rule", "ordin", "form")      # 사이트 용량이 모자라면 뒤에서부터 빠진다
 SOURCE = {"comm": "법제처 위원회 결정문", "spec": "조세심판원·해양안전심판원 재결례", "rule": "법제처 행정규칙",
@@ -58,7 +58,7 @@ def rows(root: Path):
 def merge(root: Path, data: Path = DATA) -> dict:
     web = data / "archive"
     manifest = json.loads((web / "manifest.json").read_text(encoding="utf-8"))
-    size = sum(p.stat().st_size for p in data.rglob("*") if p.is_file())
+    size = site_size(data)
     years: dict[str, dict[str, int]] = {k: {} for k in KINDS}
     need = dict.fromkeys(KINDS, 0)
     for row in rows(root):
