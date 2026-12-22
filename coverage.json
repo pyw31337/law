@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T15:28+09:00",
+  "updated": "2026-12-22T16:24+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
       "label": "현행 법령 조문",
-      "current": 54,
+      "current": 1943,
       "official_catalog": 5655,
       "status": "collecting",
-      "coverage_pct": 0.95,
-      "remaining": 5601
+      "coverage_pct": 34.36,
+      "remaining": 3712
     },
     "court_precedent": {
       "label": "법원 판례",
-      "current": 30030,
+      "current": 31290,
       "official_catalog": 125554,
       "status": "collecting",
-      "coverage_pct": 23.92,
-      "remaining": 95524
+      "coverage_pct": 24.92,
+      "remaining": 94264
     },
     "constitutional": {
       "label": "헌재 결정례",
@@ -37,11 +37,11 @@
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 9395,
+      "current": 9595,
       "official_catalog": 35422,
       "status": "collecting",
-      "coverage_pct": 26.52,
-      "remaining": 26027
+      "coverage_pct": 27.09,
+      "remaining": 25827
     },
     "news_cases": {
       "label": "판결 보도 구조화",
@@ -62,110 +62,110 @@
     "nlrc": {
       "label": "노동위원회 결정",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 46603,
+      "official_catalog": 46603,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 46603
     },
     "ftc": {
       "label": "공정거래위원회 결정",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 8345,
+      "official_catalog": 8345,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 8345
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 4365,
+      "official_catalog": 4365,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 4365
     },
     "nhrck": {
       "label": "국가인권위원회 결정",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 4094,
+      "official_catalog": 4094,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 4094
     },
     "iaciac": {
       "label": "산재재심사위원회 재결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 934,
+      "official_catalog": 934,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 934
     },
     "sfc": {
       "label": "증권선물위원회 의결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 868,
+      "official_catalog": 868,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 868
     },
     "kcc": {
       "label": "방송미디어통신위원회 의결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 811,
+      "official_catalog": 811,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 811
     },
     "fsc": {
       "label": "금융위원회 의결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 711,
+      "official_catalog": 711,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 711
     },
     "acr": {
       "label": "국민권익위원회 결정",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 683,
+      "official_catalog": 683,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 683
     },
     "ecc": {
       "label": "환경분쟁조정위원회 결정",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 358,
+      "official_catalog": 358,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 358
     },
     "eiac": {
       "label": "고용보험심사위원회 재결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 118,
+      "official_catalog": 118,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 118
     },
     "oclt": {
       "label": "중앙토지수용위원회 재결",
       "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "listed": 23,
+      "official_catalog": 23,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 0.0,
+      "remaining": 23
     },
     "admrul": {
       "label": "행정규칙",
@@ -187,21 +187,21 @@
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "current": 40152,
+      "listed": 40152,
+      "official_catalog": 40152,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 0,
-      "listed": 0,
-      "official_catalog": null,
+      "current": 37200,
+      "listed": 37200,
+      "official_catalog": 85081,
       "status": "collecting",
-      "coverage_pct": null,
-      "remaining": null
+      "coverage_pct": 43.72,
+      "remaining": 47881
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
@@ -246,7 +246,7 @@
     }
   ],
   "local_counts": {
-    "lawgo_files": 87190,
+    "lawgo_files": 88650,
     "news_case_files": 3521,
     "press_items": 83
   },
