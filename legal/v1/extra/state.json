@@ -9,16 +9,16 @@
  },
  "ftc": {
   "listed": 8345,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 1483,
+  "with_text": 1479,
   "official": 8345,
   "page": 85,
   "complete": "2026-12-22T14:17:19+09:00"
  },
  "ppc": {
   "listed": 4365,
-  "checked": 4005,
-  "with_text": 4002,
+  "checked": 4365,
+  "with_text": 4362,
   "official": 4365,
   "page": 49,
   "complete": "2026-12-22T14:17:29+09:00"
@@ -96,10 +96,10 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24441,
+  "listed": 24495,
   "checked": 0,
   "with_text": 0,
-  "official": 24441,
+  "official": 24466,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
@@ -120,7 +120,7 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-22T21:35:46+09:00",
+  "at": "2026-12-23T05:21:12+09:00",
   "list": {
    "nlrc": 0,
    "ftc": 0,
@@ -134,11 +134,11 @@
    "ecc": 0,
    "eiac": 0,
    "oclt": 0,
-   "licbyl": 0,
+   "licbyl": 25,
    "admbyl": 0,
    "ordin": 0,
-   "ordinbyl": 0,
-   "admrul": 0,
+   "ordinbyl": 118,
+   "admrul": 54,
    "kmstSpecialDecc": 0,
    "ttSpecialDecc": 0
   },
@@ -147,26 +147,27 @@
    "eiac": 0,
    "ecc": 0,
    "acr": 0,
-   "fsc": 295,
-   "kcc": 811,
-   "sfc": 868,
-   "iaciac": 934,
-   "nhrck": 4094,
-   "ppc": 4005
+   "fsc": 0,
+   "kcc": 0,
+   "sfc": 0,
+   "iaciac": 0,
+   "nhrck": 0,
+   "ppc": 360,
+   "ftc": 1483
   },
   "stopped": "시간 예산 소진",
-  "calls": 13989
+  "calls": 2041
  },
  "licbyl": {
-  "official": 40152,
+  "official": 40154,
   "page": 403,
   "complete": "2026-12-22T14:20:51+09:00",
-  "listed": 40152,
+  "listed": 40177,
   "checked": 0,
   "with_text": 0
  },
  "admbyl": {
-  "official": 85081,
+  "official": 85121,
   "page": 853,
   "listed": 85081,
   "checked": 0,
@@ -182,10 +183,10 @@
   "complete": "2026-12-22T14:42:22+09:00"
  },
  "ordinbyl": {
-  "listed": 285578,
+  "listed": 285696,
   "checked": 0,
   "with_text": 0,
-  "official": 285582,
+  "official": 285549,
   "page": 2857,
   "complete": "2026-12-22T15:19:30+09:00"
  }
