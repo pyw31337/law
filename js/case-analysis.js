@@ -47,9 +47,28 @@
   }
   /* 판례 상세 다음 행동 — 범죄에 맞는 계산기가 있을 때만 연결하고, 132는 항상 둔다. */
   const CRIME_TOOL = { '사기·횡령·배임': ['tools.html?crime=fraud_general#sentencing', '사기 양형기준 계산기'], '교통사고': ['tools.html#traffic', '과실비율 계산기'] };
-  function nextActionsHTML(crime) {
+  /* 죄명 분류 → 상황 안내(data/topics.json). 음주운전은 교통사고 분류 안에서 제목·법조문으로 가린다 */
+  const CRIME_TOPIC = { '사기·횡령·배임': ['contract-fraud', '계약사기'], '교통사고': ['traffic', '교통사고'], '성폭력': ['sex-crime', '성범죄·불법촬영'], '상해·폭행': ['assault', '폭행·상해'], '사이버·명예': ['defamation', '명예훼손·악플'], '조세·경제': null };
+  function topicOf(crime, title, statutes) {
+    const text = `${title} ${(statutes || []).map(s => s.law).join(' ')}`;
+    if (/음주/.test(title)) return ['drunk-driving', '음주운전'];
+    if (/스토킹/.test(text)) return ['stalking', '스토킹'];
+    if (/가정폭력/.test(text)) return ['domestic-violence', '가정폭력'];
+    if (/이혼|재산분할/.test(title)) return ['divorce', '이혼·재산분할'];
+    if (/양육비|친권/.test(title)) return ['child-support', '양육비·양육권'];
+    if (/임금|퇴직금/.test(title)) return ['wages', '임금체불·퇴직금'];
+    if (/해고/.test(title)) return ['dismissal', '부당해고'];
+    if (/요양|유족급여|장해급여|휴업급여/.test(title)) return ['industrial-accident', '산업재해'];
+    if (/보증금/.test(title)) return ['deposit', '보증금 반환'];
+    if (/대여금/.test(title)) return ['loan', '빌려준 돈'];
+    if (/상속|유류분/.test(title) && !/세/.test(title)) return ['inheritance', '상속·유류분'];
+    if (/세.*(부과|경정|거부)/.test(title)) return ['tax-appeal', '세금 불복'];
+    if (/영업정지|과징금|허가취소/.test(title)) return ['admin-disposition', '영업정지·행정처분'];
+    return CRIME_TOPIC[crime] || null;
+  }
+  function nextActionsHTML(crime, topic) {
     const m = CRIME_TOOL[crime || ''];
-    return `<div class="an-next"><span>다음 행동</span>${m ? `<a href="${m[0]}">${esc(m[1])}</a>` : ''}<a href="tel:132">무료 법률상담 132</a><a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단</a></div>`;
+    return `<div class="an-next"><span>다음 행동</span>${topic ? `<a href="index.html#topic=${topic[0]}">‘${esc(topic[1])}’ 대응 안내</a>` : ''}${m ? `<a href="${m[0]}">${esc(m[1])}</a>` : ''}<a href="tel:132">무료 법률상담 132</a><a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단</a></div>`;
   }
 
   /* ------------------------------------------------------------ 뷰 전환 */
@@ -558,7 +577,7 @@
 
       <div class="mact"><a class="btn pri" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=${esc(seq)}" target="_blank" rel="noopener">판결문 원문 ${ic('ext', 'sm')}</a>
       <button class="btn line" type="button" data-copy="#item=prec:${esc(seq)}">${ic('link', 'sm')}링크 복사</button></div>
-      ${nextActionsHTML(crime)}
+      ${nextActionsHTML(crime, topicOf(crime, `${title} ${d.hl || ''}`, s))}
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다 ${tip('주문·인물·법조문은 판결문 전문에서 자동 추출했습니다', 'tip-d', '분석 방법')}</p>
     </div>`);
   }

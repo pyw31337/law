@@ -12,7 +12,7 @@
     '전세사기피해자법': '전세사기피해자 지원 및 주거안정에 관한 특별법',
     '특정경제범죄법': '특정경제범죄 가중처벌 등에 관한 법률',
     '정보통신망법': '정보통신망 이용촉진 및 정보보호 등에 관한 법률',
-    '통신사기피해환급법': '전기통신사기 피해 방지 및 피해자산 환급에 관한 특별법',
+    '통신사기피해환급법': '전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법',
     '금융소비자보호법': '금융소비자 보호에 관한 법률',
   };
   /* 상황 → 계산기 연결. 계산기가 있는 상황만 연결한다(없는 상황에는 링크를 달지 않는다).
@@ -30,6 +30,7 @@
     'dismissal': { tool: 'contract', label: '계약서 점검', cta: '부당해고 관련 문구 점검하기' },
     'wages': { tool: 'contract', label: '계약서 점검', cta: '임금체불 관련 문구 점검하기' },
     'traffic': { tool: 'traffic', label: '과실비율 계산기', cta: '교통사고 과실비율 계산하기' },
+    'refund': { tool: 'contract', label: '계약서 점검', cta: '위약금·해지 조항 점검하기' },
   };
   function toolHref(m, topicId) {
     const q = new URLSearchParams();
@@ -180,25 +181,36 @@
 
   /* ---------------------------------------------------------------- 상황 타일 */
   const topicCount = id => (S.manifest?.topics || []).find(t => t.id === id)?.counts || {};
+  /* 첫 화면에는 자주 겪는 상황만 두고, 나머지는 묶음 단추로 찾는다 */
+  const tileList = () => (S.group === '전체' ? S.topics : S.group ? S.topics.filter(t => t.group === S.group) : S.topics.slice(0, S.featured));
   function renderTiles() {
     if (!S.topics.length) {
       $('#tiles').innerHTML = '<p class="empty" role="alert">상황 목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-boot>다시 시도</button></p>';
       return;
     }
-    $('#tiles').innerHTML = S.topics.map(t => {
+    const groups = [...new Set(S.topics.map(t => t.group).filter(Boolean))];
+    $('#tileGroups').innerHTML = [['', '먼저 볼 상황'], ...groups.map(g => [g, g]), ['전체', `전체 ${S.topics.length}`]]
+      .map(([g, label]) => `<button type="button" class="chip" data-tile-group="${esc(g)}" aria-pressed="${S.group === g}">${esc(label)}</button>`).join('');
+    $('#tiles').innerHTML = tileList().map(t => {
       const c = topicCount(t.id);
       const leg = (c.prec || 0) + (c.detc || 0) + (c.expc || 0) + (c.decc || 0);
-      return `<button class="tile" type="button" data-topic="${esc(t.id)}" aria-pressed="false">
+      return `<button class="tile" type="button" data-topic="${esc(t.id)}" aria-pressed="${!!S.topic && S.topic.id === t.id}">
         <span class="ico">${ic(t.icon, 'lg')}</span><b>${esc(t.name)}</b><span class="q">${esc(t.q)}</span>
         <span class="cnt"><span class="ci">자료 <b class="num">${fmtN(leg)}</b></span><span class="ci">의안 <b class="num">${fmtN(c.bill || 0)}</b></span></span></button>`;
     }).join('');
   }
 
+  /* '특정경제범죄법 제3조'처럼 이름에 '제'가 든 법령도 조문 앞에서만 끊는다. 조문이 아닌 근거는 단추로 만들지 않는다 */
+  function basisHTML(basis) {
+    const m = /^(.+?)\s*(제\d+조(?:의\d+)?)$/.exec(basis || '');
+    return m ? `<button type="button" class="b" data-law="${esc(m[1])}" data-art="${esc(m[2])}">${esc(basis)} ${ic('arrow', 'sm')}</button>` : `<span class="s">${esc(basis || '')}</span>`;
+  }
   async function openTopic(id, scroll = true) {
     if (!id) return;
     const t = S.topics.find(x => x.id === id);
     if (!t) return;
     S.topic = t;
+    if (!tileList().includes(t)) { S.group = t.group || '전체'; renderTiles(); }
     $$('#tiles .tile').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === id)));
     history.replaceState(null, '', '#topic=' + id);
     $('#explorer').innerHTML = L.skel(4);
@@ -216,7 +228,7 @@
       <div>
         <div class="ex-head"><span class="ico">${ic(t.icon, 'xl')}</span><div><h3>${esc(t.name)}</h3><p class="q">${esc(t.q)}</p></div></div>
         <div class="facts">${t.facts.map(f => `<div class="fact"><div class="n">${esc(f.n)}</div><div class="l">${esc(f.label)}</div><div class="s">${esc(f.sub || '')}</div>
-          <button type="button" class="b" data-law="${esc(f.basis.split(/\s*제/)[0])}" data-art="제${(f.basis.split('제')[1] || '')}">${esc(f.basis)} ${ic('arrow', 'sm')}</button></div>`).join('')}</div>
+          ${basisHTML(f.basis)}</div>`).join('')}</div>
         <h4 class="h4">이렇게 대응하세요</h4>
         <div class="steps">${t.steps.map((s, i) => `<div class="step"><div class="dot"><b>${i + 1}</b></div><div><h5>${esc(s.t)}</h5><p>${esc(s.d)}</p></div></div>`).join('')}</div>
         <h4 class="h4">근거 조문 <small>조문을 누르면 본문이 열립니다</small></h4>
@@ -266,7 +278,7 @@
       <div>
         <h4 class="h4" style="margin-top:0">이번 주 판례 <small>날짜를 누르면 그날의 판례</small></h4>
         <div class="week">${week.map((w, k) => `<button type="button" data-lesson-day="${k}" aria-current="${w.l === l}"><b>${w.d.getDate()}<small>${['일', '월', '화', '수', '목', '금', '토'][w.d.getDay()]}</small></b><span>${esc(w.l.topic_name || '')}</span></button>`).join('')}</div>
-        <p class="src-line">${ic('info')}상황 탐색 12개 주제에 대법원 판례를 하루 한 건씩 배정합니다 · 법제처 판결요지</p>
+        <p class="src-line">${ic('info')}상황 탐색 ${S.topics.length}개 주제에 대법원 판례를 하루 한 건씩 배정합니다 · 법제처 판결요지</p>
       </div></div>`;
   }
 
@@ -423,6 +435,8 @@ function renderNewsStrip() {
     document.addEventListener('click', e => {
       const ld = e.target.closest('[data-lesson-day]');
       if (ld) { const w = S.lessonWeek && S.lessonWeek[+ld.dataset.lessonDay]; if (w) renderLesson(w.l); return; }
+      const tg = e.target.closest('[data-tile-group]');
+      if (tg) { S.group = tg.dataset.tileGroup; renderTiles(); return; }
       const tl = e.target.closest('[data-topic]');
       if (tl) { const id = tl.dataset.topic; if (id) openTopic(id); return; }
       const lw = e.target.closest('[data-law]');
@@ -444,6 +458,9 @@ function renderNewsStrip() {
       L.loadBrands(),   // 언론사 심볼 표(LDS §18) — 없으면 모노그램으로 그린다
     ]);
     S.topics = topics?.topics || [];
+    S.featured = topics?.featured || 12;
+    S.group = '';
+    window.addEventListener('hashchange', () => { if (location.hash.startsWith('#topic=')) { L.closeSearch(); openTopic(location.hash.slice(7)); } });
     S.manifest = manifest;
     L.showFreshness(S.manifest);
     S.linked = linked || S.linked;

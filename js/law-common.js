@@ -156,6 +156,19 @@ window.LAW = (() => {
 
   /* ------------------------------------------------------------------ 아이콘 */
   const ICONS = {
+    'wine': '<path d="M8 22h8M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5zM7.5 9h9"/>',
+    'heart-crack': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="m12 5-2 4 4 3-2 4"/>',
+    'child': '<circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7M10.5 8.3a2 2 0 0 0 3 0"/>',
+    'droplet': '<path d="M12 3c4 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2-6.5 6-11z"/>',
+    'stethoscope': '<path d="M5 3H4a1 1 0 0 0-1 1v5a5 5 0 0 0 10 0V4a1 1 0 0 0-1-1h-1M8 14v2a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="12" r="2"/>',
+    'lock': '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    'helmet': '<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 13V5h4v8"/>',
+    'camera': '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    'alert': '<path d="M12 3 2 20h20zM12 10v4M12 17v.01"/>',
+    'undo': '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+    'eye': '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+    'coins': '<circle cx="9" cy="9" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M9 7v4"/>',
+    'lifebuoy': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
     scale: '<path d="M12 3v18M7 21h10M4 7h16M12 3l-1 4h2z"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
@@ -516,12 +529,11 @@ window.LAW = (() => {
     if (!hit) return '';
     const c = (topicIndex.counts || {})[hit.id] || {};
     const total = Object.values(c).reduce((a, b) => a + (b || 0), 0);
-    if (!total) return '';
-    return `<a class="search-topic" href="cases.html?topic=${encodeURIComponent(hit.id)}">
-      <span class="ic-wrap">${ic('compass')}</span>
-      <span><b>‘${esc(hit.name)}’ 상황 자료 ${fmtN(total)}건</b>
+    return `<a class="search-topic" href="index.html#topic=${encodeURIComponent(hit.id)}">
+      <span class="ic-wrap">${ic(hit.icon || 'compass')}</span>
+      <span><b>‘${esc(hit.name)}’ 대응 순서·근거 조문 보기</b>
       <span>판례 ${fmtN(c.prec || 0)} · 헌재 ${fmtN(c.detc || 0)} · 법령해석 ${fmtN(c.expc || 0)} · 행정심판 ${fmtN(c.decc || 0)} · 의안 ${fmtN(c.bill || 0)}</span></span>
-      ${ic('arrow', 'sm')}</a>`;
+      ${ic('arrow', 'sm')}</a>${total ? `<a class="search-row" href="cases.html?topic=${encodeURIComponent(hit.id)}"><span class="st" style="color:var(--blue-d);font-weight:600">‘${esc(hit.name)}’ 상황 자료 ${fmtN(total)}건 목록</span></a>` : ''}`;
   }
   async function loadTopicIndex() {
     if (topicIndex) return;
