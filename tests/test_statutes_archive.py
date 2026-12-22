@@ -40,7 +40,7 @@ class FakeApi:
 
     def __init__(self, current, details=None, upcoming=(), broken=()):
         self.current, self.details, self.upcoming, self.broken = current, details or {}, list(upcoming), set(broken)
-        self.calls, self.pages = 0, []
+        self.calls, self.pages, self.deadline = 0, [], 0
 
     def get(self, service, **p):
         self.calls += 1
@@ -118,6 +118,15 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(api.pages, [2])
         self.assertEqual(ix["official"]["total"], 101)
         self.assertEqual(ix["laws"]["900"]["articles"], 3)
+
+    def test_waits_and_finishes_list_in_same_run(self):
+        rows = [row(str(i), f"어떤법{i}") for i in range(st.PAGE)] + [row("900", "관세법", "11")]
+        api = FakeApi(rows, {"11": detail("900", 3), "1": detail("0", 0)}, broken={2})
+        api.deadline = time.monotonic() + 9999
+        with mock.patch.object(st.time, "sleep", lambda *_: api.broken.clear()):
+            ix = self.run_with(api)
+        self.assertEqual(ix["laws"]["900"]["articles"], 3)
+        self.assertEqual(ix["last_run"]["stopped"], "")
 
     def test_keeps_previous_text_on_bad_responses(self):
         self.run_with(FakeApi([row("1", "관세법", "11")], {"11": detail("1", 10)}))

@@ -296,6 +296,8 @@ def main() -> int:
             except Unreachable as exc:
                 note = f"목록 접속 실패({exc})"
         todo = queue(index, core)
+        if note and not todo:              # 목록을 다 못 훑어 받을 것이 없으면, 남은 시간에 기다렸다 그 쪽부터 잇는다
+            raise Outage(note)
         with ThreadPoolExecutor(max(1, args.workers)) as pool:
             for at in range(0, len(todo), 60):       # 60건씩 끊어 받고, 중간에 끊겨도 잃지 않게 색인을 저장한다
                 results = list(pool.map(one, todo[at:at + 60]))
