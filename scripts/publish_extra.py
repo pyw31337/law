@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""scripts/publish_extra.py — legal 브랜치의 위원회 결정·조세·해양심판·행정규칙 목록을 배포본에 합친다.
+"""scripts/publish_extra.py — legal 브랜치의 위원회 결정·조세·해양심판·행정규칙·자치법규·별표서식을 배포본에 합친다.
 
   python3 scripts/publish_extra.py <legal/v1 경로>
 
-data/archive/type/<comm|spec|rule>/<연도>.json 과 manifest 의 건수를 만든다. main 에는 커밋하지 않는다.
+여기서는 manifest 에 유형별·연도별 건수만 적는다. 자료 자체는 이어서 만드는 검색 색인(build_search_lookup.py)에 한 번만 싣고
+목록 화면도 그 색인을 읽는다(같은 내용을 두 벌 올리면 사이트 한도 1GB 를 넘긴다). main 에는 커밋하지 않는다.
 원장이 없으면 아무것도 바꾸지 않고, 화면은 해당 탭을 숨긴다.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,9 +19,11 @@ sys.path[:0] = [str(HERE), str(HERE / "legal")]
 from extra import DOC_LINK, TARGETS, load  # noqa: E402
 from publish_statutes import DATA, SITE_LIMIT, category  # noqa: E402
 
-KINDS = ("comm", "spec", "rule")
-SOURCE = {"comm": "법제처 위원회 결정문", "spec": "조세심판원·해양안전심판원 재결례", "rule": "법제처 행정규칙"}
-SEARCH_ROOM = 160_000_000       # 뒤이어 만들 검색 색인 몫을 남긴다
+KINDS = ("comm", "spec", "rule", "ordin", "form")      # 사이트 용량이 모자라면 뒤에서부터 빠진다
+SOURCE = {"comm": "법제처 위원회 결정문", "spec": "조세심판원·해양안전심판원 재결례", "rule": "법제처 행정규칙",
+          "ordin": "법제처 자치법규", "form": "법제처 별표·서식"}
+DOC_BYTES = 250                 # 검색 색인에서 자료 한 건이 차지하는 크기(2026-12-22 실측). 요지가 있으면 TEXT_BYTES 를 더한다
+TEXT_BYTES = 450
 
 
 def rows(root: Path):
@@ -29,7 +33,12 @@ def rows(root: Path):
         listed: dict[str, list] = {}
         for path in sorted((folder / "list").glob("*.json.gz")):
             listed.update(load(path))
-        if target == "admrul":                     # 규칙마다 가장 최근 현행본 하나
+        if spec[0] == "form":
+            for seq, (title, no, day, org, file, parent) in listed.items():
+                if file and not re.search(r"삭\s*제\s*(<|\[|\(|$)", title):
+                    yield "form", f"{target}-{seq}-{file}", title, no, day, org, category(parent, org), parent
+            continue
+        if target in ("admrul", "ordin"):                     # 규칙마다 가장 최근 현행본 하나
             newest: dict[str, str] = {}
             for seq in sorted(listed, key=lambda s: (listed[s][2], int(s))):
                 if listed[seq][5] == "현행":
@@ -50,29 +59,25 @@ def merge(root: Path, data: Path = DATA) -> dict:
     web = data / "archive"
     manifest = json.loads((web / "manifest.json").read_text(encoding="utf-8"))
     size = sum(p.stat().st_size for p in data.rglob("*") if p.is_file())
-    years: dict[str, dict[str, list]] = {k: {} for k in KINDS}
-    for kind, seq, title, no, day, org, cat, text in rows(root):
-        years[kind].setdefault(day[:4] or "0000", []).append([seq, title, no, day, org, cat, text[:110]])
+    years: dict[str, dict[str, int]] = {k: {} for k in KINDS}
+    need = dict.fromkeys(KINDS, 0)
+    for row in rows(root):
+        year = row[4][:4] or "0000"
+        years[row[0]][year] = years[row[0]].get(year, 0) + 1
+        need[row[0]] += DOC_BYTES + (TEXT_BYTES if row[7] and row[0] != "form" else 0)
+    size += (DOC_BYTES + TEXT_BYTES // 2) * manifest.get("sum_lawgo", 0)            # 아직 만들지 않은 기존 자료의 색인 몫
     done = {}
     for kind in KINDS:
-        files = {}
-        for year, recs in years[kind].items():
-            recs.sort(key=lambda r: r[3], reverse=True)
-            files[year] = json.dumps(recs, ensure_ascii=False, separators=(",", ":")).encode()
-        need = sum(map(len, files.values()))
-        if not files:
+        count = sum(years[kind].values())
+        if not count:
             continue
-        if size + need > SITE_LIMIT - SEARCH_ROOM:
-            print(f"::warning::사이트 용량 한도 때문에 {SOURCE[kind]} 목록을 싣지 못했습니다")
+        if size + need[kind] > SITE_LIMIT:
+            print(f"::warning::사이트 용량 한도 때문에 {SOURCE[kind]} {count}건을 싣지 못했습니다")
             continue
-        folder = web / "type" / kind
-        folder.mkdir(parents=True, exist_ok=True)
-        for year, raw in files.items():
-            (folder / f"{year}.json").write_bytes(raw)
-        size += need
-        manifest["years"][kind] = {y: len(r) for y, r in years[kind].items()}
-        done[kind] = manifest["totals"][kind] = sum(manifest["years"][kind].values())
+        size += need[kind]
+        manifest["years"][kind] = years[kind]
         manifest["sources"][kind] = SOURCE[kind]
+        done[kind] = manifest["totals"][kind] = count
     if done:
         search = json.loads((web / "search" / "index.json").read_text(encoding="utf-8"))
         search["total"] += sum(done.values())

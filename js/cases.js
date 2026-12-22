@@ -4,9 +4,9 @@
   const L = window.LAW;
   const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
-  const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['comm', '위원회 결정'], ['spec', '조세·해양심판'], ['rule', '행정규칙'], ['bill', '국회 의안']];
+  const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['comm', '위원회 결정'], ['spec', '조세·해양심판'], ['rule', '행정규칙'], ['ordin', '자치법규'], ['form', '별표·서식'], ['bill', '국회 의안']];
   // 배포 때 합치는 유형은 실제로 실린 것만 보인다
-  const tabs = () => TABS.filter(([k]) => !['comm', 'spec', 'rule'].includes(k) || S.manifest?.totals?.[k]);
+  const tabs = () => TABS.filter(([k]) => !L.EXTRA.includes(k) || S.manifest?.totals?.[k]);
   const PAGE = 40;
   const S = {
     manifest: null, topics: [], type: 'prec', year: 'latest', cat: new URLSearchParams(location.search).get('cat') || 'all', q: '',
@@ -63,18 +63,19 @@
     $('#yearSel').value = String(S.year === 'latest' ? (list[0] || 'latest') : S.year);
   }
 
+  const paged = () => S.source === 'search' || S.source === 'index';   // 색인에서 한 쪽씩 받아 오는 목록
   function renderCats() {
     const counts = {};
     S.rows.forEach(r => { const c = r.cat || ''; if (c) counts[c] = (counts[c] || 0) + 1; });
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    if (!top.length || S.source === 'search') { $('#catChips').innerHTML = ''; return; }
+    if (!top.length || paged()) { $('#catChips').innerHTML = ''; return; }
     $('#catChips').innerHTML = [`<button class="chip" type="button" data-cat="all" aria-pressed="${S.cat === 'all'}">분야 전체</button>`]
       .concat(top.map(([c, n]) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${esc(c)} <span class="num" style="opacity:.6">${n}</span></button>`)).join('');
   }
 
   function filtered() {
     let rows = S.rows;
-    if (S.source === 'search') return S.rows;      // 색인이 이미 골라 순서를 매긴 결과
+    if (paged()) return S.rows;      // 색인이 이미 골라 순서를 매긴 결과
     if (S.type && S.source !== 'topic' && S.type !== 'bill') rows = rows.filter(r => r.t === S.type);
     if (S.cat !== 'all') rows = rows.filter(r => r.cat === S.cat);
     if (S.q) {
@@ -86,7 +87,7 @@
 
   function drawList(append = false) {
     const rows = filtered();
-    const total = S.source === 'search' && S.found && rows.length ? S.found.r.counts[S.found.kind] : rows.length;
+    const total = paged() && S.found && rows.length ? S.found.r.counts[S.found.kind] : rows.length;
     const visible = rows.slice(0, S.shown);
     const box = $('#list');
     const html = visible.map(L.rowHTML).join('');
@@ -117,6 +118,15 @@
     }
     const years = Object.keys(S.manifest?.years?.[type] || {}).filter(y => /^\d{4}$/.test(y)).sort().reverse();
     const year = S.year === 'latest' ? (years[0] || '0000') : String(S.year);
+    if (L.EXTRA.includes(type)) {
+      const list = await L.yearList(type, year);
+      const rows = await list.page(0, PAGE);
+      if (S.type !== type) return;
+      S.found = { r: { counts: { [type]: list.total }, page: (k, from, n) => list.page(from, n) }, kind: type };
+      S.source = 'index'; S.rows = rows; S.shown = PAGE;
+      S.seenNote = `${year === '0000' ? '연도 미상' : `${year}년`} ${L.TYPE[type]}`;
+      renderCats(); drawList(); return;
+    }
     const recs = await json(`data/archive/type/${type}/${year}.json`).catch(() => []);
     // 사건 헤드라인(자동 요약) — 연도별로 같은 이름의 파일을 읽는다(없으면 원문 죄명 그대로)
     const heads = type === 'prec' ? await json(`data/analysis/head/${year}.json`).catch(() => null) : null;
@@ -211,7 +221,7 @@
     L.mountChrome('cases');
     L.bindPull($('#list'));   // §32-7 당기면 늘어나기
     document.addEventListener('click', e => {
-      if (e.target.closest('[data-more]')) { if (S.source === 'search') { moreFound(); return; } S.shown += PAGE; drawList(true); }
+      if (e.target.closest('[data-more]')) { if (paged()) { moreFound(); return; } S.shown += PAGE; drawList(true); }
       if (e.target.closest('[data-retry-load]')) { loadAll(); return; }
       const c = e.target.closest('[data-cat]');
       if (c) { S.cat = c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }

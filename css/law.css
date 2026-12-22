@@ -785,6 +785,8 @@ body:not([data-page="home"]) .hd { background: rgba(255,255,255,.97); color: var
 .search-gh { display: flex; align-items: center; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--blue-d); padding: var(--lds-sp-3, 12px) 0 var(--lds-sp-2, 8px); }
 .search-gh .num { color: var(--mute); font-weight: 600; }
 .search-row { display: flex; justify-content: space-between; gap: var(--lds-sp-4, 16px); padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); border-radius: var(--lds-r-sm, 6px); font-size: var(--lds-fs-body, 15px); }
+button.search-row { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+.search-row .st { min-width: 0; }
 .search-row:hover { background: var(--blue-50); }
 .search-row .st { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search-row .sd { color: var(--faint); font-size: var(--lds-fs-caption, 12px); flex: none; }
