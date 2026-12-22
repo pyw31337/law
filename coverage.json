@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T14:16+09:00",
+  "updated": "2026-12-22T15:28+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -13,11 +13,11 @@
     },
     "court_precedent": {
       "label": "법원 판례",
-      "current": 28795,
+      "current": 30030,
       "official_catalog": 125554,
       "status": "collecting",
-      "coverage_pct": 22.93,
-      "remaining": 96759
+      "coverage_pct": 23.92,
+      "remaining": 95524
     },
     "constitutional": {
       "label": "헌재 결정례",
@@ -37,11 +37,11 @@
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 8923,
+      "current": 9395,
       "official_catalog": 35422,
       "status": "collecting",
-      "coverage_pct": 25.19,
-      "remaining": 26499
+      "coverage_pct": 26.52,
+      "remaining": 26027
     },
     "news_cases": {
       "label": "판결 보도 구조화",
@@ -58,48 +58,195 @@
       "status": "supplemental",
       "coverage_pct": null,
       "remaining": null
+    },
+    "nlrc": {
+      "label": "노동위원회 결정",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "ftc": {
+      "label": "공정거래위원회 결정",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "ppc": {
+      "label": "개인정보보호위원회 결정",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "nhrck": {
+      "label": "국가인권위원회 결정",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "iaciac": {
+      "label": "산재재심사위원회 재결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "sfc": {
+      "label": "증권선물위원회 의결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "kcc": {
+      "label": "방송미디어통신위원회 의결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "fsc": {
+      "label": "금융위원회 의결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "acr": {
+      "label": "국민권익위원회 결정",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "ecc": {
+      "label": "환경분쟁조정위원회 결정",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "eiac": {
+      "label": "고용보험심사위원회 재결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "oclt": {
+      "label": "중앙토지수용위원회 재결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "admrul": {
+      "label": "행정규칙",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "ordin": {
+      "label": "자치법규",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "licbyl": {
+      "label": "법령 별표·서식",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "admbyl": {
+      "label": "행정규칙 별표·서식",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "ordinbyl": {
+      "label": "자치법규 별표·서식",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "kmstSpecialDecc": {
+      "label": "해양안전심판 재결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
+    },
+    "ttSpecialDecc": {
+      "label": "조세심판 재결",
+      "current": 0,
+      "listed": 0,
+      "official_catalog": null,
+      "status": "collecting",
+      "coverage_pct": null,
+      "remaining": null
     }
   },
   "planned_sources": [
     {
-      "key": "law",
-      "label": "현행법령·시행령·시행규칙·연혁",
-      "priority": "P0",
-      "reason": "시행일과 당시 조문을 재현"
-    },
-    {
-      "key": "admrul",
-      "label": "행정규칙·고시·훈령·예규",
+      "key": "law_history",
+      "label": "법령 연혁",
       "priority": "P1",
-      "reason": "행정처분과 내부 기준 연결"
-    },
-    {
-      "key": "ordin",
-      "label": "자치법규·조례",
-      "priority": "P1",
-      "reason": "지역별 생활·부동산·영업 규정"
-    },
-    {
-      "key": "byl",
-      "label": "별표·별지·법정 서식",
-      "priority": "P1",
-      "reason": "개인 문서 초안의 근거와 제출 형식"
+      "reason": "당시 조문을 재현"
     },
     {
       "key": "term",
       "label": "법령용어·일상용어·관련법령 그래프",
       "priority": "P1",
       "reason": "일반어 질문을 법률어로 연결"
-    },
-    {
-      "key": "committee",
-      "label": "위원회 결정문·전문 행정심판",
-      "priority": "P2",
-      "reason": "노동·조세·개인정보·공정거래 확장"
     }
   ],
   "local_counts": {
-    "lawgo_files": 85483,
+    "lawgo_files": 87190,
     "news_case_files": 3521,
     "press_items": 83
   },
