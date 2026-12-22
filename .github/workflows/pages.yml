@@ -48,6 +48,7 @@ jobs:
             if git clone --quiet --depth 1 --branch legal "https://github.com/${{ github.repository }}.git" "$RUNNER_TEMP/legal"; then
               echo "LETSLAW_LEGAL_ROOT=$RUNNER_TEMP/legal/legal/v1" >> "$GITHUB_ENV"
               python3 scripts/publish_statutes.py "$RUNNER_TEMP/legal/legal/v1"
+              python3 scripts/publish_extra.py "$RUNNER_TEMP/legal/legal/v1"
               exit 0
             fi
             sleep 8

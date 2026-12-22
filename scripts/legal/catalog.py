@@ -36,6 +36,7 @@ idx = load(os.path.join(BASE, 'index.json'), {})
 lawgo = idx.get('lawgo', {})
 law_index = load(os.path.join(BASE, 'statutes', 'index.json'), {})
 # official_catalog: 공식 목록 API 의 totalCnt 실측값(2026-12-22). 판례는 176,417건 중 본문을 주지 않는 국세법령정보시스템 50,863건을 뺀 수. 법령은 매일 훑은 값을 쓴다
+extra = load(os.path.join(BASE, 'extra', 'state.json'), {})
 categories = {
     'statute': {'label': '현행 법령 조문', 'current': sum(1 for h in (law_index.get('laws') or {}).values() if h.get('mst')), 'official_catalog': (law_index.get('official') or {}).get('total'), 'status': 'collecting'},
     'court_precedent': {'label': '법원 판례', 'current': int(lawgo.get('prec', 0)), 'official_catalog': 125554, 'status': 'collecting'},
@@ -45,18 +46,22 @@ categories = {
     'news_cases': {'label': '판결 보도 구조화', 'current': int(idx.get('news_cases', 0)), 'official_catalog': None, 'status': 'supplemental'},
     'judges_from_news': {'label': '판사·재판관 색인', 'current': int(idx.get('judges_from_news', 0)), 'official_catalog': None, 'status': 'supplemental'},
 }
+EXTRA_LABEL = {'nlrc': '노동위원회 결정', 'ftc': '공정거래위원회 결정', 'ppc': '개인정보보호위원회 결정', 'nhrck': '국가인권위원회 결정', 'iaciac': '산재재심사위원회 재결',
+               'sfc': '증권선물위원회 의결', 'kcc': '방송미디어통신위원회 의결', 'fsc': '금융위원회 의결', 'acr': '국민권익위원회 결정', 'ecc': '환경분쟁조정위원회 결정',
+               'eiac': '고용보험심사위원회 재결', 'oclt': '중앙토지수용위원회 재결', 'admrul': '행정규칙', 'kmstSpecialDecc': '해양안전심판 재결', 'ttSpecialDecc': '조세심판 재결'}
+for key, label in EXTRA_LABEL.items():       # current 는 요지까지 확인한 건수, listed 는 목록 건수
+    st = extra.get(key) or {}
+    categories[key] = {'label': label, 'current': int(st.get('checked', 0)), 'listed': int(st.get('listed', 0)), 'official_catalog': st.get('official'), 'status': 'collecting'}
 for key, item in categories.items():
     target = item['official_catalog']
     item['coverage_pct'] = round(item['current'] / target * 100, 2) if target else None
     item['remaining'] = max(0, target - item['current']) if target else None
 
 planned = [
-    {'key': 'law', 'label': '현행법령·시행령·시행규칙·연혁', 'priority': 'P0', 'reason': '시행일과 당시 조문을 재현'},
-    {'key': 'admrul', 'label': '행정규칙·고시·훈령·예규', 'priority': 'P1', 'reason': '행정처분과 내부 기준 연결'},
+    {'key': 'law_history', 'label': '법령 연혁', 'priority': 'P1', 'reason': '당시 조문을 재현'},
     {'key': 'ordin', 'label': '자치법규·조례', 'priority': 'P1', 'reason': '지역별 생활·부동산·영업 규정'},
     {'key': 'byl', 'label': '별표·별지·법정 서식', 'priority': 'P1', 'reason': '개인 문서 초안의 근거와 제출 형식'},
     {'key': 'term', 'label': '법령용어·일상용어·관련법령 그래프', 'priority': 'P1', 'reason': '일반어 질문을 법률어로 연결'},
-    {'key': 'committee', 'label': '위원회 결정문·전문 행정심판', 'priority': 'P2', 'reason': '노동·조세·개인정보·공정거래 확장'},
 ]
 out = {
     'schema': 1,

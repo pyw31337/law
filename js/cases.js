@@ -4,7 +4,9 @@
   const L = window.LAW;
   const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
-  const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['bill', '국회 의안']];
+  const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['comm', '위원회 결정'], ['spec', '조세·해양심판'], ['rule', '행정규칙'], ['bill', '국회 의안']];
+  // 배포 때 합치는 유형은 실제로 실린 것만 보인다
+  const tabs = () => TABS.filter(([k]) => !['comm', 'spec', 'rule'].includes(k) || S.manifest?.totals?.[k]);
   const PAGE = 40;
   const S = {
     manifest: null, topics: [], type: 'prec', year: 'latest', cat: new URLSearchParams(location.search).get('cat') || 'all', q: '',
@@ -16,13 +18,13 @@
     const m = S.manifest; if (!m) return;
     const t = m.totals;
     $('#pageCounts').innerHTML = [
-      ['판례', t.prec], ['헌재 결정', t.detc], ['법령해석', t.expc], ['행정심판', t.decc], ['국회 의안', t.bill],
+      ...tabs().map(([k, label]) => [label, t[k]]),
     ].map(([k, n]) => `<span><b class="num" data-roll="${n}">0</b>${k}</span>`).join('');
     L.rollNumbers($('#pageCounts'));
   }
 
   function renderTabs() {
-    $('#typeTabs').innerHTML = TABS.map(([k, label]) =>
+    $('#typeTabs').innerHTML = tabs().map(([k, label]) =>
       `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}">${label}</button>`).join('');
     $('#typeTabs').addEventListener('click', e => {
       const b = e.target.closest('[data-type]'); if (!b) return;
@@ -247,7 +249,7 @@
       }
       S.type = '';
     } else {
-      S.type = TABS.some(([k]) => k === params.get('t')) ? params.get('t') : 'prec';
+      S.type = tabs().some(([k]) => k === params.get('t')) ? params.get('t') : 'prec';
       S.year = params.get('y') || 'latest';
     }
     renderTabs(); renderYears();

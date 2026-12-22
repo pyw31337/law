@@ -2,7 +2,7 @@
    색인은 배포할 때 scripts/build_search_lookup.py 가 만든다(구조 설명도 그 파일에). */
 (root => {
   'use strict';
-  const KINDS = ['prec', 'detc', 'expc', 'decc', 'bill'];
+  const KINDS = ['prec', 'detc', 'expc', 'decc', 'comm', 'spec', 'rule', 'bill'];
 
   /* 띄어쓰기·기호를 없앤 비교용 글(색인을 만들 때와 같은 규칙) */
   const squash = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, '');

@@ -97,13 +97,24 @@ window.LAW = (() => {
     return { n: c, level: 'ok', show: true, weak: false, label: `n=${fmtN(c)}` };
   }
 
-  const TYPE = { prec: '판례', detc: '헌재 결정', expc: '법령해석', decc: '행정심판', bill: '국회 의안' };
-  const TYPE_SHORT = { prec: '판례', detc: '헌재', expc: '해석', decc: '행정심판', bill: '의안' };
-  const TYPE_IC = { prec: 'gavel', detc: 'landmark', expc: 'scroll', decc: 'landmark', bill: 'bill' };
+  const TYPE = { prec: '판례', detc: '헌재 결정', expc: '법령해석', decc: '행정심판', comm: '위원회 결정', spec: '조세·해양심판', rule: '행정규칙', bill: '국회 의안' };
+  const TYPE_SHORT = { prec: '판례', detc: '헌재', expc: '해석', decc: '행정심판', comm: '위원회', spec: '특별심판', rule: '행정규칙', bill: '의안' };
+  const TYPE_IC = { prec: 'gavel', detc: 'landmark', expc: 'scroll', decc: 'landmark', comm: 'landmark', spec: 'landmark', rule: 'scroll', bill: 'bill' };
   const TYPE_PATH = { prec: 'precInfoP.do?precSeq=', detc: 'detcInfoP.do?detcSeq=', expc: 'expcInfoP.do?expcSeq=', decc: 'deccInfoP.do?deccSeq=' };
+
+  /* 위원회 결정 등은 seq 가 '<대상>-<일련번호>[-<원문 화면 번호>]' 다(scripts/publish_extra.py) */
+  const EXTRA_PATH = {
+    nlrc: 'nlrcInfoP.do?mode=6&nlrcSeq=', ftc: 'ftcInfoP.do?mode=6&ftcSeq=', ppc: 'ppcInfoP.do?mode=8&ppcSeq=', acr: 'acrInfoP.do?mode=7&acrSeq=', nhrck: 'nhrckInfoP.do?mode=3&nhrckSeq=',
+    fsc: 'fscInfoP.do?mode=6&cmtClsCd=460105&decsnDocDatSeq=', sfc: 'fscInfoP.do?mode=6&cmtClsCd=460105&decsnDocDatSeq=', kcc: 'kccInfoP.do?mode=6&cmtClsCd=460104&decsnDocDatSeq=',
+    oclt: 'ocltInfoP.do?mode=6&cmtClsCd=460106&decsnDocDatSeq=', eiac: 'eiacInfoP.do?mode=6&cmtClsCd=460107&decsnDocDatSeq=', iaciac: 'iaciacInfoP.do?mode=6&cmtClsCd=460108&decsnDocDatSeq=', ecc: 'eccInfoP.do?mode=6&cmtClsCd=460109&decsnDocDatSeq=',
+    ttSpecialDecc: 'specialDeccInfoP.do?mode=3&trbClsCd=360101&specialDeccSeq=', kmstSpecialDecc: 'specialDeccInfoP.do?mode=3&trbClsCd=360103&specialDeccSeq=',
+    admrul: 'admRulLsInfoP.do?chrClsCd=010202&urlMode=admRulLsInfoP&admRulSeq=',
+  };
 
   function itemUrl(t, seq) {
     if (t === 'bill' || /^https?:/.test(seq)) return safeUrl(seq);
+    const x = /^([a-zA-Z]+)-(\d+)(?:-(\d+))?$/.exec(seq);
+    if (x && EXTRA_PATH[x[1]]) return `https://www.law.go.kr/LSW/${EXTRA_PATH[x[1]]}${x[3] || x[2]}`;
     const p = TYPE_PATH[t];
     return p ? `https://www.law.go.kr/LSW/${p}${encodeURIComponent(seq)}` : '#';
   }
@@ -409,7 +420,7 @@ window.LAW = (() => {
      검색어 해석(일상어·조사·서술어)과 색인 조회는 js/law-search.js 가 한다. */
   async function searchAll(raw, opts = {}) {
     const q = (raw || '').trim();
-    const kinds = ['prec', 'detc', 'expc', 'decc', 'bill'];
+    const kinds = window.LawSearch ? window.LawSearch.KINDS : ['prec', 'detc', 'expc', 'decc', 'bill'];
     let parsed = null;
     if (engine) {
       const dict = await json('data/search_terms.json').catch(() => ({}));
@@ -513,7 +524,7 @@ window.LAW = (() => {
         : `<p class="empty">${topicCard || lawCards ? '이 말이 들어간 판례·결정은 없습니다.' : `‘${esc(q)}’에 맞는 자료가 없습니다. 짧은 단어로 바꿔 보세요(예: 보증금, 해고, 이혼).`}<br>${more}</p>`)
       + groups.map(([t, rows]) => `<div class="search-group">
           <div class="search-gh">${ic(TYPE_IC[t] || 'scroll')}${esc(TYPE[t])} <span class="num">${fmtN(r.counts[t])}</span></div>
-          ${rows.map(x => `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '').slice(0, 4))}">
+          ${rows.map(x => `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&id=${encodeURIComponent(x.seq)}&y=${encodeURIComponent((x.date || '0000').slice(0, 4))}">
             <span class="st">${esc(x.hl || x.title)}</span><span class="sd num">${esc(dotDate(x.date))}</span></a>`).join('')}
           ${r.counts[t] > rows.length ? `<a class="search-row" href="cases.html?t=${encodeURIComponent(t)}&q=${encodeURIComponent(q)}"><span class="st" style="color:var(--blue-d);font-weight:600">${esc(TYPE[t])} ${fmtN(r.counts[t])}건 모두 보기</span></a>` : ''}
         </div>`).join('');

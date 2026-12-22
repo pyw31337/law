@@ -30,9 +30,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import law_names  # noqa: E402
 import lawdb  # noqa: E402
+import publish_extra  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-KINDS = ("prec", "detc", "expc", "decc", "bill")
+KINDS = ("prec", "detc", "expc", "decc", "comm", "spec", "rule", "bill")
 DOC_CHUNK = 64
 SHARDS = 2048
 BODY_MAX = 400
@@ -156,8 +157,11 @@ def main() -> int:
         sql = lawdb.all_rows_sql(conn)
         rows = [(r[0], r[1].split(":", 1)[-1], *r[2:]) for r in conn.execute(
             f"SELECT kind, id, title, case_no, decided, court, cat, summary FROM ({sql})")]
-    extra = archive_summaries(os.environ.get("LETSLAW_LEGAL_ROOT", ""))
+    legal = os.environ.get("LETSLAW_LEGAL_ROOT", "")
+    extra = archive_summaries(legal)
     rows = [r if r[7] else (*r[:7], extra.get(f"{r[0]}:{r[1]}", "")) for r in rows]
+    shown = json.loads((DATA / "archive" / "manifest.json").read_text(encoding="utf-8"))["totals"]
+    rows += [r for r in publish_extra.rows(Path(legal)) if shown.get(r[0])] if legal else []      # 목록에 실은 유형만
     bills = json.loads((DATA / "archive" / "search" / "bill-all.json").read_text(encoding="utf-8"))
     rows += [("bill", no, name, no, day, "국회", "", "") for no, name, day in bills]
     # 폴더 이름을 배포마다 바꿔, 새 목차와 옛 조각이 섞여 엉뚱한 문서를 가리키지 않게 한다
