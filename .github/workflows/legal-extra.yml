@@ -1,0 +1,34 @@
+name: legal-extra
+# 위원회 결정·조세·해양심판·행정규칙 목록과 요지를 'legal' 브랜치 legal/v1/extra/ 에 모은다(scripts/legal/extra.py).
+# legal-archive(매 3시간 50분 시작, 최대 65분)와 겹치지 않게 시각을 비켜 둔다.
+on:
+  schedule:
+    - cron: '5 2-23/3 * * *'
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: legal-extra, cancel-in-progress: false }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: legal 브랜치 가져오기
+        run: git clone --depth 1 --branch legal "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lg
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 수집
+        timeout-minutes: 42
+        env:
+          LAW_OC: ${{ secrets.LAW_OC }}
+        run: python scripts/legal/extra.py lg --deadline-minutes 38
+      - name: 저장
+        if: always()
+        run: |
+          cd lg && git config user.name letslaw-bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "legal extra $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do
+            git push origin HEAD:legal && exit 0
+            git pull --rebase origin legal || exit 1
+          done
+          exit 1

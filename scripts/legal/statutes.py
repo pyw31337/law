@@ -48,16 +48,24 @@ def warn(msg: str) -> None:
 
 
 class Api:
-    def __init__(self, deadline: float) -> None:
+    def __init__(self, deadline: float, workers: int = 1) -> None:
         # 비밀값이 이메일 전체로 들어 있어도 아이디 부분만 쓴다(collect.py 와 같음)
         self.oc = (os.environ.get("LAW_OC") or "pyw31337").strip().split("@")[0]
         self.deadline = deadline
+        # 여러 건을 동시에 받으면 잠깐 끊긴 한 번에 모두 실패한다. 동시 수만큼 늘려 '연속 실패'의 뜻을 유지한다
+        self.fail_limit = FAIL_LIMIT * max(1, workers)
         self.streak = 0
         self.calls = 0
         self.lock = threading.Lock()
 
     def get(self, service: str, **params) -> dict:
-        url = f"{BASE}/{service}.do?" + urllib.parse.urlencode({"OC": self.oc, "type": "JSON", **params})
+        return self._call(service, {"type": "JSON", **params}, json.loads)
+
+    def page(self, service: str, **params) -> str:
+        return self._call(service, {"type": "HTML", **params}, str)
+
+    def _call(self, service: str, params: dict, read):
+        url = f"{BASE}/{service}.do?" + urllib.parse.urlencode({"OC": self.oc, **params})
         for attempt in range(4):
             if time.monotonic() > self.deadline:
                 raise Stop("시간 예산 소진")
@@ -65,15 +73,15 @@ class Api:
                 self.calls += 1
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20) as r:
-                    data = json.loads(r.read().decode("utf-8", "replace"))
+                    data = read(r.read().decode("utf-8", "replace"))
                 self.streak = 0
                 return data
             except (OSError, ValueError) as exc:
                 last = type(exc).__name__   # 주소에 OC 가 있어 예외 전문은 출력하지 않는다
-                time.sleep(1 + attempt)
+                time.sleep(1 + 3 * attempt)
         with self.lock:
             self.streak += 1
-        if self.streak >= FAIL_LIMIT:
+        if self.streak >= self.fail_limit:
             raise Stop(f"연속 접속 실패 {self.streak}회({last})")
         raise Unreachable(last)
 
@@ -241,7 +249,7 @@ def main() -> int:
     index.setdefault("schema", "letslaw.statutes.index.v1")
     index.setdefault("laws", {})
     core = {law_names.key(n): i for i, n in enumerate(law_names.CORE)}
-    api = Api(time.monotonic() + args.deadline_minutes * 60)
+    api = Api(time.monotonic() + args.deadline_minutes * 60, args.workers)
     done = {"ok": 0, "rejected": 0, "empty": 0, "unreachable": 0}
     stopped = ""
     try:

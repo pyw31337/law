@@ -67,7 +67,7 @@ class CollectTest(unittest.TestCase):
         self.out = Path(self.dir.name) / "legal/v1/statutes"
 
     def run_with(self, api, *extra):
-        with mock.patch.object(st, "Api", lambda deadline: api), \
+        with mock.patch.object(st, "Api", lambda *_: api), \
                 mock.patch.object(sys, "argv", ["statutes.py", self.dir.name, *extra]), \
                 contextlib.redirect_stdout(io.StringIO()) as log:
             self.assertEqual(st.main(), 0)
