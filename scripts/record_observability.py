@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from case_extract import is_criminal  # noqa: E402
+from check_topics import mismatches  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -107,6 +108,11 @@ def main():
     increment = max(0, external_fetched - int(prev_external)) if isinstance(prev_external, (int, float)) else 0
 
     quality = measure_quality(DATA)
+    outdated = mismatches(DATA)          # 개정으로 낡은 상황 안내
+    quality["issues"]["topic_law_mismatch"] = len(outdated)
+    quality["total"] += len(outdated)
+    for line in outdated:
+        print(f"::warning::상황 안내 확인 필요 — {line}")
     published = bills_path.exists() and lawgo_path.exists() and published_total > 0
 
     payload = {
@@ -133,6 +139,7 @@ def main():
                 "quality_issue_count": quality["total"],
                 "checked": quality["checked"],
                 "issues": quality["issues"],
+                "topic_law_mismatch": outdated,
                 "detail": "판례 상세 파일을 열어 센 표기 오류(민사·행정에 붙은 혐의·피고인·형량, 빈 제목, 깨진 파일)",
             },
             "publish": {"status": "success" if published else "partial", "artifact": published},
