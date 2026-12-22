@@ -1,63 +1,99 @@
 {
  "nlrc": {
-  "listed": 0,
+  "listed": 46603,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 46603,
+  "page": 469,
+  "complete": "2026-12-22T15:09:56+09:00"
  },
  "ftc": {
-  "listed": 0,
+  "listed": 8345,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 8345,
+  "page": 85,
+  "complete": "2026-12-22T15:13:24+09:00"
  },
  "ppc": {
-  "listed": 0,
+  "listed": 4365,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 4365,
+  "page": 45,
+  "complete": "2026-12-22T15:14:28+09:00"
  },
  "nhrck": {
-  "listed": 0,
+  "listed": 4094,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 4094,
+  "page": 45,
+  "complete": "2026-12-22T15:15:36+09:00"
  },
  "iaciac": {
-  "listed": 0,
+  "listed": 934,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 934,
+  "page": 13,
+  "complete": "2026-12-22T15:15:40+09:00"
  },
  "sfc": {
-  "listed": 0,
+  "listed": 868,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 868,
+  "page": 13,
+  "complete": "2026-12-22T15:15:48+09:00"
  },
  "kcc": {
-  "listed": 0,
+  "listed": 811,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 811,
+  "page": 13,
+  "complete": "2026-12-22T15:15:56+09:00"
  },
  "fsc": {
-  "listed": 0,
+  "listed": 711,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 711,
+  "page": 9,
+  "complete": "2026-12-22T15:15:58+09:00"
  },
  "acr": {
-  "listed": 0,
+  "listed": 683,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 683,
+  "page": 9,
+  "complete": "2026-12-22T15:16:11+09:00"
  },
  "ecc": {
-  "listed": 0,
+  "listed": 358,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 358,
+  "page": 5,
+  "complete": "2026-12-22T15:16:17+09:00"
  },
  "eiac": {
-  "listed": 0,
+  "listed": 118,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 118,
+  "page": 5,
+  "complete": "2026-12-22T15:16:38+09:00"
  },
  "oclt": {
-  "listed": 0,
+  "listed": 23,
   "checked": 0,
-  "with_text": 0
+  "with_text": 0,
+  "official": 23,
+  "page": 5,
+  "complete": "2026-12-22T15:16:43+09:00"
  },
  "admrul": {
   "listed": 0,
@@ -75,10 +111,49 @@
   "with_text": 0
  },
  "last_run": {
-  "at": "2026-12-22T14:00:49+09:00",
-  "list": {},
+  "at": "2026-12-22T14:57:29+09:00",
+  "list": {
+   "nlrc": 46603,
+   "ftc": 8345,
+   "ppc": 4365,
+   "nhrck": 4094,
+   "iaciac": 934,
+   "sfc": 868,
+   "kcc": 811,
+   "fsc": 711,
+   "acr": 683,
+   "ecc": 358,
+   "eiac": 118,
+   "oclt": 23,
+   "licbyl": 40152
+  },
   "text": {},
-  "stopped": "연속 접속 실패 17회(URLError)",
-  "calls": 80
+  "stopped": "시간 예산 소진",
+  "calls": 1515
+ },
+ "licbyl": {
+  "official": 40152,
+  "page": 405,
+  "complete": "2026-12-22T15:26:12+09:00",
+  "listed": 40152,
+  "checked": 0,
+  "with_text": 0
+ },
+ "admbyl": {
+  "official": 85081,
+  "page": 373,
+  "listed": 37200,
+  "checked": 0,
+  "with_text": 0
+ },
+ "ordin": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
+ },
+ "ordinbyl": {
+  "listed": 0,
+  "checked": 0,
+  "with_text": 0
  }
 }
