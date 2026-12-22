@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import re
 
-from case_extract import sections, strip_tags
+from case_extract import is_criminal, sections, strip_tags
 
 _INST = {1: "1심", 2: "2심", 3: "3심"}
 
@@ -655,6 +655,22 @@ def headline(core: str, subject: str, verdict: str) -> str:
     return f"{body}, {verdict}" if verdict else body
 
 
+def civil_headline(title: str, verdict: str) -> str:
+    """민사·행정·가사 사건의 한 줄. 범죄가 아니므로 행위를 지어내지 않고 사건명만 쓴다.
+
+    대법원 사건명 뒤의 [ … 사건] 설명은 법원이 직접 붙인 요지라 있으면 그것을 쓴다.
+    """
+    note = re.search(r"\[([^\[\]]{12,})(\]?)\s*$", title or "")
+    if note:
+        name = _clip(note.group(1).strip(), 90)
+        if not note.group(2) and not name.endswith("…"):
+            name += "…"                  # 원장 제목이 140자에서 잘려 괄호가 닫히지 않은 경우
+    else:
+        parts = list(dict.fromkeys(x.strip() for p in title_parts(title) for x in p.split("·") if x.strip()))
+        name = _clip("·".join(parts[:3]) + (f" 외 {len(parts) - 3}" if len(parts) > 3 else ""), 90)
+    return ", ".join(x for x in (name, verdict) if x)
+
+
 def summary(facts_line: str, verdict: str, chain_line: str = "") -> str:
     """한두 문장 — 무슨 일이 있었고, 심급별 형량이 어떻게 바뀌었는지."""
     a = (facts_line or "").strip()
@@ -815,14 +831,17 @@ def compose(rec: dict, src_rec: dict | None = None, news: list | None = None,
     verdicts = chain_nodes or [{"instance": rec.get("instance") or 0,
                                 "label": sentence_label(rec) or verdict}]
     line = chain_line(verdicts)
+    criminal = not rec.get("case_no") or is_criminal(rec["case_no"])   # 번호를 모르면 판단하지 않고 그대로 둔다
+    if not criminal:
+        hl = {}
     if news:
         head = (news[0].get("t") or "").strip()
         kind = "news"
         if not head:
-            head = headline(core, who, verdict)
+            head = headline(core, who, verdict) if criminal else civil_headline(rec.get("title") or "", verdict)
             kind = "auto"
     else:
-        head = headline(core, who, verdict)
+        head = headline(core, who, verdict) if criminal else civil_headline(rec.get("title") or "", verdict)
         kind = "auto"
     facts_line = hl.get("facts") or ""
     # 사실 문장이 없으면 요약은 비운다 — 형량만 되풀이하면 제목과 겹친다

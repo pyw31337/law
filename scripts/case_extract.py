@@ -239,10 +239,19 @@ def parse_case_no(raw: str) -> dict[str, Any]:
     }
 
 
+# 부호만으로 심급이 정해지는 민사·행정·가사 사건(나·누·르=항소심). 법원명만 보면 지방법원 항소부를 1심으로 잘못 안다.
+_CIVIL_INSTANCE = {"가합": 1, "가단": 1, "가소": 1, "구합": 1, "구단": 1, "드합": 1, "드단": 1, "나": 2, "누": 2, "르": 2}
+
+
+def civil_instance(case_no: str) -> int:
+    m = re.search(r"\d{2,4}\s*-?\s*([가-힣]+)", case_no or "")
+    return _CIVIL_INSTANCE.get(re.sub(r"^재", "", m.group(1)), 0) if m else 0
+
+
 def instance_of(case_no: str, court: str, judgment_type: str = "") -> int:
     """심급 판정 — 사건번호 접미가 1차 근거, 법원명이 2차."""
     got = parse_case_no(case_no)
-    inst = got["instance"]
+    inst = got["instance"] or civil_instance(case_no)
     c = (court or "").replace(" ", "")
     if inst:
         return inst
@@ -378,6 +387,20 @@ _COURT_REGION = [
     ("서울", r"서울"), ("부산", r"부산"), ("대구", r"대구"), ("인천", r"인천"),
     ("광주", r"광주"), ("대전", r"대전"), ("울산", r"울산"), ("세종", r"세종"),
 ]
+
+
+# 형사 사건부호(재심 '재'·형사보상 등 포함). 여기 없으면 민사·행정·가사·특허 등으로 보고 '혐의'·'피고인'을 쓰지 않는다.
+CRIMINAL_CODES = {"도", "노", "고단", "고합", "고정", "고약", "감도", "감노", "감고", "전도", "전노", "전고", "보도", "보노",
+                  "모", "로", "오", "초기", "초재", "노합", "노형공", "형상", "형공", "형항", "치도", "치노", "치고", "도형상"}
+
+
+def is_criminal(case_no: str) -> bool:
+    """사건번호의 부호로 형사 사건인지 가린다. '2024다315527'(민사)은 False, '2020재노12'(재심)는 True."""
+    m = re.search(r"\d{2,4}\s*-?\s*([가-힣]+)\s*-?\s*\d", case_no or "")
+    if not m:
+        return False
+    code = m.group(1)
+    return code in CRIMINAL_CODES or re.sub(r"^(?:준재|재)", "", code) in CRIMINAL_CODES
 
 
 KNOWN_LAWS = [

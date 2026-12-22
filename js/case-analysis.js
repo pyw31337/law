@@ -271,7 +271,7 @@
         <div class="ch-head"><span class="an-tag ${crimeCls(c.crime)}">${esc(c.crime)}</span></div>
         <h3 class="ch-hl">${esc(chHead)}</h3>
         ${c.sm ? `<p class="ch-sm">${esc(c.sm)}</p>` : ''}
-        <span class="ch-raw">원문 죄명 · ${esc(shortTitle(c.title))}</span>
+        <span class="ch-raw">${c.crime === '민사·행정' ? '사건명' : '원문 죄명'} · ${esc(shortTitle(c.title))}</span>
         <div class="ch-nodes">${nodes}</div>
         <p class="ch-foot"><span class="num">${esc(c.case_no)}</span><span>${esc(c.start_year || '')}년 시작</span>${c.delta ? `<span class="ch-delta ${c.delta < 0 ? 'down' : 'up'}">${c.delta > 0 ? '+' : ''}${c.delta}년</span>` : ''}${c.region ? `<span>${esc(c.region)}</span>` : ''}</p>
       </article>`;
@@ -523,6 +523,7 @@
     const grade = d.grade || '';
     const s = d.statutes || [];
     const persons = d.persons || {};
+    const civil = d.kind === 'civil';   // 민사·행정·가사: 처벌·검사·형량 항목을 보이지 않는다
     const roleNames = (arr, role) => (arr && arr.length) ? `<li><span>${role}</span><b>${arr.map(esc).join(' · ')}</b></li>` : '';
     const news = d.news || [];
     const newsQ = `${caseNo} 판결`;
@@ -531,13 +532,13 @@
       <div class="mk"><span>${crime || '판례 분석'}</span><span>${INST[inst] || ''}</span>${region ? `<span>${esc(region)}</span>` : ''}</div>
       <h3 id="mTitle">${esc(d.hl || shortTitle(title) || title)}</h3>
       ${d.sm ? `<p class="an-sm">${esc(d.sm)}</p>` : ''}
-      <p class="an-raw">원문 죄명 · ${esc(shortTitle(title) || title)}</p>
+      <p class="an-raw">${civil ? '사건명' : '원문 죄명'} · ${esc(shortTitle(title) || title)}</p>
       <div class="mm">${court ? `<span>${esc(court)}</span>` : ''}${caseNo ? `<span class="num">${esc(caseNo)}</span>` : ''}${date ? `<span class="num">${esc(dotDate(date))}</span>` : ''}</div>
 
-      <dl class="case-facts"><div><dt>법조항</dt><dd>${s.length ? s.map(x => esc(x.law) + ' 제' + x.article + '조' + (x.sub ? '의' + x.sub : '')).join(' · ') : '판결문 상세에서 확인'}</dd></div><div><dt>처벌</dt><dd>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}${susp ? ' · 집행유예' : ''}</dd></div><div><dt>심급</dt><dd>${INST[inst] || '확인 중'}</dd></div><div><dt>기간</dt><dd>${years ? fmtYears(years) : '형량 없음'} · 선고 ${esc(dotDate(date))}</dd></div><div><dt>법원</dt><dd>${esc(court || '확인 중')}</dd></div><div><dt>변호사</dt><dd>${(persons.counsel || []).length ? persons.counsel.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div><div><dt>검사</dt><dd>${(persons.prosecutors || []).length ? persons.prosecutors.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div><div><dt>심리결과</dt><dd>${esc(d.order || '주문은 공식 원문에서 확인')}</dd></div></dl><div class="case-process"><b>실제 사건 연결·결과 과정</b>${(d.appeal && d.appeal.case_no) ? `<span>원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} ${esc(d.appeal.case_no)}</span><span>→</span>` : '<span>사건 접수·기소</span><span>→</span>'}<span>${INST[inst] || ''} 심리</span><span>→</span><span>${esc(court)} 선고 ${esc(dotDate(date))}</span><span>→</span><span>${esc(d.order || '결과 원문 확인')}</span></div><div class="an-sentence ${gradeClass(grade)}">
+      <dl class="case-facts"><div><dt>법조항</dt><dd>${s.length ? s.map(x => esc(x.law) + ' 제' + x.article + '조' + (x.sub ? '의' + x.sub : '')).join(' · ') : '판결문 상세에서 확인'}</dd></div>${civil ? `<div><dt>결과</dt><dd>${esc(d.result || '주문에서 확인')}</dd></div>` : `<div><dt>처벌</dt><dd>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}${susp ? ' · 집행유예' : ''}</dd></div>`}<div><dt>심급</dt><dd>${INST[inst] || '확인 중'}</dd></div><div><dt>${civil ? '선고일' : '기간'}</dt><dd>${civil ? '' : `${years ? fmtYears(years) : '형량 없음'} · 선고 `}${esc(dotDate(date))}</dd></div><div><dt>법원</dt><dd>${esc(court || '확인 중')}</dd></div><div><dt>변호사</dt><dd>${(persons.counsel || []).length ? persons.counsel.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div>${civil ? '' : `<div><dt>검사</dt><dd>${(persons.prosecutors || []).length ? persons.prosecutors.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div>`}<div><dt>심리결과</dt><dd>${esc(d.order || '주문은 공식 원문에서 확인')}</dd></div></dl><div class="case-process"><b>실제 사건 연결·결과 과정</b>${(d.appeal && d.appeal.case_no) ? `<span>원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} ${esc(d.appeal.case_no)}</span><span>→</span>` : `<span>${civil ? '소 제기' : '사건 접수·기소'}</span><span>→</span>`}<span>${INST[inst] || ''} 심리</span><span>→</span><span>${esc(court)} 선고 ${esc(dotDate(date))}</span><span>→</span><span>${esc(d.order || '결과 원문 확인')}</span></div>${civil ? '' : `<div class="an-sentence ${gradeClass(grade)}">
         <b>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}</b>
         <span>${susp ? '집행유예' : (years ? '실형' : '')}${grade ? ` · ${esc(grade)}` : ''}</span>
-      </div>
+      </div>`}
       ${d.order ? `<p class="an-order">${esc(d.order)}</p>` : ''}
       ${(d.appeal && d.appeal.case_no) ? `<p class="an-appeal">원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} <span class="num">${esc(d.appeal.case_no)}</span></p>` : ''}
 
