@@ -57,40 +57,40 @@
  },
  "fsc": {
   "listed": 711,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 416,
+  "with_text": 416,
   "official": 711,
   "page": 13,
   "complete": "2026-12-22T14:17:48+09:00"
  },
  "acr": {
   "listed": 683,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 683,
+  "with_text": 683,
   "official": 683,
   "page": 13,
   "complete": "2026-12-22T14:17:51+09:00"
  },
  "ecc": {
   "listed": 358,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 358,
+  "with_text": 358,
   "official": 358,
   "page": 7,
   "complete": "2026-12-22T14:17:52+09:00"
  },
  "eiac": {
   "listed": 118,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 118,
+  "with_text": 118,
   "official": 118,
   "page": 7,
   "complete": "2026-12-22T14:17:53+09:00"
  },
  "oclt": {
   "listed": 23,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 23,
+  "with_text": 22,
   "official": 23,
   "page": 7,
   "complete": "2026-12-22T14:17:54+09:00"
@@ -120,25 +120,37 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-22T14:57:29+09:00",
+  "at": "2026-12-22T15:37:06+09:00",
   "list": {
-   "nlrc": 46603,
-   "ftc": 8345,
-   "ppc": 4365,
-   "nhrck": 4094,
-   "iaciac": 934,
-   "sfc": 868,
-   "kcc": 811,
-   "fsc": 711,
-   "acr": 683,
-   "ecc": 358,
-   "eiac": 118,
-   "oclt": 23,
-   "licbyl": 40152
+   "nlrc": 0,
+   "ftc": 0,
+   "ppc": 0,
+   "nhrck": 0,
+   "iaciac": 0,
+   "sfc": 0,
+   "kcc": 0,
+   "fsc": 0,
+   "acr": 0,
+   "ecc": 0,
+   "eiac": 0,
+   "oclt": 0,
+   "licbyl": 0,
+   "admbyl": 0,
+   "ordin": 0,
+   "ordinbyl": 0,
+   "admrul": 0,
+   "kmstSpecialDecc": 0,
+   "ttSpecialDecc": 0
   },
-  "text": {},
+  "text": {
+   "oclt": 23,
+   "eiac": 118,
+   "ecc": 358,
+   "acr": 683,
+   "fsc": 416
+  },
   "stopped": "시간 예산 소진",
-  "calls": 1515
+  "calls": 2604
  },
  "licbyl": {
   "official": 40152,
@@ -160,7 +172,7 @@
   "listed": 162651,
   "checked": 0,
   "with_text": 0,
-  "official": 162652,
+  "official": 162650,
   "page": 1633,
   "complete": "2026-12-22T14:42:22+09:00"
  },
