@@ -581,12 +581,16 @@ window.LAW = (() => {
   });
   // 이미 열려 있는 링크(#item=)로 들어오면 그 항목을 연다
   const hashItem = /^#item=([a-z]+):(.+)$/.exec(location.hash);
+  let booted = false;
   const boot = () => {
+    if (booted) { srcLinesToTips(); syncMobileFilterSheets(); return; }
+    booted = true;
     srcLinesToTips();
+    syncMobileFilterSheets();
     let srcTimer = 0;
     new MutationObserver(() => {
       clearTimeout(srcTimer);
-      srcTimer = setTimeout(srcLinesToTips, 120);
+      srcTimer = setTimeout(() => { srcLinesToTips(); syncMobileFilterSheets(); }, 100);
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
     const sharedQ = new URLSearchParams(location.search).get('q');
     if (sharedQ && sharedQ.trim() && !document.getElementById('listQ')) { openSearch(sharedQ.trim()); return; }
@@ -626,8 +630,10 @@ window.LAW = (() => {
           && (h.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING)).pop() || null;
       }
       if (!host) {
-        // 좁은 화면에서는 헤더 액션 자리가 부족하다(320px에서 로고·검색·상담·계정·메뉴·ⓘ가 358px).
-        // 내용 안에 붙일 제목이 없으면 헤더로 옮기지 않고 원래 자리에 둔다.
+        // 구역 안에 제목이 없으면 페이지 메인 제목(h1) 오른쪽에 인라인으로 붙인다(단독 줄바꿈 금지).
+        host = document.querySelector('#pageTitle, main .page-head h1, main h1');
+      }
+      if (!host) {
         if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) return;
         host = document.querySelector('.hd .act');
       }
@@ -638,6 +644,142 @@ window.LAW = (() => {
       if (box.id) { box.hidden = true; box.replaceChildren(); } else box.remove();
     });
   }
+
+  /* ------------------------------------------------ 모바일 1줄 접힘 필터 + 백드롭 바텀시트 */
+  const MOB_FILTER_TARGETS = [
+    { sel: '#typeTabs', key: 'typeTabs', title: '유형 선택' },
+    { sel: '#catChips', key: 'catChips', title: '분야 선택' },
+    { sel: '#anFilters .an-grades', key: 'anGrades', title: '형량 구간' },
+    { sel: '#anFilters .badge-select[aria-label="세부 범죄"]', key: 'anDetail', title: '세부 범죄' },
+    { sel: '#anFilters .badge-select[aria-label="연대"]', key: 'anDecade', title: '연대 선택' },
+    { sel: '#ledgerFilters .chips', key: 'billScope', title: '분류 선택' },
+    { sel: '#catTabs', key: 'catTabs', title: '분쟁 분야' },
+    { sel: '#tileGroups', key: 'tileGroups', title: '상황 분야' },
+  ];
+  let mobSheetBd = null, mobSheetActiveTrigger = null;
+
+  function mobBtnParts(btn) {
+    const clone = btn.cloneNode(true);
+    let cnt = '';
+    const numEl = clone.querySelector('.num, b, small');
+    if (numEl) {
+      cnt = (numEl.textContent || '').trim();
+      numEl.remove();
+    }
+    const label = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    return { label: label || cnt, cnt };
+  }
+
+  function mobBtnSelected(btn) {
+    return btn.getAttribute('aria-selected') === 'true'
+      || btn.getAttribute('aria-pressed') === 'true'
+      || btn.classList.contains('on');
+  }
+
+  function closeMobSheet() {
+    if (!mobSheetBd) return;
+    mobSheetBd.classList.remove('open');
+    mobSheetBd.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('mob-sheet-open');
+    if (mobSheetActiveTrigger) {
+      mobSheetActiveTrigger.setAttribute('aria-expanded', 'false');
+      mobSheetActiveTrigger.focus?.();
+      mobSheetActiveTrigger = null;
+    }
+  }
+
+  function ensureMobSheet() {
+    if (mobSheetBd && document.body.contains(mobSheetBd)) return mobSheetBd;
+    mobSheetBd = document.createElement('div');
+    mobSheetBd.className = 'mob-sheet-bd';
+    mobSheetBd.setAttribute('aria-hidden', 'true');
+    mobSheetBd.innerHTML = `<div class="mob-sheet" role="dialog" aria-modal="true" aria-labelledby="mobSheetTitle">
+      <div class="mob-sheet-handle" aria-hidden="true"></div>
+      <div class="mob-sheet-hd">
+        <span class="mob-sheet-title" id="mobSheetTitle"></span>
+        <button type="button" class="mob-sheet-close" aria-label="닫기">&times;</button>
+      </div>
+      <div class="mob-sheet-body" id="mobSheetBody"></div>
+    </div>`;
+    mobSheetBd.addEventListener('click', (e) => {
+      if (e.target === mobSheetBd || e.target.closest('.mob-sheet-close')) closeMobSheet();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobSheetBd && mobSheetBd.classList.contains('open')) closeMobSheet();
+    });
+    document.body.appendChild(mobSheetBd);
+    return mobSheetBd;
+  }
+
+  function openMobSheet(container, title, trigger) {
+    const btns = [...container.querySelectorAll('button')];
+    if (!btns.length) return;
+    const bd = ensureMobSheet();
+    bd.querySelector('#mobSheetTitle').textContent = title;
+    const body = bd.querySelector('#mobSheetBody');
+    body.innerHTML = '';
+    btns.forEach((srcBtn) => {
+      const { label, cnt } = mobBtnParts(srcBtn);
+      const selected = mobBtnSelected(srcBtn);
+      const opt = document.createElement('button');
+      opt.type = 'button';
+      opt.className = 'mob-sheet-opt' + (selected ? ' is-selected' : '');
+      opt.setAttribute('aria-pressed', String(selected));
+      opt.innerHTML = `<span>${esc(label)}</span>${cnt ? `<span class="mob-opt-cnt">${esc(cnt)}</span>` : ''}`;
+      opt.addEventListener('click', () => {
+        srcBtn.click();
+        closeMobSheet();
+        setTimeout(syncMobileFilterSheets, 0);
+      });
+      body.appendChild(opt);
+    });
+    mobSheetActiveTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    bd.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('mob-sheet-open');
+    requestAnimationFrame(() => bd.classList.add('open'));
+  }
+
+  function syncMobileFilterSheets() {
+    MOB_FILTER_TARGETS.forEach(({ sel, key, title }) => {
+      const container = document.querySelector(sel);
+      const existing = document.querySelector(`.mob-filter-trigger[data-mob-for="${key}"]`);
+      if (!container) {
+        if (existing) existing.remove();
+        return;
+      }
+      const btns = [...container.querySelectorAll('button')];
+      if (!btns.length) {
+        if (container.classList.contains('mob-has-sheet')) container.classList.remove('mob-has-sheet');
+        if (existing) existing.hidden = true;
+        return;
+      }
+      if (!container.classList.contains('mob-has-sheet')) container.classList.add('mob-has-sheet');
+      const selectedBtn = btns.find(mobBtnSelected) || btns[0];
+      const { label } = mobBtnParts(selectedBtn);
+      const isActive = selectedBtn !== btns[0];
+      const sig = `${label}|${isActive ? '1' : '0'}|${btns.length}`;
+      let trigger = existing;
+      if (!trigger || trigger.nextElementSibling !== container) {
+        if (trigger) trigger.remove();
+        trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'mob-filter-trigger';
+        trigger.dataset.mobFor = key;
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.addEventListener('click', () => openMobSheet(container, title, trigger));
+        container.parentNode.insertBefore(trigger, container);
+      }
+      if (trigger.hidden) trigger.hidden = false;
+      if (trigger.dataset.mobSig === sig) return;
+      trigger.dataset.mobSig = sig;
+      trigger.classList.toggle('is-active', isActive);
+      trigger.setAttribute('aria-label', `${title}: ${label}`);
+      trigger.innerHTML = `<span class="mob-ft-val">${esc(label)}</span><svg class="mob-ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+    });
+  }
+
 
   /* ------------------------------------------------------- 외부 브랜드 (LDS §18)
      언론사·기관 이름은 글자만 두지 않고 [심볼 + 텍스트]로 쓴다.
@@ -716,7 +858,7 @@ window.LAW = (() => {
   return {
     $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, EXTRA, yearList, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
-    showFreshness,
+    showFreshness, inlineSoloTips, syncMobileFilterSheets,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,
     brand, loadBrands, brandSrc,
     motion, motionOpen, rollNumbers, bindPull, skel, likeBtn,
@@ -727,5 +869,5 @@ window.LAW = (() => {
 (function () {
   if (!('serviceWorker' in navigator)) return;
   var go = function () { navigator.serviceWorker.register('sw.js').catch(function () {}); };
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  if (document.readyState === 'complete') { go(); window.LAW?.boot?.(); } else window.addEventListener('load', function () { go(); window.LAW?.boot?.(); });
 })();
