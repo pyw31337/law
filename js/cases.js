@@ -41,12 +41,24 @@
     });
   }
 
+  /* 연도별 건수 — manifest.years(유형별 연도 건수)에서만 가져온다. 상황별 목록·의안은 연도 선택이 없어 비운다. */
+  function yearCount(y) {
+    if (S.topic || S.type === 'bill') return null;
+    const maps = S.manifest?.years || {};
+    if (S.type && S.type !== 'all') { const n = maps[S.type]?.[y]; return n == null ? null : n; }
+    let sum = 0, hit = false;
+    Object.values(maps).forEach(m => { if (m && m[y] != null) { sum += m[y]; hit = true; } });
+    return hit ? sum : null;
+  }
+  const cntAttr = y => { const n = yearCount(y); return n == null ? '' : ` data-cnt="${n}"`; };
+
   function renderYears() {
     /* 상황별 목록(?topic=)은 전 연도를 아우르는 묶음이라 연도 선택이 없다.
        예전에는 연도를 고르면 loadType()이 빈 유형('')으로 읽어 목록이 통째로 사라졌다. */
     if (S.topic) {
       $('#yearSel').innerHTML = `<option value="latest">전체 연도</option>`;
       $('#yearSel').disabled = true;
+      syncYearTrigger();
       return;
     }
     const years = new Set();
@@ -59,13 +71,106 @@
     if (S.type === 'bill') {
       $('#yearSel').innerHTML = `<option value="latest">최근 발의</option>`;
       $('#yearSel').disabled = true;
+      syncYearTrigger();
       return;
     }
     $('#yearSel').disabled = false;
-    $('#yearSel').innerHTML = list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}>${y === '0000' ? '연도 미상' : `${y}년`}</option>`).join('');
+    $('#yearSel').innerHTML = list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}${cntAttr(y)}>${y === '0000' ? '연도 미상' : `${y}년`}</option>`).join('');
     if (!list.includes(String(S.year)) && S.year !== 'latest') S.year = list[0] || 'latest';
     $('#yearSel').value = String(S.year === 'latest' ? (list[0] || 'latest') : S.year);
+    syncYearTrigger();
   }
+
+  /* 목록 상단 우측 연도 선택 — 모바일(≤767px)에서는 누르면 백드롭 바텀시트(연도 + 건수)가 열린다.
+     데스크톱은 기본 <select>(아래 방향 화살표)를 그대로 쓴다. */
+  const mobMQ = window.matchMedia('(max-width: 767px)');
+  let yearTrigger = null, yearBd = null, yearLastFocus = null;
+  const CHEV = '<svg class="mob-ft-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  function ensureYearTrigger() {
+    const sel = $('#yearSel');
+    if (!sel) return null;
+    if (yearTrigger && yearTrigger.isConnected) return yearTrigger;
+    yearTrigger = document.createElement('button');
+    yearTrigger.type = 'button';
+    yearTrigger.className = 'mob-filter-trigger list-year-trigger';
+    yearTrigger.id = 'yearTrigger';
+    yearTrigger.setAttribute('aria-haspopup', 'dialog');
+    yearTrigger.setAttribute('aria-expanded', 'false');
+    yearTrigger.addEventListener('click', openYearSheet);
+    sel.insertAdjacentElement('afterend', yearTrigger);
+    return yearTrigger;
+  }
+
+  function syncYearTrigger() {
+    const sel = $('#yearSel');
+    const btn = ensureYearTrigger();
+    if (!sel || !btn) return;
+    const o = sel.options[sel.selectedIndex];
+    const label = o ? o.textContent.trim() : '연도';
+    btn.innerHTML = `<span class="mob-ft-val">${esc(label)}</span>${CHEV}`;
+    btn.setAttribute('aria-label', `연도: ${label}`);
+    btn.disabled = sel.disabled || !sel.options.length;
+    const mob = mobMQ.matches;
+    btn.hidden = !mob;
+    sel.classList.toggle('mob-year-native-hidden', mob);
+  }
+
+  function closeYearSheet() {
+    if (!yearBd || !yearBd.classList.contains('open')) return;
+    yearBd.classList.remove('open');
+    yearBd.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('mob-sheet-open');
+    yearTrigger?.setAttribute('aria-expanded', 'false');
+    (yearLastFocus || yearTrigger)?.focus?.();
+  }
+
+  function ensureYearSheet() {
+    if (yearBd && yearBd.isConnected) return yearBd;
+    yearBd = document.createElement('div');
+    yearBd.className = 'mob-sheet-bd';
+    yearBd.id = 'yearSheetBd';
+    yearBd.setAttribute('aria-hidden', 'true');
+    yearBd.innerHTML = `<div class="mob-sheet" role="dialog" aria-modal="true" aria-labelledby="yearSheetTitle">
+      <div class="mob-sheet-handle" aria-hidden="true"></div>
+      <div class="mob-sheet-hd">
+        <span class="mob-sheet-title" id="yearSheetTitle">연도 선택</span>
+        <button type="button" class="mob-sheet-close" aria-label="닫기">&times;</button>
+      </div>
+      <div class="mob-sheet-body" id="yearSheetBody" role="listbox" aria-label="연도"></div>
+    </div>`;
+    yearBd.addEventListener('click', e => { if (e.target === yearBd || e.target.closest('.mob-sheet-close')) closeYearSheet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeYearSheet(); });
+    document.body.appendChild(yearBd);
+    return yearBd;
+  }
+
+  function openYearSheet() {
+    const sel = $('#yearSel');
+    if (!sel || sel.disabled) return;
+    const bd = ensureYearSheet();
+    const body = bd.querySelector('#yearSheetBody');
+    body.innerHTML = [...sel.options].filter(o => !o.hidden).map(o => {
+      const on = o.index === sel.selectedIndex;
+      const n = o.dataset.cnt;
+      return `<button type="button" class="mob-sheet-opt${on ? ' is-selected' : ''}" role="option" aria-selected="${on}" data-year="${esc(o.value)}"><span>${esc(o.textContent.trim())}</span>${n != null && n !== '' ? `<span class="mob-opt-cnt">${fmtN(Number(n))}건</span>` : ''}</button>`;
+    }).join('');
+    body.onclick = e => {
+      const b = e.target.closest('[data-year]'); if (!b) return;
+      const v = b.dataset.year;
+      closeYearSheet();
+      if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      syncYearTrigger();
+    };
+    yearLastFocus = document.activeElement;
+    yearTrigger.setAttribute('aria-expanded', 'true');
+    bd.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('mob-sheet-open');
+    requestAnimationFrame(() => bd.classList.add('open'));
+    const cur = body.querySelector('.is-selected');
+    if (cur) setTimeout(() => cur.scrollIntoView({ block: 'nearest' }), 30);
+  }
+  mobMQ.addEventListener?.('change', () => { closeYearSheet(); syncYearTrigger(); });
 
   const paged = () => S.source === 'search' || S.source === 'index';   // 색인에서 한 쪽씩 받아 오는 목록
   function renderCats() {
@@ -101,11 +206,17 @@
     else if (!html && S.q) box.innerHTML = `<p class="empty">‘${esc(S.q)}’에 맞는 판례·결정이 없습니다. 단어를 줄이거나 다른 표현으로 찾아보세요(예: 전세금 → 보증금).<br><button type="button" class="btn-retry" data-clear-search>검색어 지우기</button></p>`;
     else box.innerHTML = html || `<p class="empty">조건에 맞는 자료가 없습니다. 검색어를 줄이거나 유형·연도를 바꿔 보세요.</p>`;
     const demo = S.topic ? `‘${esc(S.topic.name)}’ 상황에서 ` : '';
+    /* 오른쪽 끝은 연도 셀렉트박스 자리 — 검색·상황별 목록처럼 연도만으로 설명되지 않는 안내만 건수 옆에 작게 남긴다. */
+    const metaNote = () => {
+      const n = S.seenNote || '';
+      if (!n || (!S.topic && S.source !== 'search' && S.source !== 'local')) return '';
+      return ` <span class="list-meta-note">${n}</span>`;
+    };
     // 찾는 동안에는 '0건 중 0건'을 보이지 않는다 — 결과가 없는 것처럼 읽힌다.
     if (!S.searching && !rows.length && S.q) { $('#listMeta').innerHTML = `<span>${S.source === 'search' ? '전체 색인에서도' : '이 목록에서'} 찾지 못했습니다</span>`; $('#pager').innerHTML = ''; return; }
     if (S.searching && !rows.length) { $('#listMeta').innerHTML = `<span>${S.seenNote || '찾는 중…'}</span>`; $('#pager').innerHTML = ''; return; }
     $('#listMeta').innerHTML = `<span>${demo}${S.source === 'search' ? '전체 색인에서 ' : ''}<b class="num" style="color:var(--ink)">${fmtN(total)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.shown, rows.length))}</b>건 표시</span>
-      <span>${S.seenNote || ''}</span>`;
+      ${metaNote()}</span>`;
     $('#pager').innerHTML = total > Math.min(S.shown, rows.length)
       ? `<button type="button" data-more>${fmtN(Math.min(PAGE, total - Math.min(S.shown, rows.length)))}건 더 보기</button>`
       : '';
@@ -237,6 +348,12 @@
       clearTimeout(timer);
       const v = e.target.value;
       timer = setTimeout(() => runSearch(v), 220);
+    });
+    const submitSearch = () => { clearTimeout(timer); runSearch($('#listQ').value); };
+    $('#listQBtn')?.addEventListener('click', submitSearch);
+    $('#listQ').addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault(); submitSearch();
     });
     $('#yearSel').addEventListener('change', e => {
       if (S.topic) return;

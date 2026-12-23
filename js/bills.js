@@ -380,4 +380,17 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  /* 검색 버튼·엔터: 입력창의 input 이벤트를 다시 보내 기존 검색 흐름을 그대로 실행한다 */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-search-for]'); if (!b) return;
+    const i = document.getElementById(b.dataset.searchFor); if (!i) return;
+    i.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  document.addEventListener('keydown', e => {
+    const i = e.target; if (e.key !== 'Enter' || e.isComposing || !(i instanceof HTMLInputElement) || i.type !== 'search') return;
+    if (!i.parentElement?.querySelector('[data-search-for]')) return;
+    e.preventDefault();
+    i.dispatchEvent(new Event('input', { bubbles: true }));
+  });
 })();
