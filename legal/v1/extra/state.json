@@ -9,8 +9,8 @@
  },
  "ftc": {
   "listed": 8351,
-  "checked": 3145,
-  "with_text": 3141,
+  "checked": 5343,
+  "with_text": 5339,
   "official": 8351,
   "page": 85,
   "complete": "2026-12-22T14:17:19+09:00"
@@ -120,24 +120,25 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-23T11:44:30+09:00",
+  "at": "2026-12-23T12:23:35+09:00",
   "list": {
    "nlrc": 0,
-   "ftc": 6,
-   "ppc": 4,
+   "ftc": 0,
+   "ppc": 0,
    "nhrck": 0,
    "iaciac": 0,
    "sfc": 0,
    "kcc": 0,
    "fsc": 0,
-   "acr": 1,
+   "acr": 0,
    "ecc": 0,
    "eiac": 0,
    "oclt": 0,
+   "licbyl": 0,
    "admbyl": 0,
-   "ordin": 118,
+   "ordin": 0,
    "ordinbyl": 0,
-   "admrul": 4,
+   "admrul": 0,
    "kmstSpecialDecc": 0,
    "ttSpecialDecc": 0
   },
@@ -145,17 +146,17 @@
    "oclt": 0,
    "eiac": 0,
    "ecc": 0,
-   "acr": 1,
+   "acr": 0,
    "fsc": 0,
    "kcc": 0,
    "sfc": 0,
    "iaciac": 0,
    "nhrck": 0,
-   "ppc": 4,
-   "ftc": 1662
+   "ppc": 0,
+   "ftc": 2198
   },
   "stopped": "시간 예산 소진",
-  "calls": 1825
+  "calls": 2306
  },
  "licbyl": {
   "official": 40154,
