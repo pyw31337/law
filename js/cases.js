@@ -75,9 +75,11 @@
       return;
     }
     $('#yearSel').disabled = false;
-    $('#yearSel').innerHTML = list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}${cntAttr(y)}>${y === '0000' ? '연도 미상' : `${y}년`}</option>`).join('');
+    // 검색은 전체 연도에서 찾는다. 검색어가 있는 동안 '전체 연도'를 맨 위에 두고, 연도를 고르면 그 연도로 좁힌다
+    const all = S.source === 'search';
+    $('#yearSel').innerHTML = (S.q ? `<option value="all"${all ? ' selected' : ''}>전체 연도</option>` : '') + list.map(y => `<option value="${y}"${String(S.year) === y ? ' selected' : ''}${cntAttr(y)}>${y === '0000' ? '연도 미상' : `${y}년`}</option>`).join('');
     if (!list.includes(String(S.year)) && S.year !== 'latest') S.year = list[0] || 'latest';
-    $('#yearSel').value = String(S.year === 'latest' ? (list[0] || 'latest') : S.year);
+    $('#yearSel').value = all ? 'all' : String(S.year === 'latest' ? (list[0] || 'latest') : S.year);
     syncYearTrigger();
   }
 
@@ -285,7 +287,7 @@
     S.q = q.trim();
     S.shown = PAGE;
     S.searching = false; S.searchError = false;
-    if (!S.q) { S.source = S.topic ? 'topic' : S.type; S.seenNote = ''; loadAll(); return; }
+    if (!S.q) { S.searchToken++; S.source = S.topic ? 'topic' : S.type; S.seenNote = ''; renderYears(); loadAll(); return; }
     const token = ++S.searchToken;
     // 상황별 목록·의안은 이미 다 받아 둔 목록 안에서 먼저 찾는다
     if (S.topic || S.type === 'bill') {
@@ -295,7 +297,7 @@
     }
     S.source = 'search'; S.rows = []; S.cat = 'all'; S.seenNote = '전체 연도에서 찾는 중…';
     S.searching = true;
-    renderCats(); drawList();
+    renderYears(); renderCats(); drawList();
     try {
       const r = await L.searchAll(S.q, { type: S.type, cancelled: () => token !== S.searchToken });
       if (token !== S.searchToken) return;
@@ -357,7 +359,11 @@
     });
     $('#yearSel').addEventListener('change', e => {
       if (S.topic) return;
-      S.year = e.target.value; S.shown = PAGE; history.replaceState(null, '', `cases.html?t=${S.type}&y=${S.year}`); loadType();
+      if (e.target.value === 'all') { runSearch(S.q); return; }
+      S.searchToken++; S.searching = false; S.searchError = false;      // 아직 도는 전체 검색이 고른 연도를 덮지 않게
+      // 색인으로 한 쪽씩 받는 유형은 연도 안에서 검색어로 거를 수 없으므로 검색을 끝내고 그 연도 목록을 보여 준다
+      if (S.q && L.EXTRA.includes(S.type)) { S.q = ''; $('#listQ').value = ''; }
+      S.source = S.type; S.year = e.target.value; renderYears(); S.shown = PAGE; history.replaceState(null, '', `cases.html?t=${S.type}&y=${S.year}`); loadType();
     });
 
     const [manifest, topics] = await Promise.all([
