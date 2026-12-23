@@ -249,9 +249,7 @@ def ingest_law(conn: sqlite3.Connection, name: str, info: dict) -> dict:
     units = ((law.get("조문") or {}).get("조문단위")) or []
     if isinstance(units, dict):
         units = [units]
-    now = datetime.now(KST).isoformat(timespec="seconds")
-    rows = []
-    seq = 0
+    articles = []
     for unit in units:
         if unit.get("조문여부") != "조문":
             continue
@@ -262,13 +260,24 @@ def ingest_law(conn: sqlite3.Connection, name: str, info: dict) -> dict:
         title, text = compose_article(unit)
         if not text:
             continue
-        seq += 1
-        art_label = f"제{no}조" + (f"의{sub}" if sub else "")
-        rows.append((f"{law_id}:{art_label}", law_id, clean(info.get("법령명한글") or name),
-                     int(no), title, text, now, art_label, sub))
+        articles.append((f"제{no}조" + (f"의{sub}" if sub else ""), title, text))
+    return store_law(conn, name, {
+        "id": law_id, "name": clean(info.get("법령명한글") or name), "mst": mst, "enforced": enforced,
+        "promulgated": str(info.get("공포일자") or ""), "ministry": clean(ministry, 60),
+        "type": str(info.get("법령구분명") or ""), "articles": articles})
+
+
+def store_law(conn: sqlite3.Connection, name: str, law: dict) -> dict:
+    """법령 하나의 조문을 통째로 바꿔 넣는다. law 는 legal 브랜치 statutes/<법령ID>.json 과 같은 모양."""
+    now = datetime.now(KST).isoformat(timespec="seconds")
+    law_id, law_name = law["id"], law["name"]
+    rows = []
+    for label, title, text in law["articles"]:
+        m = re.fullmatch(r"제(\d+)조(?:의(\d+))?", label)
+        if m and text:
+            rows.append((f"{law_id}:{label}", law_id, law_name, int(m[1]), title, text, now, label, m[2] or ""))
     if not rows:
         return {"law": name, "status": "no_articles"}
-    law_name = clean(info.get("법령명한글") or name)
     # 예전 손으로 적은 시드(law_id='civil' 등)와 같은 법령이면 중복되므로 이름 기준으로 먼저 지운다
     old = [r[0] for r in conn.execute("SELECT law_id FROM statutes WHERE law_name=? AND law_id<>?", (law_name, law_id))]
     for oid in old:
@@ -281,16 +290,61 @@ def ingest_law(conn: sqlite3.Connection, name: str, info: dict) -> dict:
         " ON CONFLICT(law_id) DO UPDATE SET law_name=excluded.law_name, total_articles=excluded.total_articles,"
         " updated_at=excluded.updated_at, mst=excluded.mst, enforced_at=excluded.enforced_at,"
         " ministry=excluded.ministry, law_type=excluded.law_type",
-        (law_id, clean(info.get("법령명한글") or name), "생활법령",
-         str(info.get("공포일자") or ""), len(rows), now, mst,
-         str(info.get("시행일자") or ""), clean(ministry, 60), str(info.get("법령구분명") or "")),
+        (law_id, law_name, "생활법령", law["promulgated"], len(rows), now, law["mst"], law["enforced"],
+         law["ministry"], law["type"]),
     )
     conn.executemany(
         "INSERT OR REPLACE INTO articles (id, law_id, law_name, art_no, art_title, content, updated_at, art_sub, body)"
         " VALUES (?,?,?,?,?,?,?,?,?)", rows)
     conn.commit()
-    return {"law": name, "status": "ok", "law_id": law_id, "mst": mst,
-            "articles": len(rows), "enforced": str(info.get("시행일자") or "")}
+    return {"law": name, "status": "ok", "law_id": law_id, "mst": law["mst"],
+            "articles": len(rows), "enforced": law["enforced"]}
+
+
+def archived_laws(root: str) -> dict[str, Path]:
+    """legal 브랜치가 보관하는 현행 조문(scripts/legal/statutes.py). {정규화한 법령명: 파일}.
+
+    러너가 법제처에 접속하지 못하는 날에도 조문을 맞추려고 API 보다 먼저 쓴다(RULE #79).
+    시행일이 바뀌었는데 아직 새 본문을 못 받은 법령(want 가 다른 법령)은 빼서 API 로 확인하게 한다.
+    """
+    if not root:
+        return {}
+    base = Path(root) / "statutes"
+    try:
+        laws = json.loads((base / "index.json").read_text(encoding="utf-8"))["laws"]
+    except (OSError, KeyError, json.JSONDecodeError):
+        return {}
+    out = {}
+    for law_id, h in laws.items():
+        want = h.get("want") or h
+        if h.get("mst") and h.get("fmt") == FORMAT and (want.get("mst"), want.get("enforced")) == (h["mst"], h["enforced"]):
+            out[norm(h["name"])] = base / f"{law_id}.json"
+    return out
+
+
+def from_archive(conn: sqlite3.Connection, name: str, path: Path, book: dict, force: bool = False) -> dict | None:
+    """보관본으로 갱신한다. 보관본을 읽지 못하거나 저장된 것보다 오래됐으면 None(API 로 확인)."""
+    try:
+        law = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    key = norm(law["name"])
+    prev = book.get(key) or {}
+    if (prev.get("enforced") or "") > law["enforced"]:
+        return None
+    stamp = datetime.now(KST).isoformat(timespec="seconds")
+    have = conn.execute("SELECT count(*) FROM articles WHERE law_id=?", (law["id"],)).fetchone()[0]
+    if have and not force and (prev.get("mst"), prev.get("enforced"), prev.get("fmt")) == (law["mst"], law["enforced"], FORMAT):
+        res = {"law": name, "status": "unchanged", "articles": have}
+        prev["checked_at"] = stamp
+    else:
+        res = store_law(conn, name, law)
+        if res["status"] != "ok":
+            return None
+        book[key] = {"mst": res["mst"], "enforced": res["enforced"], "articles": res["articles"], "fmt": FORMAT,
+                     "at": stamp, "checked_at": stamp}
+    book.setdefault(norm(name), {})["checked_at"] = stamp
+    return {**res, "source": "legal"}
 
 
 # 조문 조립 방식의 판. 바꾸면 시행일이 같아도 한 번 다시 받는다(2: 목 포함·시행일 기준 본문).
@@ -337,11 +391,16 @@ def main() -> int:
     if not args.only and len(names) > 1:
         names = by_oldest_check(names, book)
     results = []
+    archive = archived_laws(os.environ.get("LETSLAW_LEGAL_ROOT", ""))
     with sqlite3.connect(DB) as conn:
         ensure_schema(conn)
         done = 0
         searched = 0
         for name in names:
+            res = from_archive(conn, name, archive[norm(name)], book, args.force) if norm(name) in archive else None
+            if res:
+                results.append(res)
+                continue
             if args.limit and done >= args.limit:
                 break
             if searched >= args.search_budget:
@@ -378,6 +437,7 @@ def main() -> int:
             results.append(res)
             done += 1
             time.sleep(0.4)
+        save_state(state)
         rebuild_fts(conn)
         totals = {
             "statutes": conn.execute("SELECT count(*) FROM statutes").fetchone()[0],
