@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.analysis.trends.v1",
- "generated_at": "2026-12-22T13:01:31+09:00",
+ "generated_at": "2026-12-23T09:18:06+09:00",
  "basis": "사건별 대표 심급(1심 우선) 주문의 최고 선고형 · 평균·중앙값은 무기징역(건수로만 표시)과 집행유예를 제외한 유기 실형(finite_n) 기준",
  "trends": {
   "사기·횡령·배임": {
@@ -353,13 +353,13 @@
     "life": 0
    },
    "2020년대": {
-    "n": 29,
-    "finite_n": 21,
-    "median": 4.0,
-    "mean": 5.62,
+    "n": 30,
+    "finite_n": 22,
+    "median": 3.5,
+    "mean": 5.45,
     "max": 23.0,
-    "suspended_rate": 27.6,
-    "over10_rate": 13.8,
+    "suspended_rate": 26.7,
+    "over10_rate": 13.3,
     "life": 0
    }
   },

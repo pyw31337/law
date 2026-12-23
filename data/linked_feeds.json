@@ -1,44 +1,52 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-23T05:52:57+09:00",
+ "generated_at": "2026-12-23T09:17:45+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-23T05:33:28.872004+09:00",
+  "updated_at": "2026-12-23T08:43:04.587973+09:00",
   "source_files": 21,
   "pool_size": 462,
-  "count": 46,
+  "count": 45,
   "items": [
    {
-    "id": "news:ic536a4cd",
+    "id": "news:ib4c1a1e1",
     "date": "2026-12-23",
     "time": "",
-    "title": "[속보] 단국대·이화여대·경희대도 정족수 충족…'曺 탄핵규탄' 심야총회",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/448/0000659137",
-    "press": "TV조선",
-    "image": "https://imgnews.pstatic.net/image/origin/448/2026/12/23/659137.jpg?type=w1200",
-    "section": "more",
-    "score": 196.6,
-    "mentions": 31,
-    "entities": [],
+    "title": "[속보]이화여대·경희대·단국대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
+    "summary": "[속보] 이화여대·경희대·단국대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결…",
+    "url": "https://n.news.naver.com/article/016/0002740578",
+    "press": "헤럴드경제",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/7e/a17f77e2c32bee50.webp",
+    "section": "issue",
+    "score": 1323.0,
+    "mentions": 96,
+    "entities": [
+     "서울대",
+     "서강대",
+     "경희대",
+     "조희대"
+    ],
     "concepts": [
      "impeachment"
     ],
     "topics": [],
-    "related": []
+    "related": [],
+    "people": [
+     "wd-Q18733656"
+    ]
    },
    {
-    "id": "news:ic6b98c49",
+    "id": "news:i768b7ea6",
     "date": "2026-12-23",
     "time": "",
-    "title": "들불처럼 번지는 탄핵 규탄… 중앙대 이어 부산대·연세대까지",
+    "title": "서울대 등 ‘탄핵 규탄 결의’ 잇달아 가결…오늘 대학가 대규모 공동집회",
     "summary": "",
-    "url": "https://n.news.naver.com/article/005/0001892675",
-    "press": "국민일보",
-    "image": "https://imgnews.pstatic.net/image/origin/005/2026/12/22/1892675.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/056/0012318595",
+    "press": "KBS",
+    "image": "https://imgnews.pstatic.net/image/origin/056/2026/12/23/12318595.jpg?type=w1200",
     "section": "more",
-    "score": 182.4,
+    "score": 130.2,
     "mentions": 17,
     "entities": [],
     "concepts": [
@@ -48,17 +56,66 @@
     "related": []
    },
    {
-    "id": "news:ieb54c308",
+    "id": "news:i0a7f121a",
     "date": "2026-12-23",
     "time": "",
-    "title": "김민석 ‘대학가 반발’에 “언제든 논의하자”…탄핵 철회는 일축",
+    "title": "조희대 측 “국회 논리대로면 재판관 3명 탄핵해 헌재 기능 멈출 수도”",
     "summary": "",
-    "url": "https://n.news.naver.com/article/005/0001892696",
-    "press": "국민일보",
-    "image": "https://imgnews.pstatic.net/image/origin/005/2026/12/22/1892696.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/032/0003490588",
+    "press": "경향신문",
+    "image": "https://imgnews.pstatic.net/image/origin/032/2026/12/22/3490588.jpg?type=w1200",
     "section": "more",
-    "score": 80.5,
-    "mentions": 13,
+    "score": 90.9,
+    "mentions": 16,
+    "entities": [],
+    "concepts": [
+     "impeachment",
+     "constitutional"
+    ],
+    "topics": [],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:i01d08c9a",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "李 대통령, 조작 기소 특검보에 홍용호 임명…정원 8명 채워",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/366/0001213414",
+    "press": "조선비즈",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/21/PYH2026122110160001300_P2.jpg",
+    "section": "more",
+    "score": 89.7,
+    "mentions": 10,
+    "entities": [],
+    "concepts": [
+     "indictment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:625907",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ]
+   },
+   {
+    "id": "news:i2de7b088",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "이언주 \"더 늦기 전에 수습\", 민주 의총서 첫 '탄핵 철회론'",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/417/0001168877",
+    "press": "시대신문",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/04/13/PYH2026041305490001300_P2.jpg",
+    "section": "more",
+    "score": 53.7,
+    "mentions": 10,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -67,237 +124,67 @@
     "related": []
    },
    {
-    "id": "news:iacb14f61",
+    "id": "news:i38ffa7fa",
     "date": "2026-12-23",
     "time": "",
-    "title": "'투표록 위·변조' 선관위 공무원 3명 구속 심사",
+    "title": "국회 소추단, 曺 탄핵심판 증인 30여 명 신청…전·현직 대법관 포함",
     "summary": "",
-    "url": "https://www.yna.co.kr/view/AKR20261222061900004",
-    "press": "연합뉴스",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/22/PYH2026122214760001300_P2.jpg",
+    "url": "https://n.news.naver.com/article/656/0000196326",
+    "press": "대전일보",
+    "image": "https://t1.daumcdn.net/news/202612/23/yonhap/20261223084107854mxci.jpg",
     "section": "more",
-    "score": 54.6,
+    "score": 51.6,
     "mentions": 10,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i587aa232",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "‘투표록 조작’ 선관위 직원 1명 구속…2명은 기각",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdkZRWFZkZDNOeDJfemg3SkY5dVl0X1IxZ0NTMnhvaTZZNkxmd0VzZExMdU8yTDBucDFYWkplZEhRZWpkcEsyOFQ2MjdlU201SFd3SlFZSF9LT3FqMXdsMlRtblJhZC0xSVo1bXRtMkF6dXVBTVF4VGIzUkk3OVlmdDdLekdtTXM?oc=5",
+    "press": "조선일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/story/3f/3fcc96af1bff6afe6cf5b921fb842fa5e82d0bfcca9ecb2bdea2ab842b8804f4.webp",
+    "section": "more",
+    "score": 26.8,
+    "mentions": 6,
     "entities": [],
     "concepts": [
      "arrest"
     ],
     "topics": [],
     "related": [
-     "prec:622977",
-     "prec:623029"
+     "prec:626259",
+     "prec:630285",
+     "prec:626215"
     ]
    },
    {
-    "id": "news:i0a891f76",
+    "id": "news:i4940c591",
     "date": "2026-12-23",
     "time": "",
-    "title": "FLNG 기술유출 의혹 압수수색에 한화오션 측 '부인'",
+    "title": "중수청, 한화오션 압수수색…삼성重 이직 직원 기술유출 의혹(종합)",
     "summary": "",
-    "url": "https://n.news.naver.com/article/648/0000053727",
-    "press": "비즈워치",
-    "image": "https://imgnews.pstatic.net/image/origin/648/2026/12/22/53727.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/018/0006429302",
+    "press": "이데일리",
+    "image": "https://imgnews.pstatic.net/image/origin/018/2026/12/22/6429302.jpg?type=w1200",
     "section": "more",
-    "score": 51.0,
-    "mentions": 10,
+    "score": 19.8,
+    "mentions": 4,
     "entities": [],
     "concepts": [
      "search-seizure"
     ],
     "topics": [],
     "related": [
-     "prec:622921"
-    ]
-   },
-   {
-    "id": "news:ib5e875d5",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "김민석, '조희대 탄핵 규탄집회' 대학 총학에 \"진지하게 대화하겠다\"",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/055/0001412239",
-    "press": "SBS",
-    "image": "https://imgnews.pstatic.net/image/origin/055/2026/12/22/1412239.jpg?type=w1200",
-    "section": "more",
-    "score": 49.8,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:if7393b2a",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "[속보] 李대통령, '조작기소 특검' 8번째 특검보로 홍용호 변호사 임명",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/079/0004223022",
-    "press": "노컷뉴스",
-    "image": "https://imgnews.pstatic.net/image/origin/079/2026/12/22/4223022.jpg?type=w1200",
-    "section": "more",
-    "score": 45.0,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "indictment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
-    ]
-   },
-   {
-    "id": "news:i602a88f2",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "거세지는 대학가 함성에도 침묵하는 李, '탄핵 정국 딜레마'",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/469/0000973061",
-    "press": "한국일보",
-    "image": "https://imgnews.pstatic.net/image/origin/469/2026/12/23/973061.jpg?type=w1200",
-    "section": "more",
-    "score": 41.2,
-    "mentions": 11,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i41b13b16",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "前 국힘 의원 110명 \"탄핵 철회·한준호 파면…당은 대통합해야\"",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/421/0009358652",
-    "press": "뉴스1",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/22/PYH2026122202250001300_P2.jpg",
-    "section": "more",
-    "score": 38.0,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i303997b1",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "이언주 \"'조희대 탄핵' 당론 반대하다 넘어간 점 반성… 용기 부족했다\"",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/082/0001412891",
-    "press": "부산일보",
-    "image": "https://imgnews.pstatic.net/image/origin/082/2026/12/22/1412891.jpg?type=w1200",
-    "section": "more",
-    "score": 35.5,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:idae21cda",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "중수청, 한준호 행안장관 고발 사건 모두 경찰에 이첩",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/032/0003490655",
-    "press": "경향신문",
-    "image": "https://pimg.mk.co.kr/news/cms/202612/22/news-p.v1.20261125.832b290ea07c4e679a46e981e6ee05c2_R.jpg",
-    "section": "more",
-    "score": 34.5,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "accusation"
-    ],
-    "topics": [],
-    "related": [
-     "bill:2224074"
-    ]
-   },
-   {
-    "id": "news:i5cbcb457",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "인사·탄핵 역풍에 트럼프 청구서까지… 추락한 민심 반등 시킬 묘수 안 보여",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/022/0004184729",
-    "press": "세계일보",
-    "image": "https://pimg.mk.co.kr/news/cms/202612/19/rcv.YNA.20261219.PGT20261219035901009_R.jpg",
-    "section": "more",
-    "score": 25.4,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i47ca4c25",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "‘양육비 1억여원 미지급’ 김동성, 2심서 집행유예",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/023/0004016922",
-    "press": "조선일보",
-    "image": "https://imgnews.pstatic.net/image/origin/023/2026/12/22/4016922.jpg?type=w1200",
-    "section": "more",
-    "score": 23.7,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "appeal",
-     "probation"
-    ],
-    "topics": [
-     "child-support"
-    ],
-    "related": [
-     "prec:624879",
-     "prec:624961",
-     "prec:623839",
-     "prec:622245"
-    ]
-   },
-   {
-    "id": "news:id8be4503",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "검찰총장 대행 \"MBK 김병주 기소권고 의견 존중해 처리\"",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/422/0000938902",
-    "press": "연합뉴스TV",
-    "image": "https://imgnews.pstatic.net/image/origin/422/2026/12/22/938902.jpg?type=w1200",
-    "section": "more",
-    "score": 20.1,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "indictment"
-    ],
-    "topics": [],
-    "related": [
-     "prec:623017",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
+     "prec:626259",
+     "prec:630285"
     ]
    },
    {
@@ -311,7 +198,7 @@
     "image": "https://img.yna.co.kr/photo/cms/2024/02/07/72/PCM20240207000172990_P2.jpg",
     "section": "more",
     "score": 18.8,
-    "mentions": 4,
+    "mentions": 5,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -320,39 +207,52 @@
     "related": []
    },
    {
-    "id": "news:ibab3bc36",
+    "id": "news:iaa71f57a",
     "date": "2026-12-23",
     "time": "",
-    "title": "헌재 재판소원 시행 9개월 만에 오늘 첫 선고…사법부 촉각",
+    "title": "\"탄핵할 사유인가\" \"조희대는 무엇을 했나\"…서울대생 2410명의 밤",
     "summary": "",
-    "url": "https://n.news.naver.com/article/001/0016515353",
-    "press": "연합뉴스",
-    "image": "https://imgnews.pstatic.net/image/origin/001/2026/12/23/16515353.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/586/0000144925",
+    "press": "시사저널",
+    "image": "https://imgnews.pstatic.net/image/origin/586/2026/12/23/144925.jpg?type=w1200",
     "section": "more",
-    "score": 18.0,
+    "score": 12.6,
+    "mentions": 12,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i1cd96747",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "기업 워크아웃제 연장법, 본회의 상정…국힘 '曺탄핵 반대' 필버(종합)",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261222123351001",
+    "press": "연합뉴스",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/22/PYH2026122217780001300_P2.jpg",
+    "section": "more",
+    "score": 12.6,
     "mentions": 5,
     "entities": [],
     "concepts": [
-     "sentence",
-     "constitutional"
+     "impeachment"
     ],
     "topics": [],
-    "related": [
-     "prec:624315",
-     "detc:209461",
-     "detc:209459",
-     "detc:209397"
-    ]
+    "related": []
    },
    {
-    "id": "news:서울대도대법원장탄핵규탄결의안통과이",
+    "id": "news:단국대이화여대도학생총회개회대법원장",
     "date": "2026-12-23",
-    "time": "2026-12-23T01:17:00+09:00",
-    "title": "서울대도 ‘대법원장 탄핵 규탄’ 결의안 통과…이대 등도 밤새 논의중",
+    "time": "2026-12-23T00:13:00+09:00",
+    "title": "단국대·이화여대도 학생총회 개회... 대법원장 탄핵 규탄 논의",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1vVjQxRTMtRk9ZLXZtQV9tbTRiRWJ1TndOYjd3UEdMQ3dDeVgybVZjZ1dxTmVjVVBKNGxXRVVmdTN0amtwNWNpa3JuOXU5T3VyQmFCX2p2TmU2UDI4cHNxNXlQcndLaXpSSFh2d2hqVXR0QQ?oc=5",
-    "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/7f/70221248368444ea.webp",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOUVVcEd2QUlnZjNTQk1RYXhyTk8xX2JUenRWSHRhZnR6VlppZ3l2cFFieDVlUWdjNnQ3WHNDY2ROMktHdWZFRlBYYkk1MmM4ZlBZdWtTbDhEYWZQMmxwYUNVbUc3VFhRQ0NfVHk0ZW9KUTdBTC1HZzlDOGIwcTRjOXZOUVB0cWtDOE55MmVnLWI?oc=5",
+    "press": "조선일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/7e/a17f77e2c32bee50.webp",
     "section": "주요",
     "score": 0.0,
     "mentions": 5,
@@ -364,14 +264,14 @@
     "related": []
    },
    {
-    "id": "news:총학선거도관심없던대학생들왜대법원장",
+    "id": "news:오늘대법원장탄핵규탄대학생총궐기오후",
     "date": "2026-12-23",
     "time": "",
-    "title": "'총학 선거'도 관심 없던 대학생들, 왜 '대법원장 탄핵'에 폭발하나",
+    "title": "오늘 '대법원장 탄핵 규탄' 대학생 총궐기…오후 2~9시 연세로 일대 교통통제(종합)",
     "summary": "",
-    "url": "https://v.daum.net/v/20261223050642557",
+    "url": "https://v.daum.net/v/20261223082508447",
     "press": "뉴시스",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/2a/5508f29d004e431e.webp",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/76/aa4643b8cfb95170.webp",
     "section": "주요",
     "score": 0.0,
     "mentions": 1,
@@ -383,17 +283,17 @@
     "related": []
    },
    {
-    "id": "news:이언주의총서첫탄핵철회與강경파그만하",
+    "id": "news:국회측曺탄핵심판에한덕수증인신청32",
     "date": "2026-12-23",
-    "time": "2026-12-22T21:42:00+09:00",
-    "title": "이언주, 의총서 첫 \"탄핵 철회\"… 與 강경파 \"그만하라\" 제지했다",
+    "time": "2026-12-23T08:39:14+09:00",
+    "title": "국회측, 曺탄핵심판에 한덕수 증인 신청…32명 중 26명 전현직 법관",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQkxrUHlYaTVfTjk1NURSRmpRUGlmUDBDTWtFQUhBMmh3MmtweWJXY1NNVE9FTS1Ld2twUzhyUVNZS0lJTmRRRmduS0Njb09hXzhkeDhvM1ZDeS1YcjBhWUJxSWlseEl4X3YzUlh0cVp1YXlkTElOYmd2TnJtMEVRT0ozTjFFdw?oc=5",
-    "press": "조선일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/ea/bbb548018f24477e.webp",
+    "url": "https://www.yna.co.kr/view/AKR20261223023400004",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/6e/15b3f30fbe5cd6bf.webp",
     "section": "주요",
     "score": 0.0,
-    "mentions": 5,
+    "mentions": 1,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -402,36 +302,33 @@
     "related": []
    },
    {
-    "id": "news:투표록조작선관위직원1명구속이번에도",
+    "id": "news:기촉법필버서탄핵공방오늘오후본회의표",
     "date": "2026-12-23",
-    "time": "2026-12-22T22:56:00+09:00",
-    "title": "[속보]‘투표록 조작’ 선관위 직원 1명 구속…이번에도 2명은 기각",
+    "time": "",
+    "title": "기촉법 필버서 '탄핵 공방'…오늘 오후 본회의 표결(종합2보)",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90RVhEaW5SVmk1SVhXMktUNE5jQ09MTy04RzdzVmR0V2ZjVzd0bnFoeUFzVVRMSEo4X05MUjU1ZUNheGsxeDVZUEY2UmNOaTEzQkxQTjZTYnVpZ9IBX0FVX3lxTE1NVTRrdS1vTGlSV1gtd2toZ3A5Sy1YYXpEOXZSYnhBYmgtTHAwSTlMQVVpT08xYmg5bGRHQ1RQcVNoZUVYZ1BHd3NJWnVMQV92aWd0WWZESjE0Wkc5MTQw?oc=5",
-    "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8b/6ae708e3bc23d90c.webp",
+    "url": "https://v.daum.net/v/20261223082019324",
+    "press": "뉴스1",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/20/4aa23ccd226ba9ea.webp",
     "section": "주요",
     "score": 0.0,
-    "mentions": 5,
+    "mentions": 1,
     "entities": [],
     "concepts": [
-     "arrest"
+     "impeachment"
     ],
     "topics": [],
-    "related": [
-     "prec:622977",
-     "prec:623029"
-    ]
+    "related": []
    },
    {
-    "id": "news:서강대도조희대탄핵논의학생총회개의",
+    "id": "news:서울대도대법원장탄핵규탄결의안통과이",
     "date": "2026-12-23",
-    "time": "2026-12-22T21:59:00+09:00",
-    "title": "[속보] 서강대도 ‘조희대 탄핵 논의’ 학생총회 개의",
+    "time": "2026-12-23T01:17:00+09:00",
+    "title": "서울대도 ‘대법원장 탄핵 규탄’ 결의안 통과…이대 등도 밤새 논의중",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ncjRzOW54al9MTGVvZXhsTVRPZHlnZ1J0Wjd6ZktPa0VQQWQyTDJ5a1c0X1QzRlU5WmotQUlHR0dfeEh3a0tqbFNPeWxzU0V1bWtidnVsN0lXVWxRYUc5VlpZMldZR3dYb1h5UFBra1ltQQ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1vVjQxRTMtRk9ZLXZtQV9tbTRiRWJ1TndOYjd3UEdMQ3dDeVgybVZjZ1dxTmVjVVBKNGxXRVVmdTN0amtwNWNpa3JuOXU5T3VyQmFCX2p2TmU2UDI4cHNxNXlQcndLaXpSSFh2d2hqVXR0QQ?oc=5",
     "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/06/16e0417c8cc1434e.webp",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/7f/70221248368444ea.webp",
     "section": "정치",
     "score": 0.0,
     "mentions": 5,
@@ -443,45 +340,123 @@
     "related": []
    },
    {
-    "id": "news:투표록조작선관위직원1명구속2명은기",
+    "id": "news:서울대서강대이어경희대단국대도曺탄핵",
     "date": "2026-12-23",
-    "time": "2026-12-22T23:36:00+09:00",
-    "title": "‘투표록 조작’ 선관위 직원 1명 구속…2명은 기각",
+    "time": "2026-12-23T04:07:33+09:00",
+    "title": "서울대·서강대 이어 경희대·단국대도 曺탄핵소추 규탄 결의(종합2보)",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdkZRWFZkZDNOeDJfemg3SkY5dVl0X1IxZ0NTMnhvaTZZNkxmd0VzZExMdU8yTDBucDFYWkplZEhRZWpkcEsyOFQ2MjdlU201SFd3SlFZSF9LT3FqMXdsMlRtblJhZC0xSVo1bXRtMkF6dXVBTVF4VGIzUkk3OVlmdDdLekdtTXM?oc=5",
-    "press": "조선일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/8b/6ae708e3bc23d90c.webp",
+    "url": "https://www.yna.co.kr/view/AKR20261222181552004",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/66/456765b957661fd0.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:與의총서조희대탄핵철회첫목소리강경파",
+    "date": "2026-12-23",
+    "time": "2026-12-23T04:30:00+09:00",
+    "title": "與 의총서 “조희대 탄핵 철회” 첫 목소리… 강경파 “혼연일체 돼야”",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9idVdPZXlQVHpUNW5ZSVUxOWdzSDNxUWp6U0Jkd05fRjRTLWwtOGk4RWZUMm5FYlI0Ri1CNjNXOWNBNDFaaWVGOVNfRE9DY211azIyUGh2a0pHS19PVGt4czBxTFIzX3FLemhaczgtZlBRWUUzTmJN0gFmQVVfeXFMTWF6MDFwam5KWUdyQjU5VDAwUUJiaFpfUVhCd1pvNjI1bm5XeTlpMFRVX1Z2V3FVaThmMWRvdk13NjdSbVhVNUtOWWlPeEt6UE10N1FDOHVEd1RCUzY5WHNHVW9PQlVR?oc=5",
+    "press": "동아일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/01/20d0f157ba762ad3.webp",
     "section": "정치",
     "score": 0.0,
     "mentions": 5,
     "entities": [],
     "concepts": [
-     "arrest"
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:경희대학생총회서대법원장탄핵소추규탄",
+    "date": "2026-12-23",
+    "time": "2026-12-23T01:49:25+09:00",
+    "title": "[속보] 경희대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261223002400004",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/74/3a178b487030969a.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:서울대서강대학생총회서曺탄핵소추규탄",
+    "date": "2026-12-23",
+    "time": "2026-12-23T00:24:21+09:00",
+    "title": "서울대·서강대 학생총회서 曺탄핵소추 규탄 결의안 가결(종합)",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261222181551004",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/66/456765b957661fd0.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:20대20%30대23%대학생들국회",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "20대 20%, 30대 23%… 대학생들 국회로 향하는데, 대통령은 탄핵에 말이 없다",
+    "summary": "",
+    "url": "https://v.daum.net/v/20261223082502440",
+    "press": "JIBS",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/e2/18f34a07189dfc05.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:마라도나사망책임의료진6명전원유죄주",
+    "date": "2026-12-23",
+    "time": "2026-12-23T03:32:58+09:00",
+    "title": "마라도나 사망 책임 의료진 6명 전원 유죄…주치의 징역 10년",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261223004300087",
+    "press": "연합뉴스",
+    "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/23/AKR20261223004300087_06_i_P2.jpg",
+    "section": "세계",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "sentence"
     ],
     "topics": [],
     "related": [
-     "prec:622977",
-     "prec:623029"
+     "prec:626263",
+     "expc:344367",
+     "expc:344347",
+     "expc:344369"
     ]
-   },
-   {
-    "id": "news:국회측조희대탄핵심판증인신청‥이흥구",
-    "date": "2026-12-23",
-    "time": "2026-12-22T18:58:40+09:00",
-    "title": "[단독] 국회 측, 조희대 탄핵심판 증인 신청‥이흥구·오경미 등 전현직 대법관 포함",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAxVjFLWVdxTlRMeTNGRUh4N2NTY0NRazY1MUxlbHUtRlpHYWtSdm43SVhnWUxxcENWbFY0cnNheEtYNWlLOFhhM0dHMEdSSGkxdElJS1VLSnNBbjh1ZTZmVThVZWZOTFV0cjk3XzEyTXhtZUtBS2lqZdIBeEFVX3lxTFBBcjVkUEQwdlQtNnB4MVFXaFphM29DcHVfVjhiREcwb0F1a2hjektHQi11Y18tR21rY2ZTS1ZyeXBFT09KUk5KZkVFb09BNUk3bVRhemNHVmN5aFdaNGx5X1lieWp6QmVzZ0ZObnJUay1LWGd1WHVPdQ?oc=5",
-    "press": "MBC 뉴스",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/da/e06a8b5b7e92054e.webp",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
    },
    {
     "id": "news:i5a6e13b8",
@@ -536,10 +511,10 @@
      "divorce"
     ],
     "related": [
-     "prec:623713",
-     "prec:624317",
+     "prec:626259",
      "prec:624907",
-     "prec:624943"
+     "prec:625907",
+     "prec:625901"
     ]
    },
    {
@@ -595,10 +570,10 @@
     ],
     "topics": [],
     "related": [
+     "prec:626203",
      "prec:624879",
      "prec:624961",
-     "prec:623839",
-     "prec:622989"
+     "prec:626259"
     ]
    },
    {
@@ -623,10 +598,10 @@
      "assault"
     ],
     "related": [
+     "prec:626203",
      "prec:624879",
      "prec:624961",
-     "prec:623839",
-     "prec:623713"
+     "prec:626263"
     ]
    },
    {
@@ -650,8 +625,7 @@
     ],
     "topics": [],
     "related": [
-     "prec:623713",
-     "prec:622245"
+     "prec:626263"
     ]
    },
    {
@@ -703,8 +677,8 @@
     ],
     "topics": [],
     "related": [
-     "prec:623017",
-     "prec:624315",
+     "prec:626263",
+     "prec:625907",
      "detc:209433",
      "detc:209435"
     ]
@@ -810,8 +784,9 @@
      "traffic"
     ],
     "related": [
-     "prec:622977",
-     "prec:623029"
+     "prec:626259",
+     "prec:630285",
+     "prec:626215"
     ]
    },
    {
@@ -889,10 +864,10 @@
     ],
     "topics": [],
     "related": [
-     "prec:624315",
-     "prec:623069",
+     "prec:626263",
      "expc:344367",
-     "expc:344347"
+     "expc:344347",
+     "expc:344369"
     ]
    },
    {
@@ -944,8 +919,10 @@
     ],
     "topics": [],
     "related": [
-     "prec:622977",
-     "prec:623029"
+     "prec:626259",
+     "prec:625891",
+     "prec:630285",
+     "prec:626215"
     ]
    },
    {
@@ -970,7 +947,7 @@
     ],
     "topics": [],
     "related": [
-     "prec:623017",
+     "prec:625907",
      "detc:209433",
      "detc:209435",
      "detc:209443"
@@ -1003,10 +980,10 @@
      "defamation"
     ],
     "related": [
-     "prec:622251",
-     "prec:623017",
-     "prec:624315",
-     "detc:209433"
+     "prec:626259",
+     "prec:625419",
+     "prec:630285",
+     "prec:626215"
     ]
    },
    {
@@ -1083,10 +1060,10 @@
     ],
     "topics": [],
     "related": [
+     "prec:626203",
      "prec:624879",
      "prec:624961",
-     "prec:623839",
-     "prec:624315"
+     "prec:626263"
     ],
     "people": [
      "wd-Q16090635",
@@ -1115,8 +1092,9 @@
     ],
     "topics": [],
     "related": [
-     "prec:622977",
-     "prec:623029"
+     "prec:626259",
+     "prec:630285",
+     "prec:626215"
     ]
    }
   ]
@@ -1124,7 +1102,7 @@
  "people": {
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
-  "source": "local:people/data/qid_labels.json",
+  "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
   "count": 6,
   "items": [
    {
@@ -1136,6 +1114,7 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
+     "news:ib4c1a1e1",
      "news:i5a6e13b8",
      "news:ibe8be4d5",
      "news:i20fbf777",
@@ -1154,9 +1133,9 @@
    {
     "id": "wd-Q16090635",
     "name": "윤석열",
-    "role": "검사, 변호사",
-    "org": "국민의힘",
-    "category": "정계·관료",
+    "role": "대한민국의 제20대 대통령",
+    "org": "",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Korea_President_Yoon_Suk_Yeol_portrait.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q16090635",
     "news": [
@@ -1172,9 +1151,9 @@
    {
     "id": "wd-Q12612463",
     "name": "이재명",
-    "role": "변호사, 정치인",
-    "org": "청와대",
-    "category": "정계·관료",
+    "role": "대한민국의 제21대 대통령",
+    "org": "",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12612463",
     "news": [
@@ -1189,7 +1168,7 @@
     "name": "곽상언",
     "role": "정치인, 변호사",
     "org": "더불어민주당",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B3%BD%EC%83%81%EC%96%B8.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q125449658",
     "news": [
@@ -1204,7 +1183,7 @@
     "name": "노무현",
     "role": "판사, 변호사",
     "org": "새정치국민회의",
-    "category": "글로벌 인물",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Roh_Moo-hyun_presidential_portrait.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q14345",
     "news": [
@@ -1219,7 +1198,7 @@
     "name": "김용현",
     "role": "군인, 정치인",
     "org": "",
-    "category": "정계·관료",
+    "category": "정치·행정",
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Yong-hyun_%28_%EA%B9%80%EC%9A%A9%ED%98%84_%29_%282024%29_%28cropped%29.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q113490128",
     "news": [
@@ -1234,8 +1213,8 @@
  },
  "insu": {
   "source": [
-   "local:insu/data/claim_examination_matrix.json",
-   "local:insu/data/insu_live_intel.json"
+   "https://pyw31337.github.io/insu/data/claim_examination_matrix.json",
+   "https://pyw31337.github.io/insu/data/insu_live_intel.json"
   ],
   "scenario_count": 16,
   "scenarios": [
@@ -1731,126 +1710,126 @@
  },
  "topic_counts": {
   "jeonse-fraud": {
-   "prec": 4,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 25,
    "news": 0
   },
   "deposit": {
-   "prec": 6,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 25,
    "news": 0
   },
   "wages": {
-   "prec": 3,
+   "prec": 7,
    "detc": 0,
    "expc": 2,
    "bill": 29,
    "news": 0
   },
   "divorce": {
-   "prec": 5,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 0,
    "news": 1
   },
   "drunk-driving": {
-   "prec": 2,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 0,
    "news": 0
   },
   "traffic": {
-   "prec": 21,
+   "prec": 25,
    "detc": 1,
    "expc": 5,
-   "bill": 60,
+   "bill": 63,
    "news": 1
   },
   "contract-fraud": {
-   "prec": 20,
+   "prec": 24,
    "detc": 1,
    "expc": 4,
    "bill": 28,
    "news": 0
   },
   "loan": {
-   "prec": 1,
+   "prec": 2,
    "detc": 0,
    "expc": 0,
    "bill": 0,
    "news": 0
   },
   "inheritance": {
-   "prec": 9,
+   "prec": 4,
    "detc": 2,
    "expc": 5,
-   "bill": 0,
+   "bill": 1,
    "news": 0
   },
   "dismissal": {
-   "prec": 4,
+   "prec": 7,
    "detc": 1,
    "expc": 2,
    "bill": 6,
    "news": 0
   },
   "phishing": {
-   "prec": 1,
+   "prec": 0,
    "detc": 0,
    "expc": 0,
    "bill": 1,
    "news": 0
   },
   "assault": {
-   "prec": 3,
+   "prec": 5,
    "detc": 0,
    "expc": 0,
    "bill": 0,
    "news": 1
   },
   "commercial-lease": {
-   "prec": 5,
+   "prec": 3,
    "detc": 0,
    "expc": 0,
    "bill": 7,
    "news": 0
   },
   "noise": {
-   "prec": 0,
+   "prec": 2,
    "detc": 0,
    "expc": 6,
-   "bill": 2,
+   "bill": 3,
    "news": 0
   },
   "defamation": {
-   "prec": 3,
-   "detc": 0,
-   "expc": 0,
-   "bill": 1,
-   "news": 1
-  },
-  "insurance": {
-   "prec": 7,
-   "detc": 1,
-   "expc": 2,
-   "bill": 56,
-   "news": 0
-  },
-  "child-support": {
    "prec": 2,
    "detc": 0,
    "expc": 0,
-   "bill": 0,
+   "bill": 2,
    "news": 1
   },
+  "insurance": {
+   "prec": 11,
+   "detc": 1,
+   "expc": 2,
+   "bill": 58,
+   "news": 0
+  },
+  "child-support": {
+   "prec": 3,
+   "detc": 0,
+   "expc": 0,
+   "bill": 0,
+   "news": 0
+  },
   "stalking": {
-   "prec": 0,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 6,
@@ -1864,7 +1843,7 @@
    "news": 0
   },
   "school-violence": {
-   "prec": 0,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 2,
@@ -1885,14 +1864,14 @@
    "news": 0
   },
   "debt-relief": {
-   "prec": 2,
+   "prec": 4,
    "detc": 0,
    "expc": 0,
    "bill": 0,
    "news": 0
   },
   "refund": {
-   "prec": 1,
+   "prec": 0,
    "detc": 0,
    "expc": 0,
    "bill": 4,
@@ -1906,14 +1885,14 @@
    "news": 0
   },
   "industrial-accident": {
-   "prec": 1,
+   "prec": 5,
    "detc": 0,
    "expc": 0,
    "bill": 1,
    "news": 0
   },
   "workplace-bullying": {
-   "prec": 0,
+   "prec": 1,
    "detc": 0,
    "expc": 0,
    "bill": 0,
@@ -1927,21 +1906,21 @@
    "news": 0
   },
   "privacy": {
-   "prec": 2,
+   "prec": 0,
    "detc": 0,
    "expc": 0,
    "bill": 4,
    "news": 0
   },
   "admin-disposition": {
-   "prec": 0,
+   "prec": 2,
    "detc": 0,
    "expc": 0,
    "bill": 0,
    "news": 0
   },
   "tax-appeal": {
-   "prec": 11,
+   "prec": 13,
    "detc": 0,
    "expc": 0,
    "bill": 0,

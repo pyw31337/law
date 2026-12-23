@@ -1,26 +1,35 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "law-20261222T015942Z",
-  "observed_at": "2026-12-22T01:59:42.334812+00:00",
+  "run_id": "law-20261223T001806Z",
+  "observed_at": "2026-12-23T00:18:06.887930+00:00",
   "service_id": "law",
   "source": "open.assembly.go.kr(news:politicians) + law.go.kr(news:legal) + legislation.gov.uk",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 2492,
-      "external_fetched": 2492,
+      "ok": 2711,
+      "external_fetched": 2711,
       "ledger_verified": 6,
       "artifact": true
     },
     "analyze": {
       "status": "success",
-      "ok": 3280,
+      "ok": 3574,
       "detail": "Domain classification & FTS5 SQLite index"
     },
     "quality": {
       "status": "success",
       "quality_issue_count": 0,
-      "detail": "Official bill_id / law.go.kr seq provenance separated from curated_seed"
+      "checked": 21733,
+      "issues": {
+        "civil_with_crime_words": 0,
+        "civil_with_sentence": 0,
+        "empty_headline": 0,
+        "unreadable_file": 0,
+        "topic_law_mismatch": 0
+      },
+      "topic_law_mismatch": [],
+      "detail": "판례 상세 파일을 열어 센 표기 오류(민사·행정에 붙은 혐의·피고인·형량, 빈 제목, 깨진 파일)"
     },
     "publish": {
       "status": "success",
@@ -28,25 +37,25 @@
     }
   },
   "counts": {
-    "records": 2492,
-    "external_fetched": 2492,
+    "records": 2711,
+    "external_fetched": 2711,
     "assembly_bills_live": 0,
-    "assembly_archive_verified": 22021,
-    "assembly_bills_changed": 410,
-    "assembly_latest_propose_dt": "2026-12-21",
-    "assembly_bills_retained": 808,
+    "assembly_archive_verified": 22096,
+    "assembly_bills_changed": 469,
+    "assembly_latest_propose_dt": "2026-12-22",
+    "assembly_bills_retained": 883,
     "assembly_attempt_status": "mirrored",
-    "lawgo_recent_synced": 2472,
-    "lawgo_archive_total": 82185,
+    "lawgo_recent_synced": 2691,
+    "lawgo_archive_total": 137918,
     "uk_feed_records": 20,
     "curated_seed": 6,
-    "published_total": 1014,
-    "increment": 0
+    "published_total": 1089,
+    "increment": 219
   },
   "artifacts": {
-    "raw_uk": "e05314e208302826429695292fb9888fd9c185dc990a6865cd6167085112e8df",
-    "bills_live": "5ca739209f77cd3b7fad0ac92f392ebef07a454ab528e16aa873f1285bbe5f21",
-    "lawgo_live": "8a78b2f27b3653463f552a797ca7b59738e34d9dfc2dbc8059fcf6fc66762221"
+    "raw_uk": "9cce1f43e5fd0a6034bbfd85fbc8494a55eaa4575196c57b197feffb12693ff3",
+    "bills_live": "1d304edb86a8d6a2a963ed8fa0b93fd31eaf7844d5f423428bd0df8b288555a3",
+    "lawgo_live": "2ec917daa2f5455bddbc4d6a3fdf85571d91ebdda91d1a5e66e9dbb46b9c5768"
   },
   "note": "Korean National Assembly 22nd bills mirrored from NewsBoard & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference."
 }

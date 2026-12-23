@@ -4,15 +4,15 @@
     "catalog": 35422
   },
   "page_detc": {
-    "page": 284,
+    "page": 287,
     "catalog": 38795
   },
   "page_expc": {
-    "page": 82,
+    "page": 90,
     "catalog": 9009
   },
   "page_prec": {
-    "page": 582,
+    "page": 602,
     "catalog": 176417
   },
   "statutes": {
@@ -408,9 +408,9 @@
     }
   },
   "progress": {
-    "target": "decc",
-    "page": 262,
-    "at": "2026-12-22T10:13:07+09:00"
+    "target": "expc",
+    "page": 90,
+    "at": "2026-12-23T08:53:34+09:00"
   },
   "detail_done_prec": [],
   "detail_done_detc": [
@@ -553,7 +553,17 @@
     "detc:209349",
     "detc:209275",
     "detc:209283",
-    "detc:209277"
+    "detc:209277",
+    "detc:209323",
+    "detc:209287",
+    "detc:209269",
+    "detc:209321",
+    "detc:209293",
+    "detc:209289",
+    "detc:209341",
+    "detc:209337",
+    "detc:209261",
+    "detc:209333"
   ],
   "detail_done_expc": [
     "expc:344467",
@@ -695,7 +705,13 @@
     "expc:343823",
     "expc:343837",
     "expc:343843",
-    "expc:343839"
+    "expc:343839",
+    "expc:343847",
+    "expc:343819",
+    "expc:343767",
+    "expc:343773",
+    "expc:343769",
+    "expc:343765"
   ],
   "detail_done_decc": [
     "decc:274101",
@@ -840,52 +856,55 @@
     "decc:273913"
   ],
   "last_run": {
-    "at": "2026-12-22T10:06:33+09:00",
+    "at": "2026-12-23T08:38:04+09:00",
     "targets": {
       "prec": {
         "pages": 20,
-        "inserted": 0,
-        "refreshed": 2200,
-        "in_db": 176205,
+        "inserted": 1,
+        "refreshed": 2199,
+        "in_db": 176287,
         "catalog": 176417,
         "details": 0
       },
       "detc": {
-        "pages": 20,
+        "pages": 3,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 300,
         "in_db": 38795,
         "catalog": 38795,
         "details": 10
       },
       "expc": {
-        "pages": 20,
+        "pages": 8,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 1000,
         "in_db": 9010,
         "catalog": 9009,
-        "details": 10
+        "details": 6
       },
       "decc": {
-        "pages": 20,
-        "inserted": 12,
-        "refreshed": 2188,
-        "in_db": 35365,
+        "pages": 0,
+        "inserted": 0,
+        "refreshed": 0,
+        "in_db": 35422,
         "catalog": 35422,
-        "details": 10
+        "details": 0
       }
     },
-    "classified": 12,
-    "total_rows": 259375
+    "classified": 82,
+    "stopped": "circuit_breaker",
+    "total_rows": 259514
   },
   "detail_analysis": {
-    "at": "2026-12-22T10:14:14+09:00",
+    "at": "2026-12-23T08:59:24+09:00",
     "last_scope": "auto",
     "last_rows": 700,
-    "last_saved": 195,
-    "last_missing": 505,
-    "total_analysed": 22034,
-    "blocks_written": 18
+    "last_saved": 344,
+    "last_missing": 16,
+    "total_analysed": 22378,
+    "blocks_written": 22,
+    "last_failed": 8,
+    "last_skipped": 332
   },
   "detail_missing": [
     "prec:213216",
@@ -932,15 +951,15 @@
     "prec:358682",
     "prec:358824",
     "prec:358826",
-    "prec:423792",
-    "prec:423796",
     "prec:499123",
     "prec:499157",
     "prec:499163",
     "prec:600081",
     "prec:600481",
     "prec:600589",
+    "prec:600593",
     "prec:600595",
+    "prec:600601",
     "prec:600649",
     "prec:602703",
     "prec:603467",
@@ -1102,6 +1121,7 @@
     "prec:606585",
     "prec:606591",
     "prec:606597",
+    "prec:606601",
     "prec:606603",
     "prec:606669",
     "prec:606671",
@@ -2859,7 +2879,6 @@
     "prec:616669",
     "prec:616671",
     "prec:616673",
-    "prec:616675",
     "prec:616677",
     "prec:616679",
     "prec:616681",
@@ -3433,7 +3452,6 @@
     "prec:618459",
     "prec:618461",
     "prec:618463",
-    "prec:618483",
     "prec:618579",
     "prec:618581",
     "prec:618583",
@@ -3621,10 +3639,6 @@
     "prec:619191",
     "prec:619193",
     "prec:619195",
-    "prec:619397",
-    "prec:619445",
-    "prec:619451",
-    "prec:619495",
     "prec:619571",
     "prec:619573",
     "prec:619575",
@@ -5329,5 +5343,16 @@
     "prec:630471",
     "prec:630491",
     "prec:630493"
-  ]
+  ],
+  "detail_missing_verified": true,
+  "detail_failures": {
+    "prec:424018": 1,
+    "prec:616675": 1,
+    "prec:626233": 1,
+    "prec:626235": 1,
+    "prec:626247": 1,
+    "prec:626303": 1,
+    "prec:626313": 1,
+    "prec:630201": 1
+  }
 }
