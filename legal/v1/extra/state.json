@@ -1,16 +1,16 @@
 {
  "nlrc": {
-  "listed": 46603,
+  "listed": 46647,
   "checked": 46603,
   "with_text": 46527,
-  "official": 46603,
+  "official": 46647,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
  "ftc": {
   "listed": 8351,
-  "checked": 5343,
-  "with_text": 5339,
+  "checked": 8351,
+  "with_text": 8347,
   "official": 8351,
   "page": 85,
   "complete": "2026-12-22T14:17:19+09:00"
@@ -105,24 +105,24 @@
  },
  "kmstSpecialDecc": {
   "listed": 13966,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 198,
+  "with_text": 198,
   "official": 13966,
   "page": 145,
   "complete": "2026-12-22T15:21:39+09:00"
  },
  "ttSpecialDecc": {
-  "listed": 141956,
+  "listed": 141961,
   "checked": 141956,
   "with_text": 141895,
-  "official": 141956,
+  "official": 141961,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-23T12:23:35+09:00",
+  "at": "2026-12-23T15:26:26+09:00",
   "list": {
-   "nlrc": 0,
+   "nlrc": 44,
    "ftc": 0,
    "ppc": 0,
    "nhrck": 0,
@@ -140,7 +140,7 @@
    "ordinbyl": 0,
    "admrul": 0,
    "kmstSpecialDecc": 0,
-   "ttSpecialDecc": 0
+   "ttSpecialDecc": 5
   },
   "text": {
    "oclt": 0,
@@ -153,10 +153,11 @@
    "iaciac": 0,
    "nhrck": 0,
    "ppc": 0,
-   "ftc": 2198
+   "ftc": 3008,
+   "kmstSpecialDecc": 198
   },
   "stopped": "시간 예산 소진",
-  "calls": 2306
+  "calls": 3453
  },
  "licbyl": {
   "official": 40154,
@@ -178,7 +179,7 @@
   "listed": 162769,
   "checked": 0,
   "with_text": 0,
-  "official": 162676,
+  "official": 162657,
   "page": 1633,
   "complete": "2026-12-22T14:42:22+09:00"
  },
