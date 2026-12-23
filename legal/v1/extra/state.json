@@ -1,25 +1,25 @@
 {
  "nlrc": {
   "listed": 46603,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 46603,
+  "with_text": 46527,
   "official": 46603,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
  "ftc": {
-  "listed": 8345,
-  "checked": 1483,
-  "with_text": 1479,
-  "official": 8345,
+  "listed": 8351,
+  "checked": 3145,
+  "with_text": 3141,
+  "official": 8351,
   "page": 85,
   "complete": "2026-12-22T14:17:19+09:00"
  },
  "ppc": {
-  "listed": 4365,
-  "checked": 4365,
-  "with_text": 4362,
-  "official": 4365,
+  "listed": 4369,
+  "checked": 4369,
+  "with_text": 4366,
+  "official": 4369,
   "page": 49,
   "complete": "2026-12-22T14:17:29+09:00"
  },
@@ -64,10 +64,10 @@
   "complete": "2026-12-22T14:17:48+09:00"
  },
  "acr": {
-  "listed": 683,
-  "checked": 683,
-  "with_text": 683,
-  "official": 683,
+  "listed": 684,
+  "checked": 684,
+  "with_text": 684,
+  "official": 684,
   "page": 13,
   "complete": "2026-12-22T14:17:51+09:00"
  },
@@ -96,10 +96,10 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24495,
-  "checked": 0,
-  "with_text": 0,
-  "official": 24466,
+  "listed": 24499,
+  "checked": 24495,
+  "with_text": 23626,
+  "official": 24462,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
@@ -113,32 +113,31 @@
  },
  "ttSpecialDecc": {
   "listed": 141956,
-  "checked": 0,
-  "with_text": 0,
+  "checked": 141956,
+  "with_text": 141895,
   "official": 141956,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-23T05:21:12+09:00",
+  "at": "2026-12-23T11:44:30+09:00",
   "list": {
    "nlrc": 0,
-   "ftc": 0,
-   "ppc": 0,
+   "ftc": 6,
+   "ppc": 4,
    "nhrck": 0,
    "iaciac": 0,
    "sfc": 0,
    "kcc": 0,
    "fsc": 0,
-   "acr": 0,
+   "acr": 1,
    "ecc": 0,
    "eiac": 0,
    "oclt": 0,
-   "licbyl": 25,
    "admbyl": 0,
-   "ordin": 0,
-   "ordinbyl": 118,
-   "admrul": 54,
+   "ordin": 118,
+   "ordinbyl": 0,
+   "admrul": 4,
    "kmstSpecialDecc": 0,
    "ttSpecialDecc": 0
   },
@@ -146,17 +145,17 @@
    "oclt": 0,
    "eiac": 0,
    "ecc": 0,
-   "acr": 0,
+   "acr": 1,
    "fsc": 0,
    "kcc": 0,
    "sfc": 0,
    "iaciac": 0,
    "nhrck": 0,
-   "ppc": 360,
-   "ftc": 1483
+   "ppc": 4,
+   "ftc": 1662
   },
   "stopped": "시간 예산 소진",
-  "calls": 2041
+  "calls": 1825
  },
  "licbyl": {
   "official": 40154,
@@ -175,10 +174,10 @@
   "complete": "2026-12-22T14:28:39+09:00"
  },
  "ordin": {
-  "listed": 162651,
+  "listed": 162769,
   "checked": 0,
   "with_text": 0,
-  "official": 162650,
+  "official": 162676,
   "page": 1633,
   "complete": "2026-12-22T14:42:22+09:00"
  },
