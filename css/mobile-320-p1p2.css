@@ -549,7 +549,7 @@ html[data-lets-theme="dark"] .mob-sheet-opt.is-selected {
   box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
-  height: 40px;
+  height: 36px;
   min-width: 96px;
   max-width: 160px;
   padding: 0 32px 0 12px;
@@ -615,7 +615,7 @@ select.mob-year-native-hidden {
     display: inline-flex;
     width: auto;
     min-width: 92px;
-    height: 40px;
+    height: 36px;
     box-sizing: border-box;
     padding: 0 10px 0 12px;
     justify-content: space-between;
@@ -651,3 +651,7 @@ select.mob-year-native-hidden {
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
+
+/* 목록 제목 옆 연도 버튼은 36px, 누르는 영역은 위아래 4px 넓힌다 */
+.list-head .list-year-trigger { position: relative; }
+.list-head .list-year-trigger::before { content: ""; position: absolute; inset: -4px 0; }
