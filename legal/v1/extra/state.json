@@ -96,17 +96,17 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24510,
+  "listed": 24534,
   "checked": 24495,
   "with_text": 23626,
-  "official": 24468,
+  "official": 24476,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
  "kmstSpecialDecc": {
   "listed": 13966,
-  "checked": 2413,
-  "with_text": 2413,
+  "checked": 5736,
+  "with_text": 5736,
   "official": 13966,
   "page": 145,
   "complete": "2026-12-22T15:21:39+09:00"
@@ -120,7 +120,7 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-23T21:10:45+09:00",
+  "at": "2026-12-24T04:53:56+09:00",
   "list": {
    "nlrc": 0,
    "ftc": 0,
@@ -134,11 +134,11 @@
    "ecc": 0,
    "eiac": 0,
    "oclt": 0,
-   "licbyl": 0,
+   "licbyl": 8,
    "admbyl": 0,
    "ordin": 0,
    "ordinbyl": 0,
-   "admrul": 11,
+   "admrul": 24,
    "kmstSpecialDecc": 0,
    "ttSpecialDecc": 0
   },
@@ -154,21 +154,21 @@
    "nhrck": 0,
    "ppc": 0,
    "ftc": 0,
-   "kmstSpecialDecc": 2215
+   "kmstSpecialDecc": 3323
   },
   "stopped": "시간 예산 소진",
-  "calls": 2331
+  "calls": 3480
  },
  "licbyl": {
   "official": 40154,
   "page": 403,
   "complete": "2026-12-22T14:20:51+09:00",
-  "listed": 40177,
+  "listed": 40185,
   "checked": 0,
   "with_text": 0
  },
  "admbyl": {
-  "official": 85121,
+  "official": 85131,
   "page": 853,
   "listed": 85081,
   "checked": 0,
@@ -187,7 +187,7 @@
   "listed": 285696,
   "checked": 0,
   "with_text": 0,
-  "official": 285549,
+  "official": 285392,
   "page": 2857,
   "complete": "2026-12-22T15:19:30+09:00"
  }
