@@ -397,8 +397,9 @@ window.LAW = (() => {
 
   function hlStripParens(s) {
     const keep = (m, inner) => {
-      if (/개정|이하|법률 제\s*\d+호|대통령령 제\s*\d+호|삭제/.test(inner) || inner.length > 24) return '';
-      return m;
+      if (/개정|이하|법률 제\s*\d+호|대통령령 제\s*\d+호|삭제/.test(inner)) return '';
+      // 긴 괄호는 덜어 내되, 예외·부정처럼 결론을 바꾸는 말이 들어 있으면 남긴다
+      return inner.length > 24 && !/제외|한정|다만|단,|않|아니|없|못/.test(inner) ? '' : m;
     };
     let prev = null;
     while (prev !== s) { prev = s; s = s.replace(/\(([^()]*)\)/g, keep); }
@@ -406,7 +407,7 @@ window.LAW = (() => {
   }
 
   function hlNumbered(s) {
-    const m = s.match(/(?:^|\s|(?<=[여부임다]))\s*(?:2\.|②)\s*/);
+    const m = s.match(/(?:^|\s|(?<=[여부임다]))\s*(?:2\.(?!\d)|②)\s*/);
     const listed = /^(?:1\.|①)\s*/.test(s) || /②/.test(s);
     if (m && m.index > 4 && listed) {
       let first = s.slice(0, m.index).trim().replace(/^[ .,]+|[ .,]+$/g, '').replace(/^(?:1\.|①|가\.)\s*/, '');
@@ -415,16 +416,14 @@ window.LAW = (() => {
     return s.replace(/^(?:1\.|①)\s*/, '');
   }
 
+  // 법률 문장이라 뜻이 같은 표현만 바꾼다. '이 사건'·'이 건'은 앞뒤가 띄어진 말일 때만 뗀다
+  // ('임차인이 건물을' → '임차인물을', '상관없이 사건 계약은' → '상관없계약은' 같은 훼손 방지).
   const HL_SUBS = [
-    [/(?:\(|（)?\s*심리불속행\s*(?:\)|）)?\s*/g, ''],
-    [/이 사건\s*/g, ''], [/이사건\s*/g, ''], [/이 건\s*/g, ''],
-    [/필요경비로 열거되어 있지 아니하므로/g, '필요경비가 아니므로'],
-    [/하여 소각/g, '·소각'],
-    [/다시 회사가/g, '회사가'],
+    [/[(（]\s*심리불속행[^)）]{0,6}[)）]\s*/g, ''],
+    [/(?<![가-힣A-Za-z0-9])이 ?(?:사건|건)\s+/g, ''],
     [/\s*원고의 주장을 기각함/g, ' 원고 주장 기각'],
     [/원고들?의 주장은/g, '원고 주장은'], [/원고들?의 주장이/g, '원고 주장이'],
-    [/(라고|다고)\s*봄이 (?:타당|상당)함\.?$/g, '$1 봄'], [/\s*봄이 (?:타당|상당)함\.?$/g, ''], [/\s*봄이 타당하다\.?$/g, ''],
-    [/인정해 달라는/g, '인정해달라는'],
+    [/\s*봄이 (?:타당|상당)(?:함|하다)\.?\s*$/g, ' 봄'],
     [/「([^」]*)」/g, '$1'],
   ];
   function hlPolish(s) {
@@ -432,10 +431,9 @@ window.LAW = (() => {
     return s.replace(/\s+/g, ' ').trim().replace(/^[ .,]+|[ .,]+$/g, '');
   }
   function hlTidyIssue(s) {
-    if (s.length > 24) s = s.replace(/\s*사건$/g, '');
-    s = s.replace(/\s*(?:등\s*)?여부(?:가| 등이)?\s*문제\s*된$/g, m => (m.includes('등 여부') ? ' 등 여부' : ' 여부'));
-    s = s.replace(/\s*[이가]?\s*문제\s*된$/g, '');
-    s = s.replace(/\s*문제\s*된$/g, '');
+    // '사건'은 '…문제 된 사건' 꼴에서만 함께 뗀다. '…를 선고한 사건'에서 떼면 말이 끊긴다
+    s = s.replace(/\s*(등\s*)?여부(?:가| 등이)?\s*문제\s*된(?:\s*(?:사건|사안))?$/, (m, etc) => (etc ? ' 등 여부' : ' 여부'));
+    s = s.replace(/\s*[이가]\s*문제\s*된(?:\s*(?:사건|사안))?$/, '');
     return s.replace(/^[ .,·]+|[ .,·]+$/g, '');
   }
 
@@ -460,11 +458,12 @@ window.LAW = (() => {
     } else src = name;
     if (!closed && note) src = note;   // 원장 제목이 잘려 괄호가 닫히지 않은 경우도 [ ] 안 요지가 가장 온전하다
     src = hlNumbered(hlNorm(src));
-    src = hlStripParens(src);
+    const cut = hlStripParens(src);
+    if (cut.length >= 14 || src.length <= 20) src = cut;   // '손해배상(의)(혈우병 …)'처럼 괄호가 내용의 전부면 남긴다
     let head = hlTidyIssue(hlPolish(src));
     head = head.replace(/…|\.\.\./g, '').trim().replace(/^[ .,]+|[ .,]+$/g, '');
     if (!head) head = hlPolish(name);
-    head = head.replace(/\s*문제된\s*사안$/, '').replace(/(청구한|구한|구하는|제기한|다툰)$/, '$1 사건');
+    head = head.replace(/(청구한|구한|구하는|제기한|다툰)$/, '$1 사건');
     if (verdict && !head.endsWith(verdict)) head = `${head}, ${verdict}`;
     return head;
   }
