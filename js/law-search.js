@@ -30,6 +30,83 @@
     return out;
   }
 
+  /* ------------------------------------------------------------ 압축 풀기 */
+  /* 브라우저에 DecompressionStream 이 없을 때(iOS 16.3 이하 등) 쓰는 DEFLATE 해제(RFC 1951) */
+  const LEN = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  const LENX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DIST = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  const ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  function inflate(src, at, size) {
+    const out = new Uint8Array(size);
+    let n = 0, hold = 0, have = 0;
+    const bits = k => {
+      while (have < k) { if (at >= src.length) throw new Error('압축 자료가 끊겼습니다'); hold |= src[at++] << have; have += 8; }
+      const v = hold & ((1 << k) - 1); hold >>>= k; have -= k; return v;
+    };
+    const tree = lens => {
+      const count = new Uint16Array(16), offs = new Uint16Array(16), symbol = new Uint16Array(lens.length);
+      lens.forEach(l => { count[l]++; }); count[0] = 0;
+      for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+      lens.forEach((l, s) => { if (l) symbol[offs[l]++] = s; });
+      return { count, symbol };
+    };
+    const read = t => {
+      for (let len = 1, code = 0, first = 0, index = 0; len < 16; len++) {
+        code |= bits(1);
+        const c = t.count[len];
+        if (code - c < first) return t.symbol[index + code - first];
+        index += c; first = (first + c) << 1; code <<= 1;
+      }
+      throw new Error('압축 자료가 잘못됐습니다');
+    };
+    for (let last = 0; !last;) {
+      last = bits(1);
+      const type = bits(2);
+      if (type === 0) {
+        hold = have = 0;
+        const len = src[at] | src[at + 1] << 8;
+        out.set(src.subarray(at + 4, at + 4 + len), n); at += 4 + len; n += len;
+        continue;
+      }
+      let lit, dist;
+      if (type === 1) {
+        lit = tree(Array.from({ length: 288 }, (_, i) => (i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)));
+        dist = tree(Array(30).fill(5));
+      } else {
+        const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = Array(19).fill(0), lens = [];
+        for (let i = 0; i < nc; i++) cl[ORDER[i]] = bits(3);
+        const ct = tree(cl);
+        while (lens.length < nl + nd) {
+          const s = read(ct);
+          if (s < 16) lens.push(s);
+          else {
+            const v = s === 16 ? lens[lens.length - 1] : 0;
+            for (let k = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); k; k--) lens.push(v);
+          }
+        }
+        lit = tree(lens.slice(0, nl)); dist = tree(lens.slice(nl));
+      }
+      for (let s = read(lit); s !== 256; s = read(lit)) {
+        if (s < 256) { out[n++] = s; continue; }
+        const len = LEN[s - 257] + bits(LENX[s - 257]), d = read(dist);
+        const back = DIST[d] + bits(d < 4 ? 0 : (d >> 1) - 1);
+        for (let k = 0; k < len; k++, n++) out[n] = out[n - back];
+      }
+    }
+    return out;
+  }
+  /* gzip 바이트 → JSON. 서버가 이미 풀어서 준 경우(gzip 표시가 없음)는 그대로 읽는다. 머리말은 색인을 만들 때 쓰는 10바이트 고정 꼴 */
+  async function unpack(buffer, native = typeof DecompressionStream !== 'undefined') {
+    let bytes = new Uint8Array(buffer);
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      const e = bytes.length;
+      bytes = native
+        ? new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+        : inflate(bytes, 10, (bytes[e - 4] | bytes[e - 3] << 8 | bytes[e - 2] << 16 | bytes[e - 1] << 24) >>> 0);
+    }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
   /* ------------------------------------------------------------ 검색어 해석 */
   const JOSA = /(?:에서|에게|한테|으로|까지|부터|이랑|하고|을|를|이|가|은|는|에|의|로|와|과|도)$/;
   /* 서술어: '못 받았어요', '안 줘요', '되나요', '했는데' — 찾을 단어가 아니다 */
@@ -151,7 +228,7 @@
     async function docs(ids) {
       const ix = await meta();
       return Promise.all(ids.map(async d => {
-        const [t, seq, title, no, date, org, cat, snip, hl] = (await load(`${await dir()}d/${Math.floor(d / ix.chunk)}.json`))[d % ix.chunk];
+        const [t, seq, title, no, date, org, cat, snip, hl] = (await load(`${await dir()}d/${Math.floor(d / ix.chunk)}.json.gz`))[d % ix.chunk];
         return { t, seq, title, no, date, org, cat, snip, ...(hl ? { hl } : {}) };
       }));
     }
@@ -163,7 +240,7 @@
     return { meta, find: fresh(find), docs, year: fresh(year), laws: fresh(async () => load(`${await dir()}laws.json`)) };
   }
 
-  const api = { KINDS, squash, shardOf, decode, intersect, parse, findLaws, create };
+  const api = { KINDS, squash, shardOf, decode, intersect, unpack, parse, findLaws, create };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LawSearch = api;
 })(typeof window !== 'undefined' ? window : globalThis);

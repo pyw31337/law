@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """검색 색인(만드는 쪽 파이썬 / 읽는 쪽 자바스크립트)과 검색어 해석 회귀 테스트."""
+import gzip
 import json
+import random
 import shutil
 import subprocess
 import sys
@@ -23,7 +25,7 @@ ROWS = [
 JS = """
 const fs = require('fs'), LS = require(process.argv[2]);
 const [base, dictPath, input] = process.argv.slice(3);
-const load = async p => JSON.parse(fs.readFileSync(p.split('?')[0]));
+const load = async p => { const b = fs.readFileSync(p.split('?')[0]); return p.endsWith('.gz') ? LS.unpack(b, false) : JSON.parse(b); };
 const dict = JSON.parse(fs.readFileSync(dictPath));
 (async () => {
   const E = LS.create(load, base), laws = await E.laws(), out = {};
@@ -58,6 +60,25 @@ class SearchTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_unpack_without_browser_support(self):
+        """옛 브라우저용 해제가 여러 압축 방식·크기에서 원본과 같은지 본다."""
+        rng = random.Random(7)
+        words = ["임대차", "보증금", "손해배상", "사기", "취득세", "\\u2460", " ", "2024다", "a", "ㆍ"]
+        samples = [[], ["가"], ["".join(rng.choice(words) for _ in range(40000))], [rng.random() for _ in range(3000)],
+                   ["가" * 70000], [[k, w] for k in range(400) for w in words]]
+        paths = []
+        for i, data in enumerate(samples):
+            raw = json.dumps(data, ensure_ascii=False).encode()
+            for level in (0, 1, 9):
+                path = Path(self.tmp.name) / f"z{i}-{level}.gz"
+                path.write_bytes(gzip.compress(raw, level, mtime=0))
+                paths.append(str(path))
+        code = ("const fs=require('fs'),LS=require(process.argv[1]);(async()=>{const o=[];for(const p of process.argv.slice(2)){"
+                "const b=fs.readFileSync(p);o.push([await LS.unpack(b,false),await LS.unpack(b,true)])}console.log(JSON.stringify(o))})()")
+        res = subprocess.run(["node", "-e", code, str(ROOT / "js/law-search.js"), *paths], capture_output=True, text=True, check=True)
+        want = [[json.loads(json.dumps(d))] * 2 for d in samples for _ in range(3)]
+        self.assertEqual(json.loads(res.stdout), want)
 
     def test_everyday_words(self):
         self.assertEqual(self.out["전세 보증금 못 받았어요"]["seqs"], ["1"])
