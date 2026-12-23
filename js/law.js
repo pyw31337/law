@@ -189,8 +189,9 @@
       return;
     }
     const groups = [...new Set(S.topics.map(t => t.group).filter(Boolean))];
+    const groupCount = g => (g === '전체' ? S.topics.length : g ? S.topics.filter(t => t.group === g).length : Math.min(S.topics.length, S.featured ?? S.topics.length));
     $('#tileGroups').innerHTML = [['', '먼저 볼 상황'], ...groups.map(g => [g, g]), ['전체', `전체 ${S.topics.length}`]]
-      .map(([g, label]) => `<button type="button" class="chip" data-tile-group="${esc(g)}" aria-pressed="${S.group === g}">${esc(label)}</button>`).join('');
+      .map(([g, label]) => `<button type="button" class="chip" data-tile-group="${esc(g)}" aria-pressed="${S.group === g}" data-mob-cnt="${groupCount(g)}">${esc(label)}</button>`).join('');
     $('#tiles').innerHTML = tileList().map(t => {
       const c = topicCount(t.id);
       const leg = (c.prec || 0) + (c.detc || 0) + (c.expc || 0) + (c.decc || 0);
@@ -232,7 +233,7 @@
         <h4 class="h4">이렇게 대응하세요</h4>
         <div class="steps">${t.steps.map((s, i) => `<div class="step"><div class="dot"><b>${i + 1}</b></div><div><h5>${esc(s.t)}</h5><p>${esc(s.d)}</p></div></div>`).join('')}</div>
         <h4 class="h4">근거 조문 <small>조문을 누르면 본문이 열립니다</small></h4>
-        <div class="rows">${t.statutes.map(s => `<button class="row" type="button" data-law="${esc(s.law)}" data-art="${esc(s.art)}"><span class="ri">${ic('scroll')}</span><span class="rm"><span class="rt">${esc(s.law)} ${esc(s.art)}</span><span class="rs">${esc(s.title)}</span></span><span class="rx">${ic('arrow', 'sm')}</span></button>`).join('')}</div>
+        <div class="rows">${t.statutes.map(s => `<button class="row" type="button" data-law="${esc(s.law)}" data-art="${esc(s.art)}"><span class="rm"><span class="rt">${esc(s.law)} ${esc(s.art)}</span><span class="rs"><span class="ri">${ic('scroll')}</span>${esc(s.title)}</span></span><span class="rx">${ic('arrow', 'sm')}</span></button>`).join('')}</div>
         <h4 class="h4">이 상황의 판례 <small>제목·요지에 ‘${esc(t.keywords.slice(0, 3).join('·'))}’가 있는 자료</small>
           <a href="cases.html?topic=${esc(t.id)}">전체 ${fmtN(c.prec)}건 보기 ${ic('arrow', 'sm')}</a></h4>
         <div class="plist">${precs.map(L.rowHTML).join('') || `<p class="empty">맞는 판례를 찾지 못했습니다. 전체 목록에서 이어서 찾아보세요.</p>`}</div>
@@ -395,8 +396,8 @@ async function renderAnalysis() {
     /* 의안 총수는 manifest.totals.bill 단일 기준 — briefing의 total_tracked와 섞지 않는다. */
     const billTotal = S.manifest?.totals?.bill;
     rows.push(`<a class="row" href="statutes.html">
-      <span class="ri">${ic('bill')}</span><span class="rm"><span class="rt">${esc(md(from))}–${esc(md(to))} 국회 생활법안 ${fmtN(brief.bills.count)}건</span>
-      <span class="rs"><span class="tp">${esc(domains)}</span><span>${billTotal ? `추적 중인 의안 ${fmtN(billTotal)}건 중` : '추적 중인 의안 중'}</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
+      <span class="rm"><span class="rt">${esc(md(from))}–${esc(md(to))} 국회 생활법안 ${fmtN(brief.bills.count)}건</span>
+      <span class="rs"><span class="ri">${ic('bill')}</span><span class="tp">${esc(domains)}</span><span>${billTotal ? `추적 중인 의안 ${fmtN(billTotal)}건 중` : '추적 중인 의안 중'}</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
   }
   const sn = S.content.sentencing_news;
   const snTop = (sn?.rows || []).slice().sort((a, b) => (b.corroborated || 0) - (a.corroborated || 0))[0];
@@ -405,8 +406,8 @@ async function renderAnalysis() {
     const [m1, m2] = sn.months || [];
     const ym = m => { const x = /^(\d{4})-(\d{2})$/.exec(m || ''); return x ? `${x[1]}년 ${+x[2]}월` : ''; };
     rows.push(`<a class="row${snGuard.weak ? ' sample-weak' : ''}" href="cases.html?view=sentence">
-      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">언론 보도 판결 — ${esc(snTop.charge)} 형량 중앙값 ${snGuard.show ? esc(fmtMonths(snTop.median_months)) + (snGuard.weak ? '*' : '') : '표본 부족'}</span>
-      <span class="rs"><span class="tp">${esc(ym(m1))}–${esc(ym(m2))} 보도</span><span>서로 다른 언론사 2곳 이상 교차확인 n=${fmtN(snTop.corroborated)}건 기준${snGuard.weak ? ' · 소표본 참고치' : ''}</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
+      <span class="rm"><span class="rt">언론 보도 판결 — ${esc(snTop.charge)} 형량 중앙값 ${snGuard.show ? esc(fmtMonths(snTop.median_months)) + (snGuard.weak ? '*' : '') : '표본 부족'}</span>
+      <span class="rs"><span class="ri">${ic('news')}</span><span class="tp">${esc(ym(m1))}–${esc(ym(m2))} 보도</span><span>서로 다른 언론사 2곳 이상 교차확인 n=${fmtN(snTop.corroborated)}건 기준${snGuard.weak ? ' · 소표본 참고치' : ''}</span></span></span><span class="rx">${ic('arrow', 'sm')}</span></a>`);
   }
   if (rows.length) {
     const box = $('#analysisBrief');
@@ -424,8 +425,8 @@ function renderNewsStrip() {
     const items = (S.linked.news.items || []).slice(0, 4);
     if (!items.length) { $('#newsStripSection').hidden = true; return; }
     $('#newsStrip').innerHTML = items.map(n => `<a class="row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
-      <span class="ri">${ic('news')}</span><span class="rm"><span class="rt">${esc(cleanTitle(n.title))}</span>
-      <span class="rs"><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
+      <span class="rm"><span class="rt">${esc(cleanTitle(n.title))}</span>
+      <span class="rs"><span class="ri">${ic('news')}</span><span class="tp">${esc(n.press || '')}</span><span class="num">${esc(dotDate(n.date))}</span></span></span><span class="rx">${ic('ext', 'sm')}</span></a>`).join('');
     $('#newsNotice').textContent = `뉴스보드가 모은 기사 ${fmtN(S.linked.news.pool_size)}건 중 법률 쟁점이 있는 ${fmtN((S.linked.news.items || []).length)}건 · 갱신 ${relTime(S.linked.generated_at)}`;
   }
 
