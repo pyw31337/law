@@ -23,6 +23,7 @@ jobs:
           LAW_OC: ${{ secrets.LAW_OC }}
         run: python scripts/legal/extra.py lg --deadline-minutes 38
       - name: 저장
+        id: save
         if: always()
         run: |
           cd lg && git config user.name letslaw-bot && git config user.email bot@users.noreply.github.com
@@ -32,3 +33,6 @@ jobs:
             git pull --rebase origin legal || exit 1
           done
           exit 1
+      - name: 범주별 요약표      # 수집 결과를 올린 뒤에만. 이유는 coverage.sh 참고
+        if: always() && steps.save.outcome == 'success'
+        run: bash scripts/legal/coverage.sh lg
