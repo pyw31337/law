@@ -23,10 +23,14 @@
     L.rollNumbers($('#pageCounts'));
   }
 
+  let typeTabsBound = false;
   function renderTabs() {
-    $('#typeTabs').innerHTML = tabs().map(([k, label]) =>
+    const el = $('#typeTabs');
+    el.innerHTML = tabs().map(([k, label]) =>
       `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}">${label}</button>`).join('');
-    $('#typeTabs').addEventListener('click', e => {
+    if (typeTabsBound) return;
+    typeTabsBound = true;
+    el.addEventListener('click', e => {
       const b = e.target.closest('[data-type]'); if (!b) return;
       /* 상황별 목록(?topic=)에서 유형 탭을 누르면 상황 필터를 풀고 그 유형 목록으로 간다.
          예전에는 S.topic이 남아 있어 탭의 선택 표시만 바뀌고 목록은 그대로였다. */
