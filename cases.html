@@ -27,7 +27,7 @@
 <meta property="og:image" content="https://pyw31337.github.io/law/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
-  <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261223c">
+  <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261223d">
 </head>
 <body data-page="cases">
 <div id="site-header"></div>
@@ -47,14 +47,19 @@
 
     <section id="viewList">
     <div class="filters" id="filters">
+      <div class="chips" id="catChips"></div>
       <div class="seg" role="tablist" id="typeTabs"></div>
       <div class="grow">
-        <input type="search" id="listQ" placeholder="이 목록에서 찾기 — 사건명·사건번호" aria-label="목록에서 검색">
-        <select class="sel" id="yearSel" aria-label="연도"></select>
+        <input type="search" id="listQ" placeholder="이 목록에서 찾기 — 사건명·사건번호" aria-label="목록에서 검색" enterkeyhint="search">
+        <button type="button" class="list-search-btn" id="listQBtn">검색</button>
       </div>
-      <div class="chips" id="catChips"></div>
     </div>
-    <div class="list-meta" id="listMeta"></div>
+    <div class="list-head" id="listHead">
+      <div class="list-meta" id="listMeta"></div>
+      <div class="list-head-ctl">
+        <select class="sel list-year" id="yearSel" aria-label="연도" data-lds-native></select>
+      </div>
+    </div>
     <div class="plist" id="list"></div>
     <div class="pager" id="pager"></div>
     </section>
@@ -73,7 +78,7 @@
 
 <script src="js/law-search.js?v=20261222g"></script>
 <script src="js/law-common.js?v=20261223b"></script>
-<script src="js/cases.js?v=20261223b"></script>
+<script src="js/cases.js?v=20261223d"></script>
 <script src="js/case-analysis.js?v=20261223b"></script>
 <script src="js/case-stats.js?v=20261221a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>

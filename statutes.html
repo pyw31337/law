@@ -25,7 +25,7 @@
 <meta property="og:url" content="https://pyw31337.github.io/law/statutes.html">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
-  <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261223c">
+  <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261223d">
   <link rel="stylesheet" href="css/bills.css?v=20261217b">
 </head>
 <body data-page="statutes">
@@ -50,7 +50,7 @@
 
     <section id="view-law">
       <div class="filters" style="border-top:1px solid var(--line)">
-        <div class="grow"><input type="search" id="lawQ" placeholder="법령 이름으로 찾기 — 주택임대차, 근로기준, 민법" aria-label="법령 이름 검색"></div>
+        <div class="grow"><input type="search" id="lawQ" placeholder="법령 이름으로 찾기 — 주택임대차, 근로기준, 민법" aria-label="법령 이름 검색" enterkeyhint="search"><button type="button" class="list-search-btn" data-search-for="lawQ">검색</button></div>
         <select class="sel" id="lawCat" aria-label="법령 분야"></select>
         <select class="sel" id="lawKind" aria-label="법령 종류"><option value="">전체 종류</option><option value="1">법률</option><option value="2">시행령</option><option value="3">시행규칙·기타 규칙</option></select>
       </div>
@@ -62,7 +62,7 @@
 
     <section id="view-bill" hidden>
       <div class="filters" style="border-top:1px solid var(--line)">
-        <div class="grow"><input type="search" id="billQ" placeholder="의안 이름으로 찾기 — 전세사기, 보증금"></div>
+        <div class="grow"><input type="search" id="billQ" placeholder="의안 이름으로 찾기 — 전세사기, 보증금" aria-label="의안 이름 검색" enterkeyhint="search"><button type="button" class="list-search-btn" data-search-for="billQ">검색</button></div>
         <select class="sel" id="billDomain" aria-label="분야"></select>
         <select class="sel" id="billResult" aria-label="처리 결과"></select>
       </div>

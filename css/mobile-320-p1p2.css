@@ -496,3 +496,129 @@ html[data-lets-theme="dark"] .mob-sheet-opt.is-selected {
 @media (max-width: 767px) {
   #filters .grow .lds-pick.sel { height: 40px; box-sizing: border-box; }
 }
+
+
+/* ============================================================
+   2026-12-23 필터 블록 공통 규칙: 대분류 → 중분류 → 소분류 (한 줄씩) → 마지막 줄 검색창 + 검색 버튼
+   정렬·연도 같은 목록 단위 선택은 목록 상단(건수) 같은 줄 오른쪽 끝.
+   ============================================================ */
+
+/* ---- 검색 버튼 (검색창과 같은 높이 40px, border-box) ---- */
+.list-search-btn {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--lds-r-sm, 6px);
+  background: var(--ink);
+  color: var(--bg-page, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filters .grow input[type="search"] { box-sizing: border-box; height: 40px; }
+.filters .sel, .filters .lds-pick.sel { box-sizing: border-box; }
+
+/* ---- cases.html: 필터 순서 분야(대분류) → 유형(중분류) → 검색 ---- */
+#filters { flex-direction: column; align-items: stretch; }
+#filters > #catChips,
+#filters > #typeTabs,
+#filters > .grow { width: 100%; flex: 0 0 auto; }
+#filters > #catChips { order: 1; }
+#filters > [data-mob-for="catChips"] { order: 1; }
+#filters > #typeTabs { order: 2; }
+#filters > [data-mob-for="typeTabs"] { order: 2; }
+#filters > .grow { order: 3; flex-wrap: nowrap; }
+#filters .grow input[type="search"] { flex: 1 1 auto; min-width: 0; }
+
+/* ---- 목록 상단: 왼쪽 건수, 오른쪽 끝 연도 셀렉트박스 ---- */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.list-head .list-meta { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-start; }
+.list-head .list-meta-note { color: var(--faint, var(--mute)); font-size: 12px; }
+.list-head-ctl { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; margin-left: auto; padding-top: var(--lds-sp-4, 16px); }
+.list-head select.list-year {
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 40px;
+  min-width: 96px;
+  max-width: 160px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--lds-r-sm, 6px);
+  background-color: var(--surface, #fff);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.list-head select.list-year:disabled { opacity: .55; cursor: default; }
+.list-year-trigger[hidden] { display: none !important; }
+select.mob-year-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---- statutes.html: 분야(대분류) → 종류(중분류) → 검색 (lds-pick 버튼은 select 바로 뒤 형제) ---- */
+#view-law .filters, #view-bill .filters { flex-direction: column; align-items: stretch; }
+#view-law .filters > .grow, #view-bill .filters > .grow { order: 9; width: 100%; flex: 0 0 auto; flex-wrap: nowrap; }
+#view-law .filters > #lawCat, #view-law .filters > #lawCat + .lds-pick,
+#view-bill .filters > #billDomain, #view-bill .filters > #billDomain + .lds-pick { order: 1; }
+#view-law .filters > #lawKind, #view-law .filters > #lawKind + .lds-pick,
+#view-bill .filters > #billResult, #view-bill .filters > #billResult + .lds-pick { order: 2; }
+#view-law .filters > .sel, #view-bill .filters > .sel,
+#view-law .filters > .lds-pick.sel, #view-bill .filters > .lds-pick.sel { width: 100%; max-width: none; height: 40px; }
+
+/* ---- bills.html: 분류(대분류) → 대수·정부·부처·부동산 분야·상태 → 검색 ---- */
+#ledgerFilters { flex-direction: column; align-items: stretch; }
+#ledgerFilters > .chips, #ledgerFilters > [data-mob-for="billScope"] { order: 1; width: 100%; }
+#ledgerFilters > .sel, #ledgerFilters > .lds-pick.sel { order: 2; }
+#ledgerFilters > .grow { order: 9; width: 100%; flex: 0 0 auto; flex-wrap: nowrap; }
+
+@media (max-width: 767px) {
+  .filters .grow input[type="search"] { height: 40px; }
+  #filters .grow { order: 3; }
+  #filters [data-mob-for="typeTabs"] { order: 2; }
+  #filters [data-mob-for="catChips"] { order: 1; }
+  .filters .mob-filter-trigger, .ledger-filters .mob-filter-trigger { width: 100%; box-sizing: border-box; height: 40px !important; min-height: 40px; }
+
+  #view-law .filters > .sel, #view-bill .filters > .sel,
+  #view-law .filters > .lds-pick.sel, #view-bill .filters > .lds-pick.sel,
+  #ledgerFilters > .sel, #ledgerFilters > .lds-pick.sel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    height: 40px;
+  }
+  #ledgerFilters .grow { order: 9; }
+  #ledgerFilters [data-mob-for] { order: 1; }
+
+  .list-head-ctl { padding-top: 8px; }
+  .list-head .list-year-trigger {
+    display: inline-flex;
+    width: auto;
+    min-width: 92px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 10px 0 12px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+}
