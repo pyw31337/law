@@ -459,3 +459,40 @@ html[data-lets-theme="dark"] .mob-sheet-opt.is-selected {
   .mob-sheet-opt .mob-opt-cnt { margin-left: auto; text-align: right; font-size: 12px; }
   .mob-sheet-opt > span:first-child { min-width: 0; }
 }
+
+/* ---------- 모바일 목록: 오른쪽 → 화살표 칸 제거 → 제목·메타가 오른쪽 끝까지 ----------
+   .rx(→ / 외부링크 아이콘)를 숨기면 flex 항목에서 빠져 16px 간격까지 함께 사라진다. */
+@media (max-width: 767px) {
+  .row > .rx { display: none; }
+}
+
+/* ---------- 모바일 헤더 검색·계정(로그인/마이페이지) 버튼: 정원 36×36 ----------
+   글자(.lauth-bn)가 숨는 ≤560px에서만 아이콘 버튼이므로 그때 정원으로 맞춘다.
+   561~767px에서는 '검색'·'로그인' 글자가 보이는 알약이라 그대로 둔다. */
+@media (max-width: 560px) {
+  .lauth-slot .lauth-btn,
+  .lauth-slot .lauth-btn.lauth-searchbtn,
+  .lauth-slot .lauth-btn[data-lauth="login"],
+  .lauth-slot .lauth-btn.is-user {
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 36px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* ---------- cases.html 모바일: 연도 선택(lds-pick) 38px → 검색창·필터 트리거와 같은 40px ---------- */
+@media (max-width: 767px) {
+  #filters .grow .lds-pick.sel { height: 40px; box-sizing: border-box; }
+}
