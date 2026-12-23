@@ -622,3 +622,32 @@ select.mob-year-native-hidden {
     gap: 6px;
   }
 }
+
+/* ---- 목록 헤더(건수 · 연도 셀렉트): 위아래 구분선 사이 상·하 여백을 같게, 세로 가운데 정렬 ---- */
+.list-head {
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.list-head .list-meta,
+.list-head-ctl {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .list-head { padding-top: 10px; padding-bottom: 10px; }
+  .list-head .list-meta,
+  .list-head-ctl { padding-top: 0; padding-bottom: 0; }
+}
+
+/* ---- 목록 제목: 두 줄 말줄임(…) 없이 헤드라인 전체를 보여 준다 ---- */
+.plist .row .rt {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
