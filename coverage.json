@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T04:48+09:00",
+  "updated": "2026-12-24T05:32+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -170,10 +170,10 @@
     "admrul": {
       "label": "행정규칙",
       "current": 24495,
-      "listed": 24510,
-      "official_catalog": 24468,
+      "listed": 24534,
+      "official_catalog": 24476,
       "status": "collecting",
-      "coverage_pct": 100.11,
+      "coverage_pct": 100.08,
       "remaining": 0
     },
     "ordin": {
@@ -187,39 +187,39 @@
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 40177,
-      "listed": 40177,
+      "current": 40185,
+      "listed": 40185,
       "official_catalog": 40154,
       "status": "collecting",
-      "coverage_pct": 100.06,
+      "coverage_pct": 100.08,
       "remaining": 0
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
       "current": 85081,
       "listed": 85081,
-      "official_catalog": 85121,
+      "official_catalog": 85131,
       "status": "collecting",
-      "coverage_pct": 99.95,
-      "remaining": 40
+      "coverage_pct": 99.94,
+      "remaining": 50
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
       "current": 285696,
       "listed": 285696,
-      "official_catalog": 285549,
+      "official_catalog": 285392,
       "status": "collecting",
-      "coverage_pct": 100.05,
+      "coverage_pct": 100.11,
       "remaining": 0
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
-      "current": 2413,
+      "current": 5736,
       "listed": 13966,
       "official_catalog": 13966,
       "status": "collecting",
-      "coverage_pct": 17.28,
-      "remaining": 11553
+      "coverage_pct": 41.07,
+      "remaining": 8230
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
