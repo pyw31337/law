@@ -385,9 +385,8 @@ window.LAW = (() => {
     const head = it.hl || it.title;
     const raw = it.hl ? shortCaseTitle(it.title) : '';
     return `<button class="row" type="button" data-item='${esc(JSON.stringify(it))}'>
-      <span class="ri">${ic(TYPE_IC[it.t] || 'scroll')}</span>
       <span class="rm"><span class="rt">${esc(head)}</span>
-        <span class="rs"><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}<span class="num">${esc(dotDate(it.date))}</span></span>
+        <span class="rs"><span class="ri">${ic(TYPE_IC[it.t] || 'scroll')}</span><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}<span class="num">${esc(dotDate(it.date))}</span></span>
         ${it.snip ? `<span class="snip">${esc(it.snip)}</span>` : ''}
         ${raw ? `<span class="rraw">${esc(raw)}</span>` : ''}</span>
       <span class="rx">${ic('arrow', 'sm')}</span></button>`;
@@ -658,6 +657,16 @@ window.LAW = (() => {
   ];
   let mobSheetBd = null, mobSheetActiveTrigger = null;
 
+  /* 백드롭 시트 오른쪽 건수 — 숫자만 천 단위 쉼표로 맞춘다(실제 데이터에서 온 값만 쓴다). */
+  const mobFmtCnt = (v) => {
+    const t = String(v ?? '').trim();
+    if (!t) return '';
+    const m = /^([\d,]+)\s*(건|명|개)?$/.exec(t);
+    if (!m) return t;
+    const n = Number(m[1].replace(/,/g, ''));
+    return Number.isFinite(n) ? fmtN(n) + (m[2] || '') : t;
+  };
+
   function mobBtnParts(btn) {
     const clone = btn.cloneNode(true);
     let cnt = '';
@@ -666,8 +675,18 @@ window.LAW = (() => {
       cnt = (numEl.textContent || '').trim();
       numEl.remove();
     }
-    const label = (clone.textContent || '').replace(/\s+/g, ' ').trim();
-    return { label: label || cnt, cnt };
+    let label = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!cnt && btn.dataset && btn.dataset.mobCnt != null && btn.dataset.mobCnt !== '') cnt = btn.dataset.mobCnt;
+    if (cnt) {
+      // 데스크톱 칩이 '전체 31'처럼 건수를 라벨에 달고 있으면 시트에서는 오른쪽 숫자와 겹치지 않게 뗀다
+      const m = /^(.+?\S)\s+[\d,]+(?:건|명|개)?$/.exec(label);
+      if (m) label = m[1];
+    } else {
+      // '전체 31'처럼 라벨 끝에 붙은 건수는 오른쪽 숫자로 분리한다
+      const m = /^(.+?\S)\s+([\d,]+(?:건|명|개)?)$/.exec(label);
+      if (m) { label = m[1]; cnt = m[2]; }
+    }
+    return { label: label || cnt, cnt: mobFmtCnt(cnt) };
   }
 
   function mobBtnSelected(btn) {

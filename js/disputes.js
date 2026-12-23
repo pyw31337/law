@@ -55,8 +55,8 @@
   function drawPrec() {
     const rows = (S.insu.precedents || []).slice(0, 20);
     $('#insuPrec').innerHTML = rows.map(p => `<a class="row" href="${esc(safeUrl(p.official_url))}" target="_blank" rel="noopener">
-      <span class="ri">${ic('gavel')}</span><span class="rm"><span class="rt">${esc(p.case_name)}</span>
-      <span class="rs"><span class="tp">${esc(p.court)}</span><span class="num">${esc(p.case_number)}</span><span class="num">${esc(dotDate(p.judgment_date))}</span></span></span>
+      <span class="rm"><span class="rt">${esc(p.case_name)}</span>
+      <span class="rs"><span class="ri">${ic('gavel')}</span><span class="tp">${esc(p.court)}</span><span class="num">${esc(p.case_number)}</span><span class="num">${esc(dotDate(p.judgment_date))}</span></span></span>
       <span class="rx">${ic('ext', 'sm')}</span></a>`).join('') || '<p class="empty">연결된 판례가 없습니다.</p>';
   }
 

@@ -45,7 +45,36 @@
       ? `<button type="button" data-more>${fmtN(Math.min(60, rows.length - S.shown))}건 더 보기</button>` : '';
   }
 
+  /* 모바일 백드롭 '분류 선택' 시트의 오른쪽 건수 — 이미 받은 원장 자료로만 센다(없으면 표시하지 않음). */
+  function syncScopeCounts() {
+    const core = S.core, recent = S.recent;
+    const counts = {
+      recent: recent ? recent.length : null,
+      re: core ? core.filter(r => r[8]).length : null,
+      special: core ? core.filter(r => r[9]).length : null,
+      promulgated: core ? core.filter(r => r[10] === 2).length : null,
+      all: core ? core.length : null,
+    };
+    document.querySelectorAll('#ledgerFilters [data-scope]').forEach(b => {
+      const n = counts[b.dataset.scope];
+      if (n != null) b.dataset.mobCnt = String(n);
+    });
+    L.syncMobileFilterSheets?.();
+  }
+  let scopeCountsLoading = false;
+  async function ensureScopeCounts() {
+    if (scopeCountsLoading || (S.core && S.recent)) { syncScopeCounts(); return; }
+    scopeCountsLoading = true;
+    try { await Promise.all([
+      S.core ? null : json('data/laws/core.json').then(d => { if (!S.core) S.core = d.rows || []; }).catch(() => {}),
+      S.recent ? null : json('data/laws/recent.json').then(d => { if (!S.recent) S.recent = d.rows || []; }).catch(() => {}),
+    ]); } catch (e) { /* 건수는 선택 사항 */ }
+    scopeCountsLoading = false;
+    syncScopeCounts();
+  }
+
   function apply() {
+    ensureScopeCounts();
     let rows = S.ageF !== 'all' ? (S.age || [])
       : (S.scope === 'recent' ? (S.recent || []) : (S.core || []));
     if (S.scope === 're') rows = rows.filter(r => r[8]);

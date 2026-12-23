@@ -27,7 +27,7 @@
   function renderTabs() {
     const el = $('#typeTabs');
     el.innerHTML = tabs().map(([k, label]) =>
-      `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}">${label}</button>`).join('');
+      `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}"${S.manifest?.totals?.[k] != null ? ` data-mob-cnt="${S.manifest.totals[k]}"` : ''}>${label}</button>`).join('');
     if (typeTabsBound) return;
     typeTabsBound = true;
     el.addEventListener('click', e => {
@@ -73,7 +73,7 @@
     S.rows.forEach(r => { const c = r.cat || ''; if (c) counts[c] = (counts[c] || 0) + 1; });
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
     if (!top.length || paged()) { $('#catChips').innerHTML = ''; return; }
-    $('#catChips').innerHTML = [`<button class="chip" type="button" data-cat="all" aria-pressed="${S.cat === 'all'}">분야 전체</button>`]
+    $('#catChips').innerHTML = [`<button class="chip" type="button" data-cat="all" aria-pressed="${S.cat === 'all'}" data-mob-cnt="${S.rows.length}">분야 전체</button>`]
       .concat(top.map(([c, n]) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${esc(c)} <span class="num" style="opacity:.6">${n}</span></button>`)).join('');
   }
 

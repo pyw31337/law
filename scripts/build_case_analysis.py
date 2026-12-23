@@ -486,6 +486,31 @@ def main() -> int:
         json.dumps({"schema": "letslaw.analysis.index.v1", "crime": "all", "rows": all_rows[:3000],
                     "total": len(all_rows), "note": "형량이 확인된 사건을 선고형 큰 순으로 3,000건까지"},
                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 모바일 백드롭 시트(세부 범죄·연대)의 오른쪽 건수 — 범죄별 전체 행 기준(all 은 3,000건으로 잘려 있어 버킷 합집합을 쓴다)
+    mob_detail_keys = {
+        "성범죄": ["성범죄", "성폭력", "강간", "추행"], "상해": ["상해"], "폭행": ["폭행"],
+        "치사": ["치사", "사망"], "계약": ["계약", "임대차", "보증금", "매매"], "사기": ["사기"],
+        "절도": ["절도"], "교통": ["교통", "음주운전"],
+    }
+
+    def mob_counts(rows):
+        det: dict[str, int] = defaultdict(int)
+        dec: dict[str, int] = defaultdict(int)
+        for r in rows:
+            hay = f"{r[2]} {r[6]} {r[7]}"
+            for k, ks in mob_detail_keys.items():
+                if any(x in hay for x in ks):
+                    det[k] += 1
+            dec[str(r[4])[:3]] += 1
+        return {"total": len(rows), "detail": dict(det), "decade": dict(sorted(dec.items()))}
+
+    mob_union = {r[0]: r for rows in index_buckets.values() for r in rows}
+    (OUT / "mob_filter_counts.json").write_text(json.dumps({
+        "schema": "letslaw.analysis.mob_filter_counts.v1",
+        "note": "형량 탐색 모바일 백드롭 시트(세부 범죄·연대)의 건수 — index/<범죄>.json 전체 행 기준",
+        "by_crime": {"all": mob_counts(list(mob_union.values())),
+                     **{name: mob_counts(rows) for name, rows in index_buckets.items()}},
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for name, rows in detail_buckets.items():
         (OUT / "detail" / f"{name}.json").write_text(
             json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -958,3 +958,11 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .fresh-banner{background:#
   .case-stats .h4 small { flex-basis: 100%; order: 2; }
 }
 .law-list button.more { justify-content: center; color: var(--blue-d); font-weight: 600; }
+
+/* 목록 아이콘(.ri)은 메타 줄(.rs) 안, 분류 텍스트 바로 앞에 둔다.
+   데스크톱은 예전처럼 왼쪽 36px 아이콘 칸으로 보이도록 절대 배치로 되돌린다(>= 768px). */
+.row .rs > .ri { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+@media (min-width: 768px) {
+  .row:has(.rs > .ri) { position: relative; padding-left: calc(36px + var(--lds-sp-4, 16px) + var(--lds-sp-1, 4px)); }
+  .row .rs > .ri { position: absolute; left: var(--lds-sp-1, 4px); top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: var(--lds-r-md, 10px); background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
+}

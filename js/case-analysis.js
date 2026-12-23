@@ -163,7 +163,7 @@
         }
       });
     }
-    $('#anFilters').innerHTML = filterBar();
+    $('#anFilters').innerHTML = filterBar(); applyMobFilterCounts();
     await ensureRows();
     drawRows();
   }
@@ -178,6 +178,33 @@
   }
 
   const rowCrime = r => r[6];
+
+  /* 모바일 백드롭 '세부 범죄'·'연대 선택' 시트의 오른쪽 건수 — 빌드 때 계산한 범죄별 전체 건수(mob_filter_counts.json) */
+  let mobCounts = null, mobCountsPromise = null;
+  function applyMobFilterCounts() {
+    if (!mobCounts) {
+      if (!mobCountsPromise) {
+        mobCountsPromise = json('data/analysis/mob_filter_counts.json').then(d => { mobCounts = d; applyMobFilterCounts(); }).catch(() => null);
+      }
+      return;
+    }
+    const slug = A.crime === 'all' ? 'all' : (CRIME_SLUG[A.crime] || 'etc');
+    const c = mobCounts.by_crime?.[slug];
+    if (!c) return;
+    const box = $('#anFilters');
+    if (!box) return;
+    box.querySelectorAll('[data-badge-filter="detail"]').forEach(b => {
+      const v = b.dataset.value;
+      const n = v === 'all' ? c.total : c.detail?.[v];
+      if (n != null) b.dataset.mobCnt = String(n);
+    });
+    box.querySelectorAll('[data-badge-filter="decade"]').forEach(b => {
+      const v = b.dataset.value;
+      const n = v === 'all' ? c.total : c.decade?.[String(v).slice(0, 3)];
+      if (n != null) b.dataset.mobCnt = String(n);
+    });
+    L.syncMobileFilterSheets?.();
+  }
   function filteredRows() {
     const q = A.q.trim().toLowerCase();
     return A.rows.filter(r => {
@@ -229,13 +256,13 @@
     if (!key) return;
     A[key] = e.target.value;
     A.shown = 60;
-    if (key === 'crime') ensureRows().then(drawRows);
+    if (key === 'crime') { applyMobFilterCounts(); ensureRows().then(drawRows); }
     else drawRows();
   }
 
-  function onSentenceClick(e) { const b = e.target.closest('[data-badge-filter]'); if (b) { A[b.dataset.badgeFilter] = b.dataset.value; A.shown = 60; $('#anFilters').innerHTML = filterBar(); drawRows(); return; }
+  function onSentenceClick(e) { const b = e.target.closest('[data-badge-filter]'); if (b) { A[b.dataset.badgeFilter] = b.dataset.value; A.shown = 60; $('#anFilters').innerHTML = filterBar(); applyMobFilterCounts(); drawRows(); return; }
     const g = e.target.closest('[data-grade]');
-    if (g) { A.grade = g.dataset.grade; A.shown = 60; $('#anFilters').innerHTML = filterBar(); drawRows(); return; }
+    if (g) { A.grade = g.dataset.grade; A.shown = 60; $('#anFilters').innerHTML = filterBar(); applyMobFilterCounts(); drawRows(); return; }
     if (e.target.closest('[data-an-more]')) { A.shown += 60; drawRows(true); return; }
     const row = e.target.closest('[data-seq]');
     if (row) L.motionOpen(row, () => openCase(row.dataset.seq));
