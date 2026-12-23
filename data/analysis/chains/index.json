@@ -1,20 +1,20 @@
 {
  "schema": "letslaw.analysis.chains.index.v1",
- "generated_at": "2026-12-23T09:18:06+09:00",
- "total": 3054,
+ "generated_at": "2026-12-23T12:13:28+09:00",
+ "total": 3166,
  "counts": {
-  "fraud": 700,
-  "assault": 272,
+  "fraud": 701,
+  "assault": 273,
   "theft": 127,
   "corrupt": 292,
   "sex": 220,
-  "murder": 35,
+  "murder": 36,
   "econ": 278,
   "traffic": 151,
   "drug": 77,
   "security": 39,
   "negligence": 106,
   "cyber": 198,
-  "etc": 559
+  "etc": 668
  }
 }

@@ -80,14 +80,14 @@
       "014723": "조문 0개",
       "015137": "조문 0개"
     },
-    "updated": "2026-12-23T07:23:00+09:00"
+    "updated": "2026-12-23T10:48:31+09:00"
   },
   "citations": {
-    "cases": 21733,
-    "total": 85166,
-    "linked": 73418,
-    "linked_article": 70087,
+    "cases": 22398,
+    "total": 87593,
+    "linked": 75643,
+    "linked_article": 72150,
     "note": "linked=법령까지 확인, linked_article=현행 조문까지 연결",
-    "linked_pct": 86.2
+    "linked_pct": 86.4
   }
 }

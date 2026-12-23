@@ -1,6 +1,6 @@
 {
   "schema": "letslaw.bills.v1",
-  "updated_at": "2026-12-23T08:37:53.029065+09:00",
+  "updated_at": "2026-12-23T11:44:50.857460+09:00",
   "source": "open.assembly.go.kr/nzmimeepazxkubdpn",
   "meta": {
     "total_catalog_count": 22096,
@@ -14141,9 +14141,9 @@
     }
   ],
   "last_attempt": {
-    "observed_at": "2026-12-23T08:37:53.029065+09:00",
+    "observed_at": "2026-12-23T11:44:50.857460+09:00",
     "status": "mirrored",
     "received": 22096,
-    "changed": 469
+    "changed": 421
   }
 }

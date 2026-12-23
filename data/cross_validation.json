@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-23T09:18:01+09:00",
+ "generated_at": "2026-12-23T12:13:21+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,885건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 4736건"
+  "news_cases": "뉴스보드 언론 보도 판결 4768건"
  },
  "summary": {
   "checks": 13,
-  "records": 7745,
-  "passed": 3769,
+  "records": 7795,
+  "passed": 3795,
   "flagged": 35,
-  "unverified": 3941
+  "unverified": 3965
  },
  "corrections": [
   {
@@ -1559,30 +1559,79 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 45,
-   "passed": 45,
+   "total": 49,
+   "passed": 49,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:ib4c1a1e1",
-     "title": "[속보]이화여대·경희대·단국대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
-     "press": "헤럴드경제",
+     "id": "news:iacc542df",
+     "title": "서울대·서강대·경희대·단국대·이대도 탄핵 규탄 결의",
+     "press": "국민일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i768b7ea6",
-     "title": "서울대 등 ‘탄핵 규탄 결의’ 잇달아 가결…오늘 대학가 대규모 공동집회",
-     "press": "KBS",
+     "id": "news:ide45c5c4",
+     "title": "'조희대 탄핵소추 규탄' 대학생 집회 행진에 경찰 기동대 500명 투입",
+     "press": "SBS",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i0a7f121a",
-     "title": "조희대 측 “국회 논리대로면 재판관 3명 탄핵해 헌재 기능 멈출 수도”",
-     "press": "경향신문",
+     "id": "news:ic028f7d0",
+     "title": "마라도나 사망 관련 의료 과실 인정…주치의 징역 10년 판결",
+     "press": "중앙일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i515e35f1",
+     "title": "단국대 ‘조희대 탄핵 규탄’ 총회에 교통비 4900만원… 동문 1250명 나섰다",
+     "press": "조선비즈",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i97497837",
+     "title": "서울대 '대법원장 탄핵소추 규탄 결의안' 가결‥주요 대학서도 잇따라 통과",
+     "press": "MBC",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ice929b6d",
+     "title": "민주당 박성준, 이언주 탄핵 철회 취지 주장에 “재론 여지없어” 일축",
+     "press": "채널A",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:iaf50ad2c",
+     "title": "文 “국민참여재판 배제 결정 수용”… 항고 포기",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i7f0ba63c",
+     "title": "헌재, 조희대 탄핵심판 양측에 \"28일까지 상대 주장에 의견 내라\"",
+     "press": "파이낸셜뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i52c2f6a2",
+     "title": "대학가 반발 속…박주민, 탄핵 인용 자신 “분위기 반전될 수도”",
+     "press": "이데일리",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i6836b980",
+     "title": "'탄핵·한준호' 후폭풍...李대통령 지지율 첫 20%대 추락",
+     "press": "한국경제TV",
      "status": "ok",
      "note": ""
     },
@@ -1594,13 +1643,6 @@
      "note": ""
     },
     {
-     "id": "news:i2de7b088",
-     "title": "이언주 \"더 늦기 전에 수습\", 민주 의총서 첫 '탄핵 철회론'",
-     "press": "시대신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
      "id": "news:i38ffa7fa",
      "title": "국회 소추단, 曺 탄핵심판 증인 30여 명 신청…전·현직 대법관 포함",
      "press": "대전일보",
@@ -1608,113 +1650,99 @@
      "note": ""
     },
     {
-     "id": "news:i587aa232",
-     "title": "‘투표록 조작’ 선관위 직원 1명 구속…2명은 기각",
+     "id": "news:if8d73ccd",
+     "title": "\"대법관 5명 증인 세우는 나라 어디 있나\"... 조희대 측 \"탄핵소추 목적이 뭔지 보여주는 것\"",
+     "press": "한국일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i621117cd",
+     "title": "'李 청년 영입 상징' 박지현 \"청년들 다시 광장에 섰는데 민주당 뭐하나? 탄핵소추 철회해야\"",
+     "press": "매일신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ifde7b981",
+     "title": "“대법원장 탄핵 규탄” 이화여대 2년 만의 학생총회… 밤샘 끝 가결",
      "press": "조선일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i4940c591",
-     "title": "중수청, 한화오션 압수수색…삼성重 이직 직원 기술유출 의혹(종합)",
-     "press": "이데일리",
+     "id": "news:i639e987a",
+     "title": "조희대 탄핵소추에 TK 학생총회 확산 도미노…영남대·경북대·포스텍 합류",
+     "press": "세계일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i179a4dc8",
-     "title": "‘조희대 탄핵’에 울산지법 판사들 “사법권 독립 해치는 것”",
-     "press": "부산일보",
+     "id": "news:i88fa770f",
+     "title": "수능 날 금속 탐지 '삐빅' 울리자 \"피어싱인데\" 이렇게 속였다…구속영장 신청",
+     "press": "JTBC",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:iaa71f57a",
-     "title": "\"탄핵할 사유인가\" \"조희대는 무엇을 했나\"…서울대생 2410명의 밤",
-     "press": "시사저널",
+     "id": "news:ic5354f9f",
+     "title": "\"조희대 탄핵 사유 충분\" 외친 서울대생",
+     "press": "노컷뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i1cd96747",
-     "title": "기업 워크아웃제 연장법, 본회의 상정…국힘 '曺탄핵 반대' 필버(종합)",
-     "press": "연합뉴스",
+     "id": "news:i87c8cb5f",
+     "title": "[속보] 서울대 학생총회, ‘조희대 탄핵 규탄’ 가결···찬성률 95.8%",
+     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:단국대이화여대도학생총회개회대법원장",
-     "title": "단국대·이화여대도 학생총회 개회... 대법원장 탄핵 규탄 논의",
-     "press": "조선일보",
+     "id": "news:서울대서강대경희대단국대이대조희대탄",
+     "title": "서울대·서강대·경희대·단국대·이대, 조희대 탄핵소추 규탄 결의",
+     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:오늘대법원장탄핵규탄대학생총궐기오후",
-     "title": "오늘 '대법원장 탄핵 규탄' 대학생 총궐기…오후 2~9시 연세로 일대 교통통제(종합)",
+     "id": "news:탄핵은백지수표아니야서울시립대학생총",
+     "title": "\"탄핵은 백지수표 아니야\"…서울시립대 학생총회 개회 앞둬(종합)",
      "press": "뉴시스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:국회측曺탄핵심판에한덕수증인신청32",
-     "title": "국회측, 曺탄핵심판에 한덕수 증인 신청…32명 중 26명 전현직 법관",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:기촉법필버서탄핵공방오늘오후본회의표",
-     "title": "기촉법 필버서 '탄핵 공방'…오늘 오후 본회의 표결(종합2보)",
-     "press": "뉴스1",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:서울대도대법원장탄핵규탄결의안통과이",
-     "title": "서울대도 ‘대법원장 탄핵 규탄’ 결의안 통과…이대 등도 밤새 논의중",
+     "id": "news:서강대서울대경희대단국대이대대법원장",
+     "title": "서강대·서울대·경희대·단국대·이대…‘대법원장 탄핵 규탄’ 결의 이어져",
      "press": "한겨레",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:서울대서강대이어경희대단국대도曺탄핵",
-     "title": "서울대·서강대 이어 경희대·단국대도 曺탄핵소추 규탄 결의(종합2보)",
-     "press": "연합뉴스",
+     "id": "news:조희대탄핵규탄대학가확산에민주당예의",
+     "title": "조희대 탄핵 규탄 대학가 확산에…민주당 예의주시vs국힘 집회합류",
+     "press": "헤럴드경제",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:與의총서조희대탄핵철회첫목소리강경파",
-     "title": "與 의총서 “조희대 탄핵 철회” 첫 목소리… 강경파 “혼연일체 돼야”",
-     "press": "동아일보",
+     "id": "news:탄핵철회론이언주에쏟아지는맹비난박성",
+     "title": "'탄핵 철회론' 이언주에 쏟아지는 맹비난…박성준 \"재론 여지 없어\" 김의겸 \"동의 어려워\"",
+     "press": "데일리안",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:경희대학생총회서대법원장탄핵소추규탄",
-     "title": "[속보] 경희대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
-     "press": "연합뉴스",
+     "id": "news:曹탄핵역풍에李민주당나란히20%대추",
+     "title": "曹탄핵 역풍에 李·민주당 나란히 20%대 추락…李 호남서도 20%P 급락 [KSOI]",
+     "press": "서울경제",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:서울대서강대학생총회서曺탄핵소추규탄",
-     "title": "서울대·서강대 학생총회서 曺탄핵소추 규탄 결의안 가결(종합)",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:20대20%30대23%대학생들국회",
-     "title": "20대 20%, 30대 23%… 대학생들 국회로 향하는데, 대통령은 탄핵에 말이 없다",
-     "press": "JIBS",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:마라도나사망책임의료진6명전원유죄주",
-     "title": "마라도나 사망 책임 의료진 6명 전원 유죄…주치의 징역 10년",
+     "id": "news:정점식李대통령曺탄핵입장안밝히면탄핵",
+     "title": "정점식 \"李대통령, 曺탄핵 입장 안밝히면 탄핵사유 되진 않겠나\"",
      "press": "연합뉴스",
      "status": "ok",
      "note": ""
@@ -1746,34 +1774,6 @@
      "press": "한스경제",
      "status": "ok",
      "note": ""
-    },
-    {
-     "id": "news:i62ccebe0",
-     "title": "술 취해 선배 성추행·폭행한 30대 경찰, 항소심도 징역 3년",
-     "press": "부산일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ie57a9810",
-     "title": "양산서 술취해 산후조리원 들어가 산모들 추행한 30대 입건",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i20fbf777",
-     "title": "정청래 \"조희대 탄핵소추, 인용 안 돼도 당 분위기 일신에 좋을 것이라 판단\"",
-     "press": "한국일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i0a5ad943",
-     "title": "'반도체 기술 유출' 제보한 한국인, 中 구금 3년 만에 징역 8년(종합)",
-     "press": "뉴스1",
-     "status": "ok",
-     "note": ""
     }
    ]
   },
@@ -1784,10 +1784,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 4736,
-   "passed": 795,
+   "total": 4768,
+   "passed": 804,
    "flagged": 0,
-   "unverified": 3941,
+   "unverified": 3964,
    "skipped": 0,
    "items": [
     {
@@ -2040,8 +2040,8 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 2291,
-   "passed": 2256,
+   "total": 2305,
+   "passed": 2270,
    "flagged": 35,
    "unverified": 0,
    "skipped": 0,
@@ -2408,17 +2408,26 @@
    ],
    "method": "수치 필드에 측정 시각·출처·근거 링크가 함께 있는지 점검 (RULE #75 실측 원칙)",
    "total": 33,
-   "passed": 33,
+   "passed": 32,
    "flagged": 0,
-   "unverified": 0,
+   "unverified": 1,
    "skipped": 0,
    "items": [
     {
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
+     "id": "wd-Q43203",
+     "value": "클린트 이스트우드 21건",
+     "status": "unsourced_metric",
+     "note": "근거 기사 링크·시각 없음"
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 297건",
+     "value": "조희대 238건",
      "status": "ok",
      "note": ""
     },
@@ -2426,17 +2435,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q22686",
-     "value": "도널드 트럼프 122건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
-     "id": null,
-     "value": "이승환 77건",
+     "id": "wd-Q37682",
+     "value": "조선 세종 126건",
      "status": "ok",
      "note": ""
     },
@@ -2444,8 +2444,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ib4c1a1e1",
-     "value": "96건",
+     "id": "news:iacc542df",
+     "value": "42건",
      "status": "ok",
      "note": ""
     },
@@ -2453,7 +2453,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i768b7ea6",
+     "id": "news:ide45c5c4",
      "value": "17건",
      "status": "ok",
      "note": ""
@@ -2462,8 +2462,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i0a7f121a",
-     "value": "16건",
+     "id": "news:ic028f7d0",
+     "value": "11건",
      "status": "ok",
      "note": ""
     },
@@ -2471,7 +2471,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i01d08c9a",
+     "id": "news:i515e35f1",
+     "value": "13건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i97497837",
+     "value": "15건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ice929b6d",
      "value": "10건",
      "status": "ok",
      "note": ""
@@ -2480,8 +2498,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i2de7b088",
-     "value": "10건",
+     "id": "news:iaf50ad2c",
+     "value": "13건",
      "status": "ok",
      "note": ""
     },
@@ -2489,8 +2507,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i38ffa7fa",
-     "value": "10건",
+     "id": "news:i7f0ba63c",
+     "value": "7건",
      "status": "ok",
      "note": ""
     },
@@ -2498,7 +2516,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i587aa232",
+     "id": "news:i52c2f6a2",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i6836b980",
      "value": "6건",
      "status": "ok",
      "note": ""
@@ -2507,7 +2534,61 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i4940c591",
+     "id": "news:i01d08c9a",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i38ffa7fa",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:if8d73ccd",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i621117cd",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ifde7b981",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i639e987a",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i88fa770f",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2516,16 +2597,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i179a4dc8",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:iaa71f57a",
+     "id": "news:ic5354f9f",
      "value": "12건",
      "status": "ok",
      "note": ""
@@ -2534,7 +2606,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i1cd96747",
+     "id": "news:i87c8cb5f",
+     "value": "24건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:서울대서강대경희대단국대이대조희대탄",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2543,7 +2624,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:단국대이화여대도학생총회개회대법원장",
+     "id": "news:탄핵은백지수표아니야서울시립대학생총",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:서강대서울대경희대단국대이대대법원장",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2552,7 +2642,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:오늘대법원장탄핵규탄대학생총궐기오후",
+     "id": "news:조희대탄핵규탄대학가확산에민주당예의",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2561,7 +2651,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:국회측曺탄핵심판에한덕수증인신청32",
+     "id": "news:탄핵철회론이언주에쏟아지는맹비난박성",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2570,7 +2660,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:기촉법필버서탄핵공방오늘오후본회의표",
+     "id": "news:曹탄핵역풍에李민주당나란히20%대추",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2579,61 +2669,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:서울대도대법원장탄핵규탄결의안통과이",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:서울대서강대이어경희대단국대도曺탄핵",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:與의총서조희대탄핵철회첫목소리강경파",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:경희대학생총회서대법원장탄핵소추규탄",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:서울대서강대학생총회서曺탄핵소추규탄",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:20대20%30대23%대학생들국회",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:마라도나사망책임의료진6명전원유죄주",
+     "id": "news:정점식李대통령曺탄핵입장안밝히면탄핵",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2644,42 +2680,6 @@
      "field": "mentions",
      "id": "news:i5a6e13b8",
      "value": "74건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ib78c8750",
-     "value": "9건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ibe8be4d5",
-     "value": "91건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:iecda05ce",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i62ccebe0",
-     "value": "9건",
      "status": "ok",
      "note": ""
     }
@@ -3903,10 +3903,10 @@
   },
   {
    "date": "2026-12-23",
-   "records": 7745,
-   "passed": 3769,
+   "records": 7795,
+   "passed": 3795,
    "flagged": 35,
-   "unverified": 3941
+   "unverified": 3965
   }
  ]
 }

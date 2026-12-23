@@ -1,9 +1,9 @@
 {
   "schema": "letslaw.lawgo_sync.v1",
-  "updated_at": "2026-12-23T08:37:53.029065+09:00",
+  "updated_at": "2026-12-23T11:44:50.857460+09:00",
   "source": "law.go.kr (synced via pyw31337/law:legal)",
-  "archive_updated_at": "2026-12-23T06:56+09:00",
-  "archive_revision": "daa175c962ba75e7a1d49f0aa49c7a355ccb3908",
+  "archive_updated_at": "2026-12-23T10:48+09:00",
+  "archive_revision": "7dca68ad147fbed781340ae2e336b57c884badc9",
   "archive_totals": {
     "court_precedent": 66130,
     "constitutional": 38795,
