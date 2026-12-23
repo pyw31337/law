@@ -31,7 +31,7 @@
 .la-state.s-시행 { background: #e8f7ee; color: #0b6b3a; }
 .la-state.s-가결 { background: #fff4e0; color: #8a5a00; }
 .la-state.s-종료 { background: #f2f2f4; color: var(--mute); }
-.la-name { grid-area: name; font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.la-name { grid-area: name; font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink); overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
 .la-meta { grid-area: meta; font-size: var(--lds-fs-sm, 13px); color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .la-tags { grid-area: tags; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .la-note { font-size: var(--lds-fs-caption, 12px); color: var(--faint); padding-top: var(--lds-sp-2, 8px); }
