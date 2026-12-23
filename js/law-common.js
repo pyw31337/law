@@ -380,10 +380,124 @@ window.LAW = (() => {
     return { t, seq: rec[0], title: rec[1], no: rec[2] || '', date: rec[3] || '', org: rec[4] || '',
       cat: rec[5] || '', snip: rec[6] || '' };
   }
+  /* ------------------------------------------------------------------ 목록 헤드라인
+     목록 제목이 원문 판시 문장 그대로 길어 CSS 두 줄 말줄임(…)으로 잘리던 것을,
+     리포 안의 실제 자료(원장 사건명·대법원이 붙인 [ ] 요지·저장된 헤드라인)만 써서
+     말줄임표 없이 끝나는 한 문장 헤드라인으로 다듬는다. 원문에 없는 사실은 더하지 않는다. */
+  const HL_TYPES = new Set(['prec', 'detc', 'expc', 'decc']);
+  const hlNorm = s => String(s || '').replace(/ㆍ/g, '·').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  const hlEllipsis = s => /…|\.\.\./.test(String(s || ''));
+
+  function hlSplitBracket(title) {
+    const t = hlNorm(title);
+    const m = t.match(/^(.*?)\s*\[([^\[\]]+)\]?\s*$/);
+    if (m && m[2].length >= 10 && !/인정된\s*죄명|변경된\s*죄명/.test(m[2])) return [m[1].trim(), m[2].trim(), !!/\]\s*$/.test(t)];
+    return [t, '', true];
+  }
+
+  function hlStripParens(s) {
+    const keep = (m, inner) => {
+      if (/개정|이하|법률 제\s*\d+호|대통령령 제\s*\d+호|삭제/.test(inner) || inner.length > 24) return '';
+      return m;
+    };
+    let prev = null;
+    while (prev !== s) { prev = s; s = s.replace(/\(([^()]*)\)/g, keep); }
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  function hlNumbered(s) {
+    const m = s.match(/(?:^|\s|(?<=[여부임다]))\s*(?:2\.|②)\s*/);
+    const listed = /^(?:1\.|①)\s*/.test(s) || /②/.test(s);
+    if (m && m.index > 4 && listed) {
+      let first = s.slice(0, m.index).trim().replace(/^[ .,]+|[ .,]+$/g, '').replace(/^(?:1\.|①|가\.)\s*/, '');
+      if (first.length >= 8) return first.endsWith('등') ? first : `${first} 등`;
+    }
+    return s.replace(/^(?:1\.|①)\s*/, '');
+  }
+
+  const HL_SUBS = [
+    [/(?:\(|（)?\s*심리불속행\s*(?:\)|）)?\s*/g, ''],
+    [/이 사건\s*/g, ''], [/이사건\s*/g, ''], [/이 건\s*/g, ''],
+    [/필요경비로 열거되어 있지 아니하므로/g, '필요경비가 아니므로'],
+    [/하여 소각/g, '·소각'],
+    [/다시 회사가/g, '회사가'],
+    [/\s*원고의 주장을 기각함/g, ' 원고 주장 기각'],
+    [/원고들?의 주장은/g, '원고 주장은'], [/원고들?의 주장이/g, '원고 주장이'],
+    [/(라고|다고)\s*봄이 (?:타당|상당)함\.?$/g, '$1 봄'], [/\s*봄이 (?:타당|상당)함\.?$/g, ''], [/\s*봄이 타당하다\.?$/g, ''],
+    [/인정해 달라는/g, '인정해달라는'],
+    [/「([^」]*)」/g, '$1'],
+  ];
+  function hlPolish(s) {
+    for (const [a, b] of HL_SUBS) s = s.replace(a, b);
+    return s.replace(/\s+/g, ' ').trim().replace(/^[ .,]+|[ .,]+$/g, '');
+  }
+  function hlTidyIssue(s) {
+    if (s.length > 24) s = s.replace(/\s*사건$/g, '');
+    s = s.replace(/\s*(?:등\s*)?여부(?:가| 등이)?\s*문제\s*된$/g, m => (m.includes('등 여부') ? ' 등 여부' : ' 여부'));
+    s = s.replace(/\s*[이가]?\s*문제\s*된$/g, '');
+    s = s.replace(/\s*문제\s*된$/g, '');
+    return s.replace(/^[ .,·]+|[ .,·]+$/g, '');
+  }
+
+  function hlVerdictOf(hl) {
+    const m = String(hl || '').match(/,\s*(\d심(?:\s+[^,]+)?)$/);
+    return m ? [hl.slice(0, m.index).trim(), m[1].trim()] : [String(hl || '').trim(), ''];
+  }
+
+  function precHeadline(title, hl, hn) {
+    const [name, note, closed] = hlSplitBracket(title);
+    const [body, verdict] = hlVerdictOf(hl);
+    if (hl && !hlEllipsis(hl) && hl.length <= 48) return hl;
+    // 당시 보도 헤드라인은 가운데 '…'가 말줄임이 아니라 쉼표 구실 — 쉼표로 바꿔 살린다
+    if (hl && hlEllipsis(hl) && (hn || /…\s*\S/.test(hl.replace(/,\s*\d심[^,]*$/, '')))) return hlNorm(hl.replace(/\s*(?:…|\.\.\.)\s*/g, ', ')).replace(/,\s*,/g, ',');
+    let src = '';
+    if (note) src = note;
+    else if (hl) {
+      const frag = body.replace(/…|\.\.\./g, '').trim().replace(/^[ ,]+|[ ,]+$/g, '');
+      // 잘린 형사 헤드라인 조각('… 피고인')은 뜻이 이어지지 않으므로 원문 죄명을 쓴다
+      if (/피고인$/.test(frag) || frag.length < 14 || !closed) src = name;
+      else src = name.length > frag.length ? name : frag;
+    } else src = name;
+    if (!closed && note) src = note;   // 원장 제목이 잘려 괄호가 닫히지 않은 경우도 [ ] 안 요지가 가장 온전하다
+    src = hlNumbered(hlNorm(src));
+    src = hlStripParens(src);
+    let head = hlTidyIssue(hlPolish(src));
+    head = head.replace(/…|\.\.\./g, '').trim().replace(/^[ .,]+|[ .,]+$/g, '');
+    if (!head) head = hlPolish(name);
+    head = head.replace(/\s*문제된\s*사안$/, '').replace(/(청구한|구한|구하는|제기한|다툰)$/, '$1 사건');
+    if (verdict && !head.endsWith(verdict)) head = `${head}, ${verdict}`;
+    return head;
+  }
+
+  function expcHeadline(title) {
+    let s = hlNorm(title);
+    const m = s.match(/^(.{1,30}?)\s*-\s*(.+)$/);
+    if (m && !/여부|법/.test(m[1])) s = m[2];
+    s = s.replace(/\s*\([^()]*관련\)\s*$/, '');
+    // 원장 제목이 중간에서 끝나 괄호가 닫히지 않은 경우, 끝의 관련 법령 괄호만 덜어 낸다
+    if ((s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length) s = s.replace(/\s*\([^()]*$/, '');
+    s = s.replace(/[「」]/g, '');
+    return s.replace(/…|\.\.\./g, '').trim().replace(/^[ .,]+|[ .,]+$/g, '');
+  }
+
+  function listHeadline(it) {
+    const t = it.t;
+    if (!HL_TYPES.has(t)) return it.hl || it.title;
+    let head;
+    if (t === 'expc') head = it.hl && !hlEllipsis(it.hl) ? it.hl : expcHeadline(it.title);
+    else if (t === 'detc' || t === 'decc') head = it.hl && !hlEllipsis(it.hl) ? it.hl : hlPolish(hlNorm(it.title));
+    else head = precHeadline(it.title, it.hl, it.hn);
+    if (!head || hlEllipsis(head)) head = hlNorm(it.title).replace(/…|\.\.\./g, '').trim();
+    return head || it.title;
+  }
+
   function rowHTML(it) {
     // 사건 헤드라인이 있으면 제목으로, 원문 죄명은 작은 줄로 내린다
-    const head = it.hl || it.title;
-    const raw = it.hl ? shortCaseTitle(it.title) : '';
+    const head = listHeadline(it);
+    // 원문 사건명은 죄명·사건 종류처럼 짧은 이름일 때만 작은 줄로 보여 준다.
+    // 원문 제목 자체가 긴 판시 문장이면 헤드라인과 같은 말을 되풀이하고, 한 줄 말줄임(…)으로 잘려 보인다.
+    const rawTitle = head !== it.title ? shortCaseTitle(it.title) : '';
+    const raw = rawTitle && [...rawTitle].length <= 30 && !hlEllipsis(rawTitle) ? rawTitle : '';
     return `<button class="row" type="button" data-item='${esc(JSON.stringify(it))}'>
       <span class="rm"><span class="rt">${esc(head)}</span>
         <span class="rs"><span class="ri">${ic(TYPE_IC[it.t] || 'scroll')}</span><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}<span class="num">${esc(dotDate(it.date))}</span></span>
