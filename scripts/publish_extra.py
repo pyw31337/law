@@ -22,8 +22,8 @@ from publish_statutes import DATA, SITE_LIMIT, category, site_size  # noqa: E402
 KINDS = ("comm", "spec", "rule", "ordin", "form")      # 사이트 용량이 모자라면 뒤에서부터 빠진다
 SOURCE = {"comm": "법제처 위원회 결정문", "spec": "조세심판원·해양안전심판원 재결례", "rule": "법제처 행정규칙",
           "ordin": "법제처 자치법규", "form": "법제처 별표·서식"}
-DOC_BYTES = 250                 # 검색 색인에서 자료 한 건이 차지하는 크기(2026-12-22 실측). 요지가 있으면 TEXT_BYTES 를 더한다
-TEXT_BYTES = 450
+DOC_BYTES = 150                 # 검색 색인에서 자료 한 건이 차지하는 크기(문서 묶음을 압축한 2026-12-24 실측보다 조금 크게). 요지가 있으면 TEXT_BYTES 를 더한다
+TEXT_BYTES = 150
 
 
 def rows(root: Path):

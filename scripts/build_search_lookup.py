@@ -8,7 +8,7 @@
 
 구조
   index.json      현재 묶음 폴더 이름(build)·유형별(ranges)·연도별(years) 문서 번호 구간·묶음 크기. 문서 번호는 유형별 → 최신순이라 번호 순서가 곧 최신순이다
-  <build>/d/<n>.json  문서 DOC_CHUNK 건씩 [유형, 일련번호, 제목, 사건번호, 날짜, 기관, 분야, 요지 앞부분, 헤드라인]
+  <build>/d/<n>.json.gz  문서 DOC_CHUNK 건씩 [유형, 일련번호, 제목, 사건번호, 날짜, 기관, 분야, 요지 앞부분, 헤드라인]
   <build>/p/<n>.json  {두 글자: 문서 번호 목록}. 't가나'=제목, 'b가나'=요지, '#사건번호'=정확한 번호
                   번호 목록은 앞 번호와의 차이를 7비트씩 이어 쓴 뒤(varint) base64 로 적는다
   <build>/laws.json   법령 이름·별칭·조문 제목
@@ -70,6 +70,12 @@ def write(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def write_gz(path: Path, data) -> None:
+    """문서 묶음은 색인에서 가장 커서 압축해 싣는다(사이트 한도 1GB). 화면은 law-search.js unpack 으로 푼다."""
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    path.write_bytes(gzip.compress(raw, 9, mtime=0))
+
+
 def headlines(data: Path) -> dict[str, str]:
     out: dict[str, str] = {}
     for path in (data / "analysis" / "head").glob("*.json"):
@@ -109,10 +115,10 @@ def build(rows, heads: dict[str, str], base: Path, build_id: str) -> tuple[dict,
         chunk.append([kind, seq, " ".join((title or no or "").split())[:160], no or "", decided or "", court or "",
                       cat or "", snip, head])
         if len(chunk) == DOC_CHUNK:
-            write(out / "d" / f"{doc // DOC_CHUNK}.json", chunk)
+            write_gz(out / "d" / f"{doc // DOC_CHUNK}.json.gz", chunk)
             chunk = []
     if chunk:
-        write(out / "d" / f"{(len(rows) - 1) // DOC_CHUNK}.json", chunk)
+        write_gz(out / "d" / f"{(len(rows) - 1) // DOC_CHUNK}.json.gz", chunk)
     shards: list[dict] = [{} for _ in range(SHARDS)]
     for key, buf in store.items():
         shards[shard_of(key)][key] = base64.b64encode(buf).decode("ascii")
@@ -171,7 +177,7 @@ def main() -> int:
     # 폴더 이름을 배포마다 바꿔, 새 목차와 옛 조각이 섞여 엉뚱한 문서를 가리키지 않게 한다
     index, made = build(rows, headlines(DATA), out, time.strftime("%Y%m%d%H%M%S", time.gmtime()))
     arts = build_laws(DATA, made)
-    size = sum(p.stat().st_size for p in out.rglob("*.json"))
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(json.dumps({"docs": index["total"], "ranges": index["ranges"], "articles": arts, "with_summary": sum(1 for r in rows if r[7]),
                       "mb": round(size / 1e6, 1)}, ensure_ascii=False))
     return 0

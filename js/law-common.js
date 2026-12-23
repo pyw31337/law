@@ -163,7 +163,7 @@ window.LAW = (() => {
     const p = (async () => {
       const r = await fetch(path, { cache: 'no-cache' });
       if (!r.ok) throw new Error(`${path} ${r.status}`);
-      return r.json();
+      return /\.gz$/.test(path) ? window.LawSearch.unpack(await r.arrayBuffer()) : r.json();
     })();
     cache.set(path, p);
     try { return await p; } catch (e) { cache.delete(path); throw e; }
