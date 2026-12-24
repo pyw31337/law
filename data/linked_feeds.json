@@ -1,134 +1,113 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-23T12:13:06+09:00",
+ "generated_at": "2026-12-24T09:07:16+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-23T11:43:04.425176+09:00",
+  "updated_at": "2026-12-24T08:42:57.970472+09:00",
   "source_files": 21,
   "pool_size": 462,
-  "count": 49,
+  "count": 58,
   "items": [
    {
-    "id": "news:iacc542df",
-    "date": "2026-12-23",
+    "id": "news:i81895e0d",
+    "date": "2026-12-24",
     "time": "",
-    "title": "서울대·서강대·경희대·단국대·이대도 탄핵 규탄 결의",
-    "summary": "조희대 대법원장 탄핵소추를 규탄하는 대학생들의 목소리는 23일에도 이어졌다.",
-    "url": "https://n.news.naver.com/article/005/0001892915",
-    "press": "국민일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/52/81a5cb4f2f30d22c.webp",
+    "title": "대학생 155명에 조희대 탄핵소추 사유 6가지 물었더니… \"그래도 탄핵은 문제\"",
+    "summary": "조희대 대법원장 탄핵소추에 반발하는 대학가 단체행동이 들불처럼 번지고 있다.",
+    "url": "https://n.news.naver.com/article/469/0000973351",
+    "press": "한국일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/a2/4b2751c12e3ab68f.webp",
     "section": "issue",
-    "score": 752.7,
-    "mentions": 42,
+    "score": 544.1,
+    "mentions": 54,
     "entities": [
-     "서울대",
-     "서강대",
-     "경희대",
-     "단국대"
+     "조희대",
+     "한강다리",
+     "신촌",
+     "아주대"
     ],
     "concepts": [
      "impeachment"
     ],
     "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:ide45c5c4",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "'조희대 탄핵소추 규탄' 대학생 집회 행진에 경찰 기동대 500명 투입",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/055/0001412524",
-    "press": "SBS",
-    "image": "https://imgnews.pstatic.net/image/origin/055/2026/12/23/1412524.jpg?type=w1200",
-    "section": "more",
-    "score": 140.6,
-    "mentions": 17,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:ic028f7d0",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "마라도나 사망 관련 의료 과실 인정…주치의 징역 10년 판결",
-    "summary": "‘축구의 신’ 디에고 마라도나(아르헨티나)의 마지막을 지킨 의료진이 법의 심판을 받았다.",
-    "url": "https://n.news.naver.com/article/025/0003574609",
-    "press": "중앙일보",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/a6/8eed9885ac97bbb4.webp",
-    "section": "issue",
-    "score": 93.9,
-    "mentions": 11,
-    "entities": [
-     "마라도나",
-     "아르헨"
-    ],
-    "concepts": [
-     "sentence"
-    ],
-    "topics": [],
-    "related": [
-     "prec:626263",
-     "expc:344367",
-     "expc:344347",
-     "expc:344369"
+    "related": [],
+    "people": [
+     "wd-Q18733656"
     ]
    },
    {
-    "id": "news:i515e35f1",
-    "date": "2026-12-23",
+    "id": "news:i57ecad68",
+    "date": "2026-12-24",
     "time": "",
-    "title": "단국대 ‘조희대 탄핵 규탄’ 총회에 교통비 4900만원… 동문 1250명 나섰다",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/366/0001213494",
-    "press": "조선비즈",
-    "image": "https://imgnews.pstatic.net/image/origin/366/2026/12/23/1213494.jpg?type=w1200",
-    "section": "more",
-    "score": 86.8,
-    "mentions": 13,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i97497837",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "서울대 '대법원장 탄핵소추 규탄 결의안' 가결‥주요 대학서도 잇따라 통과",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/214/0001543835",
-    "press": "MBC",
-    "image": "https://imgnews.pstatic.net/image/origin/214/2026/12/23/1543835.jpg?type=w1200",
-    "section": "more",
-    "score": 78.8,
-    "mentions": 15,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:ice929b6d",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "민주당 박성준, 이언주 탄핵 철회 취지 주장에 “재론 여지없어” 일축",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/449/0000371671",
+    "title": "‘5.18 발원지’ 전남대도 조희대 탄핵 규탄…91.0%로 통과",
+    "summary": "5·18 민주화운동의 발원지인 전남대학교 학생들이 국회의 조희대 대법원장 탄핵소추를 공식 규탄하고 나섰습니다.",
+    "url": "https://n.news.naver.com/article/449/0000371781",
     "press": "채널A",
-    "image": "https://imgnews.pstatic.net/image/origin/449/2026/12/23/371671.jpg?type=w1200",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/b1/cfe11df3c50b8e74.webp",
+    "section": "issue",
+    "score": 502.0,
+    "mentions": 52,
+    "entities": [
+     "전남대",
+     "경기대",
+     "아주대",
+     "조희대"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656"
+    ]
+   },
+   {
+    "id": "news:id6d539b3",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "‘재산분할금 9440억으로 끝?’… 최태원·노소영 재상고심 결론",
+    "summary": "최태원(66) SK그룹 회장과 노소영(65) 아트센터 나비 관장의 재산분할 소송 재상고심이 24일 선고를 앞두고 있다.",
+    "url": "https://n.news.naver.com/article/005/0001893181",
+    "press": "국민일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/0d/766190f9e451fd23.webp",
+    "section": "issue",
+    "score": 121.5,
+    "mentions": 16,
+    "entities": [
+     "최태원",
+     "노소영"
+    ],
+    "concepts": [
+     "final-appeal",
+     "sentence"
+    ],
+    "topics": [
+     "divorce"
+    ],
+    "related": [
+     "prec:625317",
+     "prec:626263",
+     "expc:344367",
+     "expc:344347"
+    ],
+    "people": [
+     "wd-Q84040"
+    ]
+   },
+   {
+    "id": "news:i2aec7d8d",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "2년 만에 거리로 나온 대학생들…국회 앞에서 “탄핵 반대”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/056/0012319431",
+    "press": "KBS",
+    "image": "https://imgnews.pstatic.net/image/origin/056/2026/12/24/12319431.jpg?type=w1200",
     "section": "more",
-    "score": 64.1,
-    "mentions": 10,
+    "score": 120.5,
+    "mentions": 20,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -137,39 +116,60 @@
     "related": []
    },
    {
-    "id": "news:iaf50ad2c",
-    "date": "2026-12-23",
+    "id": "news:i9403d001",
+    "date": "2026-12-24",
     "time": "",
-    "title": "文 “국민참여재판 배제 결정 수용”… 항고 포기",
+    "title": "국힘, 대학생 '曺탄핵 규탄 행진'에 \"학생 가는 길이 바른길\"",
     "summary": "",
-    "url": "https://n.news.naver.com/article/020/0003771926",
-    "press": "동아일보",
-    "image": "https://imgnews.pstatic.net/image/origin/020/2026/12/23/3771926.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/001/0016518001",
+    "press": "연합뉴스",
+    "image": "https://imgnews.pstatic.net/image/origin/001/2026/12/23/16518001.jpg?type=w1200",
     "section": "more",
-    "score": 61.1,
-    "mentions": 13,
+    "score": 102.5,
+    "mentions": 18,
     "entities": [],
     "concepts": [
-     "jury"
+     "impeachment"
     ],
     "topics": [],
     "related": []
    },
    {
-    "id": "news:i7f0ba63c",
-    "date": "2026-12-23",
+    "id": "news:i71171c02",
+    "date": "2026-12-24",
     "time": "",
-    "title": "헌재, 조희대 탄핵심판 양측에 \"28일까지 상대 주장에 의견 내라\"",
+    "title": "민주당, 대학생 탄핵 반대 집회에 \"겸허히 대화 기다릴 것\"",
     "summary": "",
-    "url": "https://n.news.naver.com/article/014/0005623630",
-    "press": "파이낸셜뉴스",
-    "image": "https://imgnews.pstatic.net/image/origin/014/2026/12/23/5623630.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/421/0009362629",
+    "press": "뉴스1",
+    "image": "https://imgnews.pstatic.net/image/origin/421/2026/12/23/9362629.jpg?type=w1200",
     "section": "more",
-    "score": 27.0,
-    "mentions": 7,
+    "score": 88.2,
+    "mentions": 16,
     "entities": [],
     "concepts": [
-     "impeachment",
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ie8e5ec90",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "헌재가 뒤집었다‥\"대법원은 다시 재판해야\"",
+    "summary": "◀ 앵커 ▶ 법원에서 확정된 재판이 헌법에 어긋나는 지를 헌법재판소가 따져보는 '재판소원' 제도가 지난 3월 시행됐는데요. 9개월 만에 헌재가 첫 판단을 내놨습니다.",
+    "url": "https://n.news.naver.com/article/214/0001544117",
+    "press": "MBC",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/0a/45d1ea558f6e4f9f.webp",
+    "section": "issue",
+    "score": 70.7,
+    "mentions": 11,
+    "entities": [
+     "심리불속행",
+     "vs"
+    ],
+    "concepts": [
      "constitutional"
     ],
     "topics": [],
@@ -181,17 +181,17 @@
     ]
    },
    {
-    "id": "news:i52c2f6a2",
-    "date": "2026-12-23",
+    "id": "news:i7caaebb6",
+    "date": "2026-12-24",
     "time": "",
-    "title": "대학가 반발 속…박주민, 탄핵 인용 자신 “분위기 반전될 수도”",
+    "title": "전남대도 조희대 탄핵소추 규탄 결의안 가결…찬성 91.01%",
     "summary": "",
-    "url": "https://n.news.naver.com/article/018/0006429696",
-    "press": "이데일리",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/story/6a/6a9093e04042f73b899bd794ad8828b8bc672e47b6269d297a6d92fa76c800dd.webp",
+    "url": "https://n.news.naver.com/article/629/0000564975",
+    "press": "더팩트",
+    "image": "https://img.yna.co.kr/photo/cms/2017/08/24/01/C0A8CAE20000015E11D1E3F90001A46A_P2.jpg",
     "section": "more",
-    "score": 26.6,
-    "mentions": 5,
+    "score": 51.1,
+    "mentions": 11,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -200,59 +200,102 @@
     "related": []
    },
    {
-    "id": "news:i6836b980",
-    "date": "2026-12-23",
+    "id": "news:if52f23e7",
+    "date": "2026-12-24",
     "time": "",
-    "title": "'탄핵·한준호' 후폭풍...李대통령 지지율 첫 20%대 추락",
+    "title": "헌재, 국힘 ‘대법관 재제청’ 권한쟁의 전원일치 각하",
     "summary": "",
-    "url": "https://n.news.naver.com/article/215/0001277224",
-    "press": "한국경제TV",
-    "image": "https://imgnews.pstatic.net/image/origin/215/2026/12/23/1277224.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/029/0003066100",
+    "press": "디지털타임스",
+    "image": "https://t1.daumcdn.net/news/202612/24/moneytoday/20261224033333770dbop.jpg",
     "section": "more",
-    "score": 25.4,
-    "mentions": 6,
+    "score": 44.2,
+    "mentions": 9,
     "entities": [],
     "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i01d08c9a",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "李 대통령, 조작 기소 특검보에 홍용호 임명…정원 8명 채워",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/366/0001213414",
-    "press": "조선비즈",
-    "image": "https://imgnews.pstatic.net/image/origin/366/2026/12/22/1213414.jpg?type=w1200",
-    "section": "more",
-    "score": 25.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "indictment"
+     "constitutional"
     ],
     "topics": [],
     "related": [
-     "prec:625907",
-     "detc:209433",
-     "detc:209435",
-     "detc:209443"
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
     ]
    },
    {
-    "id": "news:i38ffa7fa",
-    "date": "2026-12-23",
+    "id": "news:ifdbeeee8",
+    "date": "2026-12-24",
     "time": "",
-    "title": "국회 소추단, 曺 탄핵심판 증인 30여 명 신청…전·현직 대법관 포함",
+    "title": "[속보] 뒤집어진 광주…전남대도 ‘탄핵규탄’ 91%",
     "summary": "",
-    "url": "https://n.news.naver.com/article/656/0000196326",
-    "press": "대전일보",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/10/PYH2026121023600001300_P2.jpg",
+    "url": "https://n.news.naver.com/article/005/0001893149",
+    "press": "국민일보",
+    "image": "https://imgnews.pstatic.net/image/origin/005/2026/12/24/1893149.jpg?type=w1200",
     "section": "more",
-    "score": 24.3,
+    "score": 43.6,
+    "mentions": 12,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i4802dc05",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "대법원 판결 사상 첫 취소…헌법재판소, 재판소원 2건 인용",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/057/0001983960",
+    "press": "MBN",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/23/PYH2026122314160001300_P2.jpg",
+    "section": "more",
+    "score": 40.9,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
+     "constitutional"
+    ],
+    "topics": [],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:i7703072e",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "[속보] 국회 앞 탄핵규탄 대학생집회 종료…별다른 충돌 없어",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/658/0000164808",
+    "press": "국제신문",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/23/PYH2026122325160001300_P2.jpg",
+    "section": "more",
+    "score": 33.8,
+    "mentions": 9,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i203a0e54",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "정의당 \"조희대 탄핵 철회해야\"…민주당에 요구",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/277/0005860488",
+    "press": "아시아경제",
+    "image": "https://imgnews.pstatic.net/image/origin/277/2026/12/23/5860488.jpg?type=w1200",
+    "section": "more",
+    "score": 26.3,
     "mentions": 7,
     "entities": [],
     "concepts": [
@@ -262,17 +305,17 @@
     "related": []
    },
    {
-    "id": "news:if8d73ccd",
-    "date": "2026-12-23",
+    "id": "news:i1584d753",
+    "date": "2026-12-24",
     "time": "",
-    "title": "\"대법관 5명 증인 세우는 나라 어디 있나\"... 조희대 측 \"탄핵소추 목적이 뭔지 보여주는 것\"",
+    "title": "“권력남용 역사 되풀이 말라” 청년들, 86세대 정치를 탄핵하다",
     "summary": "",
-    "url": "https://n.news.naver.com/article/469/0000973102",
-    "press": "한국일보",
-    "image": "https://imgnews.pstatic.net/image/origin/469/2026/12/23/973102.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/020/0003772203",
+    "press": "동아일보",
+    "image": "https://imgnews.pstatic.net/image/origin/020/2026/12/24/3772203.jpg?type=w1200",
     "section": "more",
-    "score": 21.8,
-    "mentions": 6,
+    "score": 24.4,
+    "mentions": 8,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -281,16 +324,16 @@
     "related": []
    },
    {
-    "id": "news:i621117cd",
-    "date": "2026-12-23",
+    "id": "news:i250dbf05",
+    "date": "2026-12-24",
     "time": "",
-    "title": "'李 청년 영입 상징' 박지현 \"청년들 다시 광장에 섰는데 민주당 뭐하나? 탄핵소추 철회해야\"",
+    "title": "‘탄핵 규탄’ 대학생 8500명 국회 앞으로…“삼권분립 지켜내자”",
     "summary": "",
-    "url": "https://n.news.naver.com/article/088/0001047396",
-    "press": "매일신문",
-    "image": "//img.segye.com/content/image/2026/12/23/20261223505850.jpg",
+    "url": "https://n.news.naver.com/article/011/0004696116",
+    "press": "서울경제",
+    "image": "https://imgnews.pstatic.net/image/origin/011/2026/12/24/4696116.jpg?type=w1200",
     "section": "more",
-    "score": 21.8,
+    "score": 24.4,
     "mentions": 5,
     "entities": [],
     "concepts": [
@@ -300,33 +343,41 @@
     "related": []
    },
    {
-    "id": "news:ifde7b981",
-    "date": "2026-12-23",
+    "id": "news:ie2d6e0c6",
+    "date": "2026-12-24",
     "time": "",
-    "title": "“대법원장 탄핵 규탄” 이화여대 2년 만의 학생총회… 밤샘 끝 가결",
+    "title": "만취해 시속 136km로 과속운전 하다가 신호 위반해 2명 다치게 한 이용규 징역 1년 6개월에 집유 2년",
     "summary": "",
-    "url": "https://n.news.naver.com/article/023/0004017043",
-    "press": "조선일보",
-    "image": "https://img.yna.co.kr/photo/cms/2020/09/30/01/PCM20200930000101530_P2.jpg",
+    "url": "https://n.news.naver.com/article/087/0001240141",
+    "press": "강원일보",
+    "image": "https://t1.daumcdn.net/news/202612/24/fnnewsi/20261224073051281gqac.jpg",
     "section": "more",
-    "score": 20.5,
-    "mentions": 5,
+    "score": 21.3,
+    "mentions": 4,
     "entities": [],
     "concepts": [
-     "impeachment"
+     "sentence",
+     "probation"
     ],
-    "topics": [],
-    "related": []
+    "topics": [
+     "traffic"
+    ],
+    "related": [
+     "prec:626263",
+     "expc:344367",
+     "expc:344347",
+     "expc:344369"
+    ]
    },
    {
-    "id": "news:i639e987a",
-    "date": "2026-12-23",
+    "id": "news:ie684de61",
+    "date": "2026-12-24",
     "time": "",
-    "title": "조희대 탄핵소추에 TK 학생총회 확산 도미노…영남대·경북대·포스텍 합류",
+    "title": "조희대 탄핵심판 전망…기각·각하 63.5% 파면 26.1% [KSOI]",
     "summary": "",
-    "url": "https://n.news.naver.com/article/022/0004185274",
-    "press": "세계일보",
-    "image": "https://imgnews.pstatic.net/image/origin/022/2026/12/23/4185274.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/025/0003574603",
+    "press": "중앙일보",
+    "image": "https://imgnews.pstatic.net/image/origin/025/2026/12/23/3574603.jpg?type=w1200",
     "section": "more",
     "score": 19.2,
     "mentions": 5,
@@ -338,198 +389,403 @@
     "related": []
    },
    {
-    "id": "news:i88fa770f",
-    "date": "2026-12-23",
+    "id": "news:iebffa533",
+    "date": "2026-12-24",
     "time": "",
-    "title": "수능 날 금속 탐지 '삐빅' 울리자 \"피어싱인데\" 이렇게 속였다…구속영장 신청",
+    "title": "“5·18 정신에 부합한 탄핵 아냐”…전남대도 탄핵 규탄 결의",
     "summary": "",
-    "url": "https://n.news.naver.com/article/437/0000526986",
-    "press": "JTBC",
-    "image": "https://imgnews.pstatic.net/image/origin/437/2026/12/23/526986.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/020/0003772117",
+    "press": "동아일보",
+    "image": "https://imgnews.pstatic.net/image/origin/020/2026/12/24/3772117.jpg?type=w1200",
     "section": "more",
-    "score": 18.2,
+    "score": 16.6,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:id31e88ab",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "부산가정법원 판사들도 조희대 대법원장 탄핵 우려 표명... “재판 독립 위협 깊은 유감\"",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/082/0001413263",
+    "press": "부산일보",
+    "image": "https://img.yna.co.kr/photo/cms/2025/03/27/29/PCM20250327000029990_P2.jpg",
+    "section": "more",
+    "score": 16.6,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ie138acfe",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "\"조희대 탄핵 반대\" 밤새 들끓은 대학가…9개 대학 규탄 결의",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/015/0005368778",
+    "press": "한국경제",
+    "image": "https://imgnews.pstatic.net/image/origin/015/2026/12/23/5368778.jpg?type=w1200",
+    "section": "more",
+    "score": 15.4,
     "mentions": 4,
     "entities": [],
     "concepts": [
-     "arrest"
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i5a25a910",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "법학 교수·변호사 등 115명 \"헌재, 조희대 퇴임 전 파면해야\"",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/052/0002451216",
+    "press": "YTN",
+    "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/23/AKR20261223091300004_01_i_P2.jpg",
+    "section": "more",
+    "score": 15.1,
+    "mentions": 3,
+    "entities": [],
+    "concepts": [
+     "constitutional"
+    ],
+    "topics": [],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:i8dbcc3c4",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "충남대·충북대·한밭대 29일 학생총회…탄핵소추 규탄 결의 추진",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/656/0000196416",
+    "press": "대전일보",
+    "image": "https://img.yna.co.kr/photo/cms/2024/01/04/29/PCM20240104000129063_P2.jpg",
+    "section": "more",
+    "score": 14.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:與지도부탄핵재론여지없다진보정치권서",
+    "date": "2026-12-24",
+    "time": "2026-12-24T04:30:00+09:00",
+    "title": "與지도부 “탄핵 재론 여지없다”… 진보 정치권서도 “철회” 첫 요구",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1abW9hamR6X01LSWQzU0VZcmhHUThRQUhxX25abk5QMVNzUzhSeEpVUWVfczVaQUZVQnJjOG0wSUh5ZjB3MlNGcWlQdHdua0ZMOHp4VXFMNVdkcVZ3SGlDS0phMnFObW1uZTdfS185OUxxcFVmVFRv0gFmQVVfeXFMUHlTaURyc3psbzRpQmI0SG94LTVJZVBXNkl1YkV3ZE9acERCMmlKLTllZVBOQVVPRjZ2TXFxaWF0UUVuUGMtQmdtLUpKUmJndXhVdmNqc1JISlUzWlFkYkRlR0hmNi1B?oc=5",
+    "press": "동아일보",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/d9/a79792f7b4e81701.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:아주대경기대학생총회도대법원장탄핵소",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "아주대·경기대 학생총회도 대법원장 탄핵소추 규탄 결의(종합)",
+    "summary": "",
+    "url": "https://v.daum.net/v/20261224080649670",
+    "press": "뉴스1",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/0b/6ec5456a6f7c6b98.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:9년법정다툼끝나나최태원노소영재산분",
+    "date": "2026-12-24",
+    "time": "2026-12-24T07:05:02+09:00",
+    "title": "9년 법정 다툼 끝나나…최태원·노소영 재산분할 재상고심 결론",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9EanQxSnBKSHhmSHhtdTkydWF0T0kyME1lczljRXZWWTl5M1puTnFKNDRGa09EX3VnV3N2eFl4TjBGS256LXppamZZcWJzX1BWNXpST2VIa2hfdzlsaUU4dU1n?oc=5",
+    "press": "KBC광주방송",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/2b/421e0dff6de56048.webp",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "final-appeal"
+    ],
+    "topics": [
+     "divorce"
+    ],
+    "related": [
+     "prec:625317"
+    ]
+   },
+   {
+    "id": "news:32개대총학신촌서시국선언탄핵소추사",
+    "date": "2026-12-24",
+    "time": "2026-12-23T20:00:01+09:00",
+    "title": "32개대 총학 신촌서 시국선언 \"탄핵소추, 사법부에 정치보복\"",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JSV9CeGtzNGVSZmdpSjJqQ19jQlhDMnI2RVdlaVJpZzE3SUpFRFFHLWJsMVVhVHlwTVhnSV96YTdMZzlyT0V0MTZ6OWtNalZLZnhWQ2tjcmd1UkXSAWBBVV95cUxQZEthWkdzQjlCOFlPYUY1RzZNdEQzUm8zQkRLMWZ3dUFfSmdROEtZNUlIakFtak1BQ3p1aVRjYWlXZjg1ZkFDTl80OFV0b1ZpaTkwak13dFc1YklWM1YwR1Y?oc=5",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/cb/199befb301d91f9a.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:어딜도망가총학생회장사퇴탄핵요구빗발",
+    "date": "2026-12-24",
+    "time": "",
+    "title": "\"어딜 도망가!\"...총학생회장 사퇴·탄핵 요구 빗발친 제주대 학생총회 [앵커리포트]",
+    "summary": "",
+    "url": "https://v.daum.net/v/20261224083414298",
+    "press": "YTN",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/a6/c2d7281f3493b0ed.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:전남대학생총회서曺탄핵소추규탄의결9",
+    "date": "2026-12-24",
+    "time": "2026-12-24T01:33:25+09:00",
+    "title": "전남대 학생총회서 曺 탄핵소추 규탄 의결…91％ 찬성(종합)",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261223179951054",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/ec/316b60abd726baf7.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:국회조희대탄핵심판에한덕수증인신청민",
+    "date": "2026-12-24",
+    "time": "2026-12-23T22:18:00+09:00",
+    "title": "국회, 조희대 탄핵심판에 한덕수 증인 신청…민주당 ‘대선 출마 준비’ 의혹 제기",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE52M2NQOFgzR05Rcy1CX3c5emM2YlgxRnFSNTZjZUJMS0ZhdlRrVEdmRTZVNHRickpFbkxNRWRDUXZ2QU9QVndUTnlXeTJ6RXVFaEVuLVVVQnZuOENKYnk5czVIUmVWSGpuOTB5ZkRoM3VpQQ?oc=5",
+    "press": "한겨레",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/25/c4d689f19676c55b.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:탄핵규탄학생총회확산결의안채택대학1",
+    "date": "2026-12-24",
+    "time": "2026-12-24T00:55:02+09:00",
+    "title": "'탄핵규탄' 학생총회 확산…결의안 채택 대학 16곳으로(종합3보)",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261223087853004",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/5d/d66f111759c15729.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:국회앞집결한탄핵규탄대학생들사고없이",
+    "date": "2026-12-24",
+    "time": "2026-12-24T00:12:00+09:00",
+    "title": "국회 앞 집결한 '탄핵규탄' 대학생들…사고 없이 마무리(종합)",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261223181051004",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/4c/d33b5764752d0048.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:여권사본만으로외국인선불폰개통알뜰폰",
+    "date": "2026-12-24",
+    "time": "2026-12-23T18:32:03+09:00",
+    "title": "여권 사본만으로 외국인 선불폰 개통…알뜰폰 8개사에 과징금",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261223164600017",
+    "press": "연합뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/7c/d474bd3519b3777e.webp",
+    "section": "문화",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "penalty-surcharge"
+    ],
+    "topics": [],
+    "related": [
+     "expc:344345"
+    ]
+   },
+   {
+    "id": "news:내란규탄울렸던국회앞에서탄핵규탄착잡",
+    "date": "2026-12-24",
+    "time": "2026-12-24T08:01:00+09:00",
+    "title": "‘내란 규탄’ 울렸던 국회 앞에서 ‘탄핵 규탄’…착잡한 민주당",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1XRG9xQUZObmJOeFlwUW4tOGlpc3g3cnRPX21yOENxSFZnUExneThLVGJNNktGTDlxd0NaN2Rzd3RkaG1vSWYxUENjQXE4cHdCUWctMnhoTkJFSDhmZWlQSlRma2RpQUdmMXVKRnE5eExxME45?oc=5",
+    "press": "한겨레",
+    "image": "",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ie4e1b929",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "[속보] ‘대법원장 탄핵규탄’ 국회 앞에 8500명 모였다",
+    "summary": "23일 조희대 대법원장 탄핵소추에 반발하는 대규모 집회에 참석한 대학생들과 시민들이 신촌 집회를 마치고 국회로 행진한 뒤 국회의사당 앞에서 총궐기 집회를 개최했다.",
+    "url": "https://n.news.naver.com/article/005/0001893081",
+    "press": "국민일보",
+    "image": "https://imgnews.pstatic.net/image/005/2026/12/23/0001893081_001_20261223231511046.jpg?type=w1200",
+    "section": "issue",
+    "score": 604.3,
+    "mentions": 59,
+    "entities": [
+     "조희대",
+     "신촌",
+     "현장연결",
+     "총학"
+    ],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": [],
+    "people": [
+     "wd-Q18733656"
+    ]
+   },
+   {
+    "id": "news:i2794e204",
+    "date": "2026-12-23",
+    "time": "",
+    "title": "\"대법원은 다시 재판해야 한다\"…헌재, 재판소원 첫 인용",
+    "summary": "녹십자 청구 재판취소 인용…제도 시행 9개월 만에 첫 선고 심리불속행 제도 자체는 합헌 유지, 적용 방식에 한계 제시 '참고인 압색영장 사본 미교부' 재판소원도 인용…대법원 행보 주목 헌법재판소가 23일 녹십자의 백…",
+    "url": "https://n.news.naver.com/article/586/0000144996",
+    "press": "시사저널",
+    "image": "https://imgnews.pstatic.net/image/586/2026/12/23/0000144996_001_20261223163108405.jpg?type=w1200",
+    "section": "issue",
+    "score": 71.1,
+    "mentions": 11,
+    "entities": [
+     "녹십자",
+     "재판소원"
+    ],
+    "concepts": [
+     "arrest",
+     "search-seizure",
+     "sentence",
+     "constitutional"
     ],
     "topics": [],
     "related": [
      "prec:626259",
      "prec:630285",
-     "prec:626215"
+     "detc:209461",
+     "detc:209459"
     ]
    },
    {
-    "id": "news:ic5354f9f",
+    "id": "news:i99f529ab",
     "date": "2026-12-23",
     "time": "",
-    "title": "\"조희대 탄핵 사유 충분\" 외친 서울대생",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/079/0004223222",
-    "press": "노컷뉴스",
-    "image": "https://imgnews.pstatic.net/image/origin/079/2026/12/23/4223222.jpg?type=w1200",
-    "section": "more",
-    "score": 16.4,
-    "mentions": 12,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i87c8cb5f",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "[속보] 서울대 학생총회, ‘조희대 탄핵 규탄’ 가결···찬성률 95.8%",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/032/0003490683",
-    "press": "경향신문",
-    "image": "https://imgnews.pstatic.net/image/origin/032/2026/12/23/3490683.jpg?type=w1200",
-    "section": "more",
-    "score": 14.9,
-    "mentions": 24,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:서울대서강대경희대단국대이대조희대탄",
-    "date": "2026-12-23",
-    "time": "2026-12-23T08:42:00+09:00",
-    "title": "서울대·서강대·경희대·단국대·이대, 조희대 탄핵소추 규탄 결의",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMdEFJU0hUT0FTdnE5Sm5MRU5YcW1mMkhzV20tSTE1dmRkTm9rWTZtRjF6YkF0TlphWmd2eTY3Tmh3SUdTNDBQWEdRbW1DYkVod2JBeVMtZVNIQdIBX0FVX3lxTE04bkd6cnBOUVVXS3FDcmMteWRNeUtNUE5zOVNCTEFreThCYkpOOXM4MFBiSE41ckNFdVdKRi1WdzE3Ty1TdVZLNkFDSHl6X0VNTzAyQy01YkdranpGNHdR?oc=5",
-    "press": "경향신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/52/81a5cb4f2f30d22c.webp",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:탄핵은백지수표아니야서울시립대학생총",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "\"탄핵은 백지수표 아니야\"…서울시립대 학생총회 개회 앞둬(종합)",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261223113640308",
-    "press": "뉴시스",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/3c/de45556bcd99a886.webp",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:서강대서울대경희대단국대이대대법원장",
-    "date": "2026-12-23",
-    "time": "2026-12-23T08:18:00+09:00",
-    "title": "서강대·서울대·경희대·단국대·이대…‘대법원장 탄핵 규탄’ 결의 이어져",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5vaUhFck1zd2tBbTI4SXczSy1CdmdYd2dfUXZzYTlXTGVBWHJ6Vk5CMmxHOUotRXZxZzBzSmQtb0MtdDZPeDBuWkV1cEg5bHBTUGJIVjZtN092UDBKaHhHY3VlZEtSQkQzWDB3WEZjbU9vdw?oc=5",
-    "press": "한겨레",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/52/81a5cb4f2f30d22c.webp",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:조희대탄핵규탄대학가확산에민주당예의",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "조희대 탄핵 규탄 대학가 확산에…민주당 예의주시vs국힘 집회합류",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261223113738338",
-    "press": "헤럴드경제",
-    "image": "https://t1.daumcdn.net/news/202612/23/ned/20261223113739091plpf.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:탄핵철회론이언주에쏟아지는맹비난박성",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "'탄핵 철회론' 이언주에 쏟아지는 맹비난…박성준 \"재론 여지 없어\" 김의겸 \"동의 어려워\"",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261223113506228",
-    "press": "데일리안",
-    "image": "https://t1.daumcdn.net/news/202612/23/dailian/20261223113508626qwsy.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:曹탄핵역풍에李민주당나란히20%대추",
-    "date": "2026-12-23",
-    "time": "",
-    "title": "曹탄핵 역풍에 李·민주당 나란히 20%대 추락…李 호남서도 20%P 급락 [KSOI]",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261223113450220",
-    "press": "서울경제",
-    "image": "https://t1.daumcdn.net/news/202612/23/seouleconomy/20261223113451781hdvz.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:정점식李대통령曺탄핵입장안밝히면탄핵",
-    "date": "2026-12-23",
-    "time": "2026-12-23T10:43:08+09:00",
-    "title": "정점식 \"李대통령, 曺탄핵 입장 안밝히면 탄핵사유 되진 않겠나\"",
-    "summary": "",
-    "url": "https://www.yna.co.kr/view/AKR20261223065700001",
+    "title": "제주대 학생들, 총회서 대법원장 탄핵소추 규탄 입장 정해",
+    "summary": "(제주=연합뉴스) 박지호 기자 = 조희대 대법원장 탄핵소추와 관련해 제주대에서도 전체학생총회가 소집돼 탄핵에 대한 규탄의 내용을 담은 입장문이 ...…",
+    "url": "https://www.yna.co.kr/view/AKR20261223180700056",
     "press": "연합뉴스",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/23/PYH2026122306480001300_P2.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
+    "image": "https://img5.yna.co.kr/photo/yna/YH/2022/01/03/PYH2022010303550005600_P4.jpg",
+    "section": "issue",
+    "score": 54.4,
+    "mentions": 11,
+    "entities": [
+     "제주대",
+     "과학기술자",
+     "조희대",
+     "제주"
+    ],
     "concepts": [
      "impeachment"
     ],
     "topics": [],
-    "related": []
+    "related": [],
+    "people": [
+     "wd-Q18733656"
+    ]
    },
    {
     "id": "news:i5a6e13b8",
@@ -1142,33 +1398,6 @@
      "wd-Q16090635",
      "wd-Q113490128"
     ]
-   },
-   {
-    "id": "news:iff45e02a",
-    "date": "2026-12-03",
-    "time": "",
-    "title": "[속보] 세무사 수석 구속영장 기각…\"증거인멸 염려 적어\"",
-    "summary": "인공지능(AI)을 활용해 세무사 시험에서 부정행위를 저질렀다고 자수한 수석 합격자 한모(34) 씨에 대한 구속영장이 기각됐다.",
-    "url": "https://n.news.naver.com/article/082/0001410352",
-    "press": "부산일보",
-    "image": "https://imgnews.pstatic.net/image/082/2026/12/03/0001410352_001_20261203203410073.jpg?type=w1200",
-    "section": "issue",
-    "score": 213.8,
-    "mentions": 21,
-    "entities": [
-     "AI",
-     "AI커닝",
-     "세무냥이"
-    ],
-    "concepts": [
-     "arrest"
-    ],
-    "topics": [],
-    "related": [
-     "prec:626259",
-     "prec:630285",
-     "prec:626215"
-    ]
    }
   ]
  },
@@ -1176,7 +1405,7 @@
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
   "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
-  "count": 6,
+  "count": 7,
   "items": [
    {
     "id": "wd-Q18733656",
@@ -1187,6 +1416,10 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
+     "news:i81895e0d",
+     "news:i57ecad68",
+     "news:ie4e1b929",
+     "news:i99f529ab",
      "news:i5a6e13b8",
      "news:ibe8be4d5",
      "news:i20fbf777",
@@ -1217,6 +1450,22 @@
     "concepts": [
      "impeachment",
      "appeal",
+     "sentence"
+    ]
+   },
+   {
+    "id": "wd-Q84040",
+    "name": "최태원",
+    "role": "business executive, 기업가",
+    "org": "SK그룹",
+    "category": "기업·경제",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Korea_Portuguese_Business_Forum_01_%28cropped%29.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q84040",
+    "news": [
+     "news:id6d539b3"
+    ],
+    "concepts": [
+     "final-appeal",
      "sentence"
     ]
    },
@@ -1546,12 +1795,212 @@
   ],
   "precedents": [
    {
+    "id": "prec:630253",
+    "case_name": "구상금",
+    "case_number": "2025다220538",
+    "judgment_date": "2026.10.30",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630253"
+   },
+   {
+    "id": "prec:630305",
+    "case_name": "청구이의",
+    "case_number": "2026다202200",
+    "judgment_date": "2026.10.27",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630305"
+   },
+   {
+    "id": "prec:630289",
+    "case_name": "의사면허자격정지처분취소",
+    "case_number": "2026두30919",
+    "judgment_date": "2026.10.27",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630289"
+   },
+   {
+    "id": "prec:626211",
+    "case_name": "구상금",
+    "case_number": "2024다261859",
+    "judgment_date": "2026.10.08",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626211"
+   },
+   {
+    "id": "prec:626213",
+    "case_name": "구상금",
+    "case_number": "2026다203092",
+    "judgment_date": "2026.10.01",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626213"
+   },
+   {
+    "id": "prec:626223",
+    "case_name": "임금",
+    "case_number": "2024다279324",
+    "judgment_date": "2026.10.01",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626223"
+   },
+   {
+    "id": "prec:626215",
+    "case_name": "도로교통법위반(음주운전)",
+    "case_number": "2025도16613",
+    "judgment_date": "2026.10.01",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626215"
+   },
+   {
+    "id": "prec:626251",
+    "case_name": "보건범죄단속에관한특별조치법위반(부정의료업자)·의료법위반·사기·근로기준법위반·근로자퇴직급여보장법위반",
+    "case_number": "2024도19179",
+    "judgment_date": "2026.10.01",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626251"
+   },
+   {
+    "id": "prec:625899",
+    "case_name": "소유권이전등기",
+    "case_number": "2024다304077",
+    "judgment_date": "2026.09.23",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625899"
+   },
+   {
+    "id": "prec:625907",
+    "case_name": "손해배상(기)",
+    "case_number": "2024다202935",
+    "judgment_date": "2026.09.23",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625907"
+   },
+   {
+    "id": "prec:625901",
+    "case_name": "손해배상(기)",
+    "case_number": "2025다213197",
+    "judgment_date": "2026.09.23",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625901"
+   },
+   {
+    "id": "prec:630221",
+    "case_name": "구상금",
+    "case_number": "2026가단30345",
+    "judgment_date": "2026.09.17",
+    "court": "서울중앙지방법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630221"
+   },
+   {
+    "id": "prec:625905",
+    "case_name": "손해배상(기)",
+    "case_number": "2022가합58532",
+    "judgment_date": "2026.09.17",
+    "court": "광주지방법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625905"
+   },
+   {
+    "id": "prec:625911",
+    "case_name": "수목수거등",
+    "case_number": "2026다203472",
+    "judgment_date": "2026.09.10",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625911"
+   },
+   {
+    "id": "prec:625929",
+    "case_name": "재해위로금지급청구",
+    "case_number": "2023두35562",
+    "judgment_date": "2026.09.10",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625929"
+   },
+   {
+    "id": "prec:625909",
+    "case_name": "손해배상(기)",
+    "case_number": "2024다321591",
+    "judgment_date": "2026.09.10",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625909"
+   },
+   {
+    "id": "prec:625903",
+    "case_name": "손해배상(기)",
+    "case_number": "2026다203203",
+    "judgment_date": "2026.09.10",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625903"
+   },
+   {
+    "id": "prec:625689",
+    "case_name": "사용료",
+    "case_number": "2024다312269",
+    "judgment_date": "2026.09.10",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625689"
+   },
+   {
+    "id": "prec:625683",
+    "case_name": "보험금",
+    "case_number": "2026다203157",
+    "judgment_date": "2026.09.10",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625683"
+   },
+   {
+    "id": "prec:625343",
+    "case_name": "손해배상(기)",
+    "case_number": "2025다212572",
+    "judgment_date": "2026.09.03",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625343"
+   },
+   {
+    "id": "prec:625411",
+    "case_name": "차별구제청구",
+    "case_number": "2022다203507",
+    "judgment_date": "2026.09.03",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625411"
+   },
+   {
+    "id": "prec:625289",
+    "case_name": "기타(금전)·손해배상(기)",
+    "case_number": "2024다322068",
+    "judgment_date": "2026.09.03",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625289"
+   },
+   {
+    "id": "prec:625287",
+    "case_name": "구상금",
+    "case_number": "2026다203412",
+    "judgment_date": "2026.09.02",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625287"
+   },
+   {
+    "id": "prec:625399",
+    "case_name": "재해위로금지급청구의소",
+    "case_number": "2023두53478",
+    "judgment_date": "2026.09.02",
+    "court": "대법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625399"
+   },
+   {
     "id": "prec:624755",
     "case_name": "업무상과실치사",
     "case_number": "2026고합1",
     "judgment_date": "2026.09.01",
     "court": "창원지방법원",
     "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624755"
+   },
+   {
+    "id": "prec:630205",
+    "case_name": "추심금",
+    "case_number": "2025나208792",
+    "judgment_date": "2026.08.28",
+    "court": "서울고등법원",
+    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630205"
    },
    {
     "id": "prec:624961",
@@ -1608,174 +2057,6 @@
     "judgment_date": "2026.08.12",
     "court": "대법원",
     "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624567"
-   },
-   {
-    "id": "prec:624553",
-    "case_name": "손해배상(기)",
-    "case_number": "2026다202857",
-    "judgment_date": "2026.08.12",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624553"
-   },
-   {
-    "id": "prec:624501",
-    "case_name": "보험금",
-    "case_number": "2026다200535",
-    "judgment_date": "2026.08.12",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624501"
-   },
-   {
-    "id": "prec:624321",
-    "case_name": "업무상과실치상",
-    "case_number": "2023도3217",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624321"
-   },
-   {
-    "id": "prec:624319",
-    "case_name": "손해배상(기)",
-    "case_number": "2026다202526",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624319"
-   },
-   {
-    "id": "prec:624317",
-    "case_name": "손해배상(기)",
-    "case_number": "2024므12628",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624317"
-   },
-   {
-    "id": "prec:624309",
-    "case_name": "법인세부과처분등취소",
-    "case_number": "2026두30111",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624309"
-   },
-   {
-    "id": "prec:624307",
-    "case_name": "건물인도·손해배상(기)",
-    "case_number": "2026다201337",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624307"
-   },
-   {
-    "id": "prec:624231",
-    "case_name": "도로교통법위반(음주운전)·도로교통법위반(무면허운전)",
-    "case_number": "2025도18361",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624231"
-   },
-   {
-    "id": "prec:624233",
-    "case_name": "보험금",
-    "case_number": "2026다201325",
-    "judgment_date": "2026.07.16",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624233"
-   },
-   {
-    "id": "prec:623717",
-    "case_name": "추징보전청구인용결정에대한재항고",
-    "case_number": "2026모683",
-    "judgment_date": "2026.07.09",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623717"
-   },
-   {
-    "id": "prec:623839",
-    "case_name": "채무부존재확인·부정경쟁행위금지및손해배상",
-    "case_number": "2023다290355",
-    "judgment_date": "2026.07.09",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623839"
-   },
-   {
-    "id": "prec:622919",
-    "case_name": "계약금반환등·손해배상(기)",
-    "case_number": "2026다201948",
-    "judgment_date": "2026.06.25",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622919"
-   },
-   {
-    "id": "prec:622961",
-    "case_name": "손해배상(기)",
-    "case_number": "2025다220404",
-    "judgment_date": "2026.06.25",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622961"
-   },
-   {
-    "id": "prec:622945",
-    "case_name": "구상금",
-    "case_number": "2026다200335",
-    "judgment_date": "2026.06.25",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622945"
-   },
-   {
-    "id": "prec:622971",
-    "case_name": "보증금반환",
-    "case_number": "2026다201978",
-    "judgment_date": "2026.06.24",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622971"
-   },
-   {
-    "id": "prec:623069",
-    "case_name": "범인도피방조·도로교통법위반(음주운전)",
-    "case_number": "2025도11170",
-    "judgment_date": "2026.06.18",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623069"
-   },
-   {
-    "id": "prec:623955",
-    "case_name": "부당이득반환청구의소",
-    "case_number": "2026가합3511",
-    "judgment_date": "2026.06.18",
-    "court": "서울중앙지방법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623955"
-   },
-   {
-    "id": "prec:622897",
-    "case_name": "약정금",
-    "case_number": "2025가단51631",
-    "judgment_date": "2026.06.11",
-    "court": "전주지방법원군산지원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622897"
-   },
-   {
-    "id": "prec:622875",
-    "case_name": "배당이의",
-    "case_number": "2025나204080",
-    "judgment_date": "2026.06.11",
-    "court": "의정부지방법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622875"
-   },
-   {
-    "id": "prec:624003",
-    "case_name": "손해배상(기)",
-    "case_number": "2025나10110",
-    "judgment_date": "2026.06.05",
-    "court": "서울중앙지방법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624003"
-   },
-   {
-    "id": "prec:622259",
-    "case_name": "손해배상(기)[지방자치단체가 다함께돌봄센터를 설치하여 민간단체에 운영을 위탁한 경우, 민간단체에 고용된 돌봄교사의 불법행위에 대하여 지방자치단체의 사용자책임이 인정되는지 여부가 문제 된 사건]",
-    "case_number": "2025다219520",
-    "judgment_date": "2026.05.29",
-    "court": "대법원",
-    "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622259"
    }
   ],
   "notice": "렛츠인슈 보험금 분쟁 사례와 렛츠로 판례 원장을 연결했습니다. 사건번호는 국가법령정보센터 검색으로 확인하세요."
@@ -1807,7 +2088,7 @@
    "detc": 0,
    "expc": 0,
    "bill": 0,
-   "news": 1
+   "news": 3
   },
   "drunk-driving": {
    "prec": 1,
@@ -1820,8 +2101,8 @@
    "prec": 25,
    "detc": 1,
    "expc": 5,
-   "bill": 63,
-   "news": 1
+   "bill": 69,
+   "news": 2
   },
   "contract-fraud": {
    "prec": 24,
@@ -1883,14 +2164,14 @@
    "prec": 2,
    "detc": 0,
    "expc": 0,
-   "bill": 2,
+   "bill": 3,
    "news": 1
   },
   "insurance": {
    "prec": 11,
    "detc": 1,
    "expc": 2,
-   "bill": 58,
+   "bill": 62,
    "news": 0
   },
   "child-support": {

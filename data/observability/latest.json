@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "law-20261223T031328Z",
-  "observed_at": "2026-12-23T03:13:28.537282+00:00",
+  "run_id": "law-20261224T002812Z",
+  "observed_at": "2026-12-24T00:28:12.509147+00:00",
   "service_id": "law",
   "source": "open.assembly.go.kr(news:politicians) + law.go.kr(news:legal) + legislation.gov.uk",
   "stages": {
@@ -14,13 +14,13 @@
     },
     "analyze": {
       "status": "success",
-      "ok": 3574,
+      "ok": 3657,
       "detail": "Domain classification & FTS5 SQLite index"
     },
     "quality": {
       "status": "success",
       "quality_issue_count": 0,
-      "checked": 22398,
+      "checked": 22814,
       "issues": {
         "civil_with_crime_words": 0,
         "civil_with_sentence": 0,
@@ -40,22 +40,22 @@
     "records": 2711,
     "external_fetched": 2711,
     "assembly_bills_live": 0,
-    "assembly_archive_verified": 22096,
-    "assembly_bills_changed": 421,
-    "assembly_latest_propose_dt": "2026-12-22",
-    "assembly_bills_retained": 883,
+    "assembly_archive_verified": 22179,
+    "assembly_bills_changed": 532,
+    "assembly_latest_propose_dt": "2026-12-23",
+    "assembly_bills_retained": 966,
     "assembly_attempt_status": "mirrored",
     "lawgo_recent_synced": 2691,
-    "lawgo_archive_total": 137918,
+    "lawgo_archive_total": 157837,
     "uk_feed_records": 20,
     "curated_seed": 6,
-    "published_total": 1089,
+    "published_total": 1172,
     "increment": 0
   },
   "artifacts": {
-    "raw_uk": "8cef2bf7984b3c35bc4b941616fe07cc3cdf9e63bc830a0a585d35b9b11b632b",
-    "bills_live": "d00ceeab4ea399224339affd2dfcba1998ee2ac810841be3b67a7167639bdad9",
-    "lawgo_live": "bb0ebb4c1fc4f4ec471ef0dc070b144ec4c68ee04745b6bf571500005decdb85"
+    "raw_uk": "b325991c254d3cfc1fc452b4b4f20d5827084d2ed77796a918a6ee853d772d6e",
+    "bills_live": "f973c2b21754241f3aec3b068070818a95e0d45145226f7dc74487bab6c16800",
+    "lawgo_live": "8f14df7da4840889514ab53153d99bf964f508f1c44f3f878184fe3c6704354a"
   },
   "note": "Korean National Assembly 22nd bills mirrored from NewsBoard & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference."
 }

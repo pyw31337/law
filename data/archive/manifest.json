@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-23T11:55:52+09:00",
+ "generated_at": "2026-12-24T08:49:17+09:00",
  "totals": {
-  "prec": 176288,
+  "prec": 176290,
   "detc": 38795,
   "expc": 9010,
-  "decc": 35448,
-  "bill": 883,
+  "decc": 35449,
+  "bill": 966,
   "statutes": 116,
   "articles": 17145
  },
- "sum_lawgo": 259541,
+ "sum_lawgo": 259544,
  "years": {
   "prec": {
    "2016": 4931,
@@ -26,7 +26,7 @@
    "2015": 4969,
    "2014": 4806,
    "2013": 5127,
-   "2012": 4981,
+   "2012": 4983,
    "2011": 4583,
    "2010": 4582,
    "2009": 4730,
@@ -160,7 +160,7 @@
    "2005": 97
   },
   "decc": {
-   "2026": 384,
+   "2026": 385,
    "2025": 893,
    "2024": 303,
    "2023": 702,
@@ -195,8 +195,8 @@
   }
  },
  "categories": {
-  "민사·부동산": 104364,
-  "행정·조세": 94447,
+  "민사·부동산": 104365,
+  "행정·조세": 94449,
   "헌법·선거": 28867,
   "형사·반부패": 11460,
   "노동·산업안전": 7951,
@@ -311,20 +311,20 @@
    "name": "교통사고",
    "cat": "교통·손해배상",
    "counts": {
-    "prec": 11452,
+    "prec": 11453,
     "detc": 152,
     "expc": 330,
-    "decc": 3335,
-    "bill": 5
+    "decc": 3337,
+    "bill": 7
    },
    "loose": {
-    "prec": 15723,
+    "prec": 15724,
     "detc": 493,
     "expc": 492,
-    "decc": 6501,
-    "bill": 63
+    "decc": 6524,
+    "bill": 69
    },
-   "total": 15274
+   "total": 15279
   },
   {
    "id": "contract-fraud",
@@ -394,17 +394,17 @@
     "prec": 1846,
     "detc": 43,
     "expc": 130,
-    "decc": 279,
+    "decc": 282,
     "bill": 6
    },
    "loose": {
     "prec": 2267,
     "detc": 89,
     "expc": 176,
-    "decc": 524,
+    "decc": 528,
     "bill": 6
    },
-   "total": 2304
+   "total": 2307
   },
   {
    "id": "phishing",
@@ -454,17 +454,17 @@
     "prec": 954,
     "detc": 21,
     "expc": 81,
-    "decc": 60,
+    "decc": 61,
     "bill": 7
    },
    "loose": {
     "prec": 1108,
     "detc": 26,
     "expc": 108,
-    "decc": 116,
+    "decc": 139,
     "bill": 7
    },
-   "total": 1123
+   "total": 1124
   },
   {
    "id": "noise",
@@ -474,17 +474,17 @@
     "prec": 747,
     "detc": 9,
     "expc": 418,
-    "decc": 137,
+    "decc": 188,
     "bill": 3
    },
    "loose": {
     "prec": 1008,
     "detc": 11,
     "expc": 451,
-    "decc": 2365,
+    "decc": 3902,
     "bill": 3
    },
-   "total": 1314
+   "total": 1365
   },
   {
    "id": "defamation",
@@ -495,16 +495,16 @@
     "detc": 54,
     "expc": 23,
     "decc": 10,
-    "bill": 2
+    "bill": 3
    },
    "loose": {
     "prec": 909,
     "detc": 54,
     "expc": 24,
     "decc": 20,
-    "bill": 2
+    "bill": 3
    },
-   "total": 852
+   "total": 853
   },
   {
    "id": "insurance",
@@ -514,17 +514,17 @@
     "prec": 1402,
     "detc": 23,
     "expc": 67,
-    "decc": 96,
-    "bill": 34
+    "decc": 98,
+    "bill": 38
    },
    "loose": {
     "prec": 4363,
     "detc": 228,
     "expc": 137,
-    "decc": 2745,
-    "bill": 58
+    "decc": 2752,
+    "bill": 62
    },
-   "total": 1622
+   "total": 1628
   },
   {
    "id": "child-support",
@@ -541,7 +541,7 @@
     "prec": 183,
     "detc": 1,
     "expc": 0,
-    "decc": 3,
+    "decc": 4,
     "bill": 0
    },
    "total": 165
@@ -811,25 +811,25 @@
    "name": "세금 불복",
    "cat": "행정·조세",
    "counts": {
-    "prec": 8467,
+    "prec": 8468,
     "detc": 49,
     "expc": 11,
     "decc": 32,
     "bill": 0
    },
    "loose": {
-    "prec": 9255,
+    "prec": 9256,
     "detc": 49,
     "expc": 11,
     "decc": 32,
     "bill": 0
    },
-   "total": 8559
+   "total": 8560
   }
  ],
  "cap": 600,
  "search": {
-  "total": 260424,
+  "total": 260510,
   "shards": 175,
   "index": "data/archive/search/index.json"
  },

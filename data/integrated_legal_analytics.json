@@ -1,31 +1,31 @@
 {
   "schema": "letslaw.integrated_analytics.v1",
-  "generated_at": "2026-12-23T12:13:28.454035+09:00",
+  "generated_at": "2026-12-24T09:28:12.437366+09:00",
   "sources": {
-    "bills_count": 883,
-    "bills_catalog_total": 22096,
-    "lawgo_archive_total": 137918,
+    "bills_count": 966,
+    "bills_catalog_total": 22179,
+    "lawgo_archive_total": 157837,
     "recent_unique_precedents": 126,
     "recent_constitutional": 60,
     "recent_interpretations": 80,
     "daily_solutions": 6
   },
   "bill_stage_breakdown": {
-    "계류": 837,
+    "계류": 920,
     "대안반영폐기": 41,
     "철회": 5
   },
   "top_committees": {
-    "보건복지위원회": 138,
-    "법제사법위원회": 111,
-    "정무위원회": 82,
-    "국토교통위원회": 80,
-    "소관위 배정 대기": 78,
-    "기후에너지환경노동위원회": 70,
-    "행정안전위원회": 57,
-    "교육위원회": 52,
-    "산업통상자원중소벤처기업위원회": 50,
-    "농림축산식품해양수산위원회": 35
+    "보건복지위원회": 145,
+    "법제사법위원회": 114,
+    "국토교통위원회": 93,
+    "소관위 배정 대기": 88,
+    "정무위원회": 88,
+    "기후에너지환경노동위원회": 73,
+    "행정안전위원회": 62,
+    "산업통상자원중소벤처기업위원회": 55,
+    "교육위원회": 55,
+    "농림축산식품해양수산위원회": 44
   },
   "domain_matrix": [
     {
@@ -127,42 +127,42 @@
         "limery"
       ],
       "counts": {
-        "assembly_bills": 155,
+        "assembly_bills": 164,
         "court_precedents": 8,
         "constitutional_rulings": 0,
         "legal_interpretations": 2,
         "daily_solutions": 1,
-        "total_linked": 166
+        "total_linked": 175
       },
       "top_bills": [
         {
-          "bill_no": "2224154",
+          "bill_no": "2224253",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224151",
+          "bill_no": "2224244",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224145",
+          "bill_no": "2224233",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224141",
+          "bill_no": "2224232",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224135",
+          "bill_no": "2224221",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         }
       ],
@@ -256,42 +256,42 @@
         "cctv"
       ],
       "counts": {
-        "assembly_bills": 84,
+        "assembly_bills": 97,
         "court_precedents": 4,
         "constitutional_rulings": 0,
         "legal_interpretations": 7,
         "daily_solutions": 1,
-        "total_linked": 96
+        "total_linked": 109
       },
       "top_bills": [
         {
-          "bill_no": "2224133",
+          "bill_no": "2224258",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224125",
+          "bill_no": "2224257",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224117",
+          "bill_no": "2224254",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224116",
+          "bill_no": "2224251",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         },
         {
-          "bill_no": "2224112",
+          "bill_no": "2224241",
           "title": null,
-          "propose_dt": "2026-12-21",
+          "propose_dt": "2026-12-22",
           "url": null
         }
       ],
@@ -331,14 +331,32 @@
         "pick"
       ],
       "counts": {
-        "assembly_bills": 34,
+        "assembly_bills": 38,
         "court_precedents": 0,
         "constitutional_rulings": 0,
         "legal_interpretations": 0,
         "daily_solutions": 0,
-        "total_linked": 34
+        "total_linked": 38
       },
       "top_bills": [
+        {
+          "bill_no": "2224248",
+          "title": null,
+          "propose_dt": "2026-12-22",
+          "url": null
+        },
+        {
+          "bill_no": "2224224",
+          "title": null,
+          "propose_dt": "2026-12-22",
+          "url": null
+        },
+        {
+          "bill_no": "2224203",
+          "title": null,
+          "propose_dt": "2026-12-22",
+          "url": null
+        },
         {
           "bill_no": "2224146",
           "title": null,
@@ -347,24 +365,6 @@
         },
         {
           "bill_no": "2224128",
-          "title": null,
-          "propose_dt": "2026-12-21",
-          "url": null
-        },
-        {
-          "bill_no": "2224127",
-          "title": null,
-          "propose_dt": "2026-12-21",
-          "url": null
-        },
-        {
-          "bill_no": "2224124",
-          "title": null,
-          "propose_dt": "2026-12-21",
-          "url": null
-        },
-        {
-          "bill_no": "2224113",
           "title": null,
           "propose_dt": "2026-12-21",
           "url": null
@@ -395,7 +395,7 @@
       "targets": [
         "limery"
       ],
-      "signal": "22대 의안 155건 · 판례 8건 · 법령해석 2건 교차연결"
+      "signal": "22대 의안 164건 · 판례 8건 · 법령해석 2건 교차연결"
     },
     {
       "domain": "근로·고용·조세",
@@ -411,7 +411,7 @@
         "insu",
         "cctv"
       ],
-      "signal": "22대 의안 84건 · 판례 4건 · 법령해석 7건 교차연결"
+      "signal": "22대 의안 97건 · 판례 4건 · 법령해석 7건 교차연결"
     },
     {
       "domain": "소비자·개인정보·상거래",
@@ -420,7 +420,7 @@
         "buy",
         "pick"
       ],
-      "signal": "22대 의안 34건 · 판례 0건 · 법령해석 0건 교차연결"
+      "signal": "22대 의안 38건 · 판례 0건 · 법령해석 0건 교차연결"
     }
   ]
 }

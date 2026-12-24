@@ -1,539 +1,362 @@
 {
-  "at": "2026-12-23T11:55:52+09:00",
+  "at": "2026-12-24T08:49:17+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9598
   },
   "results": [
     {
-      "law": "남녀고용평등과 일·가정 양립 지원에 관한 법률",
-      "status": "ok",
-      "law_id": "000130",
-      "mst": "286255",
-      "articles": 72,
-      "enforced": "20261127",
-      "source": "legal"
-    },
-    {
-      "law": "개인정보 보호법",
-      "status": "ok",
-      "law_id": "011357",
-      "mst": "283839",
-      "articles": 127,
-      "enforced": "20260911",
-      "source": "legal"
-    },
-    {
-      "law": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-      "status": "ok",
-      "law_id": "000030",
-      "mst": "290001",
-      "articles": 166,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
-      "status": "ok",
-      "law_id": "011359",
-      "mst": "290245",
-      "articles": 32,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "보험업법",
-      "status": "ok",
-      "law_id": "001532",
-      "mst": "265389",
-      "articles": 253,
-      "enforced": "20250131",
-      "source": "legal"
-    },
-    {
-      "law": "약관의 규제에 관한 법률",
-      "status": "ok",
-      "law_id": "000667",
-      "mst": "260021",
-      "articles": 43,
-      "enforced": "20240807",
-      "source": "legal"
-    },
-    {
-      "law": "금융소비자 보호에 관한 법률",
-      "status": "ok",
-      "law_id": "013704",
-      "mst": "277247",
-      "articles": 73,
-      "enforced": "20260102",
-      "source": "legal"
-    },
-    {
-      "law": "자동차손해배상 보장법",
-      "status": "ok",
-      "law_id": "001746",
-      "mst": "290659",
-      "articles": 86,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "도로교통법",
-      "status": "ok",
-      "law_id": "001638",
-      "mst": "286419",
-      "articles": 214,
-      "enforced": "20261203",
-      "source": "legal"
-    },
-    {
-      "law": "교통사고처리 특례법",
-      "status": "ok",
-      "law_id": "001131",
-      "mst": "268077",
-      "articles": 6,
-      "enforced": "20250604",
-      "source": "legal"
-    },
-    {
-      "law": "가사소송법",
-      "status": "ok",
-      "law_id": "001206",
-      "mst": "265309",
-      "articles": 90,
-      "enforced": "20260101",
-      "source": "legal"
-    },
-    {
-      "law": "국민기초생활 보장법",
-      "status": "ok",
-      "law_id": "001973",
-      "mst": "276653",
-      "articles": 85,
-      "enforced": "20251001",
-      "source": "legal"
-    },
-    {
-      "law": "국민건강보험법",
-      "status": "ok",
-      "law_id": "001971",
-      "mst": "286213",
-      "articles": 150,
-      "enforced": "20261127",
-      "source": "legal"
-    },
-    {
-      "law": "국민연금법",
-      "status": "ok",
-      "law_id": "001781",
-      "mst": "291347",
-      "articles": 163,
-      "enforced": "20261020",
-      "source": "legal"
-    },
-    {
-      "law": "아동수당법",
-      "status": "ok",
-      "law_id": "013103",
-      "mst": "286729",
-      "articles": 27,
-      "enforced": "20260910",
-      "source": "legal"
-    },
-    {
-      "law": "영유아보육법",
-      "status": "ok",
-      "law_id": "000191",
-      "mst": "286057",
-      "articles": 109,
-      "enforced": "20261120",
-      "source": "legal"
-    },
-    {
-      "law": "아동복지법",
-      "status": "ok",
-      "law_id": "000190",
-      "mst": "290207",
-      "articles": 111,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "장애인복지법",
-      "status": "ok",
-      "law_id": "000187",
-      "mst": "290211",
-      "articles": 147,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "노인장기요양보험법",
-      "status": "ok",
-      "law_id": "010436",
-      "mst": "286217",
-      "articles": 94,
-      "enforced": "20261127",
-      "source": "legal"
-    },
-    {
-      "law": "행정심판법",
-      "status": "ok",
-      "law_id": "001363",
-      "mst": "249041",
-      "articles": 65,
-      "enforced": "20230321",
-      "source": "legal"
-    },
-    {
-      "law": "행정소송법",
-      "status": "ok",
-      "law_id": "001218",
-      "mst": "285913",
-      "articles": 46,
-      "enforced": "20260512",
-      "source": "legal"
-    },
-    {
-      "law": "국가배상법",
-      "status": "ok",
-      "law_id": "001242",
-      "mst": "268079",
-      "articles": 19,
-      "enforced": "20250107",
-      "source": "legal"
-    },
-    {
-      "law": "행정절차법",
-      "status": "ok",
-      "law_id": "001362",
-      "mst": "239291",
-      "articles": 70,
-      "enforced": "20230324",
-      "source": "legal"
-    },
-    {
-      "law": "행정기본법",
-      "status": "ok",
-      "law_id": "014041",
-      "mst": "269955",
-      "articles": 41,
-      "enforced": "20260319",
-      "source": "legal"
-    },
-    {
-      "law": "저작권법",
-      "status": "ok",
-      "law_id": "000798",
-      "mst": "285693",
-      "articles": 201,
-      "enforced": "20261029",
-      "source": "legal"
-    },
-    {
-      "law": "부정경쟁방지 및 영업비밀보호에 관한 법률",
-      "status": "ok",
-      "law_id": "000308",
-      "mst": "277201",
-      "articles": 47,
-      "enforced": "20260528",
-      "source": "legal"
-    },
-    {
-      "law": "특정경제범죄 가중처벌 등에 관한 법률",
-      "status": "ok",
-      "law_id": "001136",
-      "mst": "199773",
-      "articles": 14,
-      "enforced": "20180320",
-      "source": "legal"
-    },
-    {
-      "law": "부정청탁 및 금품등 수수의 금지에 관한 법률",
-      "status": "ok",
-      "law_id": "012268",
-      "mst": "268655",
-      "articles": 26,
-      "enforced": "20250121",
-      "source": "legal"
-    },
-    {
-      "law": "상법",
-      "status": "ok",
-      "law_id": "001702",
-      "mst": "273629",
-      "articles": 1186,
-      "enforced": "20260910",
-      "source": "legal"
-    },
-    {
-      "law": "스토킹범죄의 처벌 등에 관한 법률",
-      "status": "ok",
-      "law_id": "014070",
-      "mst": "289995",
-      "articles": 25,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "성폭력범죄의 처벌 등에 관한 특례법",
-      "status": "ok",
-      "law_id": "011187",
-      "mst": "289993",
-      "articles": 77,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "가정폭력범죄의 처벌 등에 관한 특례법",
-      "status": "ok",
-      "law_id": "001132",
-      "mst": "290603",
-      "articles": 80,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "소송촉진 등에 관한 특례법",
-      "status": "ok",
-      "law_id": "001215",
-      "mst": "286417",
-      "articles": 43,
-      "enforced": "20260602",
-      "source": "legal"
-    },
-    {
-      "law": "질서위반행위규제법",
-      "status": "ok",
-      "law_id": "010592",
-      "mst": "290635",
-      "articles": 61,
-      "enforced": "20261002",
-      "source": "legal"
-    },
-    {
-      "law": "헌법재판소법",
-      "status": "ok",
-      "law_id": "011233",
-      "mst": "284151",
-      "articles": 86,
-      "enforced": "20260312",
-      "source": "legal"
-    },
-    {
-      "law": "공직선거법",
-      "status": "ok",
-      "law_id": "001725",
-      "mst": "285629",
-      "articles": 375,
-      "enforced": "20261023",
-      "source": "legal"
-    },
-    {
-      "law": "자본시장과 금융투자업에 관한 법률",
-      "status": "ok",
-      "law_id": "010513",
-      "mst": "289411",
-      "articles": 599,
-      "enforced": "20261209",
-      "source": "legal"
-    },
-    {
       "law": "대한민국헌법",
-      "status": "ok",
-      "law_id": "001444",
-      "mst": "61603",
+      "status": "unchanged",
       "articles": 130,
-      "enforced": "19880225",
       "source": "legal"
     },
     {
       "law": "민법",
-      "status": "ok",
-      "law_id": "001706",
-      "mst": "284415",
+      "status": "unchanged",
       "articles": 1193,
-      "enforced": "20260317",
       "source": "legal"
     },
     {
       "law": "형법",
-      "status": "ok",
-      "law_id": "001692",
-      "mst": "290185",
+      "status": "unchanged",
       "articles": 402,
-      "enforced": "20261002",
       "source": "legal"
     },
     {
       "law": "민사소송법",
-      "status": "ok",
-      "law_id": "001700",
-      "mst": "290113",
+      "status": "unchanged",
       "articles": 523,
-      "enforced": "20261002",
       "source": "legal"
     },
     {
       "law": "민사집행법",
-      "status": "ok",
-      "law_id": "009290",
-      "mst": "268837",
+      "status": "unchanged",
       "articles": 313,
-      "enforced": "20260201",
       "source": "legal"
     },
     {
       "law": "형사소송법",
-      "status": "ok",
-      "law_id": "001671",
-      "mst": "290189",
+      "status": "unchanged",
       "articles": 617,
-      "enforced": "20261002",
       "source": "legal"
     },
     {
       "law": "주택임대차보호법",
-      "status": "ok",
-      "law_id": "001248",
-      "mst": "276291",
+      "status": "unchanged",
       "articles": 42,
-      "enforced": "20260102",
       "source": "legal"
     },
     {
       "law": "상가건물 임대차보호법",
-      "status": "ok",
-      "law_id": "009276",
-      "mst": "279651",
+      "status": "unchanged",
       "articles": 33,
-      "enforced": "20260512",
       "source": "legal"
     },
     {
       "law": "전세사기피해자 지원 및 주거안정에 관한 특별법",
-      "status": "ok",
-      "law_id": "014450",
-      "mst": "285963",
+      "status": "unchanged",
       "articles": 53,
-      "enforced": "20261113",
       "source": "legal"
     },
     {
       "law": "공인중개사법",
-      "status": "ok",
-      "law_id": "001654",
-      "mst": "283713",
+      "status": "unchanged",
       "articles": 73,
-      "enforced": "20260828",
       "source": "legal"
     },
     {
       "law": "부동산등기법",
-      "status": "ok",
-      "law_id": "001697",
-      "mst": "265377",
+      "status": "unchanged",
       "articles": 121,
-      "enforced": "20250131",
       "source": "legal"
     },
     {
       "law": "주민등록법",
-      "status": "ok",
-      "law_id": "001655",
-      "mst": "268555",
+      "status": "unchanged",
       "articles": 57,
-      "enforced": "20250722",
       "source": "legal"
     },
     {
       "law": "공동주택관리법",
-      "status": "ok",
-      "law_id": "012345",
-      "mst": "284009",
+      "status": "unchanged",
       "articles": 113,
-      "enforced": "20260701",
       "source": "legal"
     },
     {
       "law": "소음ㆍ진동관리법",
-      "status": "ok",
-      "law_id": "000167",
-      "mst": "276753",
+      "status": "unchanged",
       "articles": 75,
-      "enforced": "20251001",
       "source": "legal"
     },
     {
       "law": "근로기준법",
-      "status": "ok",
-      "law_id": "001872",
-      "mst": "286771",
+      "status": "unchanged",
       "articles": 132,
-      "enforced": "20261210",
       "source": "legal"
     },
     {
       "law": "근로자퇴직급여 보장법",
-      "status": "ok",
-      "law_id": "009883",
-      "mst": "284455",
+      "status": "unchanged",
       "articles": 68,
-      "enforced": "20260918",
       "source": "legal"
     },
     {
       "law": "최저임금법",
-      "status": "ok",
-      "law_id": "000129",
-      "mst": "285389",
+      "status": "unchanged",
       "articles": 34,
-      "enforced": "20261208",
       "source": "legal"
     },
     {
       "law": "임금채권보장법",
-      "status": "ok",
-      "law_id": "000128",
-      "mst": "285383",
+      "status": "unchanged",
       "articles": 41,
-      "enforced": "20261208",
       "source": "legal"
     },
     {
       "law": "산업안전보건법",
-      "status": "ok",
-      "law_id": "001766",
-      "mst": "285379",
+      "status": "unchanged",
       "articles": 184,
-      "enforced": "20261208",
       "source": "legal"
     },
     {
       "law": "산업재해보상보험법",
-      "status": "ok",
-      "law_id": "001760",
-      "mst": "283459",
+      "status": "unchanged",
       "articles": 161,
-      "enforced": "20260701",
       "source": "legal"
     },
     {
       "law": "중대재해 처벌 등에 관한 법률",
-      "status": "ok",
-      "law_id": "013993",
-      "mst": "228817",
+      "status": "unchanged",
       "articles": 16,
-      "enforced": "20220127",
       "source": "legal"
     },
     {
       "law": "노동조합 및 노동관계조정법",
-      "status": "ok",
-      "law_id": "000143",
-      "mst": "273667",
+      "status": "unchanged",
       "articles": 108,
-      "enforced": "20260310",
+      "source": "legal"
+    },
+    {
+      "law": "남녀고용평등과 일·가정 양립 지원에 관한 법률",
+      "status": "unchanged",
+      "articles": 72,
+      "source": "legal"
+    },
+    {
+      "law": "개인정보 보호법",
+      "status": "unchanged",
+      "articles": 127,
+      "source": "legal"
+    },
+    {
+      "law": "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 166,
+      "source": "legal"
+    },
+    {
+      "law": "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
+      "status": "unchanged",
+      "articles": 32,
+      "source": "legal"
+    },
+    {
+      "law": "보험업법",
+      "status": "unchanged",
+      "articles": 253,
+      "source": "legal"
+    },
+    {
+      "law": "상법",
+      "status": "unchanged",
+      "articles": 1186,
+      "source": "legal"
+    },
+    {
+      "law": "약관의 규제에 관한 법률",
+      "status": "unchanged",
+      "articles": 43,
+      "source": "legal"
+    },
+    {
+      "law": "금융소비자 보호에 관한 법률",
+      "status": "unchanged",
+      "articles": 73,
+      "source": "legal"
+    },
+    {
+      "law": "자동차손해배상 보장법",
+      "status": "unchanged",
+      "articles": 86,
+      "source": "legal"
+    },
+    {
+      "law": "도로교통법",
+      "status": "unchanged",
+      "articles": 214,
+      "source": "legal"
+    },
+    {
+      "law": "교통사고처리 특례법",
+      "status": "unchanged",
+      "articles": 6,
+      "source": "legal"
+    },
+    {
+      "law": "가사소송법",
+      "status": "unchanged",
+      "articles": 90,
+      "source": "legal"
+    },
+    {
+      "law": "국민기초생활 보장법",
+      "status": "unchanged",
+      "articles": 85,
+      "source": "legal"
+    },
+    {
+      "law": "국민건강보험법",
+      "status": "unchanged",
+      "articles": 150,
+      "source": "legal"
+    },
+    {
+      "law": "국민연금법",
+      "status": "unchanged",
+      "articles": 163,
+      "source": "legal"
+    },
+    {
+      "law": "아동수당법",
+      "status": "unchanged",
+      "articles": 27,
+      "source": "legal"
+    },
+    {
+      "law": "영유아보육법",
+      "status": "unchanged",
+      "articles": 109,
+      "source": "legal"
+    },
+    {
+      "law": "아동복지법",
+      "status": "unchanged",
+      "articles": 111,
+      "source": "legal"
+    },
+    {
+      "law": "장애인복지법",
+      "status": "unchanged",
+      "articles": 147,
+      "source": "legal"
+    },
+    {
+      "law": "노인장기요양보험법",
+      "status": "unchanged",
+      "articles": 94,
+      "source": "legal"
+    },
+    {
+      "law": "행정심판법",
+      "status": "unchanged",
+      "articles": 65,
+      "source": "legal"
+    },
+    {
+      "law": "행정소송법",
+      "status": "unchanged",
+      "articles": 46,
+      "source": "legal"
+    },
+    {
+      "law": "국가배상법",
+      "status": "unchanged",
+      "articles": 19,
+      "source": "legal"
+    },
+    {
+      "law": "행정절차법",
+      "status": "unchanged",
+      "articles": 70,
+      "source": "legal"
+    },
+    {
+      "law": "행정기본법",
+      "status": "unchanged",
+      "articles": 41,
+      "source": "legal"
+    },
+    {
+      "law": "저작권법",
+      "status": "unchanged",
+      "articles": 201,
+      "source": "legal"
+    },
+    {
+      "law": "부정경쟁방지 및 영업비밀보호에 관한 법률",
+      "status": "unchanged",
+      "articles": 47,
+      "source": "legal"
+    },
+    {
+      "law": "특정경제범죄 가중처벌 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 14,
+      "source": "legal"
+    },
+    {
+      "law": "부정청탁 및 금품등 수수의 금지에 관한 법률",
+      "status": "unchanged",
+      "articles": 26,
+      "source": "legal"
+    },
+    {
+      "law": "스토킹범죄의 처벌 등에 관한 법률",
+      "status": "unchanged",
+      "articles": 25,
+      "source": "legal"
+    },
+    {
+      "law": "성폭력범죄의 처벌 등에 관한 특례법",
+      "status": "unchanged",
+      "articles": 77,
+      "source": "legal"
+    },
+    {
+      "law": "가정폭력범죄의 처벌 등에 관한 특례법",
+      "status": "unchanged",
+      "articles": 80,
+      "source": "legal"
+    },
+    {
+      "law": "소송촉진 등에 관한 특례법",
+      "status": "unchanged",
+      "articles": 43,
+      "source": "legal"
+    },
+    {
+      "law": "질서위반행위규제법",
+      "status": "unchanged",
+      "articles": 61,
+      "source": "legal"
+    },
+    {
+      "law": "헌법재판소법",
+      "status": "unchanged",
+      "articles": 86,
+      "source": "legal"
+    },
+    {
+      "law": "공직선거법",
+      "status": "unchanged",
+      "articles": 375,
+      "source": "legal"
+    },
+    {
+      "law": "자본시장과 금융투자업에 관한 법률",
+      "status": "unchanged",
+      "articles": 599,
       "source": "legal"
     }
   ]

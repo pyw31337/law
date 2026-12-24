@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-23T12:13:21+09:00",
+ "generated_at": "2026-12-24T09:07:29+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
   "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,885건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 4768건"
+  "news_cases": "뉴스보드 언론 보도 판결 4876건"
  },
  "summary": {
   "checks": 13,
-  "records": 7795,
-  "passed": 3795,
+  "records": 7974,
+  "passed": 3892,
   "flagged": 35,
-  "unverified": 3965
+  "unverified": 4047
  },
  "corrections": [
   {
@@ -1016,16 +1016,191 @@
     "뉴스보드"
    ],
    "method": "렛츠인슈가 연결한 판례의 사건번호·선고일·법원을 아카이브 원장과 필드 단위로 대조",
-   "total": 29,
-   "passed": 29,
+   "total": 33,
+   "passed": 33,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
+     "id": "prec:630253",
+     "case_no": "2025다220538",
+     "case_name": "구상금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:630305",
+     "case_no": "2026다202200",
+     "case_name": "청구이의",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:630289",
+     "case_no": "2026두30919",
+     "case_name": "의사면허자격정지처분취소",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:626211",
+     "case_no": "2024다261859",
+     "case_name": "구상금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:626213",
+     "case_no": "2026다203092",
+     "case_name": "구상금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:626223",
+     "case_no": "2024다279324",
+     "case_name": "임금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:626215",
+     "case_no": "2025도16613",
+     "case_name": "도로교통법위반(음주운전)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:626251",
+     "case_no": "2024도19179",
+     "case_name": "보건범죄단속에관한특별조치법위반(부정의료업자)·의료법위반·사기·근로기준법위반·근로자퇴직급여보장법위반",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625899",
+     "case_no": "2024다304077",
+     "case_name": "소유권이전등기",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625907",
+     "case_no": "2024다202935",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625901",
+     "case_no": "2025다213197",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:630221",
+     "case_no": "2026가단30345",
+     "case_name": "구상금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625905",
+     "case_no": "2022가합58532",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625911",
+     "case_no": "2026다203472",
+     "case_name": "수목수거등",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625929",
+     "case_no": "2023두35562",
+     "case_name": "재해위로금지급청구",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625909",
+     "case_no": "2024다321591",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625903",
+     "case_no": "2026다203203",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625689",
+     "case_no": "2024다312269",
+     "case_name": "사용료",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625683",
+     "case_no": "2026다203157",
+     "case_name": "보험금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625343",
+     "case_no": "2025다212572",
+     "case_name": "손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625411",
+     "case_no": "2022다203507",
+     "case_name": "차별구제청구",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625289",
+     "case_no": "2024다322068",
+     "case_name": "기타(금전)·손해배상(기)",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625287",
+     "case_no": "2026다203412",
+     "case_name": "구상금",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:625399",
+     "case_no": "2023두53478",
+     "case_name": "재해위로금지급청구의소",
+     "status": "ok",
+     "note": ""
+    },
+    {
      "id": "prec:624755",
      "case_no": "2026고합1",
      "case_name": "업무상과실치사",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "prec:630205",
+     "case_no": "2025나208792",
+     "case_name": "추심금",
      "status": "ok",
      "note": ""
     },
@@ -1054,174 +1229,6 @@
      "id": "prec:624943",
      "case_no": "2026다202771",
      "case_name": "손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624525",
-     "case_no": "2026두30419",
-     "case_name": "종합소득세부과처분취소",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624503",
-     "case_no": "2023다282927",
-     "case_name": "보험금",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624567",
-     "case_no": "2026마6750",
-     "case_name": "채권압류및추심명령",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624553",
-     "case_no": "2026다202857",
-     "case_name": "손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624501",
-     "case_no": "2026다200535",
-     "case_name": "보험금",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624321",
-     "case_no": "2023도3217",
-     "case_name": "업무상과실치상",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624319",
-     "case_no": "2026다202526",
-     "case_name": "손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624317",
-     "case_no": "2024므12628",
-     "case_name": "손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624309",
-     "case_no": "2026두30111",
-     "case_name": "법인세부과처분등취소",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624307",
-     "case_no": "2026다201337",
-     "case_name": "건물인도·손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624231",
-     "case_no": "2025도18361",
-     "case_name": "도로교통법위반(음주운전)·도로교통법위반(무면허운전)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624233",
-     "case_no": "2026다201325",
-     "case_name": "보험금",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:623717",
-     "case_no": "2026모683",
-     "case_name": "추징보전청구인용결정에대한재항고",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:623839",
-     "case_no": "2023다290355",
-     "case_name": "채무부존재확인·부정경쟁행위금지및손해배상",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622919",
-     "case_no": "2026다201948",
-     "case_name": "계약금반환등·손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622961",
-     "case_no": "2025다220404",
-     "case_name": "손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622945",
-     "case_no": "2026다200335",
-     "case_name": "구상금",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622971",
-     "case_no": "2026다201978",
-     "case_name": "보증금반환",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:623069",
-     "case_no": "2025도11170",
-     "case_name": "범인도피방조·도로교통법위반(음주운전)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:623955",
-     "case_no": "2026가합3511",
-     "case_name": "부당이득반환청구의소",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622897",
-     "case_no": "2025가단51631",
-     "case_name": "약정금",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622875",
-     "case_no": "2025나204080",
-     "case_name": "배당이의",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:624003",
-     "case_no": "2025나10110",
-     "case_name": "손해배상(기)",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "prec:622259",
-     "case_no": "2025다219520",
-     "case_name": "손해배상(기)[지방자치단체가 다함께돌봄센터를 설치하여 민간단체에 운영을 위탁한 경우, 민간단체에 고용된 돌봄교사의 불법행위에 대하여 지방자치단체의 사용자책임이 인정되는지 여부가 문제 된 사건]",
      "status": "ok",
      "note": ""
     }
@@ -1486,8 +1493,8 @@
     },
     {
      "type": "bill",
-     "index": 883,
-     "source": 883,
+     "index": 966,
+     "source": 966,
      "status": "ok"
     },
     {
@@ -1507,8 +1514,8 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 6,
-   "passed": 6,
+   "total": 7,
+   "passed": 7,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
@@ -1524,6 +1531,12 @@
      "name": "윤석열",
      "status": "ok",
      "role": ""
+    },
+    {
+     "id": "wd-Q84040",
+     "name": "최태원",
+     "status": "ok",
+     "role": "business executive, 기업가"
     },
     {
      "id": "wd-Q12612463",
@@ -1559,219 +1572,219 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 49,
-   "passed": 49,
+   "total": 58,
+   "passed": 58,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:iacc542df",
-     "title": "서울대·서강대·경희대·단국대·이대도 탄핵 규탄 결의",
-     "press": "국민일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ide45c5c4",
-     "title": "'조희대 탄핵소추 규탄' 대학생 집회 행진에 경찰 기동대 500명 투입",
-     "press": "SBS",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ic028f7d0",
-     "title": "마라도나 사망 관련 의료 과실 인정…주치의 징역 10년 판결",
-     "press": "중앙일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i515e35f1",
-     "title": "단국대 ‘조희대 탄핵 규탄’ 총회에 교통비 4900만원… 동문 1250명 나섰다",
-     "press": "조선비즈",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i97497837",
-     "title": "서울대 '대법원장 탄핵소추 규탄 결의안' 가결‥주요 대학서도 잇따라 통과",
-     "press": "MBC",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ice929b6d",
-     "title": "민주당 박성준, 이언주 탄핵 철회 취지 주장에 “재론 여지없어” 일축",
-     "press": "채널A",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:iaf50ad2c",
-     "title": "文 “국민참여재판 배제 결정 수용”… 항고 포기",
-     "press": "동아일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i7f0ba63c",
-     "title": "헌재, 조희대 탄핵심판 양측에 \"28일까지 상대 주장에 의견 내라\"",
-     "press": "파이낸셜뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i52c2f6a2",
-     "title": "대학가 반발 속…박주민, 탄핵 인용 자신 “분위기 반전될 수도”",
-     "press": "이데일리",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i6836b980",
-     "title": "'탄핵·한준호' 후폭풍...李대통령 지지율 첫 20%대 추락",
-     "press": "한국경제TV",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i01d08c9a",
-     "title": "李 대통령, 조작 기소 특검보에 홍용호 임명…정원 8명 채워",
-     "press": "조선비즈",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i38ffa7fa",
-     "title": "국회 소추단, 曺 탄핵심판 증인 30여 명 신청…전·현직 대법관 포함",
-     "press": "대전일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:if8d73ccd",
-     "title": "\"대법관 5명 증인 세우는 나라 어디 있나\"... 조희대 측 \"탄핵소추 목적이 뭔지 보여주는 것\"",
+     "id": "news:i81895e0d",
+     "title": "대학생 155명에 조희대 탄핵소추 사유 6가지 물었더니… \"그래도 탄핵은 문제\"",
      "press": "한국일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i621117cd",
-     "title": "'李 청년 영입 상징' 박지현 \"청년들 다시 광장에 섰는데 민주당 뭐하나? 탄핵소추 철회해야\"",
-     "press": "매일신문",
+     "id": "news:i57ecad68",
+     "title": "‘5.18 발원지’ 전남대도 조희대 탄핵 규탄…91.0%로 통과",
+     "press": "채널A",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ifde7b981",
-     "title": "“대법원장 탄핵 규탄” 이화여대 2년 만의 학생총회… 밤샘 끝 가결",
-     "press": "조선일보",
+     "id": "news:id6d539b3",
+     "title": "‘재산분할금 9440억으로 끝?’… 최태원·노소영 재상고심 결론",
+     "press": "국민일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i639e987a",
-     "title": "조희대 탄핵소추에 TK 학생총회 확산 도미노…영남대·경북대·포스텍 합류",
-     "press": "세계일보",
+     "id": "news:i2aec7d8d",
+     "title": "2년 만에 거리로 나온 대학생들…국회 앞에서 “탄핵 반대”",
+     "press": "KBS",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i88fa770f",
-     "title": "수능 날 금속 탐지 '삐빅' 울리자 \"피어싱인데\" 이렇게 속였다…구속영장 신청",
-     "press": "JTBC",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ic5354f9f",
-     "title": "\"조희대 탄핵 사유 충분\" 외친 서울대생",
-     "press": "노컷뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i87c8cb5f",
-     "title": "[속보] 서울대 학생총회, ‘조희대 탄핵 규탄’ 가결···찬성률 95.8%",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:서울대서강대경희대단국대이대조희대탄",
-     "title": "서울대·서강대·경희대·단국대·이대, 조희대 탄핵소추 규탄 결의",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:탄핵은백지수표아니야서울시립대학생총",
-     "title": "\"탄핵은 백지수표 아니야\"…서울시립대 학생총회 개회 앞둬(종합)",
-     "press": "뉴시스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:서강대서울대경희대단국대이대대법원장",
-     "title": "서강대·서울대·경희대·단국대·이대…‘대법원장 탄핵 규탄’ 결의 이어져",
-     "press": "한겨레",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:조희대탄핵규탄대학가확산에민주당예의",
-     "title": "조희대 탄핵 규탄 대학가 확산에…민주당 예의주시vs국힘 집회합류",
-     "press": "헤럴드경제",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:탄핵철회론이언주에쏟아지는맹비난박성",
-     "title": "'탄핵 철회론' 이언주에 쏟아지는 맹비난…박성준 \"재론 여지 없어\" 김의겸 \"동의 어려워\"",
-     "press": "데일리안",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:曹탄핵역풍에李민주당나란히20%대추",
-     "title": "曹탄핵 역풍에 李·민주당 나란히 20%대 추락…李 호남서도 20%P 급락 [KSOI]",
-     "press": "서울경제",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:정점식李대통령曺탄핵입장안밝히면탄핵",
-     "title": "정점식 \"李대통령, 曺탄핵 입장 안밝히면 탄핵사유 되진 않겠나\"",
+     "id": "news:i9403d001",
+     "title": "국힘, 대학생 '曺탄핵 규탄 행진'에 \"학생 가는 길이 바른길\"",
      "press": "연합뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i5a6e13b8",
-     "title": "[속보] 서강대 학생총회 개의…조희대 탄핵소추 규탄 논의",
-     "press": "아이뉴스24",
+     "id": "news:i71171c02",
+     "title": "민주당, 대학생 탄핵 반대 집회에 \"겸허히 대화 기다릴 것\"",
+     "press": "뉴스1",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ib78c8750",
-     "title": "“결혼 3개월 남편이 성범죄로 구속됐습니다”",
-     "press": "문화일보",
+     "id": "news:ie8e5ec90",
+     "title": "헌재가 뒤집었다‥\"대법원은 다시 재판해야\"",
+     "press": "MBC",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ibe8be4d5",
-     "title": "‘이 대통령 모교’ 중앙대 학생총회 개의…조희대 탄핵 논의",
+     "id": "news:i7caaebb6",
+     "title": "전남대도 조희대 탄핵소추 규탄 결의안 가결…찬성 91.01%",
+     "press": "더팩트",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:if52f23e7",
+     "title": "헌재, 국힘 ‘대법관 재제청’ 권한쟁의 전원일치 각하",
+     "press": "디지털타임스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ifdbeeee8",
+     "title": "[속보] 뒤집어진 광주…전남대도 ‘탄핵규탄’ 91%",
+     "press": "국민일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i4802dc05",
+     "title": "대법원 판결 사상 첫 취소…헌법재판소, 재판소원 2건 인용",
+     "press": "MBN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i7703072e",
+     "title": "[속보] 국회 앞 탄핵규탄 대학생집회 종료…별다른 충돌 없어",
+     "press": "국제신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i203a0e54",
+     "title": "정의당 \"조희대 탄핵 철회해야\"…민주당에 요구",
+     "press": "아시아경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i1584d753",
+     "title": "“권력남용 역사 되풀이 말라” 청년들, 86세대 정치를 탄핵하다",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i250dbf05",
+     "title": "‘탄핵 규탄’ 대학생 8500명 국회 앞으로…“삼권분립 지켜내자”",
+     "press": "서울경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie2d6e0c6",
+     "title": "만취해 시속 136km로 과속운전 하다가 신호 위반해 2명 다치게 한 이용규 징역 1년 6개월에 집유 2년",
+     "press": "강원일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie684de61",
+     "title": "조희대 탄핵심판 전망…기각·각하 63.5% 파면 26.1% [KSOI]",
+     "press": "중앙일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:iebffa533",
+     "title": "“5·18 정신에 부합한 탄핵 아냐”…전남대도 탄핵 규탄 결의",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:id31e88ab",
+     "title": "부산가정법원 판사들도 조희대 대법원장 탄핵 우려 표명... “재판 독립 위협 깊은 유감\"",
+     "press": "부산일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie138acfe",
+     "title": "\"조희대 탄핵 반대\" 밤새 들끓은 대학가…9개 대학 규탄 결의",
+     "press": "한국경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i5a25a910",
+     "title": "법학 교수·변호사 등 115명 \"헌재, 조희대 퇴임 전 파면해야\"",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i8dbcc3c4",
+     "title": "충남대·충북대·한밭대 29일 학생총회…탄핵소추 규탄 결의 추진",
+     "press": "대전일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:與지도부탄핵재론여지없다진보정치권서",
+     "title": "與지도부 “탄핵 재론 여지없다”… 진보 정치권서도 “철회” 첫 요구",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:아주대경기대학생총회도대법원장탄핵소",
+     "title": "아주대·경기대 학생총회도 대법원장 탄핵소추 규탄 결의(종합)",
+     "press": "뉴스1",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:9년법정다툼끝나나최태원노소영재산분",
+     "title": "9년 법정 다툼 끝나나…최태원·노소영 재산분할 재상고심 결론",
+     "press": "KBC광주방송",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:32개대총학신촌서시국선언탄핵소추사",
+     "title": "32개대 총학 신촌서 시국선언 \"탄핵소추, 사법부에 정치보복\"",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:어딜도망가총학생회장사퇴탄핵요구빗발",
+     "title": "\"어딜 도망가!\"...총학생회장 사퇴·탄핵 요구 빗발친 제주대 학생총회 [앵커리포트]",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:전남대학생총회서曺탄핵소추규탄의결9",
+     "title": "전남대 학생총회서 曺 탄핵소추 규탄 의결…91％ 찬성(종합)",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:국회조희대탄핵심판에한덕수증인신청민",
+     "title": "국회, 조희대 탄핵심판에 한덕수 증인 신청…민주당 ‘대선 출마 준비’ 의혹 제기",
      "press": "한겨레",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:iecda05ce",
-     "title": "'200억 횡령' 홍원식 전 남양유업 회장 법정구속",
-     "press": "한스경제",
+     "id": "news:탄핵규탄학생총회확산결의안채택대학1",
+     "title": "'탄핵규탄' 학생총회 확산…결의안 채택 대학 16곳으로(종합3보)",
+     "press": "연합뉴스",
      "status": "ok",
      "note": ""
     }
@@ -1784,10 +1797,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 4768,
-   "passed": 804,
+   "total": 4876,
+   "passed": 829,
    "flagged": 0,
-   "unverified": 3964,
+   "unverified": 4047,
    "skipped": 0,
    "items": [
     {
@@ -2040,8 +2053,8 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 2305,
-   "passed": 2270,
+   "total": 2362,
+   "passed": 2327,
    "flagged": 35,
    "unverified": 0,
    "skipped": 0,
@@ -2408,26 +2421,17 @@
    ],
    "method": "수치 필드에 측정 시각·출처·근거 링크가 함께 있는지 점검 (RULE #75 실측 원칙)",
    "total": 33,
-   "passed": 32,
+   "passed": 33,
    "flagged": 0,
-   "unverified": 1,
+   "unverified": 0,
    "skipped": 0,
    "items": [
     {
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q43203",
-     "value": "클린트 이스트우드 21건",
-     "status": "unsourced_metric",
-     "note": "근거 기사 링크·시각 없음"
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 238건",
+     "value": "조희대 218건",
      "status": "ok",
      "note": ""
     },
@@ -2436,7 +2440,16 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q37682",
-     "value": "조선 세종 126건",
+     "value": "조선 세종 137건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q43203",
+     "value": "클린트 이스트우드 85건",
      "status": "ok",
      "note": ""
     },
@@ -2444,8 +2457,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:iacc542df",
-     "value": "42건",
+     "id": "news:i81895e0d",
+     "value": "54건",
      "status": "ok",
      "note": ""
     },
@@ -2453,8 +2466,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ide45c5c4",
-     "value": "17건",
+     "id": "news:i57ecad68",
+     "value": "52건",
      "status": "ok",
      "note": ""
     },
@@ -2462,7 +2475,43 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ic028f7d0",
+     "id": "news:id6d539b3",
+     "value": "16건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i2aec7d8d",
+     "value": "20건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i9403d001",
+     "value": "18건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i71171c02",
+     "value": "16건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ie8e5ec90",
      "value": "11건",
      "status": "ok",
      "note": ""
@@ -2471,8 +2520,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i515e35f1",
-     "value": "13건",
+     "id": "news:i7caaebb6",
+     "value": "11건",
      "status": "ok",
      "note": ""
     },
@@ -2480,8 +2529,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i97497837",
-     "value": "15건",
+     "id": "news:if52f23e7",
+     "value": "9건",
      "status": "ok",
      "note": ""
     },
@@ -2489,115 +2538,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ice929b6d",
-     "value": "10건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:iaf50ad2c",
-     "value": "13건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i7f0ba63c",
-     "value": "7건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i52c2f6a2",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i6836b980",
-     "value": "6건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i01d08c9a",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i38ffa7fa",
-     "value": "7건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:if8d73ccd",
-     "value": "6건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i621117cd",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ifde7b981",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i639e987a",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i88fa770f",
-     "value": "4건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ic5354f9f",
+     "id": "news:ifdbeeee8",
      "value": "12건",
      "status": "ok",
      "note": ""
@@ -2606,8 +2547,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i87c8cb5f",
-     "value": "24건",
+     "id": "news:i4802dc05",
+     "value": "8건",
      "status": "ok",
      "note": ""
     },
@@ -2615,7 +2556,34 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:서울대서강대경희대단국대이대조희대탄",
+     "id": "news:i7703072e",
+     "value": "9건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i203a0e54",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i1584d753",
+     "value": "8건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i250dbf05",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2624,8 +2592,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:탄핵은백지수표아니야서울시립대학생총",
-     "value": "1건",
+     "id": "news:ie2d6e0c6",
+     "value": "4건",
      "status": "ok",
      "note": ""
     },
@@ -2633,7 +2601,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:서강대서울대경희대단국대이대대법원장",
+     "id": "news:ie684de61",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2642,7 +2610,61 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:조희대탄핵규탄대학가확산에민주당예의",
+     "id": "news:iebffa533",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:id31e88ab",
+     "value": "6건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ie138acfe",
+     "value": "4건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i5a25a910",
+     "value": "3건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i8dbcc3c4",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:與지도부탄핵재론여지없다진보정치권서",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:아주대경기대학생총회도대법원장탄핵소",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2651,8 +2673,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:탄핵철회론이언주에쏟아지는맹비난박성",
-     "value": "1건",
+     "id": "news:9년법정다툼끝나나최태원노소영재산분",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2660,8 +2682,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:曹탄핵역풍에李민주당나란히20%대추",
-     "value": "1건",
+     "id": "news:32개대총학신촌서시국선언탄핵소추사",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2669,17 +2691,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:정점식李대통령曺탄핵입장안밝히면탄핵",
+     "id": "news:어딜도망가총학생회장사퇴탄핵요구빗발",
      "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i5a6e13b8",
-     "value": "74건",
      "status": "ok",
      "note": ""
     }
@@ -3907,6 +3920,13 @@
    "passed": 3795,
    "flagged": 35,
    "unverified": 3965
+  },
+  {
+   "date": "2026-12-24",
+   "records": 7974,
+   "passed": 3892,
+   "flagged": 35,
+   "unverified": 4047
   }
  ]
 }
