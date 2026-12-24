@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T20:27+09:00",
+  "updated": "2026-12-25T02:50+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -61,12 +61,12 @@
     },
     "nlrc": {
       "label": "노동위원회 결정",
-      "current": 46603,
+      "current": 46669,
       "listed": 46669,
       "official_catalog": 46671,
       "status": "collecting",
-      "coverage_pct": 99.85,
-      "remaining": 68
+      "coverage_pct": 100.0,
+      "remaining": 2
     },
     "ftc": {
       "label": "공정거래위원회 결정",
@@ -169,11 +169,11 @@
     },
     "admrul": {
       "label": "행정규칙",
-      "current": 24495,
-      "listed": 24544,
-      "official_catalog": 24482,
+      "current": 24603,
+      "listed": 24603,
+      "official_catalog": 24493,
       "status": "collecting",
-      "coverage_pct": 100.05,
+      "coverage_pct": 100.45,
       "remaining": 0
     },
     "ordin": {
@@ -196,39 +196,39 @@
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 85081,
-      "listed": 85081,
-      "official_catalog": 85131,
+      "current": 85087,
+      "listed": 85087,
+      "official_catalog": 85144,
       "status": "collecting",
-      "coverage_pct": 99.94,
-      "remaining": 50
+      "coverage_pct": 99.93,
+      "remaining": 57
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
-      "current": 285696,
-      "listed": 285696,
-      "official_catalog": 285392,
+      "current": 285795,
+      "listed": 285795,
+      "official_catalog": 285677,
       "status": "collecting",
-      "coverage_pct": 100.11,
+      "coverage_pct": 100.04,
       "remaining": 0
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
-      "current": 10975,
+      "current": 13966,
       "listed": 13966,
       "official_catalog": 13966,
       "status": "collecting",
-      "coverage_pct": 78.58,
-      "remaining": 2991
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
-      "current": 141956,
+      "current": 141966,
       "listed": 141966,
       "official_catalog": 141966,
       "status": "collecting",
-      "coverage_pct": 99.99,
-      "remaining": 10
+      "coverage_pct": 100.0,
+      "remaining": 0
     }
   },
   "planned_sources": [
