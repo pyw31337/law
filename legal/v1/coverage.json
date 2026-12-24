@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T18:20+09:00",
+  "updated": "2026-12-24T20:27+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -246,7 +246,7 @@
     }
   ],
   "local_counts": {
-    "lawgo_files": 170091,
+    "lawgo_files": 172018,
     "news_case_files": 3521,
     "press_items": 92
   },
