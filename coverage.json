@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T10:07+09:00",
+  "updated": "2026-12-24T11:27+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -13,11 +13,11 @@
     },
     "court_precedent": {
       "label": "법원 판례",
-      "current": 80823,
+      "current": 88517,
       "official_catalog": 125554,
       "status": "collecting",
-      "coverage_pct": 64.37,
-      "remaining": 44731
+      "coverage_pct": 70.5,
+      "remaining": 37037
     },
     "constitutional": {
       "label": "헌재 결정례",
@@ -37,11 +37,11 @@
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 30351,
+      "current": 33769,
       "official_catalog": 35422,
       "status": "collecting",
-      "coverage_pct": 85.68,
-      "remaining": 5071
+      "coverage_pct": 95.33,
+      "remaining": 1653
     },
     "news_cases": {
       "label": "판결 보도 구조화",
@@ -246,7 +246,7 @@
     }
   ],
   "local_counts": {
-    "lawgo_files": 158979,
+    "lawgo_files": 170091,
     "news_case_files": 3521,
     "press_items": 92
   },
