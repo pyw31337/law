@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T09:17+09:00",
+  "updated": "2026-12-24T09:28+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -79,9 +79,9 @@
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 4369,
-      "listed": 4369,
-      "official_catalog": 4369,
+      "current": 4370,
+      "listed": 4370,
+      "official_catalog": 4370,
       "status": "collecting",
       "coverage_pct": 100.0,
       "remaining": 0
@@ -133,9 +133,9 @@
     },
     "acr": {
       "label": "국민권익위원회 결정",
-      "current": 684,
-      "listed": 684,
-      "official_catalog": 684,
+      "current": 685,
+      "listed": 685,
+      "official_catalog": 685,
       "status": "collecting",
       "coverage_pct": 100.0,
       "remaining": 0
@@ -178,11 +178,11 @@
     },
     "ordin": {
       "label": "자치법규",
-      "current": 162769,
-      "listed": 162769,
-      "official_catalog": 162657,
+      "current": 163257,
+      "listed": 163257,
+      "official_catalog": 162780,
       "status": "collecting",
-      "coverage_pct": 100.07,
+      "coverage_pct": 100.29,
       "remaining": 0
     },
     "licbyl": {
@@ -214,12 +214,12 @@
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
-      "current": 5736,
+      "current": 7395,
       "listed": 13966,
       "official_catalog": 13966,
       "status": "collecting",
-      "coverage_pct": 41.07,
-      "remaining": 8230
+      "coverage_pct": 52.95,
+      "remaining": 6571
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
