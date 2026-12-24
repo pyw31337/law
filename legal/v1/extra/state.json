@@ -1,9 +1,9 @@
 {
  "nlrc": {
-  "listed": 46647,
+  "listed": 46669,
   "checked": 46603,
   "with_text": 46527,
-  "official": 46647,
+  "official": 46671,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
@@ -96,33 +96,33 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24534,
+  "listed": 24544,
   "checked": 24495,
   "with_text": 23626,
-  "official": 24476,
+  "official": 24482,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
  "kmstSpecialDecc": {
   "listed": 13966,
-  "checked": 9180,
-  "with_text": 9178,
+  "checked": 10975,
+  "with_text": 10973,
   "official": 13966,
   "page": 145,
   "complete": "2026-12-22T15:21:39+09:00"
  },
  "ttSpecialDecc": {
-  "listed": 141961,
+  "listed": 141966,
   "checked": 141956,
   "with_text": 141895,
-  "official": 141961,
+  "official": 141966,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-24T09:29:16+09:00",
+  "at": "2026-12-24T17:42:16+09:00",
   "list": {
-   "nlrc": 0,
+   "nlrc": 22,
    "ftc": 0,
    "ppc": 0,
    "nhrck": 0,
@@ -136,11 +136,11 @@
    "oclt": 0,
    "licbyl": 0,
    "admbyl": 0,
-   "ordin": 0,
+   "ordin": 35,
    "ordinbyl": 0,
-   "admrul": 0,
+   "admrul": 10,
    "kmstSpecialDecc": 0,
-   "ttSpecialDecc": 0
+   "ttSpecialDecc": 5
   },
   "text": {
    "oclt": 0,
@@ -154,10 +154,10 @@
    "nhrck": 0,
    "ppc": 0,
    "ftc": 0,
-   "kmstSpecialDecc": 1785
+   "kmstSpecialDecc": 1795
   },
   "stopped": "시간 예산 소진",
-  "calls": 1923
+  "calls": 1946
  },
  "licbyl": {
   "official": 40154,
@@ -176,10 +176,10 @@
   "complete": "2026-12-22T14:28:39+09:00"
  },
  "ordin": {
-  "listed": 163257,
+  "listed": 163292,
   "checked": 0,
   "with_text": 0,
-  "official": 162780,
+  "official": 162737,
   "page": 1633,
   "complete": "2026-12-22T14:42:22+09:00"
  },
