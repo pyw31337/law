@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T11:27+09:00",
+  "updated": "2026-12-24T18:20+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -62,11 +62,11 @@
     "nlrc": {
       "label": "노동위원회 결정",
       "current": 46603,
-      "listed": 46647,
-      "official_catalog": 46647,
+      "listed": 46669,
+      "official_catalog": 46671,
       "status": "collecting",
-      "coverage_pct": 99.91,
-      "remaining": 44
+      "coverage_pct": 99.85,
+      "remaining": 68
     },
     "ftc": {
       "label": "공정거래위원회 결정",
@@ -170,19 +170,19 @@
     "admrul": {
       "label": "행정규칙",
       "current": 24495,
-      "listed": 24534,
-      "official_catalog": 24476,
+      "listed": 24544,
+      "official_catalog": 24482,
       "status": "collecting",
-      "coverage_pct": 100.08,
+      "coverage_pct": 100.05,
       "remaining": 0
     },
     "ordin": {
       "label": "자치법규",
-      "current": 163257,
-      "listed": 163257,
-      "official_catalog": 162780,
+      "current": 163292,
+      "listed": 163292,
+      "official_catalog": 162737,
       "status": "collecting",
-      "coverage_pct": 100.29,
+      "coverage_pct": 100.34,
       "remaining": 0
     },
     "licbyl": {
@@ -214,21 +214,21 @@
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
-      "current": 9180,
+      "current": 10975,
       "listed": 13966,
       "official_catalog": 13966,
       "status": "collecting",
-      "coverage_pct": 65.73,
-      "remaining": 4786
+      "coverage_pct": 78.58,
+      "remaining": 2991
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
       "current": 141956,
-      "listed": 141961,
-      "official_catalog": 141961,
+      "listed": 141966,
+      "official_catalog": 141966,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 5
+      "coverage_pct": 99.99,
+      "remaining": 10
     }
   },
   "planned_sources": [
