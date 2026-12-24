@@ -1,8 +1,8 @@
 {
  "nlrc": {
   "listed": 46669,
-  "checked": 46603,
-  "with_text": 46527,
+  "checked": 46669,
+  "with_text": 46593,
   "official": 46671,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
@@ -96,33 +96,33 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24544,
-  "checked": 24495,
-  "with_text": 23626,
-  "official": 24482,
+  "listed": 24603,
+  "checked": 24603,
+  "with_text": 23731,
+  "official": 24493,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
  "kmstSpecialDecc": {
   "listed": 13966,
-  "checked": 10975,
-  "with_text": 10973,
+  "checked": 13966,
+  "with_text": 13964,
   "official": 13966,
   "page": 145,
   "complete": "2026-12-22T15:21:39+09:00"
  },
  "ttSpecialDecc": {
   "listed": 141966,
-  "checked": 141956,
-  "with_text": 141895,
+  "checked": 141966,
+  "with_text": 141905,
   "official": 141966,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-24T17:42:16+09:00",
+  "at": "2026-12-25T02:39:55+09:00",
   "list": {
-   "nlrc": 22,
+   "nlrc": 0,
    "ftc": 0,
    "ppc": 0,
    "nhrck": 0,
@@ -135,12 +135,12 @@
    "eiac": 0,
    "oclt": 0,
    "licbyl": 0,
-   "admbyl": 0,
-   "ordin": 35,
-   "ordinbyl": 0,
-   "admrul": 10,
+   "admbyl": 6,
+   "ordin": 0,
+   "ordinbyl": 99,
+   "admrul": 59,
    "kmstSpecialDecc": 0,
-   "ttSpecialDecc": 5
+   "ttSpecialDecc": 0
   },
   "text": {
    "oclt": 0,
@@ -154,10 +154,17 @@
    "nhrck": 0,
    "ppc": 0,
    "ftc": 0,
-   "kmstSpecialDecc": 1795
+   "kmstSpecialDecc": 2991,
+   "admrul": 108,
+   "licbyl": 0,
+   "nlrc": 66,
+   "admbyl": 0,
+   "ttSpecialDecc": 10,
+   "ordin": 0,
+   "ordinbyl": 0
   },
-  "stopped": "시간 예산 소진",
-  "calls": 1946
+  "stopped": "",
+  "calls": 3323
  },
  "licbyl": {
   "official": 40154,
@@ -168,9 +175,9 @@
   "with_text": 0
  },
  "admbyl": {
-  "official": 85131,
+  "official": 85144,
   "page": 853,
-  "listed": 85081,
+  "listed": 85087,
   "checked": 0,
   "with_text": 0,
   "complete": "2026-12-22T14:28:39+09:00"
@@ -184,10 +191,10 @@
   "complete": "2026-12-22T14:42:22+09:00"
  },
  "ordinbyl": {
-  "listed": 285696,
+  "listed": 285795,
   "checked": 0,
   "with_text": 0,
-  "official": 285392,
+  "official": 285677,
   "page": 2857,
   "complete": "2026-12-22T15:19:30+09:00"
  }
