@@ -335,20 +335,30 @@ window.LAW = (() => {
     const m = /\d{2,4}\s*-?\s*([가-힣]+)\s*-?\s*\d/.exec(no || '');
     return m ? CRIMINAL_CODES.has(m[1]) || CRIMINAL_CODES.has(m[1].replace(/^(?:준재|재)/, '')) : null;
   }
+  /* 아는 것만 보여 준다. 판결문 전문을 분석해 둔 사건이면 형량·법조문을 뒤이어 채운다(fillCase). */
   function caseFactsHTML(it) {
     if (it.t !== 'prec') return '';
-    const crim = isCriminalNo(it.no);
-    const unknown = '판결문 상세에서 확인';
-    const rows = [[crim ? '법조항·죄명' : '사건명', it.title || unknown], ...(crim ? [['처벌', unknown]] : []), ['심급', unknown], ['기간·선고일', dotDate(it.date) || unknown], ['법원', it.org || unknown], ['변호사', unknown], ...(crim ? [['검사', unknown]] : []), ['심리결과', it.snip || '요지는 공식 원문에서 확인']];
-    return `<dl class="case-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="case-process"><b>결과 과정</b><span>${crim ? '사건 접수·기소' : '소 제기·접수'}</span><span>→</span><span>심리</span><span>→</span><span>${esc(it.org || '법원')} 선고 ${esc(dotDate(it.date))}</span><span>→</span><span>상소·확정 여부는 원문 확인</span></div>${crim ? '<p><a href="cases.html?view=sentence">형량·심급 상세에서 실제 법조항·처벌·변호사·검사·심리결과 보기 →</a></p>' : ''}`;
+    return `<div class="cf-more" id="caseMore" data-seq="${esc(it.seq)}"></div>`;
+  }
+  const YEARS = y => { if (y >= 99) return '무기징역'; const n = Math.floor(y), m = Math.round((y - n) * 12); return `${n ? `${n}년` : ''}${m ? ` ${m}개월` : ''}`.trim(); };
+  async function fillCase(it) {
+    if (it.t !== 'prec' || !/^\d+$/.test(String(it.seq))) return;
+    const all = await json(`data/analysis/detail/${Math.floor(Number(it.seq) / 1000)}.json`).catch(() => null);
+    const d = all && all[it.seq], box = $('#caseMore');
+    if (!d || !box || box.dataset.seq !== String(it.seq)) return;
+    const big = d.kind === 'civil' ? '' : d.years ? YEARS(d.years) : '';
+    box.innerHTML = `${big ? `<div class="cf-big"><b>${esc(big)}</b><span>${d.suspended ? '집행유예' : '실형'}${d.instance ? ` · ${d.instance}심` : ''}</span></div>` : ''}
+      ${(d.statutes || []).length ? `<div class="an-laws">${d.statutes.slice(0, 6).map(x => x.law_id ? `<a href="statutes.html?law=${encodeURIComponent(x.law_id)}&art=${x.article}${x.sub ? `-${x.sub}` : ''}">${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</a>` : '').join('')}</div>` : ''}
+      <a class="more2" href="cases.html?case=${encodeURIComponent(it.seq)}">판결 분석 자세히 보기</a>`;
   }
   function itemBody(it) {
     const url = it.url || itemUrl(it.t, it.seq);
     return `<div class="mb-in">
+      ${it.cat ? `<div class="m-p sm">${pic(catPic(it.cat, Number(it.seq) || 0), '(max-width:760px) 100vw, 800px')}</div>` : ''}
       <div class="mk"><span>${esc(TYPE[it.t] || '')}</span>${it.cat ? `<span style="color:var(--mute);font-weight:500">${esc(it.cat)}</span>` : ''}</div>
       <h3 id="mTitle">${esc(it.hl || it.title)}</h3>
       ${it.hl ? `<p class="an-raw" style="margin:4px 0 0;font-size:12px;color:var(--faint)">${isCriminalNo(it.no) ? '원문 죄명' : '사건명'} · ${esc(shortCaseTitle(it.title) || it.title)}${it.hn ? ' · 당시 보도' : ' · 자동 요약'}</p>` : ''}
-      <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
+      <div class="mm">${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.t === 'prec' ? caseNo(it.no) : it.no)}</span>` : ''}${it.date ? `<span class="num">${esc(dotDate(it.date))}</span>` : ''}</div>
       ${it.snip ? `<p class="mbody">${esc(it.snip)}</p>` : `<p class="mbody" style="color:var(--mute)">요지 전문은 국가법령정보센터 원문에서 확인하세요.</p>`}
       ${caseFactsHTML(it)}
       <div class="mact"><a class="btn pri" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${it.t === 'form' ? '공식 파일 받기' : '공식 원문'} ${ic('ext', 'sm')}</a><button class="btn line" type="button" data-copy="${esc(location.origin + location.pathname)}#item=${esc(it.t)}:${esc(it.seq)}">${ic('link', 'sm')}링크 복사</button>${likeBtn(`${it.t}:${it.seq}`, { title: it.hl || it.title || '', subtitle: it.org || TYPE[it.t] || '', url: location.origin + location.pathname + `#item=${it.t}:${it.seq}` })}</div>
@@ -356,7 +366,7 @@ window.LAW = (() => {
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다</p>
     </div>`;
   }
-  function openItem(it, srcEl) { return motionOpen(srcEl, () => openModal(itemBody(it), `#item=${it.t}:${it.seq}`)); }
+  function openItem(it, srcEl) { return motionOpen(srcEl, () => { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); fillCase(it); }); }
 
   /* ------------------------------------------------------------------ 목록 렌더 */
   /* 원문 죄명 나열 → 사람이 읽는 제목 (분석 화면과 같은 규칙) */
@@ -502,19 +512,49 @@ window.LAW = (() => {
     return head || it.title;
   }
 
-  function rowHTML(it) {
-    // 사건 헤드라인이 있으면 제목으로, 원문 죄명은 작은 줄로 내린다
+  /* ------------------------------------------------------------------ 사진 */
+  /* 큰 사진(960~1920px)과 작은 사진(520px)을 화면 폭에 맞춰 고른다. 장식용이라 대체 글은 비운다. */
+  function pic(name, sizes = '33vw', eager) {
+    return `<img class="pic" src="img/ph/${name}.webp" srcset="img/ph/s/${name}.webp 520w, img/ph/${name}.webp ${/^(apt2?|mount)$/.test(name) ? 1920 : 960}w" sizes="${sizes}" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  }
+  /* 분야마다 사진을 셋씩 두고 순서대로 돌려 쓴다 */
+  const CAT_PICS = {
+    '민사·부동산': ['keys', 'apt2', 'paper'], '행정·조세': ['tax', 'shut', 'calc'], '헌법·선거': ['pillar', 'tower', 'steps'],
+    '형사·반부패': ['cctv', 'door', 'lone'], '노동·산업안전': ['workers', 'meeting', 'desk'], '복지·보건': ['care', 'ward', 'docw'],
+    '교통·손해배상': ['signal', 'cross', 'cardoor'], '가사·상속': ['ring', 'father', 'obook'], 'IT·지식재산': ['chip', 'type', 'keycap'],
+  };
+  const catPic = (cat, i = 0) => { const a = CAT_PICS[cat] || ['books', 'pages', 'note']; return a[i % a.length]; };
+
+  /* 목록 한 줄 — 왼쪽에 날짜를 크게 세우고 오른쪽에 제목과 법원을 둔다 */
+  function rowText(it) {
     const head = listHeadline(it);
     // 원문 사건명은 죄명·사건 종류처럼 짧은 이름일 때만 작은 줄로 보여 준다.
     // 원문 제목 자체가 긴 판시 문장이면 헤드라인과 같은 말을 되풀이하고, 한 줄 말줄임(…)으로 잘려 보인다.
     const rawTitle = head !== it.title ? shortCaseTitle(it.title) : '';
-    const raw = rawTitle && [...rawTitle].length <= 30 && !hlEllipsis(rawTitle) ? rawTitle : '';
-    return `<button class="row" type="button" data-item='${esc(JSON.stringify(it))}'>
+    const raw = rawTitle && !rawTitle.includes(head) && [...rawTitle].length <= 30 && !hlEllipsis(rawTitle) ? rawTitle : '';
+    return { head, raw };
+  }
+  /* '대법원-2026-두-31883'처럼 법원 이름이 앞에 붙은 번호는 사건번호만 남긴다 */
+  const caseNo = no => String(no || '').replace(/^.*?(\d{4})-?([가-힣]+)-?(\d+)$/, '$1$2$3');
+  function bigDate(d) {
+    const m = /^(\d{4})[-.]?(\d{2})?[-.]?(\d{2})?/.exec(d || '');
+    if (!m || m[1] === '0000') return '<span class="rd"><b>–</b></span>';
+    return m[2] ? `<span class="rd num"><b>${+m[2]}.${+(m[3] || 1)}</b><i>${m[1]}</i></span>` : `<span class="rd num"><b>${m[1]}</b></span>`;
+  }
+  function rowHTML(it) {
+    const { head, raw } = rowText(it);
+    return `<button class="row rw" type="button" data-item='${esc(JSON.stringify(it))}'>
+      ${bigDate(it.date)}
       <span class="rm"><span class="rt">${esc(head)}</span>
-        <span class="rs"><span class="ri">${ic(TYPE_IC[it.t] || 'scroll')}</span><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.no)}</span>` : ''}<span class="num">${esc(dotDate(it.date))}</span></span>
-        ${it.snip ? `<span class="snip">${esc(it.snip)}</span>` : ''}
-        ${raw ? `<span class="rraw">${esc(raw)}</span>` : ''}</span>
+        <span class="rs"><span class="tp">${esc(TYPE_SHORT[it.t] || '')}</span>${it.org ? `<span>${esc(it.org)}</span>` : ''}${it.no ? `<span class="num">${esc(it.t === 'prec' ? caseNo(it.no) : it.no)}</span>` : ''}${raw ? `<span>${esc(raw)}</span>` : ''}</span>
+        ${it.snip ? `<span class="snip">${esc(it.snip)}</span>` : ''}</span>
       <span class="rx">${ic('arrow', 'sm')}</span></button>`;
+  }
+  /* 사진이 붙은 큰 항목 — 목록 맨 앞에 몇 건만 쓴다 */
+  function leadHTML(it, i = 0) {
+    const { head } = rowText(it);
+    return `<button class="lc" type="button" data-item='${esc(JSON.stringify(it))}'>${pic(catPic(it.cat, i), '(max-width:760px) 92vw, 390px')}
+      <span class="lc-d num">${esc(dotDate(it.date))} · ${esc(it.org || TYPE_SHORT[it.t] || '')}</span><b>${esc(head)}</b></button>`;
   }
 
   /* ------------------------------------------------------------------ 전체 검색 */
@@ -698,7 +738,7 @@ window.LAW = (() => {
     if (e.target.closest('[data-close]')) { closeModal(); return; }
     if (e.target.closest('[data-close-search]')) { closeSearch(); return; }
     const it = e.target.closest('[data-item]');
-    if (it) { try { const data = JSON.parse(it.dataset.item); if (it.closest('#searchOverlay')) { closeSearch(); openItem(data); return; } motionOpen(it, () => openModal(itemBody(data), `#item=${data.t}:${data.seq}`)); } catch { /* noop */ } }
+    if (it) { try { const data = JSON.parse(it.dataset.item); if (it.closest('#searchOverlay')) { closeSearch(); openItem(data); return; } openItem(data, it); } catch { /* noop */ } }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeSearch(); closeModal(); }
@@ -772,13 +812,6 @@ window.LAW = (() => {
 
   /* ------------------------------------------------ 모바일 1줄 접힘 필터 + 백드롭 바텀시트 */
   const MOB_FILTER_TARGETS = [
-    { sel: '#typeTabs', key: 'typeTabs', title: '유형 선택' },
-    { sel: '#catChips', key: 'catChips', title: '분야 선택' },
-    { sel: '#anFilters .an-grades', key: 'anGrades', title: '형량 구간' },
-    { sel: '#anFilters .badge-select[aria-label="세부 범죄"]', key: 'anDetail', title: '세부 범죄' },
-    { sel: '#anFilters .badge-select[aria-label="연대"]', key: 'anDecade', title: '연대 선택' },
-    { sel: '#ledgerFilters .chips', key: 'billScope', title: '분류 선택' },
-    { sel: '#catTabs', key: 'catTabs', title: '분쟁 분야' },
     { sel: '#tileGroups', key: 'tileGroups', title: '상황 분야' },
   ];
   let mobSheetBd = null, mobSheetActiveTrigger = null;
@@ -1001,7 +1034,7 @@ window.LAW = (() => {
   }
 
   return {
-    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, EXTRA, yearList, TYPE, TYPE_SHORT, TYPE_IC,
+    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, pic, catPic, leadHTML, bigDate, EXTRA, yearList, TYPE, TYPE_SHORT, TYPE_IC,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch,
     showFreshness, inlineSoloTips, syncMobileFilterSheets,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,

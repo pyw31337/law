@@ -62,10 +62,7 @@ window.LawGuide = (() => {
   }
 
   /* ---------------------------------------------------------------- 사진 */
-  /* 큰 사진(960~1920px)과 작은 사진(520px)을 화면 폭에 맞춰 고른다. 장식용이라 대체 글은 비운다. */
-  function photo(name, sizes = '33vw', eager) {
-    return `<img class="pic" src="img/ph/${name}.webp" srcset="img/ph/s/${name}.webp 520w, img/ph/${name}.webp ${/^(apt2?|mount)$/.test(name) ? 1920 : 960}w" sizes="${sizes}" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-  }
+  const photo = L.pic;
 
   /* ---------------------------------------------------------------- 절차 노선 */
   const load = () => json('data/guide.json');

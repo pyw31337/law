@@ -1,5 +1,5 @@
 // 렛츠로 서비스 워커: HTML·JSON은 네트워크 우선(최신 데이터), 실패 시 캐시로 오프라인 대응.
-const CACHE = 'lets-law-v6.0';
+const CACHE = 'lets-law-v6.1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './css/law.css', './css/renew.css', './js/law-common.js', './js/guide.js', './js/law.js', './data/guide.json'];
 
 self.addEventListener('install', e => {

@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://pyw31337.github.io/law/people.html">
   <link rel="stylesheet" href="css/law.css?v=20261223b">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
-  <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
+  <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=20261225b.6.0"></script>
   <link rel="stylesheet" href="css/lds-controls.css">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -20,7 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
-  <link rel="stylesheet" href="css/renew.css?v=20261225a">
+  <link rel="stylesheet" href="css/renew.css?v=20261225b">
 </head>
 <body data-page="people">
 <div id="site-header"></div>
@@ -39,44 +39,32 @@
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:36px">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-news"/></svg>뉴스 속 인물</div>
-        <h2>기사에 함께 등장한 인물과 법적 쟁점</h2>
-      </div>
-      <a class="more" href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플 <svg class="ic sm"><use href="#i-ext"/></svg></a>
-    </div>
-    <div class="people" id="peopleGrid"></div>
-    
+  <section class="wrap hsec">
+    <h2>뉴스에 나온 사람들</h2>
+    <div class="ppl" id="peopleGrid"></div>
   </section>
 
-  <section class="wrap" style="padding-top:60px;padding-bottom:72px">
-    <div class="sec-h">
+  <section class="wrap hsec pb">
+    <h2 id="judgeCount">보도에 나온 재판장</h2>
+    <div class="jg">
+      <div id="courtBars"></div>
       <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-gavel"/></svg>법조인맥</div>
-        <h2>보도에 이름이 나온 재판장</h2>
-        <p>같은 이름과 같은 법원이 함께 나온 기사만 한 사람으로 묶었습니다.</p>
+        <div class="qbar"><input type="search" id="judgeQ" placeholder="이름이나 법원" aria-label="재판장 검색" enterkeyhint="search"></div>
+        <div class="list-meta" id="judgeMeta"></div>
+        <div class="jl" id="judgeList"></div>
+        <div class="pager" id="judgePager"></div>
       </div>
-      <span class="more num" id="judgeCount"></span>
     </div>
-    <div class="filters">
-      <div class="grow"><input type="search" id="judgeQ" placeholder="재판장 이름·법원으로 찾기" aria-label="법조인 검색"></div>
-    </div>
-    <div class="list-meta" id="judgeMeta"></div>
-    <div class="plist" id="judgeList"></div>
-    <div class="pager" id="judgePager"></div>
-    
   </section>
 </main>
 
 <div id="site-footer"></div>
 <div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-search.js?v=20261225a"></script>
-<script src="js/law-common.js?v=20261225a"></script>
-<script src="js/people.js?v=20261225a"></script>
-<script src="js/lds-tip.js?v=20261211b"></script>
+<script src="js/law-search.js?v=20261225b"></script>
+<script src="js/law-common.js?v=20261225b"></script>
+<script src="js/people.js?v=20261225b"></script>
+<script src="js/lds-tip.js?v=20261225b"></script>
 <script src="js/lds-controls.js"></script>
 </body>
 </html>

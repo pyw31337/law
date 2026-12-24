@@ -6,31 +6,35 @@
   const L = window.LAW;
   const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
+  /* 개정이유 머리말(◇ 개정이유 …)을 걷고, 중간에 끊긴 글에는 말줄임을 붙인다 */
+  const plainSum = t => { const x = String(t || '').replace(/^\[[^\]]*\]\s*/, '').replace(/^◇\s*[^가-힣]*(제정|개정)이유( 및 주요내용)?\s*/, '').trim(); return !x || /[.다]$/.test(x) ? x : `${x}…`; };
   const STATUS_LABEL = ['계류', '가결·공포 대기', '공포·시행', '종료(폐기·철회)'];
   const S = {
     summary: null, core: null, recent: null, age: null, detail: null, detailPromise: null,
     scope: 'recent', q: '', ageF: 'all', gov: 'all', ministry: 'all', reCat: 'all', status: 'all',
-    shown: 60, rows: [], loading: false,
+    shown: 30, rows: [], loading: false,
   };
 
   const rowName = r => r[1] || '';
   const rowStatus = r => STATUS_LABEL[r[10]] || '계류';
 
+  /* 법안이 지나는 네 정거장. 지난 곳까지 선을 채우고, 끝난 법안은 멈춘 곳에 표시한다. */
+  function routeHTML(r) {
+    const [, , propose, proc, procDt, promDt, , , , , code, , eff] = r;
+    const today = new Date().toISOString().slice(0, 10);
+    const at = promDt ? (eff && eff <= today ? 3 : 2) : procDt && code !== 3 ? 1 : 0;
+    const dead = code === 3;
+    const names = ['발의', dead ? (proc || '종료') : '본회의', '공포', '시행'];
+    const text = dead ? `${proc || '종료'}${procDt ? ` ${dotDate(procDt)}` : ''}` : ['심사 중', '본회의 통과', eff && eff > today ? `${dotDate(eff)} 시행 예정` : '공포됨', '시행 중'][at];
+    return `<span class="br${dead ? ' dead' : ''}" aria-hidden="true">${names.map((n, i) => `<i class="${dead ? (i < 2 ? 'on' : '') : i <= at ? 'on' : ''}${i === (dead ? 1 : at) ? ' at' : ''}"></i>`).join('')}</span><span class="br-t">${esc(text)}</span>`;
+  }
   function chipHTML(r) {
-    const [no, name, propose, proc, procDt, promDt, gov, ministry, reCat, special, code, promLaw, eff] = r;
-    const status = STATUS_LABEL[code] || '계류';
-    const tags = [
-      reCat ? `<span class="tag-c">${esc(reCat)}</span>` : '',
-      special ? '<span class="tag-c">특별법</span>' : '',
-      status === '공포·시행' ? '<span class="tag-c ok">공포·시행</span>' : '',
-      status === '가결·공포 대기' ? '<span class="tag-c warn">가결</span>' : '',
-      status === '종료(폐기·철회)' ? '<span class="tag-c off">종료</span>' : '',
-    ].filter(Boolean).join('');
-    const dates = [propose ? `발의 ${dotDate(propose)}` : '', procDt ? `${proc || '처리'} ${dotDate(procDt)}` : '', promDt ? `공포 ${dotDate(promDt)}` : '', eff ? `시행 ${dotDate(eff)}` : (promDt ? '시행일 미확인' : '')].filter(Boolean); const summary = [promLaw && promLaw !== name ? `공포 법령 ${promLaw}` : '', `${gov || '정부 미상'} · ${ministry || '소관부처 미상'}`, dates.join(' · ') || '처리 일정 미확인', status].filter(Boolean).join(' — ');
-    return `<button class="row lrow" type="button" role="listitem" data-no="${esc(no)}">
-      <span class="lrow-top"><b>${esc(name)}</b><span class="lrow-no num">${esc(no)}</span></span>
-      <span class="lrow-meta"><span>${esc(gov || '정부 미상')}</span><span>${esc(ministry || '소관부처 미상')}</span>${dates.map(x => `<span>${esc(x)}</span>`).join('')}</span> <span class="lrow-sum"><b>요약</b>${esc(summary)}</span>
-      <span class="lrow-tags">${tags}</span>
+    const [no, name, propose, , procDt, promDt, gov, ministry, reCat, special] = r;
+    return `<button class="row rw lrow" type="button" role="listitem" data-no="${esc(no)}">
+      ${L.bigDate(promDt || procDt || propose)}
+      <span class="rm"><span class="rt">${esc(name)}</span>
+        <span class="rs">${[reCat, special ? '특별법' : '', ministry || gov].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}<span class="num">${esc(no)}</span></span></span>
+      <span class="br-w">${routeHTML(r)}</span>
     </button>`;
   }
 
@@ -39,27 +43,26 @@
     const shown = rows.slice(0, S.shown);
     $('#ledgerList').innerHTML = shown.length ? shown.map(chipHTML).join('')
       : '<p class="empty">조건에 맞는 법안이 없습니다. 검색어나 필터를 바꿔 보세요.</p>';
-    const src = S.ageF !== 'all' ? `제${S.ageF}대 전체` : (S.scope === 'all' ? '부동산·특별법·최근 2년' : '');
-    $('#ledgerMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(shown.length)}</b>건 표시${src ? ` · ${esc(src)}` : ''}</span><span>${tip('출처: 열린국회정보 의안 통합검색·의안 통합정보, 국가법령정보센터 공개 법령 화면', 'tip-d', '원장 출처')}</span>`;
+    const src = S.ageF !== 'all' ? `제${S.ageF}대 국회` : (/^(recent|promulgated)$/.test(S.scope) ? '최근 1년 남짓' : S.scope === 'all' ? '부동산·특별법과 최근 2년 법안' : '제10대 국회부터');
+    $('#ledgerMeta').innerHTML = `<span><b class="num">${fmtN(rows.length)}</b>건${src ? ` · ${esc(src)}` : ''}</span><span>${tip('출처: 열린국회정보 의안 통합검색·의안 통합정보, 국가법령정보센터 공개 법령 화면', 'tip-d', '원장 출처')}</span>`;
     $('#ledgerPager').innerHTML = rows.length > S.shown
-      ? `<button type="button" data-more>${fmtN(Math.min(60, rows.length - S.shown))}건 더 보기</button>` : '';
+      ? `<button type="button" data-more>${fmtN(Math.min(30, rows.length - S.shown))}건 더 보기</button>` : '';
   }
 
-  /* 모바일 백드롭 '분류 선택' 시트의 오른쪽 건수 — 이미 받은 원장 자료로만 센다(없으면 표시하지 않음). */
+  /* 분류 단추의 건수 — 받은 원장에서 센다(없으면 표시하지 않음). */
   function syncScopeCounts() {
     const core = S.core, recent = S.recent;
     const counts = {
       recent: recent ? recent.length : null,
       re: core ? core.filter(r => r[8]).length : null,
       special: core ? core.filter(r => r[9]).length : null,
-      promulgated: core ? core.filter(r => r[10] === 2).length : null,
+      promulgated: recent ? recent.filter(r => r[10] === 2).length : null,
       all: core ? core.length : null,
     };
-    document.querySelectorAll('#ledgerFilters [data-scope]').forEach(b => {
+    document.querySelectorAll('#scopeTabs [data-scope]').forEach(b => {
       const n = counts[b.dataset.scope];
-      if (n != null) b.dataset.mobCnt = String(n);
+      if (n != null) b.querySelector('b').textContent = fmtN(n);
     });
-    L.syncMobileFilterSheets?.();
   }
   let scopeCountsLoading = false;
   async function ensureScopeCounts() {
@@ -76,7 +79,7 @@
   function apply() {
     ensureScopeCounts();
     let rows = S.ageF !== 'all' ? (S.age || [])
-      : (S.scope === 'recent' ? (S.recent || []) : (S.core || []));
+      : (/^(recent|promulgated)$/.test(S.scope) ? (S.recent || []) : (S.core || []));
     if (S.scope === 're') rows = rows.filter(r => r[8]);
     else if (S.scope === 'special') rows = rows.filter(r => r[9]);
     else if (S.scope === 'promulgated') rows = rows.filter(r => r[10] === 2);
@@ -91,13 +94,13 @@
         return words.every(w => hay.includes(w));
       });
     }
-    S.rows = rows; S.shown = 60; draw();
+    S.rows = rows; S.shown = 30; draw();
   }
 
   async function ensureCore() {
     if (S.core) return;
     S.loading = true;
-    $('#ledgerMeta').innerHTML = '<span>전체 원장(부동산·특별법·최근 2년)을 불러오는 중…</span>';
+    $('#ledgerMeta').innerHTML = '<span>법안을 불러오는 중…</span>';
     S.core = (await json('data/laws/core.json')).rows || [];
     S.loading = false;
   }
@@ -124,7 +127,7 @@
 
   /* --------------------------------------------------------- 상세 모달 */
   function stepHTML(label, date, cls) {
-    return `<li class="${cls || ''}"><span class="tl-dot"></span><span class="tl-k">${esc(label)}</span><span class="tl-v num">${date ? esc(dotDate(date)) : '—'}</span></li>`;
+    return `<li class="${cls || ''}"><b>${esc(label)}</b><span class="num">${date ? esc(dotDate(date)) : '–'}</span></li>`;
   }
 
   const numField = (d, keys) => { for (const k of keys) { const v = d && d[k]; if (v !== '' && v != null && Number.isFinite(Number(v))) return Number(v); } return null; }; function voteInfo(d) { const yes = numField(d, ['vote_yes', 'yes', '찬성', 'agree']); const no = numField(d, ['vote_no', 'no_vote', '반대', 'disagree']); const abs = numField(d, ['vote_abstain', 'abstain', '기권']); const total = numField(d, ['vote_total', 'votes_total', '재석', 'total_votes']); if (yes == null && no == null && abs == null) return null; const cast = (yes || 0) + (no || 0) + (abs || 0); const denom = total || cast; return { yes: yes || 0, no: no || 0, abs: abs || 0, cast, total: denom, rate: denom ? ((yes || 0) / denom * 100) : null }; } function daysBetween(a, b) { const x = Date.parse(a); const y = Date.parse(b); return Number.isFinite(x) && Number.isFinite(y) ? Math.round((y - x) / 86400000) : null; } function detailBody(d, fallback) {
@@ -139,64 +142,64 @@
     const reCat = d ? d.re_category : (fallback && fallback[8]);
     const special = d ? d.is_special_law : (fallback && fallback[9] === 1);
 
-    const timeline = `<ol class="tl">
-      ${stepHTML('발의', d && d.propose_dt, d && d.propose_dt ? 'on' : 'muted')}
-      ${stepHTML('위원회 회부', d && d.committee_dt, d && d.committee_dt ? 'on' : 'muted')}
-      ${stepHTML('위원회 처리', d && d.committee_proc_dt, d && d.proc_result ? '' : 'muted')}
-      ${stepHTML(d && d.proc_result ? `본회의 ${d.proc_result}` : '본회의 처리', d && d.proc_dt, d && d.proc_dt ? 'on' : 'muted')}
-      ${stepHTML('공포', d && d.prom_dt, d && d.prom_dt ? 'on' : 'muted')}
-      ${stepHTML('시행', effective, effective ? 'on' : 'muted')}
+    const dead = /폐기|철회|부결/.test((d && d.proc_result) || '');
+    const step = (label, date) => stepHTML(label, date, date ? 'on' : 'muted');
+    const timeline = `<ol class="bt" data-lds-swipe-lock>
+      ${step('발의', d && d.propose_dt)}
+      ${d && (d.committee_dt || d.committee_proc_dt) ? step('위원회', d.committee_proc_dt || d.committee_dt) : ''}
+      ${step((d && d.proc_result) || '본회의', d && d.proc_dt)}
+      ${dead ? '' : step('공포', d && d.prom_dt) + step('시행', effective)}
     </ol>`;
 
     const own = !!(d && d.effective_dt);
     const summaryBlock = d && d.summary ? `
       <section class="mb-sec">
-        <h4>쉬운 요약 — 무엇이 바뀌나</h4>
-        <p class="mb-sum">${esc(d.summary)}</p>
+        <h4>무엇이 바뀌나</h4>
+        <p class="mb-sum">${esc(plainSum(d.summary))}</p>
         <p class="mb-src">${tip(own
           ? '국가법령정보센터 제정·개정이유에서 확인한 문장입니다. 이 법안이 공포된 법률(법률 제' + (d.prom_no || '') + '호)과 같은 판본입니다.'
           : '이 법안이 다루는 법령의 현행 판본' + (d.statute_prom_no ? '(법률 제' + d.statute_prom_no + '호' + (d.statute_effective_dt ? ', ' + d.statute_effective_dt + ' 시행' : '') + ')' : '') + '의 제정·개정이유입니다. 이 법안의 발의 시점과 다를 수 있습니다.',
           'tip-d', '요약 출처')} <a href="https://www.law.go.kr/법령/${encodeURIComponent(promLaw || name)}" target="_blank" rel="noopener">국가법령정보센터 원문 ${ic('ext', 'sm')}</a></p>
       </section>` : `
       <section class="mb-sec">
-        <h4>쉬운 요약 — 무엇이 바뀌나</h4>
-        <p class="mb-sum">${esc([gov, ministry, status].filter(Boolean).join(' · '))} — 제안이유 원문은 아직 수집하지 않았으니, 아래 발의·표결·공포·시행 정보와 원문 링크로 확인하세요.</p>
+        <h4>무엇이 바뀌나</h4>
+        <p class="mb-sum">${esc([gov, ministry, status].filter(Boolean).join(' · '))} · 제안 이유는 아직 모으지 못했습니다. 의안 원문에서 확인해 주세요.</p>
       </section>`;
 
     const penaltyBlock = d && d.penalty && d.penalty.length ? `
       <section class="mb-sec">
-        <h4>처벌 조항 <span class="mb-n">${fmtN(d.penalty.length)}개 조문</span></h4>
+        <h4>어기면 받는 처벌 <span class="mb-n">${fmtN(d.penalty.length)}개 조문</span></h4>
         <ul class="pen">${d.penalty.map(p => `<li><b>${esc(p['조문'] || p['조'] || '')}</b><span>${esc(p['요지'] || '')}</span></li>`).join('')}</ul>
-        <p class="mb-src">로컬 법령 조문 DB에서 징역·벌금·과태료 조항만 추린 것입니다.</p>
+        <p class="mb-src">징역·벌금·과태료가 나오는 조문만 추렸습니다.</p>
       </section>` : '';
 
-    const graceGap = d ? daysBetween(d.prom_dt, effective) : null; const graceBlock = ` <section class="mb-sec"> <h4>시행·계도기간 (부칙)</h4> ${effective ? `<p class="mb-sum">${esc(effective)} 시행${graceGap != null && graceGap >= 0 ? ` — 공포 후 ${fmtN(graceGap)}일 뒤 시행되는 유예기간이 있습니다.` : ''}</p>` : `<p class="mb-sum muted">${d && d.prom_dt ? '공포됐지만 시행일은 아직 확인하지 못했습니다. 부칙 원문으로 확인하세요.' : '아직 시행 단계가 아닙니다.'}</p>`} ${d && d.grace && d.grace.length ? `<ul class="grace">${d.grace.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : '<p class="mb-src">부칙에서 확인된 계도·경과조치 문구는 아직 수집하지 않았습니다.</p>'} </section>`;  
+    const graceGap = d ? daysBetween(d.prom_dt, effective) : null; const graceBlock = ` <section class="mb-sec"> <h4>언제부터 적용되나</h4> ${effective ? `<p class="mb-sum">${esc(effective)} 시행${graceGap != null && graceGap >= 0 ? ` — 공포 후 ${fmtN(graceGap)}일 뒤입니다.` : ''}</p>` : `<p class="mb-sum muted">${d && d.prom_dt ? '공포됐지만 시행일은 아직 확인하지 못했습니다. 부칙 원문으로 확인하세요.' : '아직 시행 단계가 아닙니다.'}</p>`} ${d && d.grace && d.grace.length ? `<ul class="grace">${d.grace.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''} </section>`;  
 
     const caseBlock = d && d.cases && d.cases.length ? `
       <section class="mb-sec">
-        <h4>연결 판례 <span class="mb-n">${fmtN(d.case_count || d.cases.length)}건 중 ${d.cases.length}건</span></h4>
+        <h4>이 법이 쓰인 판결 <span class="mb-n">${fmtN(d.case_count || d.cases.length)}건 중 ${d.cases.length}건</span></h4>
         <ul class="cases">${d.cases.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.title || c.case_no)}</b><span>${esc(c.court || '')} ${esc(c.decided || '')} · ${esc(c.case_no)}</span></a></li>`).join('')}</ul>
       </section>` : '';
 
-    const vote = voteInfo(d); const voteText = vote ? `찬성 ${fmtN(vote.yes)} · 반대 ${fmtN(vote.no)} · 기권 ${fmtN(vote.abs)}${vote.rate != null ? ` · 가결율 ${vote.rate.toFixed(1)}% (재석 ${fmtN(vote.total)}명 기준)` : ''}` : (d && /가결|부결/.test(d.proc_result || '') ? '찬성·반대·기권 수 미수집 — 의안 원문에서 확인' : '본회의 표결 전이거나 해당 없음'); const people = `<dl class="kv">
-      <div><dt>정부</dt><dd>${esc(gov || '확인 불가')}</dd></div>
-      <div><dt>소관부처</dt><dd>${esc(ministry || '확인 불가')}</dd></div>
-      <div><dt>당시 장관</dt><dd>${d && d.minister ? esc(d.minister) : `<span class="muted">확인 불가</span>${d && d.minister_note ? ` <small>${esc(d.minister_note)}</small>` : ''}`}</dd></div>
-      <div><dt>발의</dt><dd>${esc((d && d.proposer) || '확인 불가')}${d && d.proposer_kind ? ` <small>${esc(d.proposer_kind)}</small>` : ''}${d && d.propose_dt ? ` · ${esc(d.propose_dt)}` : ''}</dd></div> ${d && d.committee ? `<div><dt>소관위원회</dt><dd>${esc(d.committee)}${d.committee_dt ? ` <small>${esc(d.committee_dt)} 회부</small>` : ''}</dd></div>` : ''}
-      <div><dt>처리</dt><dd>${esc((d && d.proc_result) || '계류')}${d && d.proc_dt ? ` · ${esc(d.proc_dt)}` : ''}</dd></div> <div><dt>찬반·가결율</dt><dd>${esc(voteText)}</dd></div> <div><dt>시행</dt><dd>${effective ? esc(effective) : (d && d.prom_dt ? '시행일 미확인' : '미시행')}${d && d.statute_effective_dt && d.statute_effective_dt !== effective ? ` <small>현행 법령 ${esc(d.statute_effective_dt)} 시행</small>` : ''}</dd></div>
-      ${d && d.prom_dt ? `<div><dt>공포</dt><dd>${esc(d.prom_dt)}${d.prom_no ? ` (법률 제${esc(d.prom_no)}호)` : ''}</dd></div>` : ''}
-      ${promLaw && promLaw !== name ? `<div><dt>공포 법령</dt><dd>${esc(promLaw)}</dd></div>` : ''}
-    </dl>`;
+    const vote = voteInfo(d); const voteText = vote ? `찬성 ${fmtN(vote.yes)} · 반대 ${fmtN(vote.no)} · 기권 ${fmtN(vote.abs)}${vote.rate != null ? ` · 가결율 ${vote.rate.toFixed(1)}% (재석 ${fmtN(vote.total)}명 기준)` : ''}` : (d && /가결|부결/.test(d.proc_result || '') ? '찬성·반대·기권 수 미수집 — 의안 원문에서 확인' : '본회의 표결 전이거나 해당 없음'); 
+    const kv = [
+      ['발의한 곳', d && d.proposer && `${d.proposer}${d.proposer_kind && d.proposer_kind !== d.proposer ? ` (${d.proposer_kind})` : ''}`],
+      ['맡은 위원회', d && d.committee], ['표결', /가결|부결/.test((d && d.proc_result) || '') ? voteText : ''],
+      ['소관부처', ministry], ['당시 장관', d && d.minister], ['정부', gov],
+      ['공포된 법', promLaw && `${promLaw}${d && d.prom_no ? ` (법률 제${d.prom_no}호)` : ''}`], ['의안번호', billNo],
+    ].filter(x => x[1]);
+    const people = `<section class="mb-sec"><h4>법안 정보</h4><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
 
     return `<div class="mb-in">
-      <div class="mm"><span class="tag-c">${esc(status || '법안')}</span>${reCat ? `<span class="tag-c">${esc(reCat)}</span>` : ''}${special ? '<span class="tag-c">특별법</span>' : ''}<span class="num">의안 ${esc(billNo)}</span></div>
+      <div class="mm"><span class="tag-c">${esc(status || '법안')}</span>${reCat ? `<span class="tag-c">${esc(reCat)}</span>` : ''}${special ? '<span class="tag-c">특별법</span>' : ''}</div>
       <h2 id="mTitle">${esc(name)}</h2>
-      ${people}
-      ${timeline} <section class="mb-sec"> <h4>발의·표결</h4> <p class="mb-sum">${esc((d && d.proposer) || '발의자 확인 불가')}${d && d.proposer_kind ? ` (${esc(d.proposer_kind)})` : ''}${d && d.propose_dt ? ` · ${esc(d.propose_dt)} 발의` : ''}${d && d.committee ? ` · ${esc(d.committee)}` : ''}</p> ${vote && vote.total ? `<div class="vote-bar" aria-hidden="true"><i class="yes" style="width:${(vote.yes / vote.total * 100).toFixed(1)}%"></i><i class="no" style="width:${(vote.no / vote.total * 100).toFixed(1)}%"></i><i class="abs" style="width:${(vote.abs / vote.total * 100).toFixed(1)}%"></i></div>` : ''} <p class="mb-src">${esc(voteText)}</p> </section>
+      ${timeline}
+      ${vote && vote.total ? `<section class="mb-sec"><h4>본회의 표결</h4><div class="vote-bar" aria-hidden="true"><i class="yes" style="width:${(vote.yes / vote.total * 100).toFixed(1)}%"></i><i class="no" style="width:${(vote.no / vote.total * 100).toFixed(1)}%"></i><i class="abs" style="width:${(vote.abs / vote.total * 100).toFixed(1)}%"></i></div><p class="mb-src">${esc(voteText)}</p></section>` : ''}
       ${summaryBlock}
       ${graceBlock}
       ${penaltyBlock}
       ${caseBlock}
+      ${people}
       <div class="mb-actions">
         ${L.likeBtn('bill:' + billNo, { title: name, subtitle: status || '국회 의안', url: location.origin + location.pathname + `#no=${encodeURIComponent(billNo)}` })}
         ${link ? `<a class="btn line sm" href="${esc(link)}" target="_blank" rel="noopener">의안 원문 ${ic('ext', 'sm')}</a>` : ''}
@@ -257,49 +260,50 @@
   /* --------------------------------------------------------- 필터 UI */
   function fillSelects() {
     const ages = (S.summary.ages || []).map(a => a.age).sort((a, b) => b - a);
-    $('#fAge').innerHTML = `<option value="all">전체 대수</option>` +
+    $('#fAge').innerHTML = `<option value="all">국회 전체</option>` +
       ages.map(a => `<option value="${a}">제${a}대</option>`).join('');
     const govs = (S.summary.governments || []).filter(g => g.g).map(g => g.g);
-    $('#fGov').innerHTML = `<option value="all">전체 정부</option>` +
+    $('#fGov').innerHTML = `<option value="all">정부 전체</option>` +
       govs.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
     const mins = (S.summary.ministries || []).slice(0, 24).map(m => m.m).filter(Boolean);
-    $('#fMinistry').innerHTML = `<option value="all">전체 부처</option>` +
+    $('#fMinistry').innerHTML = `<option value="all">부처 전체</option>` +
       mins.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
     const cats = (S.summary.real_estate_categories || []).map(c => c.c).filter(Boolean);
-    $('#fReCat').innerHTML = `<option value="all">부동산 전체</option>` +
+    $('#fReCat').innerHTML = `<option value="all">부동산 분야 전체</option>` +
       cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
     $('#fStatus').innerHTML = `<option value="all">상태 전체</option>` +
       STATUS_LABEL.map((s, i) => `<option value="${i}">${s}</option>`).join('');
   }
 
+  /* 법안의 일생 — 나온 법안 가운데 몇 건이 법이 됐나, 국회마다 어떻게 달라졌나 */
   function drawStats() {
-    const s = S.summary;
+    const s = S.summary, ages = (s.ages || []).slice().sort((a, b) => a.age - b.age);
+    const n = ages.reduce((a, x) => a + x.n, 0), p = ages.reduce((a, x) => a + (x.promulgated || 0), 0);
+    const max = Math.max(1, ...ages.map(a => a.n));
     $('#ledgerStats').innerHTML = `
-      <div><div class="k">역대 법안</div><div class="n"><span data-roll="${s.bills_total}">0</span><small>건</small></div></div>
-      <div><div class="k">특별법</div><div class="n"><span data-roll="${(s.ages || []).reduce((a, x) => a + (x.special || 0), 0)}">0</span><small>건</small></div></div>
-      <div><div class="k">부동산</div><div class="n"><span data-roll="${(s.ages || []).reduce((a, x) => a + (x.re || 0), 0)}">0</span><small>건</small></div></div>
-      <div><div class="k">공포</div><div class="n"><span data-roll="${(s.ages || []).reduce((a, x) => a + (x.promulgated || 0), 0)}">0</span><small>건</small></div></div>
-      <div><div class="k">법령 요약</div><div class="n"><span data-roll="${s.digest_laws || 0}">0</span><small>개 법령</small></div></div>`;
+      <div class="life-t"><h2>나온 법안 100건 가운데<br>법이 되는 것은</h2><b class="life-n">${n ? Math.round(100 * p / n) : 0}<small>건</small></b>
+        <p>제${ages[0]?.age}대부터 제${ages[ages.length - 1]?.age}대 국회까지 렛츠로가 모은 법안 ${fmtN(n)}건 가운데 ${fmtN(p)}건이 공포됐습니다. 지금 국회의 법안은 아직 심사 중일 수 있습니다.</p></div>
+      <div class="life-c"><div class="gr two" role="group" aria-label="국회 대수별 법안 수">${ages.map(a => `<button type="button" data-age="${a.age}" aria-pressed="${String(S.ageF) === String(a.age)}" aria-label="제${a.age}대 국회 법안 ${fmtN(a.n)}건, 공포 ${fmtN(a.promulgated)}건"><b class="num">${a.n >= 1000 ? `${(a.n / 10000).toFixed(1)}만` : fmtN(a.n)}</b><i style="--h:${(a.n / max).toFixed(4)}"><u style="height:${100 * a.promulgated / Math.max(1, a.n)}%"></u></i><span>${a.age}대</span></button>`).join('')}</div>
+        <p class="lg"><i></i>나온 법안<i class="o"></i>법이 된 법안</p></div>`;
     $('#ledgerStats').hidden = false;
-    $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${s.bills_total}">0</b>건 법안</span>
-      <span><b class="num" data-roll="${(s.ages || []).length}">0</b>개 대수</span>
-      <span>최근 120일 <b class="num" data-roll="${s.recent_alerts}">0</b>건</span>`;
-    L.rollNumbers($('#ledgerStats')); L.rollNumbers($('#pageCounts'));
   }
 
+  const RE_PIC = { '주택·주거': 'apt2', '건축·시설': 'tower', '기타 부동산': 'mount', '토지·허가': 'mount', '재건축·정비': 'apt', '임대차·전세사기': 'keys', '세제': 'calc', '청약·분양': 'apt', '대출·금융': 'deal' };
+  const NAME_PIC = [[/교육|학교|유아|아동/, 'hall'], [/노동|근로|산업/, 'workers'], [/특별검사|수사|검찰/, 'steps'], [/에너지|자원|전력/, 'night'], [/균형|지방|지역/, 'city'], [/금융|은행|기업/, 'meeting'], [/교통|도로|철도/, 'signal'], [/의료|보건|복지|돌봄/, 'care']];
   async function drawHighlights() {
     let data;
-    const hlBox = $('#highlights'); if (hlBox && !hlBox.children.length) hlBox.innerHTML = L.skel(2);
-    try { data = await json('data/laws/highlights.json'); } catch (e) { $('#highlights').hidden = true; return; }
+    const box = $('#highlights');
+    try { data = await json('data/laws/highlights.json'); } catch (e) { box.hidden = true; return; }
     const items = (data.bills || []).slice(0, 6);
-    if (!items.length) { $('#highlights').hidden = true; return; }
-    $('#highlights').innerHTML = `<div class="hl-head"><h2>최근 공포된 부동산·특별법</h2><span class="muted">공포일 최신순</span></div>
-      <div class="hl-grid">${items.map(d => `
-        <button class="hl-card" type="button" data-no="${esc(d.no)}">
-          <span class="hl-k">${esc(d.re_category || (d.is_special_law ? '특별법' : '법안'))}</span>
+    if (!items.length) { box.hidden = true; return; }
+    const used = new Set(), spare = ['pillar', 'books', 'pages', 'arc', 'tower', 'steps'];
+    const pic = d => { const n = d.prom_law || d.name; let p = RE_PIC[d.re_category] || (NAME_PIC.find(x => x[0].test(n)) || [])[1]; if (!p || used.has(p)) p = spare.find(x => !used.has(x)); used.add(p); return p; };
+    const short = d => plainSum(d.summary);
+    box.innerHTML = `<h2 class="st-h big">최근 공포된 부동산·특별법</h2><div class="hl3">${items.map(d => `
+        <button type="button" data-no="${esc(d.no)}">${L.pic(pic(d), '(max-width:760px) 92vw, 390px')}
           <b>${esc(d.prom_law || d.name)}</b>
-          <span class="hl-m">${d.proposer ? `발의 ${esc(d.proposer)} · ` : ''}${esc(d.prom_dt)} 공포${d.effective_dt ? ` · ${esc(d.effective_dt)} 시행` : ' · 시행일 미확인'}</span>
-          ${d.summary ? `<span class="hl-s"><b>요약</b> ${esc(d.summary.slice(0, 90))}${d.summary.length > 90 ? '…' : ''}</span>` : '<span class="hl-s">요약 미수집 — 눌러서 발의·공포·시행 정보를 확인하세요.</span>'}
+          <span class="k">${esc(dotDate(d.prom_dt))} 공포${d.effective_dt ? ` · ${esc(dotDate(d.effective_dt))} 시행` : ''}</span>
+          ${short(d) ? `<span class="p">${esc(short(d))}</span>` : ''}
         </button>`).join('')}</div>`;
   }
 
@@ -328,22 +332,29 @@
     drawStats();
     fillSelects();
     readURL();
+    if (S.ageF !== 'all') { $('#fAge').value = S.ageF; drawStats(); }
     await drawHighlights();
     await loadList();
     const qs = new URLSearchParams(location.search);
     if (qs.get('no')) openBill(qs.get('no'));
 
     document.addEventListener('click', async e => {
+      const ag = e.target.closest('[data-age]');
+      if (ag) {
+        S.ageF = String(S.ageF) === ag.dataset.age ? 'all' : ag.dataset.age; $('#fAge').value = S.ageF; drawStats();
+        $('#ledgerH').scrollIntoView({ behavior: L.reduced ? 'auto' : 'smooth' });
+        await loadList(); return;
+      }
       const chip = e.target.closest('[data-scope]');
       if (chip) {
         S.scope = chip.dataset.scope;
         document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b === chip)));
-        S.ageF = 'all'; $('#fAge').value = 'all';
+        S.ageF = 'all'; $('#fAge').value = 'all'; drawStats();
         await loadList(); return;
       }
       const row = e.target.closest('[data-no]');
       if (row && !e.target.closest('a')) { L.motionOpen(row, () => openBill(row.dataset.no)); return; }
-      if (e.target.closest('[data-more]')) { S.shown += 60; draw(); return; }
+      if (e.target.closest('[data-more]')) { S.shown += 30; draw(); return; }
       if (e.target.closest('[data-close]')) { L.closeModal(); return; }
     });
     if ($('#modal')) $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') L.closeModal(); });
@@ -356,12 +367,12 @@
     $('#fAge').addEventListener('change', async e => {
       S.ageF = e.target.value;
       if (S.ageF !== 'all') {
-        $('#ledgerMeta').innerHTML = `<span>제${S.ageF}대 원장을 불러오는 중…</span>`;
+        $('#ledgerMeta').innerHTML = `<span>제${S.ageF}대 국회 법안을 불러오는 중…</span>`;
         await ensureAge(S.ageF);
       } else if (!S.core) {
         await ensureCore();
       }
-      apply();
+      drawStats(); apply();
     });
     $('#fGov').addEventListener('change', async e => { S.gov = e.target.value; if (!S.core) await ensureCore(); apply(); });
     $('#fMinistry').addEventListener('change', async e => { S.ministry = e.target.value; if (!S.core) await ensureCore(); apply(); });
@@ -373,7 +384,7 @@
     const box = $('#ledgerList');
     if (box && !(S.rows || []).length) box.innerHTML = L.skel(5);
     if (S.ageF !== 'all') await ensureAge(S.ageF);
-    else if (S.scope === 'recent') await ensureRecent();
+    else if (/^(recent|promulgated)$/.test(S.scope)) await ensureRecent();
     else await ensureCore();
     apply();
   }

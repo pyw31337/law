@@ -45,10 +45,11 @@
     /* 입력 전에는 결과를 보여 주지 않는다 — 미리 채워진 기본값으로 나온 권고 형량을 사실로 읽히는 것을 막는다.
        결과 아래 다음 행동(#sentNext: 실제 판례 보기 + 무료 상담 132)도 결과와 함께 보였다가 숨긴다. */
     ['sentenceText', 'zoneText', 'rangeTable', 'sentNext'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = hasAmount ? '' : 'none'; });
+    $('#sentEmpty').hidden = hasAmount;
     if (!hasAmount) {
       $('#amountHuman').textContent = '';
       const warn0 = $('#amountWarn'); if (warn0) { warn0.hidden = true; warn0.textContent = ''; }
-      $('#sentenceType').textContent = '이득액을 입력하세요';
+      $('#sentenceType').textContent = `${c.amount_label}을 적으면 권고 형량이 나옵니다`;
       return;
     }
     const mw = Math.max(0, parseFloat(raw) || 0);
@@ -74,16 +75,19 @@
     const zn = { reduced: '감경영역', base: '기본영역', aggravated: '가중영역' }[zone];
     $('#sentenceType').textContent = `제${t.type}유형 ${t.label} · ${zn}`;
     $('#sentenceText').textContent = `징역 ${fmtRange(t[zone], zone === 'aggravated' ? t.aggravated_note : null)}`;
-    $('#zoneText').textContent = `양형영역 판단 — 감경요소 ${mit}개 · 가중요소 ${agg}개 → ${zn} (집행유예 여부와는 별개입니다)`;
-    $('#rangeTable').innerHTML = `<tr><th>감경</th><th>기본</th><th>가중</th></tr><tr>${['reduced', 'base', 'aggravated'].map(z => `<td class="${z === zone ? 'on' : ''}">${esc(fmtRange(t[z], z === 'aggravated' ? t.aggravated_note : null))}</td>`).join('')}</tr>`;
+    $('#zoneText').textContent = `낮추는 사정 ${mit}개, 높이는 사정 ${agg}개를 반영했습니다. 집행유예 여부는 따로 정해집니다.`;
+/* 세 영역을 같은 눈금 위의 막대로 견준다. 상한이 없거나 무기징역까지면 끝까지 그린다. */
+    const zs = ['reduced', 'base', 'aggravated'], top = Math.max(...zs.map(z => t[z][1] ?? t[z][0] * 1.4));
+    $('#rangeTable').innerHTML = zs.map(z => { const [lo, hi] = t[z]; return `<div class="${z === zone ? 'on' : ''}"><span>${{ reduced: '감경', base: '기본', aggravated: '가중' }[z]}</span><i><u style="left:${100 * lo / top}%;width:${100 * ((hi ?? top) - lo) / top}%"></u></i><b>${esc(fmtRange(t[z], z === 'aggravated' ? t.aggravated_note : null))}</b></div>`; }).join('');
     $('#sentenceSource').innerHTML = tip(`출처: 대법원 양형위원회 ${c.name} 양형기준 · 시행 ${c.effective_date} · 확인 ${S.sentencing.verified_at}`, 'tip-d', '양형기준 출처');
   }
 
   /* ---------------------------------------------------------------- 과실비율 */
   let curT = null, animT = null;
+  const TPIC = [[/좌회전/, 'signal'], [/우회전|횡단보도/, 'walk'], [/차선|칼치기/, 'lanes'], [/개문|문 열/, 'cardoor'], [/추돌/, 'hwy'], [/신호위반/, 'cross'], [/중앙선/, 'night'], [/주차/, 'wheel']];
   function initTraffic() {
     const sc = S.traffic.scenarios || [];
-    $('#trafficPresets').innerHTML = sc.map(s => `<button type="button" data-preset="${esc(s.id)}" aria-pressed="false">${esc(s.title)}</button>`).join('');
+    $('#trafficPresets').innerHTML = sc.map(s => `<li><button type="button" data-preset="${esc(s.id)}" aria-pressed="false">${L.pic((TPIC.find(p => p[0].test(s.title)) || [0, 'hwy'])[1], '(max-width:760px) 45vw, 290px')}<span class="cap"><b>${esc(s.title.split(' vs ')[0].replace(/\([^)]*\)/g, '').replace(/ (차량|충돌|사고)$/, ''))}</b><span class="num">${Object.values(s.base_fault || {}).slice(0, 2).join(' : ')}</span></span></button></li>`).join('');
     $('#trafficPresets').addEventListener('click', e => { const b = e.target.closest('[data-preset]'); if (b) loadPreset(b.dataset.preset); });
     $('#factorGroup').addEventListener('change', recalc);
     $('#trafficFind').addEventListener('click', findTraffic);
@@ -109,7 +113,7 @@
     const prop = c.insurance_guide?.property_damage || c.insurance_guide?.settlement_formula || '대물배상과 자기차량손해로 처리합니다.';
     $('#txtInsuranceGuide').innerHTML = `대인·치료비 ${esc(inj)}<br>대물·자차 ${esc(prop)}`;
     $('#badge12Gross').hidden = !c.twelve_gross_negligence;
-    $('#factorGroup').innerHTML = (c.modification_factors || []).map((f, i) => `<label class="chk"><input type="checkbox" data-mf="${i}"><span>${esc(f.factor)} <b class="num" style="color:var(--blue-d)">${f.fault_delta_a ? `A +${f.fault_delta_a}%` : `B +${f.fault_delta_b}%`}</b></span></label>`).join('');
+    $('#factorGroup').innerHTML = (c.modification_factors || []).map((f, i) => `<label class="chk"><input type="checkbox" data-mf="${i}"><span>${esc(f.factor)} <b class="num">${f.fault_delta_a ? `A +${f.fault_delta_a}%` : `B +${f.fault_delta_b}%`}</b></span></label>`).join('');
     recalc(); renderTrafficFrame(100);
   }
 
@@ -122,7 +126,7 @@
       faultTipEl.className = 'fault-tip'; faultTipEl.setAttribute('role', 'status'); faultTipEl.hidden = true;
       document.body.appendChild(faultTipEl);
       const st = document.createElement('style');
-      st.textContent = '.fault-tip{position:fixed;z-index:60;left:0;top:0;max-width:min(280px,calc(100vw - 16px));padding:8px 11px;background:rgba(25,23,18,.94);color:#f8fafc;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:12px;line-height:1.5;pointer-events:none;transform:translate(-50%,calc(-100% - 8px));animation:fault-tip-in .16s ease-out both}.fault-tip b{font-weight:700}.fault-tip span{display:block;color:#d8d2c2}@keyframes fault-tip-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fault-tip{animation:none}}';
+      st.textContent = '.fault-tip{position:fixed;z-index:60;left:0;top:0;max-width:min(280px,calc(100vw - 16px));padding:8px 11px;background:#17191c;color:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:12px;line-height:1.5;pointer-events:none;transform:translate(-50%,calc(-100% - 8px));animation:fault-tip-in .16s ease-out both}.fault-tip b{font-weight:700}.fault-tip span{display:block;color:#d5d7da}@keyframes fault-tip-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fault-tip{animation:none}}';
       document.head.appendChild(st);
     }
     const bar = $('.fault .bar'); if (!bar) return;
@@ -181,8 +185,8 @@
     const x = cv.getContext('2d'), w = cv.width, h = cv.height;
     x.clearRect(0, 0, w, h);
     x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
-    x.fillStyle = '#e2e8f0'; x.fillRect(190, 0, 180, h); x.fillRect(0, 90, w, 140);
-    x.strokeStyle = '#f59e0b'; x.lineWidth = 2; x.setLineDash([12, 10]);
+    x.fillStyle = '#e3e4e6'; x.fillRect(190, 0, 180, h); x.fillRect(0, 90, w, 140);
+    x.strokeStyle = '#9a9da3'; x.lineWidth = 2; x.setLineDash([12, 10]);
     x.beginPath(); x.moveTo(280, 0); x.lineTo(280, h); x.moveTo(0, 160); x.lineTo(w, 160); x.stroke(); x.setLineDash([]);
     x.fillStyle = '#ffffff'; for (let i = 200; i < 360; i += 18) { x.fillRect(i, 70, 10, 18); x.fillRect(i, 232, 10, 18); }
     const sim = curT.simulation_3d || {};
@@ -197,12 +201,12 @@
       x.fillStyle = tc; x.font = '600 13px Pretendard, sans-serif'; x.fillText(c.label || '', cx - 30, cy - 20);
     };
     const pa = pos(A), pb = pos(B);
-    car(A, pa, '#2563eb', '#1d4ed8'); car(B, pb, '#475569', '#334155');
+    car(A, pa, '#17191c', '#17191c'); car(B, pb, '#6c7077', '#3c4046');
     if (p >= 90) {
       const ix = (sim.impact_point?.x ?? (pa[0] + pb[0]) / 2 - ox) + ox, iy = (sim.impact_point?.y ?? (pa[1] + pb[1]) / 2 - oy) + oy;
-      x.beginPath(); x.arc(ix, iy, 22, 0, Math.PI * 2); x.fillStyle = 'rgba(220,38,38,.18)'; x.fill();
-      x.beginPath(); x.arc(ix, iy, 8, 0, Math.PI * 2); x.fillStyle = '#dc2626'; x.fill();
-      x.fillStyle = '#dc2626'; x.font = '700 13px Pretendard, sans-serif'; x.fillText('충돌 지점', ix + 14, iy - 12);
+      x.beginPath(); x.arc(ix, iy, 22, 0, Math.PI * 2); x.fillStyle = 'rgba(255,77,18,.22)'; x.fill();
+      x.beginPath(); x.arc(ix, iy, 8, 0, Math.PI * 2); x.fillStyle = '#ff4d12'; x.fill();
+      x.fillStyle = '#cf3a06'; x.font = '700 13px Pretendard, sans-serif'; x.fillText('충돌 지점', ix + 26, iy + 6);
     }
     $('#simSlider').value = p; $('#txtSimProgress').textContent = `${p}%`;
   }
@@ -245,9 +249,9 @@
     rules.forEach(r => { const ps = r.patterns.map(p => new RegExp(p)); const s = sents.find(x => ps.some(p => p.test(x))); if (s) hits.push({ r, q: s.trim() }); });
     if (!hits.length) { area.innerHTML = `<div class="res-head">해당 문구 없음<small>규칙 ${rules.length}개 기준</small></div><p class="empty">규칙에 없는 위험 조항이 있을 수 있습니다. 중요한 계약은 전문가 검토를 받으세요.</p>`; return true; }
     const SV = { high: '높음', medium: '중간', low: '낮음' };
-    area.innerHTML = `<div class="res-head">확인이 필요한 문구 <span class="num" style="color:var(--red)">${hits.length}건</span><small>규칙 ${rules.length}개 기준</small></div>` +
+    area.innerHTML = `<div class="res-head"><b>${hits.length}</b>곳을 다시 보세요<small>점검 규칙 ${rules.length}개 기준</small></div>` +
       hits.map(({ r, q }) => `<div class="clause"><div class="top"><b>${esc(r.name)}</b><span class="sev ${esc(r.severity)}"><i></i>위험도 ${SV[r.severity] || '낮음'}</span></div>
-        <blockquote>${esc(q)}</blockquote><p class="r"><b>문제</b>${esc(r.risk)}</p><p class="r"><b>근거</b>${esc(r.basis)}</p><p class="fix"><b>수정 예시</b>${esc(r.redline)}</p></div>`).join('') +
+        <blockquote>${esc(q)}</blockquote><p class="r"><b>문제</b>${esc(r.risk)}</p><p class="r"><b>근거</b>${esc(r.basis)}</p><p class="fix"><b>이렇게 고치자고 해 보세요</b>${esc(r.redline)}</p></div>`).join('') +
       `<p class="note">${ic('info')}${esc(S.rules.notice || '')}</p>`;
     return true;
   }

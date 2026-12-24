@@ -43,9 +43,11 @@ class AnalysisGuardTest(unittest.TestCase):
         self.assertNotIn("brief.bills.total_tracked", src)
 
     def test_statutes_bill_single_source(self):
+        # 의안은 '새 법과 법안' 화면 한 곳에서만 보여 준다 — 법령 화면은 의안 건수를 따로 세지 않는다.
         src = read("js/statutes.js")
-        self.assertIn("S.manifest?.totals?.bill", src)
-        self.assertIn("전체 의안", src)
+        self.assertNotIn("archive/bills.json", src)
+        self.assertNotIn('data-view="bill"', read("statutes.html"))
+        self.assertIn("S.summary", read("js/bills.js"))
 
     def test_readme_no_stale_bill_count(self):
         src = read("README.md")
