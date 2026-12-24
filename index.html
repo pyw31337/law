@@ -11,7 +11,6 @@
   <title>렛츠로 · 판례로 미리 보는 내 상황</title>
   <meta name="description" content="전세사기·보증금·상가임대차·계약사기·부당해고 같은 상황별로 근거 조문과 판례·헌재 결정·법령해석·행정심판을 한 번에 살펴봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/law/">
-  <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
   <link rel="stylesheet" href="css/law.css?v=20261223b">
@@ -39,135 +38,53 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
-  <link rel="stylesheet" href="css/bills.css?v=20261223z">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
-
-<section class="hero" id="top" aria-roledescription="carousel" aria-label="오늘의 법률 이슈">
-  <div id="heroBgs"></div>
-  <div class="wrap in">
-    <div id="heroText" aria-live="polite">
-      <div class="k"><span class="tag"><i class="live"></i>오늘의 법률 이슈</span><span id="heroDate"></span></div>
-      <h1>뉴스 속 법률 쟁점을 불러오는 중</h1>
-    </div>
-    <div class="rail" id="heroRail" role="tablist" aria-label="이슈 고르기"></div>
-  </div>
-  <div class="meta">
-    <span class="src" id="heroCredit"></span>
-    <span class="ctl"><span><b id="heroIdx">01</b> / <span id="heroTotal">05</span></span><button type="button" id="heroToggle" aria-label="자동 넘김 멈춤"></button></span>
-  </div>
-</section>
-
 <main id="main">
-  <div class="wrap dock">
-    <div class="box">
-      <form id="searchForm" role="search">
-        <svg class="ic"><use href="#i-search"/></svg>
-        <input id="q" type="search" autocomplete="off" placeholder="보증금을 못 받았어요, 형법 347조" aria-label="판례·법령 검색">
-        <button class="btn pri" type="submit">찾기</button>
-      </form>
-      <div class="quick" id="quick"><span>많이 찾는 상황</span></div>
+  <section class="hh" id="top">
+    <img class="pic" src="img/ph/apt.webp" srcset="img/ph/s/apt.webp 520w, img/ph/apt.webp 1920w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+    <div class="wrap">
+      <h1>오늘도 누군가는<br>법이 필요합니다</h1>
+      <form id="searchForm" role="search" class="qbox"><input id="q" type="search" autocomplete="off" placeholder="보증금을 못 받았어요" aria-label="판례·법령 검색" enterkeyhint="search"><button type="submit">찾기</button></form>
     </div>
-  </div>
-
+  </section>
+  <ul class="cats" aria-label="어디서 생긴 일인가요">
+    <li><a href="topics.html?cat=home"><img class="pic" src="img/ph/apt2.webp" srcset="img/ph/s/apt2.webp 520w, img/ph/apt2.webp 1920w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>집에서</b><span>전세사기 · 보증금 · 층간소음</span></span></a></li>
+    <li><a href="topics.html?cat=work"><img class="pic" src="img/ph/desk.webp" srcset="img/ph/s/desk.webp 520w, img/ph/desk.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>일터에서</b><span>임금체불 · 해고 · 산재</span></span></a></li>
+    <li><a href="topics.html?cat=road"><img class="pic" src="img/ph/signal.webp" srcset="img/ph/s/signal.webp 520w, img/ph/signal.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>길에서</b><span>교통사고 · 음주운전</span></span></a></li>
+    <li><a href="topics.html?cat=family"><img class="pic" src="img/ph/father.webp" srcset="img/ph/s/father.webp 520w, img/ph/father.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>가족과</b><span>이혼 · 상속 · 양육비</span></span></a></li>
+    <li><a href="topics.html?cat=deal"><img class="pic" src="img/ph/market.webp" srcset="img/ph/s/market.webp 520w, img/ph/market.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>거래하다</b><span>계약사기 · 빌려준 돈 · 환불</span></span></a></li>
+    <li><a href="topics.html?cat=online"><img class="pic" src="img/ph/type.webp" srcset="img/ph/s/type.webp 520w, img/ph/type.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>온라인에서</b><span>보이스피싱 · 악플 · 유출</span></span></a></li>
+  </ul>
   <div class="wrap"><div class="fresh-banner" id="freshBanner" hidden role="status"></div></div>
 
-  <div class="wrap"><section class="law-alert" id="lawAlert" hidden aria-label="최근 입법·시행 알림"></section></div>
+  <section class="wrap hsec"><h2>지금 어디쯤 와 있나요</h2><div id="tracks"></div></section>
+  <section class="wrap hsec"><h2>어떤 일이 생겼나요</h2><ul class="mos" id="mosaic"></ul></section>
+  <section class="wrap hsec split"><div><h2>놓치면 끝나는<br>날짜</h2><p class="ld">하루만 지나도 권리를 잃을 수 있는 일들입니다.</p><a class="more2" href="guide.html#calc">내 마감일 계산하기</a></div><ul class="dl" id="deadlines"></ul></section>
 
-  <section class="sec wrap" id="explore">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-compass"/></svg>상황 탐색</div>
-        <h2>내 상황을 고르면 근거 조문·판례·대응 순서가 한 번에</h2>
-      </div>
-    </div>
-    <div class="chips tile-groups" id="tileGroups" role="group" aria-label="상황 묶음"></div>
-    <div class="tiles" id="tiles" role="group" aria-label="상황 선택"></div>
-    <div class="explorer" id="explorer" aria-live="polite"></div>
-  </section>
+  <section class="band" id="today"><img class="pic" src="img/ph/books.webp" srcset="img/ph/s/books.webp 520w, img/ph/books.webp 960w" sizes="100vw" alt="" decoding="async" loading="lazy"><div class="wrap"><div id="todayText"></div><div class="wk" id="todayWeek" role="group" aria-label="이번 주 판결"></div></div></section>
 
-  <section class="sec wrap materials" id="materials">
-    <div class="sec-h"><div><div class="ey">렛츠로에 모인 자료</div><h2>분야별로 모인 판례·법령·사건사고를 한 번에</h2><p class="materials-lead">판례, 헌재 결정, 법령해석, 행정심판, 국회 의안과 법령 조문을 분야 배지로 골라 바로 살펴보세요. 법조문마다 관련 판례·사건사고로 이어지고, 사건 상세에서는 법조항·처벌·심급·기간·법원·변호사·검사·심리결과와 심급 과정을 확인할 수 있습니다.</p></div></div>
-    <nav class="field-badges" aria-label="분야별 자료">
-      <a class="field-badge" href="cases.html?cat=%EB%AF%BC%EC%82%AC%C2%B7%EB%B6%80%EB%8F%99%EC%82%B0"><b>민사·부동산</b><span>전세·보증금·계약·손해배상</span></a>
-      <a class="field-badge" href="cases.html?cat=%ED%98%95%EC%82%AC%C2%B7%EB%B0%98%EB%B6%80%ED%8C%A8"><b>형사·반부패</b><span>성범죄·상해·폭행·치사·사기</span></a>
-      <a class="field-badge" href="cases.html?cat=%EB%85%B8%EB%8F%99%C2%B7%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84"><b>노동·산업안전</b><span>해고·임금·산재·중대재해</span></a>
-      <a class="field-badge" href="cases.html?cat=%EA%B5%90%ED%86%B5%C2%B7%EC%86%90%ED%95%B4%EB%B0%B0%EC%83%81"><b>교통·손해배상</b><span>교통사고·보험·배상</span></a>
-      <a class="field-badge" href="cases.html?cat=%EA%B0%80%EC%82%AC%C2%B7%EC%83%81%EC%86%8D"><b>가사·상속</b><span>이혼·양육·상속·유언</span></a>
-      <a class="field-badge" href="cases.html?cat=%ED%96%89%EC%A0%95%C2%B7%EC%A1%B0%EC%84%B8"><b>행정·조세</b><span>처분·세금·행정심판</span></a>
-      <a class="field-badge" href="cases.html?cat=IT%C2%B7%EC%A7%80%EC%8B%9D%EC%9E%AC%EC%82%B0"><b>IT·지식재산</b><span>개인정보·저작권·명예훼손</span></a>
-      <a class="field-badge" href="cases.html?cat=%EB%B3%B5%EC%A7%80%C2%B7%EB%B3%B4%EA%B1%B4"><b>복지·보건</b><span>연금·건강보험·의료</span></a>
-      <a class="field-badge" href="cases.html?cat=%ED%97%8C%EB%B2%95%C2%B7%EC%84%A0%EA%B1%B0"><b>헌법·선거</b><span>헌재 결정·선거</span></a>
-    </nav>
-  </section>
+  <section class="wrap hsec"><h2>다른 이야기</h2><ul class="st" id="moreTopics"></ul></section>
 
-  <section class="sec wrap" id="lesson">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-book"/></svg>오늘의 판례</div>
-        <h2>하루 한 건, 실제 판결로 배우는 법</h2>
-      </div>
-      <a class="more" href="cases.html?t=prec">판례 전체 보기 <svg class="ic sm"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div id="lessonBox"></div>
-  </section>
+  <section class="band nums" id="appeal"><img class="pic" src="img/ph/lanes.webp" srcset="img/ph/s/lanes.webp 520w, img/ph/lanes.webp 960w" sizes="100vw" alt="" decoding="async" loading="lazy"><div class="wrap"><h2>항소하면<br>형량이 줄어들까</h2><ul id="appealNums"></ul><p id="appealNote"></p><a class="more2" href="cases.html?view=chain">1심부터 3심까지 바뀐 사건 보기</a></div></section>
 
-  <section class="sec wrap" id="analysis">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-chart"/></svg>판례 심층 분석</div>
-        <h2>형량이 어떻게 정해졌고, 2심에서 어떻게 바뀌었나</h2>
-      </div>
-      <a class="more" href="cases.html?view=sentence">분석 전체 <svg class="ic sm"><use href="#i-arrow"/></svg></a>
-    </div>
-    <!-- 분석 실데이터(2심에서 형량 크게 바뀐 사건·인사이트·주간 브리핑)는 js/law.js renderAnalysis가 채운다.
-         불러오지 못하면 아래 메뉴 카드가 그대로 남는다. -->
-    <div class="menu-cards" id="analysisCards">
-      <a class="menu-card" href="cases.html?view=sentence"><b>형량으로 찾기</b></a>
-      <a class="menu-card" href="cases.html?view=chain"><b>심급 추적</b></a>
-      <a class="menu-card" href="cases.html?view=facet"><b>분류·추이</b></a>
-      <a class="menu-card" href="cases.html?view=global"><b>세계 범죄 사례</b></a>
-    </div>
-    <div class="home-brief" id="analysisInsights" hidden></div>
-    <div class="plist" id="analysisBrief" hidden></div>
-    <p class="src-line" id="analysisNote"></p>
-  </section>
+  <section class="wrap hsec"><h2>직접 따져 보기</h2><ul class="st st3">
+      <li><a href="tools.html#sentencing"><img class="pic" src="img/ph/pillar.webp" srcset="img/ph/s/pillar.webp 520w, img/ph/pillar.webp 960w" sizes="(max-width:760px) 92vw, 390px" alt="" decoding="async" loading="lazy"><h3>양형기준</h3><span>내 사건의 권고 형량은 얼마일까</span></a></li>
+      <li><a href="tools.html#traffic"><img class="pic" src="img/ph/hwy.webp" srcset="img/ph/s/hwy.webp 520w, img/ph/hwy.webp 960w" sizes="(max-width:760px) 92vw, 390px" alt="" decoding="async" loading="lazy"><h3>교통사고 과실비율</h3><span>사고 모양을 고르면 기본 비율이 나옵니다</span></a></li>
+      <li><a href="tools.html#contract"><img class="pic" src="img/ph/note.webp" srcset="img/ph/s/note.webp 520w, img/ph/note.webp 960w" sizes="(max-width:760px) 92vw, 390px" alt="" decoding="async" loading="lazy"><h3>계약서 점검</h3><span>위험한 조항을 짚어 줍니다</span></a></li>
+  </ul></section>
 
-  <section class="sec wrap" id="brief">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-chart"/></svg>지금 렛츠로에 쌓인 자료</div>
-        <h2>수집한 만큼 그대로 보여 드립니다</h2>
-      </div>
-    </div>
-    <div id="briefBox"></div>
-    <h4 class="h4">바로 가기</h4>
-    <div class="menu-cards" id="menuCards"></div>
-  </section>
+  <section class="wrap hsec split r" hidden><div id="lawAlert" data-view="home" hidden aria-label="최근 공포된 법"></div><div class="side-p"><img class="pic" src="img/ph/city.webp" srcset="img/ph/s/city.webp 520w, img/ph/city.webp 960w" sizes="(max-width:760px) 92vw, 480px" alt="" decoding="async" loading="lazy"></div></section>
 
-  <section class="sec wrap" id="newsStripSection">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-news"/></svg>뉴스 속 법</div>
-        <h2>오늘 기사에 나온 법률 쟁점</h2>
-      </div>
-      <a class="more" href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드 <svg class="ic sm"><use href="#i-ext"/></svg></a>
-    </div>
-    <div class="plist" id="newsStrip"></div>
-    <p class="src-line" id="newsNotice"></p>
-  </section>
+  <section class="wrap hsec"><h2>상황 31가지</h2><ul class="all" id="allTopics"></ul></section>
 
-  <section class="sec wrap" id="stats" style="padding-bottom:72px">
-    <div class="sec-h">
-      <div>
-        <div class="ey"><svg class="ic sm"><use href="#i-scale"/></svg>숫자로 보는 법 <button class="lds-i tip-d" type="button" aria-label="건수 기준" aria-expanded="false" data-tip="건수는 모두 SQLite 원장에서 센 실측값입니다. 출처: 법제처 국가법령정보센터·열린국회정보, 매일 수집."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button></div>
-      </div>
-    </div>
-    <div class="stat-strip" id="statsTop"></div>
-  </section>
+  <section class="wrap hsec split" id="fields"><div><h2><span id="fieldTotal">0</span>건은<br>이렇게 나뉩니다</h2><p class="ld">판례, 헌재 결정, 법령해석, 행정심판을 분야별로 센 숫자입니다.</p></div><ul class="bars" id="fieldBars"></ul></section>
+
+  <section class="wrap hsec pb"><h2>바로 거는 번호</h2><ul class="tl" id="contacts"></ul></section>
 </main>
 
 <div id="site-footer"></div>
@@ -176,10 +93,11 @@
   <div class="mcard" id="mcard"></div>
 </div>
 
-<script src="js/law-search.js?v=20261224a"></script>
-<script src="js/law-common.js?v=20261224n"></script>
-<script src="js/laws-alert.js?v=20261217b"></script>
-<script src="js/law.js?v=20261223b"></script>
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/guide.js?v=20261225a"></script>
+<script src="js/laws-alert.js?v=20261225a"></script>
+<script src="js/law.js?v=20261225a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>

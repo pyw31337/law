@@ -20,17 +20,24 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
 </head>
 <body data-page="disputes">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
 <main id="main">
-  <div class="wrap page-head">
-    <div class="ey"><svg class="ic sm"><use href="#i-shield"/></svg>보험·생활분쟁</div>
-    <h1>보험금 분쟁, 판례와 공시로 확인</h1>
-    <div class="counts" id="pageCounts"></div>
-  </div>
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-t">
+        <nav class="sub" id="subNav" aria-label="하위 메뉴"></nav>
+        <h1 id="pageTitle">보험 분쟁</h1>
+        <p id="pageDesc">보험금을 못 받았을 때 비슷한 분쟁과 보험사별 지급 지표를 봅니다.</p>
+        <div class="counts" id="pageCounts"></div>
+      </div>
+      <div class="pg-p" id="headPhoto"><img class="pic" src="img/ph/umb.webp" srcset="img/ph/s/umb.webp 520w, img/ph/umb.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+  </section>
 
   <section class="wrap" style="padding-top:32px">
     <div class="seg" role="tablist" id="catTabs"></div>
@@ -65,9 +72,9 @@
 <div id="site-footer"></div>
 <div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-search.js?v=20261224a"></script>
-<script src="js/law-common.js?v=20261224n"></script>
-<script src="js/disputes.js?v=20261223b"></script>
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/disputes.js?v=20261225a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>

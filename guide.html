@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="law" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={trigger:'#hdSearch',hide:'#hdSearch'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>절차와 기한 · 렛츠로</title>
+  <meta name="description" content="해고, 형사, 민사, 행정 절차의 다음 순서와 항소·구제신청·행정심판 마감일을 계산합니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/law/guide.html">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+  <link rel="stylesheet" href="css/law.css?v=20261223b">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+  <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
+  <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠로">
+<meta property="og:title" content="절차와 기한 · 렛츠로">
+<meta property="og:url" content="https://pyw31337.github.io/law/guide.html">
+<meta property="og:image" content="https://pyw31337.github.io/law/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+  <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
+</head>
+<body data-page="guide">
+<div id="site-header"></div>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
+
+<main id="main">
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-t">
+        <nav class="sub" id="subNav" aria-label="하위 메뉴"></nav>
+        <h1 id="pageTitle">절차와 기한</h1>
+        <p id="pageDesc">지금 어느 단계인지 고르면 다음에 할 일과 마감일이 나옵니다.</p>
+      </div>
+      <div class="pg-p" id="headPhoto"><img class="pic" src="img/ph/lanes.webp" srcset="img/ph/s/lanes.webp 520w, img/ph/lanes.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+  </section>
+  <section class="wrap hsec"><h2>지금 어디쯤 와 있나요</h2><div id="tracks"></div></section>
+  <section class="calc" id="calc"><div class="wrap">
+    <div><h2>마감일 계산</h2>
+      <div class="field"><label for="dlKind">무엇을 하려고 하나요</label><select class="sel" id="dlKind" data-lds-native></select></div>
+      <div class="field"><label for="dlDate" id="dlSince">시작한 날</label><input class="inp" type="date" id="dlDate"></div></div>
+    <div class="dl-out" id="dlOut" aria-live="polite"></div>
+  </div></section>
+  <section class="wrap hsec pb"><h2>놓치면 끝나는 날짜</h2><ul class="dl dl2" id="deadlines"></ul></section>
+</main>
+
+<div id="site-footer"></div>
+<div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
+
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/guide.js?v=20261225a"></script>
+<script src="js/guide-page.js?v=20261225a"></script>
+<script src="js/lds-tip.js?v=20261211b"></script>
+<script src="js/lds-controls.js"></script>
+</body>
+</html>

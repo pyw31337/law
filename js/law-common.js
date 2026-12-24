@@ -228,43 +228,50 @@ window.LAW = (() => {
   }</defs></svg>`;
 
   /* ------------------------------------------------------------------ 머리말 */
-  /* 메뉴는 2자 명사 하나로. 홈은 상단 로고를 눌러 이동한다(LDS v4 머리말 규칙). */
+  /* 메뉴는 사람이 찾는 순서로: 무슨 일인지 → 언제까지인지 → 판결 → 법령 → 계산 → 도움.
+     가까운 화면은 한 메뉴 아래로 묶고, 묶음 안에서는 화면 머리의 작은 메뉴로 오간다. */
   const NAV = [
-    ['cases', 'cases.html', '판례'],
-    ['statutes', 'statutes.html', '법령'],
-    ['bills', 'bills.html', '법안'],
-    ['people', 'people.html', '인물'],
-    ['disputes', 'disputes.html', '분쟁'],
-    ['tools', 'tools.html', '계산'],
+    ['topics', 'topics.html', '상황', '무슨 일이 생겼는지로 찾기'],
+    ['guide', 'guide.html', '절차와 기한', '다음 순서와 마감일 계산'],
+    ['cases', 'cases.html', '판결', '판례·결정·해석 찾기', [['cases', 'cases.html', '판결 찾기'], ['people', 'people.html', '재판장과 인물']]],
+    ['statutes', 'statutes.html', '법령', '조문과 새로 바뀌는 법', [['statutes', 'statutes.html', '법령 조문'], ['bills', 'bills.html', '새 법과 법안']]],
+    ['tools', 'tools.html', '계산기', '형량·과실비율·계약서'],
+    ['help', 'help.html', '도움', '상담 전화와 보험 분쟁', [['help', 'help.html', '상담 전화'], ['disputes', 'disputes.html', '보험 분쟁']]],
   ];
+  const inGroup = (n, page) => n[0] === page || (n[4] || []).some(x => x[0] === page);
   function headerHTML(page) {
-    const links = NAV.map(([k, href, label]) =>
-      `<a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
-    const mob = NAV.map(([k, href, label]) =>
-      `<a href="${href}"${k === page ? ' class="on"' : ''}>${label}${k === page ? '<span>현재</span>' : ''}</a>`).join('');
+    const links = NAV.map(n =>
+      `<a href="${n[1]}"${inGroup(n, page) ? ' class="on"' : ''}${n[0] === page ? ' aria-current="page"' : ''}>${n[2]}</a>`).join('');
+    const mob = NAV.map(n => `<div class="mg"><a class="mt" href="${n[1]}"${n[0] === page ? ' aria-current="page"' : ''}><b>${n[2]}</b><span>${n[3]}</span></a>${
+      (n[4] || []).slice(1).map(x => `<a class="ms" href="${x[1]}"${x[0] === page ? ' aria-current="page"' : ''}>${x[2]}</a>`).join('')}</div>`).join('');
     return `
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Let's Law 홈"><img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">Let's Law</a>
+    <a class="logo" href="index.html" aria-label="Let's Law 홈">Let's Law</a>
     <nav class="nav" aria-label="주요 메뉴">${links}</nav>
     <div class="act">
       <button type="button" id="hdSearch" aria-label="판례·법령 검색">${ic('search')}<span class="lbl">검색</span></button>
-      <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">${ic('phone')}<span class="lbl">무료 상담 132</span></a>
       <span class="auth-slot" id="hdAuth" data-lets-slot></span>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false">${ic('menu')}</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">${ic('menu')}</button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu"><div class="wrap">${mob}</div></div>
 </header>`;
   }
+  /* 묶음 안 이동 — 화면 머리(#subNav)에 넣는다 */
+  function subNavHTML(page) {
+    const g = NAV.find(n => n[4] && inGroup(n, page));
+    return g ? g[4].map(x => `<a href="${x[1]}"${x[0] === page ? ' aria-current="page"' : ''}>${x[2]}</a>`).join('') : '';
+  }
 
   function footerHTML() {
+    const col = NAV.flatMap(n => n[4] ? n[4].map(x => [x[1], x[2]]) : [[n[1], n[2]]]);
     return `
 <footer class="ft">
   <div class="wrap">
-    <div><b>렛츠로</b> ${tip('렛츠로는 법률 자문을 제공하지 않습니다. 판례·법령 정보는 공식 원문 확인을 돕는 요약이고 계산 결과는 참고값입니다. 구체적인 사건은 대한법률구조공단(☎ 132)이나 변호사와 상담하세요.', 'tip-d', '법률 자문 아님')} <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">무료 상담 132</a></div>
-    <div id="ftStamp"></div>
-    <div><b>렛츠 서비스</b><ul><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li></ul></div>
+    <div class="ft-a"><b>Let's Law</b><p>공개된 판결과 법령을 모아 보여 드립니다. 법률 상담을 대신하지 않으니, 급하면 무료 상담 <a href="tel:132">132</a>로 전화하세요.</p><div id="ftStamp"></div></div>
+    <ul class="ft-m">${col.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>
+    <ul class="ft-m"><li><a href="https://pyw31337.github.io/news/" target="_blank" rel="noopener">뉴스보드</a></li><li><a href="https://pyw31337.github.io/people/" target="_blank" rel="noopener">렛츠피플</a></li><li><a href="https://pyw31337.github.io/insu/" target="_blank" rel="noopener">렛츠인슈</a></li><li><a href="help.html#photos">사진 출처</a></li></ul>
   </div>
 </footer>`;
   }
@@ -275,11 +282,16 @@ window.LAW = (() => {
     if (host) host.outerHTML = headerHTML(page);
     const fhost = $('#site-footer');
     if (fhost) fhost.outerHTML = footerHTML();
+    const sub = $('#subNav');
+    if (sub) sub.innerHTML = subNavHTML(page);
     const tgl = $('#navToggle'), menu = $('#mobileMenu');
     if (tgl && menu) {
       tgl.addEventListener('click', () => {
         const on = menu.classList.toggle('on');
         tgl.setAttribute('aria-expanded', String(on));
+        tgl.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기');
+        tgl.innerHTML = ic(on ? 'x' : 'menu');
+        document.body.classList.toggle('menu-on', on);
       });
     }
     const hdSearch = $('#hdSearch');
@@ -657,7 +669,7 @@ window.LAW = (() => {
     if (!hit) return '';
     const c = (topicIndex.counts || {})[hit.id] || {};
     const total = Object.values(c).reduce((a, b) => a + (b || 0), 0);
-    return `<a class="search-topic" href="index.html#topic=${encodeURIComponent(hit.id)}">
+    return `<a class="search-topic" href="topics.html?id=${encodeURIComponent(hit.id)}">
       <span class="ic-wrap">${ic(hit.icon || 'compass')}</span>
       <span><b>‘${esc(hit.name)}’ 대응 순서·근거 조문 보기</b>
       <span>판례 ${fmtN(c.prec || 0)} · 헌재 ${fmtN(c.detc || 0)} · 법령해석 ${fmtN(c.expc || 0)} · 행정심판 ${fmtN(c.decc || 0)} · 의안 ${fmtN(c.bill || 0)}</span></span>
@@ -749,6 +761,7 @@ window.LAW = (() => {
         if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) return;
         host = document.querySelector('.hd .act');
       }
+      if (box.id === 'ftStamp') host = document.querySelector('.ft-a > b');   // 자료 출처·갱신일은 바닥글 이름 옆에 둔다
       if (!host || host.contains(btn)) return;
       const dup = [...host.querySelectorAll('button.lds-i')].some((b) => b.dataset.tip === btn.dataset.tip
         && b.getAttribute('aria-label') === btn.getAttribute('aria-label'));

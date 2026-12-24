@@ -1,0 +1,756 @@
+{
+ "schema": "letslaw.guide.v1",
+ "reviewed_at": "2026-12-24",
+ "cats": [
+  {
+   "id": "home",
+   "name": "집에서",
+   "desc": "전세사기 · 보증금 · 층간소음",
+   "photo": "apt2",
+   "topics": [
+    "jeonse-fraud",
+    "deposit",
+    "commercial-lease",
+    "noise",
+    "defect"
+   ]
+  },
+  {
+   "id": "work",
+   "name": "일터에서",
+   "desc": "임금체불 · 해고 · 산재",
+   "photo": "desk",
+   "topics": [
+    "wages",
+    "dismissal",
+    "industrial-accident",
+    "workplace-bullying"
+   ]
+  },
+  {
+   "id": "road",
+   "name": "길에서",
+   "desc": "교통사고 · 음주운전",
+   "photo": "signal",
+   "topics": [
+    "traffic",
+    "drunk-driving"
+   ]
+  },
+  {
+   "id": "family",
+   "name": "가족과",
+   "desc": "이혼 · 상속 · 양육비",
+   "photo": "father",
+   "topics": [
+    "divorce",
+    "inheritance",
+    "child-support",
+    "domestic-violence",
+    "school-violence"
+   ]
+  },
+  {
+   "id": "deal",
+   "name": "거래하다",
+   "desc": "계약사기 · 빌려준 돈 · 환불",
+   "photo": "market",
+   "topics": [
+    "contract-fraud",
+    "loan",
+    "refund",
+    "insurance",
+    "debt-relief"
+   ]
+  },
+  {
+   "id": "online",
+   "name": "온라인에서",
+   "desc": "보이스피싱 · 악플 · 유출",
+   "photo": "type",
+   "topics": [
+    "phishing",
+    "defamation",
+    "privacy",
+    "sex-crime",
+    "stalking"
+   ]
+  },
+  {
+   "id": "etc",
+   "name": "그 밖에",
+   "desc": "폭행 · 경찰 조사 · 의료 · 처분",
+   "photo": "write",
+   "topics": [
+    "assault",
+    "criminal-procedure",
+    "medical",
+    "admin-disposition",
+    "tax-appeal"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "jeonse-fraud",
+   "say": "집주인이 연락을 끊었어요",
+   "photo": "apt2"
+  },
+  {
+   "id": "deposit",
+   "say": "보증금을 못 받고 있어요",
+   "photo": "keys"
+  },
+  {
+   "id": "commercial-lease",
+   "say": "가게를 비워 달래요",
+   "photo": "alley"
+  },
+  {
+   "id": "noise",
+   "say": "윗집이 너무 시끄러워요",
+   "photo": "room"
+  },
+  {
+   "id": "defect",
+   "say": "새 집 벽에서 물이 새요",
+   "photo": "house"
+  },
+  {
+   "id": "wages",
+   "say": "월급이 안 들어왔어요",
+   "photo": "calc"
+  },
+  {
+   "id": "dismissal",
+   "say": "갑자기 해고됐어요",
+   "photo": "desk"
+  },
+  {
+   "id": "industrial-accident",
+   "say": "일하다 다쳤어요",
+   "photo": "workers"
+  },
+  {
+   "id": "workplace-bullying",
+   "say": "상사가 괴롭혀요",
+   "photo": "meeting"
+  },
+  {
+   "id": "traffic",
+   "say": "사고 과실이 억울해요",
+   "photo": "cardoor"
+  },
+  {
+   "id": "drunk-driving",
+   "say": "한 잔 마시고 운전했어요",
+   "photo": "night"
+  },
+  {
+   "id": "divorce",
+   "say": "헤어지기로 했어요",
+   "photo": "ring"
+  },
+  {
+   "id": "inheritance",
+   "say": "부모님 재산을 나눠야 해요",
+   "photo": "obook"
+  },
+  {
+   "id": "child-support",
+   "say": "양육비가 안 와요",
+   "photo": "father"
+  },
+  {
+   "id": "domestic-violence",
+   "say": "집이 안전하지 않아요",
+   "photo": "wdoor"
+  },
+  {
+   "id": "school-violence",
+   "say": "아이가 학교에서 맞고 왔어요",
+   "photo": "hall"
+  },
+  {
+   "id": "contract-fraud",
+   "say": "계약하고 돈만 받아 갔어요",
+   "photo": "paper"
+  },
+  {
+   "id": "loan",
+   "say": "빌려준 돈을 안 갚아요",
+   "photo": "coin"
+  },
+  {
+   "id": "refund",
+   "say": "계약을 취소하고 싶어요",
+   "photo": "deal"
+  },
+  {
+   "id": "insurance",
+   "say": "보험금을 못 준대요",
+   "photo": "umb"
+  },
+  {
+   "id": "debt-relief",
+   "say": "빚을 더는 갚을 수 없어요",
+   "photo": "debt"
+  },
+  {
+   "id": "phishing",
+   "say": "이상한 전화에 돈을 보냈어요",
+   "photo": "phone"
+  },
+  {
+   "id": "defamation",
+   "say": "악성 댓글에 시달려요",
+   "photo": "type"
+  },
+  {
+   "id": "privacy",
+   "say": "내 개인정보가 새어 나갔어요",
+   "photo": "keycap"
+  },
+  {
+   "id": "sex-crime",
+   "say": "몰래 찍힌 것 같아요",
+   "photo": "lens"
+  },
+  {
+   "id": "stalking",
+   "say": "누가 계속 따라와요",
+   "photo": "lone"
+  },
+  {
+   "id": "assault",
+   "say": "맞았는데 어떻게 하죠",
+   "photo": "door"
+  },
+  {
+   "id": "criminal-procedure",
+   "say": "경찰서에서 연락이 왔어요",
+   "photo": "write"
+  },
+  {
+   "id": "medical",
+   "say": "치료를 받고 더 나빠졌어요",
+   "photo": "wheel"
+  },
+  {
+   "id": "admin-disposition",
+   "say": "영업정지 처분을 받았어요",
+   "photo": "shut"
+  },
+  {
+   "id": "tax-appeal",
+   "say": "세금이 잘못 나왔어요",
+   "photo": "tax"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "labor",
+   "name": "노동",
+   "title": "갑자기 해고됐을 때",
+   "topic": "dismissal",
+   "now": 1,
+   "steps": [
+    {
+     "name": "해고 통보",
+     "short": "서면으로 받았는지 확인",
+     "desc": "해고 사유와 시기를 서면으로 알리지 않은 해고는 효력이 없습니다. 통보받은 날짜와 문자, 녹음을 먼저 남겨 두세요.",
+     "photo": "paper",
+     "law": "근로기준법",
+     "art": "제27조"
+    },
+    {
+     "name": "지방노동위원회",
+     "short": "해고된 날부터 3개월 안에",
+     "desc": "부당해고 구제신청을 합니다. 3개월이 지나면 노동위원회에는 신청할 수 없습니다.",
+     "photo": "write",
+     "law": "근로기준법",
+     "art": "제28조",
+     "deadline": "dismissal-relief"
+    },
+    {
+     "name": "심문회의",
+     "short": "조사와 심문을 받습니다",
+     "desc": "노동위원회가 양쪽을 불러 사실을 묻습니다. 증거를 내고 증인에게 물어볼 기회가 있습니다.",
+     "photo": "meeting",
+     "law": "근로기준법",
+     "art": "제29조"
+    },
+    {
+     "name": "중앙노동위원회",
+     "short": "판정서를 받고 10일 안에",
+     "desc": "지방노동위원회 결과를 받아들일 수 없으면 재심을 신청합니다.",
+     "photo": "steps",
+     "law": "근로기준법",
+     "art": "제31조",
+     "deadline": "labor-review"
+    },
+    {
+     "name": "행정소송",
+     "short": "재심판정서를 받고 15일 안에",
+     "desc": "중앙노동위원회 재심판정에도 불복하면 법원에 소송을 냅니다.",
+     "photo": "arc",
+     "law": "근로기준법",
+     "art": "제31조",
+     "deadline": "labor-suit"
+    }
+   ]
+  },
+  {
+   "id": "criminal",
+   "name": "형사",
+   "title": "수사를 받거나 재판에 넘겨졌을 때",
+   "topic": "criminal-procedure",
+   "now": 3,
+   "steps": [
+    {
+     "name": "경찰 조사",
+     "short": "진술을 거부할 수 있습니다",
+     "desc": "조사 전에 진술거부권과 변호인의 도움을 받을 권리를 알려 주어야 합니다.",
+     "photo": "door",
+     "law": "형사소송법",
+     "art": "제244조의3"
+    },
+    {
+     "name": "검찰 처분",
+     "short": "재판에 넘길지 정합니다",
+     "desc": "검사가 재판에 넘길지 결정합니다. 벌금 약식명령을 받았다면 7일 안에 정식재판을 청구할 수 있습니다.",
+     "photo": "write",
+     "law": "형사소송법",
+     "art": "제453조",
+     "deadline": "summary-order"
+    },
+    {
+     "name": "1심 재판",
+     "short": "판결 선고일을 적어 두세요",
+     "desc": "항소 기한은 선고일부터 셉니다. 판결문을 기다리다 놓치지 않도록 합니다.",
+     "photo": "arc",
+     "law": "형사소송법",
+     "art": "제343조"
+    },
+    {
+     "name": "항소",
+     "short": "판결 선고 뒤 7일 안에",
+     "desc": "1심 판결을 받아들일 수 없으면 1심 법원에 항소장을 냅니다.",
+     "photo": "seven",
+     "law": "형사소송법",
+     "art": "제358조",
+     "deadline": "criminal-appeal"
+    },
+    {
+     "name": "상고",
+     "short": "2심 선고 뒤 7일 안에",
+     "desc": "2심 판결에 법을 잘못 적용한 점이 있으면 대법원 판단을 구합니다.",
+     "photo": "pillar",
+     "law": "형사소송법",
+     "art": "제374조",
+     "deadline": "criminal-final"
+    }
+   ]
+  },
+  {
+   "id": "civil",
+   "name": "민사",
+   "title": "돈을 받아야 하거나 소송을 당했을 때",
+   "topic": "loan",
+   "now": 1,
+   "steps": [
+    {
+     "name": "소장 접수",
+     "short": "법원에 소장을 냅니다",
+     "desc": "누구에게 무엇을 왜 청구하는지 적어 법원에 냅니다.",
+     "photo": "paper",
+     "law": "민사소송법",
+     "art": "제248조"
+    },
+    {
+     "name": "답변서",
+     "short": "소장을 받고 30일 안에",
+     "desc": "청구를 다투려면 답변서를 내야 합니다. 내지 않으면 변론 없이 질 수 있습니다.",
+     "photo": "write",
+     "law": "민사소송법",
+     "art": "제256조",
+     "deadline": "civil-answer"
+    },
+    {
+     "name": "변론과 판결",
+     "short": "증거를 내고 판결을 받습니다",
+     "desc": "판결문을 받은 날짜를 적어 두세요. 항소 기한이 그날부터 시작됩니다.",
+     "photo": "meeting",
+     "law": "민사소송법",
+     "art": "제396조"
+    },
+    {
+     "name": "항소",
+     "short": "판결문을 받고 2주 안에",
+     "desc": "1심 결과를 받아들일 수 없으면 항소장을 1심 법원에 냅니다.",
+     "photo": "steps",
+     "law": "민사소송법",
+     "art": "제396조",
+     "deadline": "civil-appeal"
+    },
+    {
+     "name": "상고",
+     "short": "2심 판결문을 받고 2주 안에",
+     "desc": "상고 기간도 항소와 같은 규정을 따릅니다.",
+     "photo": "pillar",
+     "law": "민사소송법",
+     "art": "제425조",
+     "deadline": "civil-final"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "행정",
+   "title": "영업정지나 세금 같은 처분을 받았을 때",
+   "topic": "admin-disposition",
+   "now": 1,
+   "steps": [
+    {
+     "name": "처분 통지",
+     "short": "받은 날짜를 적어 두세요",
+     "desc": "불복 기한은 처분을 안 날부터 셉니다. 봉투와 문자도 버리지 마세요.",
+     "photo": "shut",
+     "law": "행정심판법",
+     "art": "제27조"
+    },
+    {
+     "name": "행정심판",
+     "short": "처분을 안 날부터 90일 안에",
+     "desc": "처분이 있었던 날부터 180일이 지나도 청구할 수 없습니다. 세금은 절차가 따로 있으니 세금 불복 안내를 보세요.",
+     "photo": "write",
+     "law": "행정심판법",
+     "art": "제27조",
+     "deadline": "admin-trial"
+    },
+    {
+     "name": "취소소송",
+     "short": "안 날부터 90일 안에",
+     "desc": "행정심판을 거쳤다면 재결서를 받은 날부터 90일입니다. 처분이 있은 날부터 1년이 지나면 낼 수 없습니다.",
+     "photo": "arc",
+     "law": "행정소송법",
+     "art": "제20조",
+     "deadline": "admin-suit"
+    },
+    {
+     "name": "항소",
+     "short": "판결문을 받고 2주 안에",
+     "desc": "행정소송에도 민사소송 규정이 적용됩니다.",
+     "photo": "steps",
+     "law": "행정소송법",
+     "art": "제8조",
+     "deadline": "civil-appeal"
+    },
+    {
+     "name": "상고",
+     "short": "2심 판결문을 받고 2주 안에",
+     "desc": "대법원에 법 해석을 다시 묻습니다.",
+     "photo": "pillar",
+     "law": "행정소송법",
+     "art": "제8조",
+     "deadline": "civil-final"
+    }
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "criminal-appeal",
+   "name": "형사 항소",
+   "since": "판결이 선고된 날",
+   "n": 7,
+   "unit": "d",
+   "law": "형사소송법",
+   "art": "제358조",
+   "expect": "7일",
+   "photo": "seven",
+   "topic": "criminal-procedure",
+   "home": 1
+  },
+  {
+   "id": "civil-appeal",
+   "name": "민사 항소",
+   "since": "판결문을 받은 날",
+   "n": 14,
+   "unit": "d",
+   "law": "민사소송법",
+   "art": "제396조",
+   "expect": "2주",
+   "photo": "pages",
+   "topic": "loan",
+   "home": 1
+  },
+  {
+   "id": "dismissal-relief",
+   "name": "부당해고 구제신청",
+   "since": "해고된 날",
+   "n": 3,
+   "unit": "m",
+   "law": "근로기준법",
+   "art": "제28조",
+   "expect": "3개월",
+   "photo": "tower",
+   "topic": "dismissal",
+   "home": 1
+  },
+  {
+   "id": "inherit",
+   "name": "상속 승인·포기",
+   "since": "상속을 안 날",
+   "n": 3,
+   "unit": "m",
+   "law": "민법",
+   "art": "제1019조",
+   "expect": "3월",
+   "photo": "obook",
+   "topic": "inheritance",
+   "home": 1
+  },
+  {
+   "id": "property",
+   "name": "이혼 재산분할",
+   "since": "이혼한 날",
+   "n": 2,
+   "unit": "y",
+   "law": "민법",
+   "art": "제839조의2",
+   "expect": "2년",
+   "photo": "ring",
+   "topic": "divorce",
+   "home": 1
+  },
+  {
+   "id": "insurance",
+   "name": "보험금 청구",
+   "since": "보험사고가 난 날",
+   "n": 3,
+   "unit": "y",
+   "law": "상법",
+   "art": "제662조",
+   "expect": "3년",
+   "photo": "umb",
+   "topic": "insurance",
+   "home": 1
+  },
+  {
+   "id": "criminal-final",
+   "name": "형사 상고",
+   "since": "2심이 선고된 날",
+   "n": 7,
+   "unit": "d",
+   "law": "형사소송법",
+   "art": "제374조",
+   "expect": "7일",
+   "photo": "pillar",
+   "topic": "criminal-procedure"
+  },
+  {
+   "id": "summary-order",
+   "name": "약식명령 정식재판",
+   "since": "약식명령을 받은 날",
+   "n": 7,
+   "unit": "d",
+   "law": "형사소송법",
+   "art": "제453조",
+   "expect": "7일",
+   "photo": "write",
+   "topic": "criminal-procedure"
+  },
+  {
+   "id": "civil-answer",
+   "name": "민사 답변서",
+   "since": "소장을 받은 날",
+   "n": 30,
+   "unit": "d",
+   "law": "민사소송법",
+   "art": "제256조",
+   "expect": "30일",
+   "photo": "paper",
+   "topic": "loan"
+  },
+  {
+   "id": "civil-final",
+   "name": "민사 상고",
+   "since": "2심 판결문을 받은 날",
+   "n": 14,
+   "unit": "d",
+   "law": "민사소송법",
+   "art": "제396조",
+   "expect": "2주",
+   "photo": "steps",
+   "topic": "loan"
+  },
+  {
+   "id": "payment-order",
+   "name": "지급명령 이의신청",
+   "since": "지급명령을 받은 날",
+   "n": 14,
+   "unit": "d",
+   "law": "민사소송법",
+   "art": "제470조",
+   "expect": "2주",
+   "photo": "coin",
+   "topic": "loan"
+  },
+  {
+   "id": "labor-review",
+   "name": "중앙노동위원회 재심",
+   "since": "판정서를 받은 날",
+   "n": 10,
+   "unit": "d",
+   "law": "근로기준법",
+   "art": "제31조",
+   "expect": "10일",
+   "photo": "meeting",
+   "topic": "dismissal"
+  },
+  {
+   "id": "labor-suit",
+   "name": "재심판정 취소소송",
+   "since": "재심판정서를 받은 날",
+   "n": 15,
+   "unit": "d",
+   "law": "근로기준법",
+   "art": "제31조",
+   "expect": "15일",
+   "photo": "arc",
+   "topic": "dismissal"
+  },
+  {
+   "id": "admin-trial",
+   "name": "행정심판",
+   "since": "처분을 안 날",
+   "n": 90,
+   "unit": "d",
+   "law": "행정심판법",
+   "art": "제27조",
+   "expect": "90일",
+   "photo": "shut",
+   "topic": "admin-disposition"
+  },
+  {
+   "id": "admin-suit",
+   "name": "행정 취소소송",
+   "since": "처분을 안 날",
+   "n": 90,
+   "unit": "d",
+   "law": "행정소송법",
+   "art": "제20조",
+   "expect": "90일",
+   "photo": "door",
+   "topic": "admin-disposition"
+  },
+  {
+   "id": "wage",
+   "name": "밀린 임금 청구",
+   "since": "월급날",
+   "n": 3,
+   "unit": "y",
+   "law": "근로기준법",
+   "art": "제49조",
+   "expect": "3년",
+   "photo": "calc",
+   "topic": "wages"
+  },
+  {
+   "id": "forced-share",
+   "name": "유류분 청구",
+   "since": "상속과 증여를 안 날",
+   "n": 1,
+   "unit": "y",
+   "law": "민법",
+   "art": "제1117조",
+   "expect": "1년",
+   "photo": "note",
+   "topic": "inheritance"
+  },
+  {
+   "id": "damages",
+   "name": "손해배상 청구",
+   "since": "손해와 가해자를 안 날",
+   "n": 3,
+   "unit": "y",
+   "law": "민법",
+   "art": "제766조",
+   "expect": "3년",
+   "photo": "cardoor",
+   "topic": "traffic"
+  }
+ ],
+ "contacts": [
+  {
+   "tel": "132",
+   "name": "대한법률구조공단",
+   "for": "무료 법률 상담",
+   "url": "https://www.klac.or.kr/"
+  },
+  {
+   "tel": "1350",
+   "name": "고용노동부",
+   "for": "임금·해고",
+   "url": "https://www.moel.go.kr/"
+  },
+  {
+   "tel": "112",
+   "name": "경찰청",
+   "for": "보이스피싱 지급정지",
+   "url": "https://www.police.go.kr/"
+  },
+  {
+   "tel": "1366",
+   "name": "여성긴급전화",
+   "for": "가정폭력·디지털성범죄",
+   "url": ""
+  },
+  {
+   "tel": "117",
+   "name": "학교폭력 신고센터",
+   "for": "학교폭력",
+   "url": ""
+  },
+  {
+   "tel": "1332",
+   "name": "금융감독원",
+   "for": "보험·금융 분쟁",
+   "url": "https://www.fss.or.kr/"
+  }
+ ],
+ "credits": [
+  {
+   "photo": [
+    "apt"
+   ],
+   "title": "Daechi Dongbo Centreville Apartment Complex 2",
+   "by": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Daechi_Dongbo_Centreville_Apartment_Complex_2.jpg"
+  },
+  {
+   "photo": [
+    "apt2"
+   ],
+   "title": "Korea-Seoul-Wangsimni",
+   "by": "taylorandayumi",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Wangsimni.jpg"
+  },
+  {
+   "photo": [
+    "mount"
+   ],
+   "title": "Nowon-gu apartment buildings seen from Dobong-gu",
+   "by": "Ox1997cow",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Nowon-gu_apartment_buildings_seen_from_Dobong-gu.jpg"
+  }
+ ],
+ "credits_rest": "그 밖의 사진은 StockSnap(CC0)에서 가져왔습니다. 크기와 색을 화면에 맞게 조정했습니다."
+}

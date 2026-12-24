@@ -20,20 +20,26 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
 </head>
 <body data-page="tools">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
 <main id="main">
-  <div class="wrap page-head">
-    <div class="ey"><svg class="ic sm"><use href="#i-calc"/></svg>계산기</div>
-    <h1>직접 따져 보기</h1>
-    <p>결과는 참고값이며 법률 자문이 아닙니다.</p>
-  </div>
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-t">
+        <nav class="sub" id="subNav" aria-label="하위 메뉴"></nav>
+        <h1 id="pageTitle">직접 따져 보기</h1>
+        <p id="pageDesc">형량, 과실비율, 계약서를 미리 살펴봅니다. 결과는 참고값이며 법률 자문이 아닙니다.</p>
+      </div>
+      <div class="pg-p" id="headPhoto"><img class="pic" src="img/ph/coin.webp" srcset="img/ph/s/coin.webp 520w, img/ph/coin.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+  </section>
 
   <div class="wrap" style="padding-bottom:72px">
-    <div class="filters" style="border-top:1px solid var(--line)">
+    <div class="filters">
       <div class="seg" role="tablist">
         <button role="tab" aria-selected="true" data-tool="sentencing">양형기준</button>
         <button role="tab" aria-selected="false" data-tool="traffic">과실비율</button>
@@ -105,9 +111,9 @@
 <div id="site-footer"></div>
 <div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-search.js?v=20261224a"></script>
-<script src="js/law-common.js?v=20261224n"></script>
-<script src="js/tools.js?v=20261222g"></script>
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/tools.js?v=20261225a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>

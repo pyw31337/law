@@ -20,18 +20,24 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
 </head>
 <body data-page="people">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
 <main id="main">
-  <div class="wrap page-head">
-    <div class="ey"><svg class="ic sm"><use href="#i-users"/></svg>인물·법조인맥</div>
-    <h1>사람으로 이어 보는 법률 지도</h1>
-    
-    <div class="counts" id="pageCounts"></div>
-  </div>
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-t">
+        <nav class="sub" id="subNav" aria-label="하위 메뉴"></nav>
+        <h1 id="pageTitle">재판장과 인물</h1>
+        <p id="pageDesc">보도에 나온 재판장과 법률 뉴스 속 인물입니다. 승소율이나 순위는 만들지 않습니다.</p>
+        <div class="counts" id="pageCounts"></div>
+      </div>
+      <div class="pg-p" id="headPhoto"><img class="pic" src="img/ph/arc.webp" srcset="img/ph/s/arc.webp 520w, img/ph/arc.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+  </section>
 
   <section class="wrap" style="padding-top:36px">
     <div class="sec-h">
@@ -50,11 +56,11 @@
       <div>
         <div class="ey"><svg class="ic sm"><use href="#i-gavel"/></svg>법조인맥</div>
         <h2>보도에 이름이 나온 재판장</h2>
-        <p style="font-size:15px;color:var(--mute);margin-top:6px">같은 이름과 같은 법원이 함께 나온 기사만 한 사람으로 묶었습니다. 승소율·평가·순위는 만들지 않습니다.</p>
+        <p>같은 이름과 같은 법원이 함께 나온 기사만 한 사람으로 묶었습니다.</p>
       </div>
       <span class="more num" id="judgeCount"></span>
     </div>
-    <div class="filters" style="border-top:1px solid var(--line)">
+    <div class="filters">
       <div class="grow"><input type="search" id="judgeQ" placeholder="재판장 이름·법원으로 찾기" aria-label="법조인 검색"></div>
     </div>
     <div class="list-meta" id="judgeMeta"></div>
@@ -67,9 +73,9 @@
 <div id="site-footer"></div>
 <div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-search.js?v=20261224a"></script>
-<script src="js/law-common.js?v=20261224n"></script>
-<script src="js/people.js?v=20261223b"></script>
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/people.js?v=20261225a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>

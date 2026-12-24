@@ -33,7 +33,7 @@
         <ol class="msteps">
           <li><b>원문으로 가기</b> — <a href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(q)}" target="_blank" rel="noopener">국가법령정보센터에서 ‘${esc(q)}’ 찾기</a></li>
           <li><b>관련 법령 보기</b> — 검색어를 지우고 ${fmtN(S.statutes.length)}개 법령 목록에서 비슷한 법령을 찾습니다</li>
-          <li><b>판례·의안에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(q)}">판례·결정·해석에서 ‘${esc(q)}’ 찾기</a></li>
+          <li><b>판례·의안에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(q)}">판결 찾기에서 ‘${esc(q)}’ 찾기</a></li>
         </ol>`
       : '<p class="empty">맞는 법령이 없습니다.</p>';
   }
@@ -53,7 +53,7 @@
       text = text.replace(rx, '<mark>$1</mark>');
     }
     const no = artKey(a[0]), cited = citedArt(no);
-    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p><a class="art-cases" href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0] + ' ' + (a[1] || ''))}">${cited ? `이 조문을 인용한 판례 ${fmtN(cited)}건 · ` : ''}판례·사건사고 모아보기 →</a>${topicsOf(a[0]).map(t => `<a class="art-cases" href="index.html#topic=${esc(t.id)}">‘${esc(t.name)}’ 상황 안내 →</a>`).join('')}</div>`;
+    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p><a class="art-cases" href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0] + ' ' + (a[1] || ''))}">${cited ? `이 조문을 인용한 판례 ${fmtN(cited)}건 · ` : ''}판례·사건사고 모아보기 →</a>${topicsOf(a[0]).map(t => `<a class="art-cases" href="topics.html?id=${esc(t.id)}">‘${esc(t.name)}’ 상황 안내 →</a>`).join('')}</div>`;
   }
 
   function drawLaw() {

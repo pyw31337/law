@@ -27,20 +27,25 @@
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
   <link rel="stylesheet" href="css/bills.css?v=20261223z">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
 </head>
 <body data-page="statutes">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
 <main id="main">
-  <div class="wrap page-head">
-    <div class="ey"><svg class="ic sm"><use href="#i-scroll"/></svg>국회 의안·법령</div>
-    <h1 id="pageTitle">법령 조문과 국회 의안을 한 화면에서</h1>
-    <div class="counts" id="pageCounts"></div>
-    <div class="fresh-banner" id="freshBanner" hidden role="status"></div>
-  </div>
-
-  <div class="wrap"><section class="law-alert" id="lawAlert" hidden aria-label="최근 입법·시행 알림"></section></div>
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-t">
+        <nav class="sub" id="subNav" aria-label="하위 메뉴"></nav>
+        <h1 id="pageTitle">법령 조문</h1>
+        <p id="pageDesc">법 이름을 고르면 조문과, 그 조문이 쓰인 판결이 나옵니다.</p>
+        <div class="counts" id="pageCounts"></div>
+        <div class="fresh-banner" id="freshBanner" hidden role="status"></div>
+      </div>
+      <div class="pg-p" id="headPhoto"><img class="pic" src="img/ph/pages.webp" srcset="img/ph/s/pages.webp 520w, img/ph/pages.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+  </section>
 
   <div class="wrap" style="padding-bottom:72px">
     <div class="seg" role="tablist" id="viewTabs" style="margin-bottom:8px">
@@ -49,7 +54,7 @@
     </div>
 
     <section id="view-law">
-      <div class="filters" style="border-top:1px solid var(--line)">
+      <div class="filters">
         <div class="grow"><input type="search" id="lawQ" placeholder="법령 이름으로 찾기 — 주택임대차, 근로기준, 민법" aria-label="법령 이름 검색" enterkeyhint="search"><button type="button" class="list-search-btn" data-search-for="lawQ">검색</button></div>
         <select class="sel" id="lawCat" aria-label="법령 분야"></select>
         <select class="sel" id="lawKind" aria-label="법령 종류"><option value="">전체 종류</option><option value="1">법률</option><option value="2">시행령</option><option value="3">시행규칙·기타 규칙</option></select>
@@ -61,7 +66,7 @@
     </section>
 
     <section id="view-bill" hidden>
-      <div class="filters" style="border-top:1px solid var(--line)">
+      <div class="filters">
         <div class="grow"><input type="search" id="billQ" placeholder="의안 이름으로 찾기 — 전세사기, 보증금" aria-label="의안 이름 검색" enterkeyhint="search"><button type="button" class="list-search-btn" data-search-for="billQ">검색</button></div>
         <select class="sel" id="billDomain" aria-label="분야"></select>
         <select class="sel" id="billResult" aria-label="처리 결과"></select>
@@ -71,15 +76,16 @@
       <div class="pager" id="billPager"></div>
     </section>
   </div>
+  <div class="wrap"><section class="law-alert" id="lawAlert" hidden aria-label="최근 입법·시행 알림"></section></div>
 </main>
 
 <div id="site-footer"></div>
 <div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-search.js?v=20261224a"></script>
-<script src="js/law-common.js?v=20261224n"></script>
-<script src="js/laws-alert.js?v=20261217b"></script>
-<script src="js/statutes.js?v=20261222g"></script>
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/laws-alert.js?v=20261225a"></script>
+<script src="js/statutes.js?v=20261225a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>
 </body>
