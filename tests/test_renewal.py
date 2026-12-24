@@ -64,6 +64,25 @@ class Guide(unittest.TestCase):
 
 
 class Pages(unittest.TestCase):
+    def test_photos_named_in_scripts_exist(self):
+        """화면 스크립트가 고르는 사진 이름이 실제 파일과 맞는지 본다."""
+        have = {p.stem for p in (ROOT / "img/ph").glob("*.webp")}
+        names = set()
+        for f, pat in (("law-common", r"CAT_PICS = \{(.*?)\};"), ("bills", r"(?:RE|NAME)_PIC = (.*?);\n"), ("disputes", r"const PIC = (.*?);\n"),
+                       ("case-analysis", r"(?:VIEW_PIC|PLACE) = (.*?);\n"), ("statutes", r"FEATURED = (.*?);\n"), ("tools", r"TPIC = (.*?);\n")):
+            blocks = re.findall(pat, (ROOT / f"js/{f}.js").read_text(), re.S)
+            self.assertTrue(blocks, f)
+            for b in blocks:
+                names |= set(re.findall(r"'([a-z]+\d?)'", b))
+        self.assertGreater(len(names), 25)
+        self.assertEqual(names - have, set())
+
+    def test_bars_share_one_scale(self):
+        """막대 높이는 비율 변수로만 정한다 — 칸에 눌려 큰 값끼리 같아 보이면 안 된다."""
+        self.assertIn("* var(--h, 0)", (ROOT / "css/renew.css").read_text())
+        for f in ("case-analysis", "bills"):
+            self.assertNotIn('<i style="height:', (ROOT / f"js/{f}.js").read_text())
+
     def test_pages_share_new_style_and_menu(self):
         js = (ROOT / "js/law-common.js").read_text()
         for p in PAGES:

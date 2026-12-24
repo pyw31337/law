@@ -1,12 +1,11 @@
-/* 렛츠로 — 국회 의안·법령 (조문 전문 뷰어 + 의안 목록) */
+/* 렛츠로 — 국회 법령 조문 (전문 뷰어) */
 (() => {
   'use strict';
   const L = window.LAW;
   const { $, esc, ic, tip, fmtN, dotDate, json } = L;
 
   const S = {
-    manifest: null, statutes: [], law: null, lawId: '', laws: {}, artShown: 80, lawShown: 60, lawKind: '', artQ: '', cites: null, lawCat: '',
-    bills: [], billQ: '', billDomain: 'all', billResult: 'all', billShown: 40,
+    manifest: null, statutes: [], law: null, lawId: '', laws: {}, artShown: 20, lawShown: 14, lawKind: '', artQ: '', cites: null, lawCat: '',
   };
 
   /* ------------------------------------------------------------ 법령 */
@@ -33,12 +32,17 @@
         <ol class="msteps">
           <li><b>원문으로 가기</b> — <a href="https://www.law.go.kr/LSW/lsSc.do?query=${encodeURIComponent(q)}" target="_blank" rel="noopener">국가법령정보센터에서 ‘${esc(q)}’ 찾기</a></li>
           <li><b>관련 법령 보기</b> — 검색어를 지우고 ${fmtN(S.statutes.length)}개 법령 목록에서 비슷한 법령을 찾습니다</li>
-          <li><b>판례·의안에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(q)}">판결 찾기에서 ‘${esc(q)}’ 찾기</a></li>
+          <li><b>판결에서 찾기</b> — <a href="cases.html?q=${encodeURIComponent(q)}">판결 찾기에서 ‘${esc(q)}’ 찾기</a></li>
         </ol>`
       : '<p class="empty">맞는 법령이 없습니다.</p>';
   }
 
   /* 조문 표기 '제6조의3' → '6-3'. 숫자만 남기면 제63조와 섞인다. */
+  const FEATURED = [['주택임대차보호법', 'keys'], ['근로기준법', 'workers'], ['민법', 'paper'], ['형법', 'cctv'], ['도로교통법', 'signal'], ['형사소송법', 'door'], ['민사소송법', 'steps'], ['대한민국헌법', 'pillar']];
+  function drawTiles() {
+    $('#lawTiles').innerHTML = FEATURED.map(([name, p]) => [S.statutes.find(s => s[1] === name), p]).filter(([s]) => s).map(([s, p]) => `<li><button type="button" data-law="${esc(s[0])}" aria-pressed="${s[0] === S.lawId}">${L.pic(p, '(max-width:760px) 150px, 160px')}<span class="cap"><b>${esc(s[1])}</b><span class="num">${citedCases(s[0]) ? `판결 ${fmtN(citedCases(s[0]))}건` : `${fmtN(s[2])}조`}</span></span></button></li>`).join('');
+  }
+
   const artKey = label => { const m = /제\s*(\d+)조(?:의\s*(\d+))?/.exec(label || ''); return m ? m[1] + (m[2] ? `-${m[2]}` : '') : ''; };
   const citedCases = id => (S.cites && S.cites.laws[id] && S.cites.laws[id].n) || 0;
   const citedArt = no => (S.cites && S.law && S.cites.laws[S.law.id] && S.cites.laws[S.law.id].a[no]) || 0;
@@ -53,7 +57,9 @@
       text = text.replace(rx, '<mark>$1</mark>');
     }
     const no = artKey(a[0]), cited = citedArt(no);
-    return `<div class="art${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h4><span>${esc(a[0])}</span>${esc(a[1])}</h4><p>${text}</p><a class="art-cases" href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0] + ' ' + (a[1] || ''))}">${cited ? `이 조문을 인용한 판례 ${fmtN(cited)}건 · ` : ''}판례·사건사고 모아보기 →</a>${topicsOf(a[0]).map(t => `<a class="art-cases" href="topics.html?id=${esc(t.id)}">‘${esc(t.name)}’ 상황 안내 →</a>`).join('')}</div>`;
+    text = text.replace(/^\s*제\d+조(?:의\d+)?\s*(?:\([^)]*\))?\s*/, '');   // 번호와 제목은 위에 크게 적었다
+    return `<article class="ar${no && no === String(S.artFocus) ? ' focus' : ''}"${no ? ` id="art-${no}"` : ''}><h3><b>${esc(a[0])}</b><span>${esc(a[1])}</span></h3><div><p>${text}</p>
+      <div class="ar-l">${cited ? `<a href="cases.html?q=${encodeURIComponent(((S.law && S.law.name) || '') + ' ' + a[0])}">이 조문이 쓰인 판결 <b class="num">${fmtN(cited)}</b>건</a>` : ''}${topicsOf(a[0]).map(t => `<a href="topics.html?id=${esc(t.id)}">${esc(t.name)} 안내</a>`).join('')}</div></div></article>`;
   }
 
   function drawLaw() {
@@ -62,27 +68,27 @@
     const q = S.artQ.trim();
     const arts = q ? law.articles.filter(a => (a[1] || '').includes(q) || (a[2] || '').includes(q)) : law.articles;
     const shown = arts.slice(0, S.artShown);
+    const am = (S.cites && S.cites.laws[law.id] || {}).a || {};
+    const top = q ? [] : Object.entries(am).map(([k, n]) => [law.articles.find(a => artKey(a[0]) === k), k, n]).filter(x => x[0] && x[2] > 4).sort((x, y) => y[2] - x[2]).slice(0, 5);
     $('#lawBody').innerHTML = `
-      <h2>${esc(law.name)}</h2>
-      <div class="lm"><span>${esc(law.type || '법률')}</span>${law.ministry ? `<span>소관 ${esc(law.ministry)}</span>` : ''}<span>시행 ${esc(law.enforced ? dotDate(law.enforced) : '')}</span><span class="num">조문 ${fmtN(law.count)}개</span>${(law.upcoming || []).length ? `<span>개정 시행 예정 ${esc(dotDate(law.upcoming[0]))}</span>` : ''}${S.cites && citedCases(law.id) ? tip(`인용 건수는 렛츠로가 전문을 분석한 판례 ${fmtN(S.cites.cases)}건에서 센 값입니다. 옛 판결은 당시 조문이 지금과 다를 수 있습니다.`, 'tip-d', '인용 건수 안내') : ''}</div>
-      <div class="filters" style="position:static;margin-top:16px;border-bottom:1px solid var(--line)">
-        <div class="grow"><input type="search" id="artQ" placeholder="이 법령의 조문에서 찾기 — 보증금, 해고" value="${esc(S.artQ)}" aria-label="조문 검색"></div>
-        <a class="btn line sm" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}" target="_blank" rel="noopener">원문 ${ic('ext', 'sm')}</a>
-      </div>
-      <div class="list-meta"><span><b class="num" style="color:var(--ink)">${fmtN(arts.length)}</b>개 조문 중 <b class="num" style="color:var(--ink)">${fmtN(shown.length)}</b>개 표시</span><span>${q ? `‘${esc(q)}’ 검색` : '현행 조문 순서'}</span></div>
-      <div class="arts">${shown.map(a => artHTML(a, q)).join('') || '<p class="empty">맞는 조문이 없습니다.</p>'}</div>
-      ${arts.length > shown.length ? `<div class="pager"><button type="button" data-more-arts>${fmtN(Math.min(80, arts.length - shown.length))}개 조문 더 보기</button></div>` : ''}`;
+      <div class="law-h"><h2>${esc(law.name)}</h2><p>${esc(law.type || '법률')}${law.ministry ? ` · ${esc(law.ministry)}` : ''} · ${esc(law.enforced ? dotDate(law.enforced) : '')} 시행 · ${fmtN(law.count)}조 ${S.cites && citedCases(law.id) ? tip(`인용 건수는 렛츠로가 전문을 분석한 판례 ${fmtN(S.cites.cases)}건에서 센 값입니다. 옛 판결은 당시 조문이 지금과 다를 수 있습니다.`, 'tip-d', '인용 건수 안내') : ''}</p>${(law.upcoming || []).length ? `<p class="up">${esc(dotDate(law.upcoming[0]))}에 바뀐 내용이 시행됩니다</p>` : ''}
+        <a class="btn line" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a></div>
+      ${top.length > 2 ? `<h3 class="st-h">판결에 가장 많이 쓰인 조문</h3><ul class="bars tb">${top.map(([a, k, n]) => `<li><button type="button" data-goto-art="${esc(k)}"><span><b>${esc(a[0])}</b> ${esc(a[1])}</span><i style="width:${100 * n / top[0][2]}%"></i><b>${fmtN(n)}</b></button></li>`).join('')}</ul>` : ''}
+      <input type="search" class="inp" id="artQ" placeholder="이 법에서 낱말 찾기" value="${esc(S.artQ)}" aria-label="조문 검색">
+      ${q ? `<p class="law-c">‘${esc(q)}’ 찾은 조문 ${fmtN(arts.length)}개</p>` : ''}
+      <div class="ars">${shown.map(a => artHTML(a, q)).join('') || '<p class="empty">맞는 조문이 없습니다.</p>'}</div>
+      ${arts.length > shown.length ? `<div class="pager"><button type="button" data-more-arts>${fmtN(Math.min(20, arts.length - shown.length))}개 조문 더 보기</button></div>` : ''}`;
     const input = $('#artQ');
     if (input) {
       let t = 0;
-      input.addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { S.artQ = e.target.value; S.artShown = 80; drawLaw(); const el = $('#artQ'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 260); });
+      input.addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { S.artQ = e.target.value; S.artShown = 20; drawLaw(); const el = $('#artQ'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 260); });
     }
   }
 
   async function selectLaw(id, push = true) {
     if (!id) return;
-    S.lawId = id; S.artShown = 80; S.artQ = '';
-    drawLawList();
+    S.lawId = id; S.artShown = 20; S.artQ = '';
+    drawLawList(); drawTiles();
     $('#lawBody').innerHTML = L.skel(3);
     try {
       if (!S.laws[id]) S.laws[id] = await json(`data/archive/law/${id}.json`);
@@ -102,88 +108,47 @@
     }
   }
 
-  /* ------------------------------------------------------------ 의안 */
-  function setupBillFilters() {
-    const domains = [...new Set(S.bills.map(b => b[5]).filter(Boolean))].sort();
-    const results = [...new Set(S.bills.map(b => b[6]).filter(Boolean))].sort((a, b) => b.localeCompare(a));
-    $('#billDomain').innerHTML = `<option value="all">분야 전체</option>` + domains.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-    $('#billResult').innerHTML = `<option value="all">처리 결과 전체</option>` + results.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-  }
-
-  function drawBills(append = false) {
-    let rows = S.bills;
-    if (S.billDomain !== 'all') rows = rows.filter(b => b[5] === S.billDomain);
-    if (S.billResult !== 'all') rows = rows.filter(b => b[6] === S.billResult);
-    if (S.billQ) {
-      const words = S.billQ.toLowerCase().split(/\s+/).filter(Boolean);
-      rows = rows.filter(b => { const hay = `${b[1]} ${b[2]} ${b[4]}`.toLowerCase(); return words.every(w => hay.includes(w)); });
-    }
-    const shown = rows.slice(0, S.billShown);
-    const html = shown.map(r => L.rowHTML(L.toItem('bill', r))).join('');
-    if (append) $('#billList').insertAdjacentHTML('beforeend', html);
-    else $('#billList').innerHTML = html || '<p class="empty">조건에 맞는 의안이 없습니다.</p>';
-    /* 의안 총수는 manifest.totals.bill 단일 기준 — 목록 길이와 섞어 쓰지 않는다. */
-    const billTotal = S.manifest?.totals?.bill;
-    $('#billMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(S.billShown, rows.length))}</b>건 표시${billTotal ? ` · 전체 의안 ${fmtN(billTotal)}건` : ''}</span><span>22대 국회 ${tip('출처: 열린국회정보', 'tip-d', '의안 출처')}</span>`;
-    $('#billPager').innerHTML = rows.length > S.billShown ? `<button type="button" data-more-bills>${fmtN(Math.min(40, rows.length - S.billShown))}건 더 보기</button>` : '';
-  }
-
   /* ------------------------------------------------------------ 시작 */
   async function boot() {
     L.mountChrome('statutes');
-    L.bindPull($('#lawBody')); L.bindPull($('#billList'));
+    L.bindPull($('#lawBody'));
     if ($('#lawList') && !$('#lawList').children.length) $('#lawList').innerHTML = L.skel(5);
-    if ($('#billList')) $('#billList').innerHTML = L.skel(4);
-    const [manifest, statutes, bills, cites, topics] = await Promise.all([
+    const [manifest, statutes, cites, topics] = await Promise.all([
       json('data/archive/manifest.json').catch(() => null),
       json('data/archive/statutes.json').catch(() => null),
-      json('data/archive/bills.json').catch(() => []),
       json('data/analysis/law_cites.json').catch(() => null),
       json('data/topics.json').catch(() => null),
     ]);
     S.topics = (topics && topics.topics) || [];
-    S.manifest = manifest; S.statutes = statutes || []; S.statutesFailed = !statutes; S.bills = bills || []; S.cites = cites && cites.laws ? cites : null;
+    S.manifest = manifest; S.statutes = statutes || []; S.statutesFailed = !statutes; S.cites = cites && cites.laws ? cites : null;
     L.showFreshness(S.manifest);
     if (S.manifest) {
       const t = S.manifest.totals;
-      $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${S.statutes.length || t.statutes}">0</b>개 법령</span><span><b class="num" data-roll="${S.statutes.reduce((n, s) => n + (s[2] || 0), 0) || t.articles}">0</b>개 조문</span><span><b class="num" data-roll="${t.bill}">0</b>건 의안</span>`;
+      $('#pageCounts').innerHTML = `<span><b class="num" data-roll="${S.statutes.length || t.statutes}">0</b>개 법령</span><span><b class="num" data-roll="${S.statutes.reduce((n, s) => n + (s[2] || 0), 0) || t.articles}">0</b>개 조문</span>`;
       L.rollNumbers($('#pageCounts'));
     }
     const cats = [...new Set(S.statutes.map(s => s[6]).filter(Boolean))].sort();
     $('#lawCat').innerHTML = `<option value="">전체 분야</option>${cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}`;
     $('#lawCat').hidden = !cats.length;
     drawLawList();
-    setupBillFilters();
-    drawBills();
 
     document.addEventListener('click', e => {
       const lb = e.target.closest('[data-law]');
       if (lb) { S.artFocus = ''; L.motionOpen(lb, () => selectLaw(lb.dataset.law), '#lawBody'); return; }
       if (e.target.closest('[data-retry-law]')) { selectLaw(S.lawId, false); return; }
       if (e.target.closest('[data-retry-boot]')) { location.reload(); return; }
-      if (e.target.closest('[data-more-laws]')) { S.lawShown += 60; drawLawList(); return; }
-      if (e.target.closest('[data-more-arts]')) { S.artShown += 80; drawLaw(); return; }
-      if (e.target.closest('[data-more-bills]')) { S.billShown += 40; drawBills(true); return; }
-      const v = e.target.closest('[data-view]');
-      if (v) {
-        const view = v.dataset.view;
-        document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
-        $('#view-law').hidden = view !== 'law';
-        $('#view-bill').hidden = view !== 'bill';
-      }
+      if (e.target.closest('[data-more-laws]')) { S.lawShown += 40; drawLawList(); return; }
+      if (e.target.closest('[data-more-arts]')) { S.artShown += 20; drawLaw(); return; }
+      const ga = e.target.closest('[data-goto-art]');
+      if (ga) { S.artFocus = ga.dataset.gotoArt; selectLaw(S.lawId); }
     });
-    $('#lawQ').addEventListener('input', () => { S.lawShown = 60; drawLawList(); });
-    $('#lawKind').addEventListener('change', e => { S.lawKind = e.target.value; S.lawShown = 60; drawLawList(); });
-    $('#lawCat').addEventListener('change', e => { S.lawCat = e.target.value; S.lawShown = 60; drawLawList(); });
-    let bt = 0;
-    $('#billQ').addEventListener('input', e => { clearTimeout(bt); bt = setTimeout(() => { S.billQ = e.target.value; S.billShown = 40; drawBills(); }, 200); });
-    $('#billDomain').addEventListener('change', e => { S.billDomain = e.target.value; S.billShown = 40; drawBills(); });
-    $('#billResult').addEventListener('change', e => { S.billResult = e.target.value; S.billShown = 40; drawBills(); });
-
+    $('#lawQ').addEventListener('input', () => { S.lawShown = 14; drawLawList(); });
+    $('#lawKind').addEventListener('change', e => { S.lawKind = e.target.value; S.lawShown = 14; drawLawList(); });
+    $('#lawCat').addEventListener('change', e => { S.lawCat = e.target.value; S.lawShown = 14; drawLawList(); });
     const qs = new URLSearchParams(location.search);
     const wanted = qs.get('law');
     S.artFocus = (/^\d+(-\d+)?$/.exec(qs.get('art') || '') || [''])[0];
-    await selectLaw(wanted || $('#lawList [data-law]')?.dataset.law, false);
+    await selectLaw(wanted || S.statutes.find(x => x[1] === FEATURED[0][0])?.[0] || $('#lawList [data-law]')?.dataset.law, false);
     L.boot();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });

@@ -9,7 +9,7 @@
     view: 'list', grade: 'all', crime: 'all', region: 'all', decade: 'all', place: 'all', target: 'all', detail: 'all', q: '',
     rows: [], loadedCrime: '', chains: null, chainCrime: 'all', chainLoaded: '', trendCrime: '성폭력',
     trendMetric: 'median',
-    shown: 60, detailCache: new Map(), news: null,
+    shown: 30, glShown: 24, detailCache: new Map(), news: null,
   };
 
   const CRIME_SLUG = {
@@ -73,7 +73,8 @@
   }
 
   /* ------------------------------------------------------------ 뷰 전환 */
-  const VIEWS = [['list', '목록'], ['sentence', '형량'], ['chain', '심급'], ['facet', '분류·추이'], ['global', '세계']];
+  const VIEWS = [['list', '사건 찾기'], ['sentence', '형량'], ['chain', '1·2·3심'], ['facet', '통계'], ['global', '세계 사건']];
+  const VIEW_PIC = { list: 'books', sentence: 'cctv', chain: 'steps', facet: 'night', global: 'city' };
   function drawTabs() {
     $('#anTabs').innerHTML = VIEWS.map(([k, label]) =>
       `<button role="tab" type="button" data-view="${k}" aria-selected="${A.view === k}">${label}</button>`).join('');
@@ -86,12 +87,15 @@
       const el = document.getElementById(`view${k[0].toUpperCase()}${k.slice(1)}`);
       if (el) el.hidden = k !== v;
     });
+    const photo = $('#headPhoto');
+    if (photo && photo.dataset.p !== v) { photo.dataset.p = v; photo.innerHTML = L.pic(VIEW_PIC[v], '(max-width:760px) 100vw, 50vw', true); }
+    const stats = $('#caseStats'); if (stats) stats.classList.toggle('off', v !== 'facet');
     const head = $('#pageTitle'), desc = $('#pageDesc');
     if (head) {
       if (v === 'list') { head.textContent = '판결 찾기'; }
       if (v === 'sentence') { head.textContent = '형량으로 찾기'; }
       if (v === 'chain') { head.textContent = '1심부터 3심까지'; }
-      if (v === 'facet') { head.textContent = '유형과 연대별 형량'; }
+      if (v === 'facet') { head.textContent = '숫자로 보는 판결'; }
       if (v === 'global') { head.textContent = '세계의 범죄와 판결'; }
     }
     if (desc) {
@@ -99,7 +103,7 @@
       else desc.textContent = {
         list: '법원 판결과 헌재 결정, 법령해석, 행정심판을 한곳에서 찾습니다.',
         sentence: '실제로 선고된 형량을 기준으로 사건을 찾습니다.',
-        chain: '같은 사건의 형량이 심급마다 어떻게 바뀌었는지 봅니다.',
+        chain: '같은 사건의 형량이 재판을 거치며 어떻게 바뀌었는지 봅니다.',
         facet: '범죄, 장소, 대상, 지역과 연대에 따라 형량을 견줍니다.',
       }[v] || '';
       desc.hidden = !desc.innerHTML.trim();
@@ -126,27 +130,26 @@
   }
 
   /* ------------------------------------------------------------ 형량 탐색 */
-  const DETAIL_CATS = [['all', '세부 전체'], ['성범죄', '성범죄'], ['상해', '상해'], ['폭행', '폭행'], ['치사', '치사'], ['계약', '계약'], ['사기', '사기'], ['절도', '절도'], ['교통', '교통']]; const DETAIL_KEYS = { '성범죄': ['성범죄', '성폭력', '강간', '추행'], '상해': ['상해'], '폭행': ['폭행'], '치사': ['치사', '사망'], '계약': ['계약', '임대차', '보증금', '매매'], '사기': ['사기'], '절도': ['절도'], '교통': ['교통', '음주운전'] }; function badgeOrSelect(key, label, options, current) { const opts = [['all', label + ' 전체']].concat(options.map(o => Array.isArray(o) ? o : [o, o])); if (opts.length >= 10) return `<select data-filter="${key}" aria-label="${label}">${opts.map(([v, l]) => `<option value="${esc(v)}"${current === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`; return `<span class="badge-select" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" data-badge-filter="${key}" data-value="${esc(v)}" aria-pressed="${current === v}">${esc(l)}</button>`).join('')}</span>`; } function filterBar() {
+  const DETAIL_CATS = [['all', '세부 전체'], ['성범죄', '성범죄'], ['상해', '상해'], ['폭행', '폭행'], ['치사', '치사'], ['계약', '계약'], ['사기', '사기'], ['절도', '절도'], ['교통', '교통']]; const DETAIL_KEYS = { '성범죄': ['성범죄', '성폭력', '강간', '추행'], '상해': ['상해'], '폭행': ['폭행'], '치사': ['치사', '사망'], '계약': ['계약', '임대차', '보증금', '매매'], '사기': ['사기'], '절도': ['절도'], '교통': ['교통', '음주운전'] }; 
+  const pick = (key, label, options) => options.length ? `<select class="sel" data-filter="${key}" aria-label="${label}"><option value="all">${label} 전체</option>${options.map(o => `<option value="${esc(o)}"${A[key] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>` : '';
+  /* 형량 구간은 막대그래프 자체가 단추다. 막대를 누르면 그 구간만 남는다. */
+  function gradeChart(f) {
+    const g = f.grades || {}, max = Math.max(1, ...Object.values(g));
+    return `<div class="gr" role="group" aria-label="형량 구간으로 좁히기">${[...GRADE_ORDER].reverse().map(k =>
+      `<button type="button" data-grade="${esc(k)}" aria-pressed="${A.grade === k}"><b class="num">${fmtN(g[k] || 0)}</b><i style="--h:${((g[k] || 0) / max).toFixed(4)}"></i><span>${esc(k)}</span></button>`).join('')}</div>`;
+  }
+  function filterBar() {
     const f = A.facets || {};
-    const crimes = Object.keys(f.crime || {});
-    const regions = Object.keys(f.region || {}).filter(r => r && r !== '미상');
-    const decades = Object.keys(f.decade || {}).filter(d => d !== '연도 미상');
-    const places = Object.keys(f.place || {});
-    const targets = Object.keys(f.target || {});
-    return `<div class="an-filters">
-      <div class="an-grades">${
-        [['all', '전체']].concat(GRADE_ORDER.map(g => [g, g])).map(([v, label]) =>
-          `<button type="button" class="an-grade ${gradeClass(v === 'all' ? '' : v)}" data-grade="${esc(v)}" aria-pressed="${A.grade === v}">${esc(label)}<b class="num">${v === 'all' ? fmtN(Object.values(f.grades || {}).reduce((a, b) => a + b, 0)) : fmtN((f.grades || {})[v] || 0)}</b></button>`).join('')
-      }</div>
-      <div class="an-selects">${badgeOrSelect('detail', '세부 범죄', DETAIL_CATS.slice(1), A.detail)}</div><div class="an-selects">
-        <select data-filter="crime" aria-label="범죄"><option value="all">범죄 전체</option>${crimes.map(c => `<option value="${esc(c)}"${A.crime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-        <select data-filter="region" aria-label="지역"><option value="all">지역 전체</option>${regions.map(c => `<option value="${esc(c)}"${A.region === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-        ${badgeOrSelect('decade', '연대', decades, A.decade)}
-        <select data-filter="place" aria-label="장소"><option value="all">장소 전체</option>${places.map(c => `<option value="${esc(c)}"${A.place === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-        <select data-filter="target" aria-label="대상"><option value="all">대상 전체</option>${targets.map(c => `<option value="${esc(c)}"${A.target === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-        <input type="search" id="anQ" placeholder="이 목록에서 사건명·사건번호 찾기" value="${esc(A.q)}" aria-label="분석 목록 검색">
-      </div>
-    </div>`;
+    return `<div class="gr-box"><div class="gr-t"><h2>몇 년을<br>선고받았나</h2><p>막대를 누르면 그 형량의 사건만 보입니다.</p></div>${gradeChart(f)}</div>
+      <div class="picks">
+        ${pick('crime', '범죄', Object.keys(f.crime || {}))}
+        ${pick('detail', '세부 범죄', DETAIL_CATS.slice(1).map(x => x[0]))}
+        ${pick('region', '지역', Object.keys(f.region || {}).filter(r => r && r !== '미상'))}
+        ${pick('decade', '연대', Object.keys(f.decade || {}).filter(d => d !== '연도 미상'))}
+        ${pick('place', '장소', Object.keys(f.place || {}))}
+        ${pick('target', '피해자', Object.keys(f.target || {}))}
+        <input type="search" class="inp" id="anQ" placeholder="사건명·사건번호" value="${esc(A.q)}" aria-label="분석 목록 검색">
+      </div>`;
   }
 
   async function loadSentenceView() {
@@ -164,11 +167,11 @@
       box.addEventListener('input', e => {
         if (e.target.id === 'anQ') {
           clearTimeout(box._t);
-          box._t = setTimeout(() => { A.q = e.target.value; A.shown = 60; drawRows(); }, 220);
+          box._t = setTimeout(() => { A.q = e.target.value; A.shown = 30; drawRows(); }, 220);
         }
       });
     }
-    $('#anFilters').innerHTML = filterBar(); applyMobFilterCounts();
+    $('#anFilters').innerHTML = filterBar();
     await ensureRows();
     drawRows();
   }
@@ -184,34 +187,9 @@
 
   const rowCrime = r => r[6];
 
-  /* 모바일 백드롭 '세부 범죄'·'연대 선택' 시트의 오른쪽 건수 — 빌드 때 계산한 범죄별 전체 건수(mob_filter_counts.json) */
-  let mobCounts = null, mobCountsPromise = null;
-  function applyMobFilterCounts() {
-    if (!mobCounts) {
-      if (!mobCountsPromise) {
-        mobCountsPromise = json('data/analysis/mob_filter_counts.json').then(d => { mobCounts = d; applyMobFilterCounts(); }).catch(() => null);
-      }
-      return;
-    }
-    const slug = A.crime === 'all' ? 'all' : (CRIME_SLUG[A.crime] || 'etc');
-    const c = mobCounts.by_crime?.[slug];
-    if (!c) return;
-    const box = $('#anFilters');
-    if (!box) return;
-    box.querySelectorAll('[data-badge-filter="detail"]').forEach(b => {
-      const v = b.dataset.value;
-      const n = v === 'all' ? c.total : c.detail?.[v];
-      if (n != null) b.dataset.mobCnt = String(n);
-    });
-    box.querySelectorAll('[data-badge-filter="decade"]').forEach(b => {
-      const v = b.dataset.value;
-      const n = v === 'all' ? c.total : c.decade?.[String(v).slice(0, 3)];
-      if (n != null) b.dataset.mobCnt = String(n);
-    });
-    L.syncMobileFilterSheets?.();
-  }
   function filteredRows() {
     const q = A.q.trim().toLowerCase();
+    // 무거운 형부터, 형이 같으면 최근 판결부터
     return A.rows.filter(r => {
       if (A.grade !== 'all' && r[8] !== A.grade) return false;
       if (A.region !== 'all' && r[11] !== A.region) return false;
@@ -220,25 +198,23 @@
       if (A.target !== 'all' && !String(r[13]).split(',').includes(A.target)) return false; if (A.detail !== 'all' && !(DETAIL_KEYS[A.detail] || [A.detail]).some(k => `${r[2]} ${r[6]} ${r[7]}`.includes(k))) return false;
       if (q && !(`${r[2]} ${r[1]} ${r[3]}`.toLowerCase().includes(q))) return false;
       return true;
-    });
+    }).sort((a, b) => (b[9] || 0) - (a[9] || 0) || String(b[4]).localeCompare(String(a[4])));
   }
 
+  const TAG = r => [r[6], r[10] ? '집행유예' : '', r[16] ? '상급심 있음' : ''].filter(Boolean).join(' · ');
   function drawRows(append = false) {
     const rows = filteredRows();
-    const vis = rows.slice(0, A.shown);
+    const vis = rows.slice(append ? A.drawn : 0, A.shown);
+    A.drawn = Math.min(A.shown, rows.length);
     const html = vis.map(r => {
-      const [, caseNo, title, court, date, inst, crime, cats, grade, years, susp] = r;
+      const [, caseNo, title, court, date, inst, , , grade, years] = r;
       const head = r[18] || shortTitle(title) || title;
-      const sm = r[19] || '';
-      const raw = shortTitle(title);
       return `<button class="an-row" type="button" data-seq="${esc(r[0])}">
-        <span class="an-score ${gradeClass(grade)}"><b>${years >= 99 ? '무기' : years ? years : '—'}</b><i>${years >= 99 ? '' : years ? '년' : ''}</i></span>
+        <span class="an-score ${gradeClass(grade)}"><b>${years >= 99 ? '무기' : years ? esc(fmtYears(years)) : '–'}</b></span>
         <span class="an-main">
-          <span class="an-hl">${esc(head)}</span>
-          ${sm && sm !== head ? `<span class="an-sm">${esc(sm)}</span>` : ''}
-          <span class="an-s"><span class="pn">${INST[inst] || ''}</span><span>${esc(court)}</span><span class="num">${esc(caseNo)}</span><span class="num">${esc(dotDate(date))}</span></span>
-          ${raw && raw !== head ? `<span class="an-raw">${esc(raw)}</span>` : ''}
-          <span class="an-tags">${r[20] ? '<span class="an-tag news">당시 보도</span>' : '<span class="an-tag auto">자동 요약</span>'}${crime ? `<span class="an-tag ${crimeCls(crime)}">${esc(crime)}</span>` : ''}${susp ? '<span class="an-tag susp">집행유예</span>' : ''}${r[16] ? '<span class="an-tag chain">심급 연결</span>' : ''}</span>
+          <span class="an-hl">${esc(String(head).replace(/,\s*[123]심[^,]*$/, ''))}</span>
+          <span class="an-s"><span>${INST[inst] || ''} ${esc(court)}</span><span class="num">${esc(caseNo)}</span><span class="num">${esc(dotDate(date))}</span></span>
+          <span class="an-k">${esc(TAG(r))}</span>
         </span>
         <span class="an-x">${ic('arrow', 'sm')}</span>
       </button>`;
@@ -246,11 +222,10 @@
     const box = $('#anList');
     if (append) box.insertAdjacentHTML('beforeend', html);
     else box.innerHTML = html || '<p class="empty">조건에 맞는 사건이 없습니다. 형량 구간이나 범죄를 바꿔 보세요.</p>';
-    const withSent = A.rows.filter(r => r[9] > 0).length;
-    $('#anMeta').innerHTML = `<span><b class="num" style="color:var(--ink)">${fmtN(rows.length)}</b>건 중 <b class="num" style="color:var(--ink)">${fmtN(Math.min(A.shown, rows.length))}</b>건 표시</span>
-      <span>${A.crime === 'all' ? `형량 확인 ${fmtN(withSent)}건(선고형 큰 순 ${fmtN(A.rows.length)}건)` : `이 범죄 분석 ${fmtN(A.rows.length)}건`}</span>`;
+    $('#anMeta').innerHTML = `<span><b class="num">${fmtN(rows.length)}</b>건</span>
+      <span>${A.crime === 'all' ? `형량이 무거운 순서로 ${fmtN(A.rows.length)}건까지 담았습니다` : '무거운 형부터'}</span>`;
     $('#anPager').innerHTML = rows.length > A.shown
-      ? `<button type="button" data-an-more>${fmtN(Math.min(60, rows.length - A.shown))}건 더 보기</button>` : '';
+      ? `<button type="button" data-an-more>${fmtN(Math.min(30, rows.length - A.shown))}건 더 보기</button>` : '';
     if ($('#anSrc') && A.meta) {
       $('#anSrc').textContent = `법제처 판례 전문 ${fmtN(A.meta.analysed)}건 구조화 · 형량 확인 ${fmtN(A.meta.with_sentence)}건 · 심급 체인 ${fmtN(A.meta.chains)}개 · ${dotDate((A.meta.generated_at || '').slice(0, 10))} 기준`;
     }
@@ -260,15 +235,15 @@
     const key = e.target.dataset.filter;
     if (!key) return;
     A[key] = e.target.value;
-    A.shown = 60;
-    if (key === 'crime') { applyMobFilterCounts(); ensureRows().then(drawRows); }
+    A.shown = 30;
+    if (key === 'crime') { ensureRows().then(drawRows); }
     else drawRows();
   }
 
-  function onSentenceClick(e) { const b = e.target.closest('[data-badge-filter]'); if (b) { A[b.dataset.badgeFilter] = b.dataset.value; A.shown = 60; $('#anFilters').innerHTML = filterBar(); applyMobFilterCounts(); drawRows(); return; }
+  function onSentenceClick(e) {
     const g = e.target.closest('[data-grade]');
-    if (g) { A.grade = g.dataset.grade; A.shown = 60; $('#anFilters').innerHTML = filterBar(); applyMobFilterCounts(); drawRows(); return; }
-    if (e.target.closest('[data-an-more]')) { A.shown += 60; drawRows(true); return; }
+    if (g) { A.grade = A.grade === g.dataset.grade ? 'all' : g.dataset.grade; A.shown = 30; $('#anFilters').innerHTML = filterBar(); drawRows(); return; }
+    if (e.target.closest('[data-an-more]')) { A.shown += 30; drawRows(true); return; }
     const row = e.target.closest('[data-seq]');
     if (row) L.motionOpen(row, () => openCase(row.dataset.seq));
   }
@@ -278,17 +253,20 @@
     await ensureMeta();
     const box = $('#viewChain');
     if (!box.dataset.shell) {
-      box.innerHTML = `${sampleNoteHTML()}<div class="an-selects only">
-        <select data-chain-filter aria-label="범죄"><option value="all">범죄 전체</option>${Object.keys((A.facets || {}).crime || {}).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
+      const ap = (A.meta || {}).appeal, g = sampleGuard(ap?.total), pc = n => Math.round(n / ap.total * 100);
+      box.innerHTML = `${g.show ? `<div class="ap"><h2>1심에서 실형을 받고<br>2심으로 갔더니</h2><ul><li><b>${pc(ap.down)}<small>%</small></b><span>줄었다</span></li><li><b>${pc(ap.same)}<small>%</small></b><span>그대로였다</span></li><li><b>${pc(ap.up)}<small>%</small></b><span>늘었다</span></li></ul><p>2심 결과까지 확인된 ${fmtN(ap.total)}건 기준입니다. 무죄나 집행유예로 바뀐 사건은 뺐고, 피고인이 여럿이면 가장 무거운 형으로 견줬습니다.${g.weak ? ` ${g.label}` : ''}</p></div>` : ''}
+      <div class="picks"><h2>형량이 크게 바뀐 사건</h2>
+        <select class="sel" data-chain-filter aria-label="범죄"><option value="all">범죄 전체</option>${Object.keys((A.facets || {}).crime || {}).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
       </div>
-      <div class="an-meta" id="chMeta"></div>
       <div class="an-chains" id="chList"></div>
-      <p class="src-line">${ic('info')}<span>원심판결(【원심판결】)의 사건번호로 1심·2심·3심을 이었습니다. 형량은 각 심급 주문의 최고 선고형입니다.</span></p>`;
+      <div class="pager" id="chPager"></div>
+      <div class="an-meta" id="chMeta"></div>`;
       box.dataset.shell = '1';
       box.addEventListener('change', e => {
         if (e.target.dataset.chainFilter !== undefined) { A.chainCrime = e.target.value; A.chainLoaded = ''; drawChains(); }
       });
       box.addEventListener('click', e => {
+        if (e.target.closest('[data-ch-more]')) { A.chShown += 20; drawChains(); return; }
         const r = e.target.closest('[data-seq]');
         if (r) L.motionOpen(r, () => openCase(r.dataset.seq));
       });
@@ -302,32 +280,24 @@
       $('#chList').innerHTML = L.skel(4);
       const d = await json(`data/analysis/chains/${slug}.json`).catch(() => null);
       A.chains = (d && d.chains) || [];
-      A.chainLoaded = slug;
+      A.chainLoaded = slug; A.chShown = 20;
       A.chainTotal = (d && d.total) || A.chains.length;
     }
     const rows = A.chains;
-    $('#chMeta').innerHTML = `<span><b class="num" style="color:var(--ink)" data-roll="${rows.length}">0</b>개 사건${A.chainCrime === 'all' ? ` (전체 ${fmtN(A.chainTotal)}개 중 형량 변화 큰 순 160개)` : ''}</span><span>막대 길이는 선고형</span>`;
-    L.rollNumbers($('#chMeta'));
-    const max = Math.max(1, ...rows.flatMap(c => c.nodes.map(n => n.years >= 99 ? 30 : n.years)));
-    $('#chList').innerHTML = rows.map(c => {
-      const nodes = c.nodes.map(n => `
-        <button class="ch-node" type="button" data-seq="${esc(n.seq)}">
-          <span class="ch-inst">${INST[n.instance] || '—'}</span>
-          <span class="ch-court">${esc((n.court || '').replace('지방법원', '지법'))}</span>
-          <span class="ch-bar"><i style="width:${Math.min(100, ((n.years >= 99 ? 30 : n.years) / max) * 100)}%"></i></span>
-          <span class="ch-year">${n.years >= 99 ? '무기' : n.years ? fmtYears(n.years) : '형량 미기재'}${n.suspended ? ' · 집행유예' : ''}</span>
-          <span class="ch-disp">${(n.disposition || []).slice(0, 2).join(' · ')}</span>
-        </button>`).join('<span class="ch-arrow">→</span>');
-      const chHead = c.hl || `${c.region ? c.region + ' ' : ''}${c.crime} 사건`;
-      return `<article class="ch-card">
-        <div class="ch-head"><span class="an-tag ${crimeCls(c.crime)}">${esc(c.crime)}</span></div>
-        <h3 class="ch-hl">${esc(chHead)}</h3>
-        ${c.sm ? `<p class="ch-sm">${esc(c.sm)}</p>` : ''}
-        <span class="ch-raw">${c.crime === '민사·행정' ? '사건명' : '원문 죄명'} · ${esc(shortTitle(c.title))}</span>
-        <div class="ch-nodes">${nodes}</div>
-        <p class="ch-foot"><span class="num">${esc(c.case_no)}</span><span>${esc(c.start_year || '')}년 시작</span>${c.delta ? `<span class="ch-delta ${c.delta < 0 ? 'down' : 'up'}">${c.delta > 0 ? '+' : ''}${c.delta}년</span>` : ''}${c.region ? `<span>${esc(c.region)}</span>` : ''}</p>
+    $('#chMeta').innerHTML = `<span>${A.chainCrime === 'all' ? `이어진 사건 ${fmtN(A.chainTotal)}개 가운데 형량 변화가 큰 ${fmtN(rows.length)}개` : `사건 ${fmtN(rows.length)}개`}</span><span>${tip('원심판결의 사건번호로 1심·2심·3심을 이었습니다. 형량은 각 심급 주문의 가장 무거운 선고형이라, 피고인이 여럿인 사건은 심급마다 다른 사람의 형일 수 있습니다.', 'tip-d', '심급을 이은 기준')}</span>`;
+    const yr = n => n.years >= 99 ? '무기' : n.years ? fmtYears(n.years) : '';
+    $('#chList').innerHTML = rows.slice(0, A.chShown).map(c => {
+      const head = String(c.hl || `${c.region ? c.region + ' ' : ''}${c.crime} 사건`).replace(/,\s*[123]심.*$/, '');
+      return `<article class="cc">
+        <div class="cc-h"><h3>${esc(head)}</h3>${c.delta ? `<b class="cc-d${c.delta > 0 ? ' up' : ''}">${c.delta > 0 ? '+' : '−'}${esc(fmtYears(Math.abs(c.delta)))}</b>` : ''}</div>
+        <p class="cc-k">${esc(c.crime)} · ${esc(c.case_no)}</p>
+        <ol class="cc-r">${c.nodes.map(n => {
+          const y = yr(n), d = y && n.instance === 1 ? '' : (n.disposition || []).slice(0, 2).join('·');
+          return `<li><button type="button" data-seq="${esc(n.seq)}"><i></i><b${y ? '' : ' class="t"'}>${esc(y || d || '형량 없음')}</b><span>${INST[n.instance] || ''} ${esc((n.court || '').replace('지방법원', '지법').replace('고등법원', '고법'))}</span>${n.suspended ? '<span>집행유예</span>' : y && d ? `<span>${esc(d)}</span>` : ''}</button></li>`;
+        }).join('')}</ol>
       </article>`;
     }).join('') || '<p class="empty">심급이 이어진 사건이 아직 없습니다.</p>';
+    $('#chPager').innerHTML = rows.length > A.chShown ? `<button type="button" data-ch-more>${fmtN(Math.min(20, rows.length - A.chShown))}개 더 보기</button>` : '';
   }
 
   /* ------------------------------------------------------------ 분류·추이 */
@@ -344,35 +314,40 @@
       return Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) =>
         `<li tabindex="0" data-label="${esc(k)}" data-val="${fmtN(v)}" data-den="${fmtN(denOf(obj))}" data-share="${shareOf(v, obj)}"><span class="fb-k">${esc(k)}</span><span class="fb-bar ${cls}"><i style="width:${(v / max) * 100}%"></i></span><b class="num">${fmtN(v)}</b></li>`).join('');
     };
+    const den = o => `<span class="an-den">${fmtN(denOf(o))}건 기준</span>`;
+    const short = f.grades['3년 미만'] || 0, all = denOf(f.grades);
+    const PLACE = { '직장·사무실': 'desk', '병원·의료': 'clinic', '주거지·가정': 'room', '숙박·모텔': 'bed', '공원·야외': 'park', '도로·교차로': 'signal', '학교·스쿨존': 'hall', '술집·유흥': 'wine', '대중교통·역': 'train' };
+    const dec = Object.entries(f.decade).filter(([k]) => k !== '연도 미상').sort((x, y) => x[0].localeCompare(y[0])), dmax = Math.max(1, ...dec.map(x => x[1]));
     box.innerHTML = `
-      <div class="an-cards">
-        <div class="an-card"><h3>선고형 구간 <span class="an-den">분모 n=${fmtN(denOf(f.grades))}</span></h3><ul class="fb">${GRADE_ORDER.map(g => `<li tabindex="0" data-label="${g}" data-val="${fmtN(f.grades[g] || 0)}" data-den="${fmtN(denOf(f.grades))}" data-share="${shareOf(f.grades[g] || 0, f.grades)}"><span class="fb-k">${g}</span><span class="fb-bar g"><i style="width:${(100 * (f.grades[g] || 0)) / Math.max(1, ...Object.values(f.grades))}%"></i></span><b class="num">${fmtN(f.grades[g] || 0)}</b></li>`).join('')}</ul></div>
-        <div class="an-card"><h3>범죄 <span class="an-den">분모 n=${fmtN(denOf(f.crime))}</span></h3><ul class="fb">${bars(f.crime)}</ul></div>
-        <div class="an-card"><h3>장소 <span class="an-den">분모 n=${fmtN(denOf(f.place))}</span></h3><ul class="fb">${bars(f.place)}</ul></div>
-        <div class="an-card"><h3>대상 <span class="an-den">분모 n=${fmtN(denOf(f.target))}</span></h3><ul class="fb">${bars(f.target)}</ul></div>
-        <div class="an-card"><h3>지역 <span class="an-den">분모 n=${fmtN(denOf(f.region))}</span></h3><ul class="fb">${bars(f.region)}</ul></div>
-        <div class="an-card"><h3>연대 <span class="an-den">분모 n=${fmtN(denOf(f.decade))}</span></h3><ul class="fb">${bars(f.decade)}</ul></div>
-      </div>
+      ${sampleGuard(all).show ? `<div class="big1"><b>${Math.round(100 * short / all)}<small>%</small></b><p>형량이 확인된 ${fmtN(all)}건 가운데<br>3년 미만이 선고된 비율입니다.</p></div>` : ''}
       <div class="an-trend">
-        <div class="an-trend-h">
-          <h3>연대별 선고형 추이</h3>
+        <div class="an-trend-h"><h2>형량은 무거워졌을까</h2>
           <div class="an-trend-ctl">
-            <select data-trend aria-label="범죄 선택">${Object.keys((A.trends || {}).trends || {}).map(c => `<option value="${esc(c)}"${A.trendCrime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-            <span class="badge-select" role="group" aria-label="지표 선택">${[['median','중앙값(년)'],['over10','10년 이상 비율(%)'],['suspended','집행유예 비율(%)']].map(([v,l]) => `<button type="button" data-metric-badge="${v}" aria-pressed="${A.trendMetric === v}">${l}</button>`).join('')}</span>
+            <select class="sel" data-trend aria-label="범죄 선택">${Object.keys((A.trends || {}).trends || {}).map(c => `<option value="${esc(c)}"${A.trendCrime === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+            <span class="tk-tab" role="group" aria-label="지표 선택">${[['median', '가운데 형량'], ['over10', '10년 이상'], ['suspended', '집행유예']].map(([v, l]) => `<button type="button" data-metric-badge="${v}" aria-pressed="${A.trendMetric === v}">${l}</button>`).join('')}</span>
           </div>
         </div>
         <div id="trendChart"></div>
-        <details class="an-note"><summary>통계 기준</summary><p>1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 중앙값은 무기징역(기간으로 환산하지 않고 건수로만 표시)과 집행유예를 제외한 유기 실형만으로 계산하며, 그 표본 수를 분모(n)로 보여 줍니다. 주문에 형량이 없는 사건은 빠집니다. 표본이 10건 미만이면 값을 표시하지 않고, 10~29건이면 * 소표본 참고치로 약하게 표시합니다.</p></details>
+        <details class="an-note"><summary>세는 기준</summary><p>1심(없으면 가장 낮은 심급) 주문의 최고 선고형을 사건 1건으로 세었습니다. 가운데 형량은 무기징역과 집행유예를 뺀 실형만으로 계산한 중앙값이고, 그 건수를 n으로 적습니다. 주문에 형량이 없는 사건은 빠집니다. 10건 미만이면 값을 보이지 않고, 10~29건이면 *를 붙여 흐리게 표시합니다.</p></details>
       </div>
-      <div class="an-card wide"><h3>교통사고 세분류 <span class="an-den">분모 n=${fmtN(denOf(f.traffic || {}))}</span></h3><ul class="fb">${bars(f.traffic || {})}</ul></div>`;
+      <h2 class="st-h">어디서 벌어졌나 ${den(f.place)}</h2>
+      <ul class="pl">${Object.entries(f.place).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<li><button type="button" data-goto-place="${esc(k)}">${L.pic(PLACE[k] || 'city', '(max-width:760px) 46vw, 240px')}<span class="cap"><b>${esc(k)}</b><span class="num">${fmtN(v)}건</span></span></button></li>`).join('')}</ul>
+      <div class="an-cards">
+        <div><h2 class="st-h">어떤 범죄였나 ${den(f.crime)}</h2><ul class="fb">${bars(f.crime)}</ul></div>
+        <div><h2 class="st-h">어느 지역이었나 ${den(f.region)}</h2><ul class="fb">${bars(f.region)}</ul></div>
+        <div><h2 class="st-h">누가 피해를 입었나 ${den(f.target)}</h2><ul class="fb">${bars(f.target)}</ul></div>
+        <div><h2 class="st-h">교통사고는 왜 났나 ${den(f.traffic || {})}</h2><ul class="fb">${bars(f.traffic || {})}</ul></div>
+      </div>
+      <h2 class="st-h">언제 판결났나 ${den(f.decade)}</h2>
+      <div class="gr flat">${dec.map(([k, v]) => `<div><b class="num">${fmtN(v)}</b><i style="--h:${(v / dmax).toFixed(4)}"></i><span>${esc(k)}</span></div>`).join('')}</div>`;
     drawTrend(A.trendCrime);
     box.addEventListener('change', e => {
       if (e.target.dataset.trend !== undefined) { A.trendCrime = e.target.value; drawTrend(A.trendCrime); }
       if (e.target.dataset.metric !== undefined) { A.trendMetric = e.target.value; drawTrend(A.trendCrime); }
     });
     box.addEventListener('click', e => {
-      const mb = e.target.closest('[data-metric-badge]'); if (mb) { A.trendMetric = mb.dataset.metricBadge; box.querySelectorAll('[data-metric-badge]').forEach(x => x.setAttribute('aria-pressed', String(x === mb))); drawTrend(A.trendCrime); return; } const g = e.target.closest('[data-goto-grade]');
-      if (g) { A.grade = g.dataset.gotoGrade; setView('sentence'); }
+      const mb = e.target.closest('[data-metric-badge]'); if (mb) { A.trendMetric = mb.dataset.metricBadge; box.querySelectorAll('[data-metric-badge]').forEach(x => x.setAttribute('aria-pressed', String(x === mb))); drawTrend(A.trendCrime); return; } const g = e.target.closest('[data-goto-place]');
+      if (g) { A.place = g.dataset.gotoPlace; setView('sentence'); scrollTo({ top: 0 }); }
     });
   }
 
@@ -499,7 +474,7 @@
     const max = A.trendMetric === 'median'
       ? Math.max(1, ...shownVals.map(v => Math.min(40, v)))
       : Math.max(10, Math.ceil(Math.max(0, ...shownVals) / 10) * 10);
-    const W = Math.max(280, Math.floor(host.clientWidth || 720)), H = 210, P = 30;
+    const W = Math.max(280, Math.floor(host.clientWidth || 720)), H = 330, P = 44;
     const x = i => P + (i * (W - P * 2)) / Math.max(1, keys.length - 1);
     const y = v => H - P - ((A.trendMetric === 'median' ? Math.min(40, v) : v) / max) * (H - P * 2);
     /* n<10 구간은 선을 끊는다 — 점 위치로도 값을 드러내지 않는다. */
@@ -511,8 +486,8 @@
       ${[0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" class="grid"/><text x="${P - 6}" y="${y(max * f) + 4}" class="ax" text-anchor="end">${Math.round(max * f)}${unit}</text>`).join('')}
       ${segs.map(s => `<polyline points="${s.join(' ')}" class="line" pathLength="1"/>`).join('')}<line class="trend-cross" x1="0" y1="${P}" x2="0" y2="${H - P}"/><circle class="trend-hover-dot" r="6" cx="0" cy="0"/>
       ${keys.map((k, i) => { const g = guards[i];
-        const axis = `<text x="${x(i)}" y="${H - 12}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text><text x="${x(i)}" y="${H - 1}" class="ax n" text-anchor="middle">n=${fmtN(g.n)}</text>`;
-        if (!g.show) return `<text x="${x(i)}" y="${H - 26}" class="val hidden-sample" text-anchor="middle">표본 부족</text>${axis}`;
+        const axis = `<text x="${x(i)}" y="${H - 18}" class="ax" text-anchor="middle">${esc(k.replace('년대', ''))}</text><text x="${x(i)}" y="${H - 2}" class="ax n" text-anchor="middle">n=${fmtN(g.n)}</text>`;
+        if (!g.show) return `<text x="${x(i)}" y="${H - 52}" class="val hidden-sample" text-anchor="middle">표본 부족</text>${axis}`;
         const weak = g.weak ? ' weak-sample' : '';
         return `<circle cx="${x(i)}" cy="${y(values[i])}" r="4.5" class="dot${weak}" tabindex="0" data-i="${i}" style="--i:${i}"><title>${esc(k)} · ${label} ${values[i]}${unit} · ${g.label}</title></circle><circle cx="${x(i)}" cy="${y(values[i])}" r="12" class="dot-hit" data-i="${i}"/>`
           + (keys.length > 6 && i % 2 ? '' : `<text x="${x(i)}" y="${y(values[i]) - 11}" class="val${weak}" text-anchor="middle">${values[i]}${unit}${g.weak ? '*' : ''}</text>`)
@@ -533,20 +508,13 @@
     const box = $('#viewGlobal');
     const d = A.global;
     if (!d || !d.items) { box.innerHTML = '<p class="empty">자료를 불러오지 못했습니다.</p>'; return; }
-    box.innerHTML = `<div class="an-meta"><span><b class="num" style="color:var(--ink)" data-roll="${d.count}">0</b>건</span></div>
-      <div class="gl-grid">${d.items.map(it => {
-        const q = encodeURIComponent(`${it.title} 판결`);
-        return `<article class="gl-card">
-          <a class="gl-img" href="${esc(it.wikipedia)}" target="_blank" rel="noopener">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="gl-ph">${ic('gavel', 'lg')}</span>`}</a>
-          <div class="gl-body">
-            <span class="gl-k">${esc(it.year || '연도 미상')}${it.country ? ` · ${esc(it.country)}` : ''}</span>
-            <a class="gl-t" href="${esc(it.wikipedia)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-            ${it.ko_label && it.ko_label !== it.title ? `<span class="gl-ko">${esc(it.ko_label)}</span>` : ''}
-            <span class="gl-sum">${esc(it.summary)}</span>
-            <span class="gl-foot"><a href="${esc(it.wikipedia)}" target="_blank" rel="noopener">위키백과 ${ic('ext', 'sm')}</a><a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener">뉴스 찾기</a></span>
-          </div>
-        </article>`;
-      }).join('')}</div>`;
+    const items = d.items.slice().sort((a, b) => String(b.year || '').localeCompare(String(a.year || '')));
+    box.innerHTML = `<div class="gl">${items.slice(0, A.glShown).map(it => `<a href="${esc(it.wikipedia)}" target="_blank" rel="noopener">
+        <b class="num">${esc(it.year || '–')}</b>
+        <span class="gl-m"><span class="gl-t">${esc(it.ko_label || it.title)}</span>${it.country ? `<span class="gl-c">${esc(it.country)}</span>` : ''}<span class="gl-s">${esc(it.summary)}</span></span>
+        ${it.image ? `<img src="${esc(it.image.replace('/60px-', '/330px-'))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      </a>`).join('')}</div>
+      <div class="pager">${items.length > A.glShown ? `<button type="button" data-gl-more>${fmtN(Math.min(24, items.length - A.glShown))}건 더 보기</button>` : ''}</div>`;
     L.rollNumbers(box);
   }
 
@@ -587,10 +555,7 @@
       <p class="an-raw">${civil ? '사건명' : '원문 죄명'} · ${esc(shortTitle(title) || title)}</p>
       <div class="mm">${court ? `<span>${esc(court)}</span>` : ''}${caseNo ? `<span class="num">${esc(caseNo)}</span>` : ''}${date ? `<span class="num">${esc(dotDate(date))}</span>` : ''}</div>
 
-      <dl class="case-facts"><div><dt>법조항</dt><dd>${s.length ? s.map(x => esc(x.law) + ' 제' + x.article + '조' + (x.sub ? '의' + x.sub : '')).join(' · ') : '판결문 상세에서 확인'}</dd></div>${civil ? `<div><dt>결과</dt><dd>${esc(d.result || '주문에서 확인')}</dd></div>` : `<div><dt>처벌</dt><dd>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}${susp ? ' · 집행유예' : ''}</dd></div>`}<div><dt>심급</dt><dd>${INST[inst] || '확인 중'}</dd></div><div><dt>${civil ? '선고일' : '기간'}</dt><dd>${civil ? '' : `${years ? fmtYears(years) : '형량 없음'} · 선고 `}${esc(dotDate(date))}</dd></div><div><dt>법원</dt><dd>${esc(court || '확인 중')}</dd></div><div><dt>변호사</dt><dd>${(persons.counsel || []).length ? persons.counsel.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div>${civil ? '' : `<div><dt>검사</dt><dd>${(persons.prosecutors || []).length ? persons.prosecutors.map(esc).join(' · ') : '판결문에 표시 없음'}</dd></div>`}<div><dt>심리결과</dt><dd>${esc(d.order || '주문은 공식 원문에서 확인')}</dd></div></dl><div class="case-process"><b>실제 사건 연결·결과 과정</b>${(d.appeal && d.appeal.case_no) ? `<span>원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} ${esc(d.appeal.case_no)}</span><span>→</span>` : `<span>${civil ? '소 제기' : '사건 접수·기소'}</span><span>→</span>`}<span>${INST[inst] || ''} 심리</span><span>→</span><span>${esc(court)} 선고 ${esc(dotDate(date))}</span><span>→</span><span>${esc(d.order || '결과 원문 확인')}</span></div>${civil ? '' : `<div class="an-sentence ${gradeClass(grade)}">
-        <b>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}</b>
-        <span>${susp ? '집행유예' : (years ? '실형' : '')}${grade ? ` · ${esc(grade)}` : ''}</span>
-      </div>`}
+      ${civil ? `<div class="cf-big"><b>${esc(d.result || '결과는 주문에서 확인')}</b></div>` : `<div class="cf-big"><b>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}</b><span>${susp ? '집행유예' : years ? '실형' : ''}</span></div>`}
       ${d.order ? `<p class="an-order">${esc(d.order)}</p>` : ''}
       ${(d.appeal && d.appeal.case_no) ? `<p class="an-appeal">원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} <span class="num">${esc(d.appeal.case_no)}</span></p>` : ''}
 
@@ -620,6 +585,7 @@
     const params = new URLSearchParams(location.search);
     drawTabs();
     document.addEventListener('click', e => {
+      if (e.target.closest('[data-gl-more]')) { A.glShown += 24; drawGlobal(); return; }
       const b = e.target.closest('[data-view]');
       if (b && b.closest('#anTabs')) setView(b.dataset.view);
     });

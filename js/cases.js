@@ -7,27 +7,18 @@
   const TABS = [['prec', '판례'], ['detc', '헌재 결정'], ['expc', '법령해석'], ['decc', '행정심판'], ['comm', '위원회 결정'], ['spec', '조세·해양심판'], ['rule', '행정규칙'], ['ordin', '자치법규'], ['form', '별표·서식'], ['bill', '국회 의안']];
   // 배포 때 합치는 유형은 실제로 실린 것만 보인다
   const tabs = () => TABS.filter(([k]) => !L.EXTRA.includes(k) || S.manifest?.totals?.[k]);
-  const PAGE = 40;
+  const PAGE = 23;
   const S = {
     manifest: null, topics: [], type: 'prec', year: 'latest', cat: new URLSearchParams(location.search).get('cat') || 'all', q: '',
     rows: [], shown: PAGE, source: '', topic: null, years: {}, search: null, loading: false, searchToken: 0, found: null,
   };
   const params = new URLSearchParams(location.search);
 
-  function headCounts() {
-    const m = S.manifest; if (!m) return;
-    const t = m.totals;
-    $('#pageCounts').innerHTML = [
-      ...tabs().map(([k, label]) => [label, t[k]]),
-    ].map(([k, n]) => `<span><b class="num" data-roll="${n}">0</b>${k}</span>`).join('');
-    L.rollNumbers($('#pageCounts'));
-  }
-
   let typeTabsBound = false;
   function renderTabs() {
     const el = $('#typeTabs');
     el.innerHTML = tabs().map(([k, label]) =>
-      `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}"${S.manifest?.totals?.[k] != null ? ` data-mob-cnt="${S.manifest.totals[k]}"` : ''}>${label}</button>`).join('');
+      `<button role="tab" type="button" data-type="${k}" aria-selected="${k === S.type}"><b class="num">${S.manifest?.totals?.[k] != null ? fmtN(S.manifest.totals[k]) : '–'}</b><span>${label}</span></button>`).join('');
     if (typeTabsBound) return;
     typeTabsBound = true;
     el.addEventListener('click', e => {
@@ -178,10 +169,10 @@
   function renderCats() {
     const counts = {};
     S.rows.forEach(r => { const c = r.cat || ''; if (c) counts[c] = (counts[c] || 0) + 1; });
-    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    if (!top.length || paged()) { $('#catChips').innerHTML = ''; return; }
-    $('#catChips').innerHTML = [`<button class="chip" type="button" data-cat="all" aria-pressed="${S.cat === 'all'}" data-mob-cnt="${S.rows.length}">분야 전체</button>`]
-      .concat(top.map(([c, n]) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${esc(c)} <span class="num" style="opacity:.6">${n}</span></button>`)).join('');
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 9);
+    const box = $('#catTiles');
+    if (top.length < 2 || paged()) { box.innerHTML = ''; return; }
+    box.innerHTML = top.map(([c, n]) => `<li><button type="button" data-cat="${esc(c)}" aria-pressed="${S.cat === c}">${L.pic(L.catPic(c), '160px')}<span class="cap"><b>${esc(c)}</b><span class="num">${fmtN(n)}</span></span></button></li>`).join('');
   }
 
   function filtered() {
@@ -201,7 +192,11 @@
     const total = paged() && S.found && rows.length ? S.found.r.counts[S.found.kind] : rows.length;
     const visible = rows.slice(0, S.shown);
     const box = $('#list');
-    const html = visible.map(L.rowHTML).join('');
+    // 처음 화면에서만 맨 앞 세 건을 사진과 함께 크게 보여 준다
+    const lead = !append && !S.q && !S.topic && rows.length > 6 ? visible.slice(0, 3) : [];
+    const from = append ? S.drawn : lead.length;
+    const html = (lead.length ? `<div class="lead3">${lead.map((r, i) => L.leadHTML(r, i + 1)).join('')}</div>` : '') + visible.slice(from).map(L.rowHTML).join('');
+    S.drawn = visible.length;
     if (append) box.insertAdjacentHTML('beforeend', html);
     else if (!html && S.searching) box.innerHTML = `${L.skel(4)}<p class="empty" role="status">‘${esc(S.q)}’을(를) 전체 색인에서 찾는 중입니다…</p>`;
     else if (!html && S.searchError) box.innerHTML = `<p class="empty" role="alert">검색 색인을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" data-retry-search>다시 시도</button></p>`;
@@ -341,7 +336,7 @@
       if (e.target.closest('[data-more]')) { if (paged()) { moreFound(); return; } S.shown += PAGE; drawList(true); }
       if (e.target.closest('[data-retry-load]')) { loadAll(); return; }
       const c = e.target.closest('[data-cat]');
-      if (c) { S.cat = c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }
+      if (c) { S.cat = S.cat === c.dataset.cat ? 'all' : c.dataset.cat; S.shown = PAGE; renderCats(); drawList(); }
       if (e.target.closest('[data-retry-search]')) runSearch(S.q);
       if (e.target.closest('[data-clear-search]')) { const i = $('#listQ'); if (i) { i.value = ''; i.focus(); } runSearch(''); }
     });
@@ -373,7 +368,6 @@
     S.manifest = manifest;
     S.topics = topics?.topics || [];
     L.showFreshness(S.manifest);
-    headCounts();
 
     const topicId = params.get('topic');
     if (topicId) {
@@ -381,7 +375,7 @@
       $('#pageTitle').textContent = `${S.topic.name} 판결`;
       const desc = $('#pageDesc');
       if (desc && S.topic.steps) {
-        desc.innerHTML = `${esc(S.topic.steps.map(s => s.t).join(' → '))} <a href="topics.html?id=${encodeURIComponent(S.topic.id)}" style="color:var(--blue-d);font-weight:600;white-space:nowrap">대응 순서·근거 조문 보기</a>`;
+        desc.innerHTML = `제목이나 요지에 이 상황의 말이 들어간 자료입니다. <a href="topics.html?id=${encodeURIComponent(S.topic.id)}">대응 순서 보기</a>`;
         desc.hidden = false;
       }
       S.type = '';
