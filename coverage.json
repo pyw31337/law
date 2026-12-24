@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T09:28+09:00",
+  "updated": "2026-12-24T10:07+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -214,12 +214,12 @@
     },
     "kmstSpecialDecc": {
       "label": "해양안전심판 재결",
-      "current": 7395,
+      "current": 9180,
       "listed": 13966,
       "official_catalog": 13966,
       "status": "collecting",
-      "coverage_pct": 52.95,
-      "remaining": 6571
+      "coverage_pct": 65.73,
+      "remaining": 4786
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
