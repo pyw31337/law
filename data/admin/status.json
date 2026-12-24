@@ -3,10 +3,10 @@
  "service_id": "law",
  "service_name": "렛츠로",
  "repo": "pyw31337/law",
- "generated_at": "2026-12-23T22:55:47+00:00",
+ "generated_at": "2026-12-24T06:02:18+00:00",
  "build": {
-  "id": "34a83f31d38d",
-  "built_at": "2026-12-23T22:55:47+00:00"
+  "id": "9744cb87ee71",
+  "built_at": "2026-12-24T06:02:18+00:00"
  },
  "overall": {
   "level": "ok",
@@ -18,7 +18,7 @@
   {
    "key": "bills",
    "label": "수집한 법안",
-   "value": 883,
+   "value": 966,
    "unit": "건",
    "note": null
   },
@@ -57,10 +57,10 @@
    "label": "국회 법안(열린국회정보)",
    "paths": "data/korean_bills_live.json",
    "files": 1,
-   "bytes": 567205,
-   "records": 883,
-   "last_at": "2026-12-23T11:44:50.857460+09:00",
-   "age_hours": 20.2,
+   "bytes": 620509,
+   "records": 966,
+   "last_at": "2026-12-24T08:37:35.197560+09:00",
+   "age_hours": 6.4,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -73,8 +73,8 @@
    "files": 1,
    "bytes": 648921,
    "records": 120,
-   "last_at": "2026-12-23T11:44:50.857460+09:00",
-   "age_hours": 20.2,
+   "last_at": "2026-12-24T08:37:35.197560+09:00",
+   "age_hours": 6.4,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -87,8 +87,8 @@
    "files": 1,
    "bytes": 290719,
    "records": 66,
-   "last_at": "2026-12-23T11:56:08+09:00",
-   "age_hours": 20.0,
+   "last_at": "2026-12-24T08:49:32+09:00",
+   "age_hours": 6.2,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -99,10 +99,10 @@
    "label": "법령 원장 — 법령",
    "paths": "data/statutes_master.db",
    "files": 1,
-   "bytes": 63803392,
+   "bytes": 67739648,
    "records": 59,
-   "last_at": "2026-12-23T03:13:32Z",
-   "age_hours": 19.7,
+   "last_at": "2026-12-24T00:28:23Z",
+   "age_hours": 5.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -113,10 +113,10 @@
    "label": "법령 원장 — 조문",
    "paths": "data/statutes_master.db",
    "files": 1,
-   "bytes": 63803392,
+   "bytes": 67739648,
    "records": 9598,
-   "last_at": "2026-12-23T03:13:32Z",
-   "age_hours": 19.7,
+   "last_at": "2026-12-24T00:28:23Z",
+   "age_hours": 5.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -127,10 +127,10 @@
    "label": "법령 원장 — 판례 모음(precedents, 큐레이션)",
    "paths": "data/statutes_master.db",
    "files": 1,
-   "bytes": 63803392,
+   "bytes": 67739648,
    "records": 15,
-   "last_at": "2026-12-23T03:13:32Z",
-   "age_hours": 19.7,
+   "last_at": "2026-12-24T00:28:23Z",
+   "age_hours": 5.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -141,10 +141,10 @@
    "label": "법령 원장 — 판례·헌재·해석례 전체(lawgo_decisions, 두 파일 합산)",
    "paths": "data/statutes_master.db, data/lawgo_prec.db",
    "files": 2,
-   "bytes": 153399296,
-   "records": 259541,
-   "last_at": "2026-12-23T03:13:32Z",
-   "age_hours": 19.7,
+   "bytes": 157368320,
+   "records": 259544,
+   "last_at": "2026-12-24T00:28:23Z",
+   "age_hours": 5.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -158,7 +158,7 @@
    "bytes": 6959,
    "records": 16,
    "last_at": "2026-12-03T09:28:00.900001+09:00",
-   "age_hours": 502.5,
+   "age_hours": 509.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -172,7 +172,7 @@
    "bytes": 21384,
    "records": 8,
    "last_at": "2026-11-18T13:29:00+09:00",
-   "age_hours": 858.4,
+   "age_hours": 865.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -187,7 +187,7 @@
    "bytes": 3541,
    "records": 6,
    "last_at": "2026-12-03T00:22:33.161069+09:00",
-   "age_hours": 511.6,
+   "age_hours": 518.7,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -201,7 +201,7 @@
    "bytes": 1537,
    "records": null,
    "last_at": "2026-12-08T08:15:44+09:00",
-   "age_hours": 383.7,
+   "age_hours": 390.8,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -213,13 +213,13 @@
    "id": "bills",
    "label": "국회 법안(열린국회정보) — 열림·건수",
    "ok": true,
-   "detail": "883건 · 1개 파일"
+   "detail": "966건 · 1개 파일"
   },
   {
    "id": "bills-fresh",
    "label": "국회 법안(열린국회정보) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 20시간 전"
+   "detail": "마지막 커밋 6시간 전"
   },
   {
    "id": "lawgo",
@@ -231,7 +231,7 @@
    "id": "lawgo-fresh",
    "label": "법제처 최신 판례(동기화) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 20시간 전"
+   "detail": "마지막 커밋 6시간 전"
   },
   {
    "id": "precedents",
@@ -243,7 +243,7 @@
    "id": "precedents-fresh",
    "label": "판례 모음(precedents_db) — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 20시간 전"
+   "detail": "마지막 커밋 6시간 전"
   },
   {
    "id": "db-statutes",
@@ -267,7 +267,7 @@
    "id": "db-decisions-all",
    "label": "법령 원장 — 판례·헌재·해석례 전체(lawgo_decisions, 두 파일 합산) — 열림·건수",
    "ok": true,
-   "detail": "259,541건 · 2개 파일"
+   "detail": "259,544건 · 2개 파일"
   },
   {
    "id": "statutes-catalog",
@@ -297,7 +297,7 @@
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=law-20261223T031328Z"
+   "detail": "schema=lets_observability_v1 · run_id=law-20261224T002812Z"
   }
  ],
  "coverage": [],
@@ -312,13 +312,13 @@
    },
    "analyze": {
     "status": "success",
-    "ok": 3574,
+    "ok": 3657,
     "detail": "Domain classification & FTS5 SQLite index"
    },
    "quality": {
     "status": "success",
     "quality_issue_count": 0,
-    "checked": 22398,
+    "checked": 22814,
     "issues": {
      "civil_with_crime_words": 0,
      "civil_with_sentence": 0,
@@ -334,37 +334,37 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-23T03:13:28.537282+00:00",
-  "age_hours": 19.7,
-  "observed_at": "2026-12-23T03:13:28.537282+00:00",
-  "run_id": "law-20261223T031328Z",
+  "last_success_at": "2026-12-24T00:28:12.509147+00:00",
+  "age_hours": 5.6,
+  "observed_at": "2026-12-24T00:28:12.509147+00:00",
+  "run_id": "law-20261224T002812Z",
   "counts": {
    "records": 2711,
    "external_fetched": 2711,
    "assembly_bills_live": 0,
-   "assembly_archive_verified": 22096,
-   "assembly_bills_changed": 421,
-   "assembly_latest_propose_dt": "2026-12-22",
-   "assembly_bills_retained": 883,
+   "assembly_archive_verified": 22179,
+   "assembly_bills_changed": 532,
+   "assembly_latest_propose_dt": "2026-12-23",
+   "assembly_bills_retained": 966,
    "assembly_attempt_status": "mirrored",
    "lawgo_recent_synced": 2691,
-   "lawgo_archive_total": 137918,
+   "lawgo_archive_total": 157837,
    "uk_feed_records": 20,
    "curated_seed": 6,
-   "published_total": 1089,
+   "published_total": 1172,
    "increment": 0
   }
  },
  "workflow_filter": "Ingestion|Deploy",
  "issues": [],
  "storage": {
-  "bytes": 470440264,
+  "bytes": 478645854,
   "limit_bytes": 1000000000,
   "breakdown": {
-   "법령 원장 DB": 153399296,
-   "수집 자료(JSON)": 21126700,
+   "법령 원장 DB": 157368320,
+   "수집 자료(JSON)": 20986644,
    "관측·원본": 7775,
-   "기타": 295906493
+   "기타": 300283115
   }
  },
  "links": {
