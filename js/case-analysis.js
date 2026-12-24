@@ -69,7 +69,7 @@
   }
   function nextActionsHTML(crime, topic) {
     const m = CRIME_TOOL[crime || ''];
-    return `<div class="an-next"><span>다음 행동</span>${topic ? `<a href="index.html#topic=${topic[0]}">‘${esc(topic[1])}’ 대응 안내</a>` : ''}${m ? `<a href="${m[0]}">${esc(m[1])}</a>` : ''}<a href="tel:132">무료 법률상담 132</a><a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단</a></div>`;
+    return `<div class="an-next"><span>다음 행동</span>${topic ? `<a href="topics.html?id=${topic[0]}">‘${esc(topic[1])}’ 대응 안내</a>` : ''}${m ? `<a href="${m[0]}">${esc(m[1])}</a>` : ''}<a href="tel:132">무료 법률상담 132</a><a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단</a></div>`;
   }
 
   /* ------------------------------------------------------------ 뷰 전환 */
@@ -88,15 +88,20 @@
     });
     const head = $('#pageTitle'), desc = $('#pageDesc');
     if (head) {
-      if (v === 'list') { head.textContent = '판례·결정·해석'; }
-      if (v === 'sentence') { head.textContent = '형량으로 사건을 찾습니다'; }
-      if (v === 'chain') { head.textContent = '1심에서 3심까지 형량이 어떻게 바뀌었나'; }
-      if (v === 'facet') { head.textContent = '범죄·장소·대상·지역, 그리고 연대별 형량'; }
+      if (v === 'list') { head.textContent = '판결 찾기'; }
+      if (v === 'sentence') { head.textContent = '형량으로 찾기'; }
+      if (v === 'chain') { head.textContent = '1심부터 3심까지'; }
+      if (v === 'facet') { head.textContent = '유형과 연대별 형량'; }
       if (v === 'global') { head.textContent = '세계의 범죄와 판결'; }
     }
     if (desc) {
       if (v === 'global') desc.innerHTML = tip('출처: 한국어·영어 위키백과 분류 + 위키데이터 · 요약은 위키백과 CC BY-SA 4.0, 이미지는 위키미디어 공용 파일만 사용', 'tip-d', '세계 사례 출처');
-      else desc.textContent = '';
+      else desc.textContent = {
+        list: '법원 판결과 헌재 결정, 법령해석, 행정심판을 한곳에서 찾습니다.',
+        sentence: '실제로 선고된 형량을 기준으로 사건을 찾습니다.',
+        chain: '같은 사건의 형량이 심급마다 어떻게 바뀌었는지 봅니다.',
+        facet: '범죄, 장소, 대상, 지역과 연대에 따라 형량을 견줍니다.',
+      }[v] || '';
       desc.hidden = !desc.innerHTML.trim();
     }
     if (push !== false && !(v === 'list' && !new URLSearchParams(location.search).get('view'))) {

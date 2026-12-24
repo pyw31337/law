@@ -267,6 +267,35 @@ def build_chains(records: list[dict]) -> tuple[list[dict], dict[str, str]]:
 
 
 # ------------------------------------------------------------------ 통계
+def appeal_stats(chains: list[dict]) -> dict:
+    """1심 주문이 실형(집행유예·무기 제외)인 사건이 2심에서 어떻게 됐는지 센다.
+
+    - 2심 주문이 항소를 기각하고 원심을 깨지 않았으면 형량은 그대로다. 이때 본문에 언급된
+      다른 숫자는 쓰지 않는다(항소기각을 빼면 '줄었다'가 부풀려진다).
+    - 원심을 깬 사건은 2심 주문에서 실형이 확인된 것만 비교한다(무죄·벌금·집행유예는 뺀다).
+    """
+    out = {"down": 0, "same": 0, "up": 0}
+    for c in chains:
+        n = {x["instance"]: x for x in c["nodes"]}
+        first, second = n.get(1), n.get(2)
+        if not first or not second:
+            continue
+        if not _prison(first):
+            continue
+        order = second["order"]
+        if "기각" in order and "파기" not in order:
+            out["same"] += 1
+        elif _prison(second):
+            a, b = first["years"], second["years"]
+            out["down" if b < a else "up" if b > a else "same"] += 1
+    out["total"] = sum(out.values())
+    return out
+
+
+def _prison(node: dict) -> bool:
+    return bool(node["years"]) and node["years"] < 99 and node["src"] == "주문" and not node["suspended"] and not node["life"]
+
+
 def rep_sentences(records: list[dict], chains: list[dict]) -> list[dict]:
     """사건 1건당 한 번만 세도록 대표 심급(1심 우선, 없으면 가장 낮은 심급)의 형량을 고른다."""
     by_id = {r["id"]: r for r in records}
@@ -549,6 +578,7 @@ def main() -> int:
         "with_persons": sum(1 for r in records if any((r.get("persons") or {}).values())),
         "chains": len(chains),
         "chain_nodes": sum(len(c["nodes"]) for c in chains),
+        "appeal": appeal_stats(chains),
         "year_min": years[0] if years else None,
         "year_max": years[-1] if years else None,
         "by_crime": dict(facet["crime"].most_common()),

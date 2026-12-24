@@ -28,19 +28,25 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
+  <link rel="stylesheet" href="css/renew.css?v=20261225a">
 </head>
 <body data-page="cases">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
 <main id="main">
-  <div class="wrap page-head">
-    <div class="ey"><svg class="ic sm"><use href="#i-gavel"/></svg>판례·결정·해석</div>
-    <h1 id="pageTitle">판례·결정·해석</h1>
-    <p id="pageDesc" hidden></p>
-    <div class="counts" id="pageCounts"></div>
-    <div class="fresh-banner" id="freshBanner" hidden role="status"></div>
-  </div>
+  <section class="pg">
+    <div class="wrap">
+      <div class="pg-t">
+        <nav class="sub" id="subNav" aria-label="하위 메뉴"></nav>
+        <h1 id="pageTitle">판결 찾기</h1>
+        <p id="pageDesc">법원 판결과 헌재 결정, 법령해석, 행정심판을 한곳에서 찾습니다.</p>
+        <div class="counts" id="pageCounts"></div>
+        <div class="fresh-banner" id="freshBanner" hidden role="status"></div>
+      </div>
+      <div class="pg-p" id="headPhoto"><img class="pic" src="img/ph/books.webp" srcset="img/ph/s/books.webp 520w, img/ph/books.webp 960w" sizes="(max-width:760px) 100vw, 50vw" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+  </section>
 
   <div class="wrap" style="padding-bottom:72px">
     <div class="seg an-tabs-wrap" id="anTabs" role="tablist" aria-label="판례 보기 방식"></div>
@@ -76,10 +82,10 @@
 <div id="site-footer"></div>
 <div class="modal lds-bd" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
 
-<script src="js/law-search.js?v=20261224a"></script>
-<script src="js/law-common.js?v=20261224n"></script>
-<script src="js/cases.js?v=20261223g"></script>
-<script src="js/case-analysis.js?v=20261223b"></script>
+<script src="js/law-search.js?v=20261225a"></script>
+<script src="js/law-common.js?v=20261225a"></script>
+<script src="js/cases.js?v=20261225a"></script>
+<script src="js/case-analysis.js?v=20261225a"></script>
 <script src="js/case-stats.js?v=20261221a"></script>
 <script src="js/lds-tip.js?v=20261211b"></script>
 <script src="js/lds-controls.js"></script>

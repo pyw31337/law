@@ -39,6 +39,18 @@
     /* 최근 공포·가결을 먼저, 그다음 최근 발의 */
     const rank = { '공포·시행': 0, '가결·공포 대기': 1, '계류': 2, '종료(폐기·철회)': 3 };
     items.sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9) || String(b.proc_dt || b.propose_dt).localeCompare(String(a.proc_dt || a.propose_dt)));
+    /* 홈은 이미 공포된 법만 날짜순으로 간단히 보여 준다 */
+    if (host.dataset.view === 'home') {
+      const seen = new Set();
+      const laws = items.filter(i => i.prom_dt && i.prom_law).sort((a, b) => b.prom_dt.localeCompare(a.prom_dt)).filter(i => !seen.has(i.prom_law) && seen.add(i.prom_law)).slice(0, 5);
+      if (!laws.length) return;
+      const m = +laws[0].prom_dt.slice(5, 7);
+      const same = laws.every(i => +i.prom_dt.slice(5, 7) === m);
+      host.innerHTML = `<h2>${same ? `${m}월에 공포된 법` : '새로 공포된 법'}</h2><ul class="lw">${laws.map(i => `<li><a href="bills.html?no=${encodeURIComponent(i.no)}"><time datetime="${esc(i.prom_dt)}">${same ? '' : `${+i.prom_dt.slice(5, 7)}.`}${+i.prom_dt.slice(8)}${same ? '일' : ''}</time>${esc(i.prom_law)}</a></li>`).join('')}</ul><a class="more2" href="bills.html?scope=promulgated">새 법과 법안 모두 보기</a>`;
+      host.closest('section[hidden]')?.removeAttribute('hidden');
+      host.hidden = false;
+      return;
+    }
     const top = items.slice(0, 4);
     host.innerHTML = `
       <div class="la-head">

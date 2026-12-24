@@ -11,6 +11,12 @@
   "with_persons": 22391,
   "chains": 3241,
   "chain_nodes": 7659,
+  "appeal": {
+    "down": 241,
+    "same": 232,
+    "up": 47,
+    "total": 520
+  },
   "year_min": 1962,
   "year_max": 2026,
   "by_crime": {

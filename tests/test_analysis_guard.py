@@ -37,8 +37,9 @@ class AnalysisGuardTest(unittest.TestCase):
     def test_home_guard_and_bill_single_source(self):
         src = read("js/law.js")
         self.assertIn("sampleGuard", src)
-        self.assertIn("sample-weak", src)
-        self.assertIn("S.manifest?.totals?.bill", src)
+        # 개편 뒤 홈은 의안 총수를 싣지 않는다. 소표본 표시는 항소 통계에 붙는다.
+        self.assertIn("g.weak ?", src)
+        self.assertNotIn("totals.bill", src)
         self.assertNotIn("brief.bills.total_tracked", src)
 
     def test_statutes_bill_single_source(self):
