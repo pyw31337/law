@@ -29,8 +29,10 @@
    슬롯이 71px까지 들어감. 슬롯이 그보다 크면 2차 수정(모바일 메뉴에
    상담 링크 추가 + 헤더 링크 숨김)이 필요하다 — 라이브 실측 대상. */
 @media (max-width: 359px) {
-  .hd .wrap { gap: 8px; }
-  .hd .act { gap: 4px; }
+  .hd .wrap { gap: 4px; }
+  /* 영어 서비스명(Let's Law)이 한글보다 길어 로고 간격·글자를 함께 줄인다 (2026-12-24) */
+  .hd .logo { gap: 6px; font-size: 17px; }
+  .hd .act { gap: 0; }
   .hd .act a { padding: 0 8px; }
 }
 
