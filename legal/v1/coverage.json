@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-25T04:42+09:00",
+  "updated": "2026-12-25T09:06+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -79,9 +79,9 @@
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 4370,
-      "listed": 4370,
-      "official_catalog": 4370,
+      "current": 4374,
+      "listed": 4374,
+      "official_catalog": 4374,
       "status": "collecting",
       "coverage_pct": 100.0,
       "remaining": 0
@@ -178,20 +178,20 @@
     },
     "ordin": {
       "label": "자치법규",
-      "current": 163292,
-      "listed": 163292,
-      "official_catalog": 162737,
+      "current": 164053,
+      "listed": 164053,
+      "official_catalog": 162793,
       "status": "collecting",
-      "coverage_pct": 100.34,
+      "coverage_pct": 100.77,
       "remaining": 0
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 40185,
-      "listed": 40185,
-      "official_catalog": 40154,
+      "current": 40220,
+      "listed": 40220,
+      "official_catalog": 40155,
       "status": "collecting",
-      "coverage_pct": 100.08,
+      "coverage_pct": 100.16,
       "remaining": 0
     },
     "admbyl": {
