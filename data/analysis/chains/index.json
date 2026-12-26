@@ -1,7 +1,7 @@
 {
  "schema": "letslaw.analysis.chains.index.v1",
- "generated_at": "2026-12-25T08:49:17+09:00",
- "total": 3378,
+ "generated_at": "2026-12-26T09:01:38+09:00",
+ "total": 3525,
  "counts": {
   "fraud": 701,
   "assault": 273,
@@ -15,6 +15,6 @@
   "security": 39,
   "negligence": 106,
   "cyber": 198,
-  "etc": 880
+  "etc": 1027
  }
 }

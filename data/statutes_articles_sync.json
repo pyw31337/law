@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T08:31:12+09:00",
+  "at": "2026-12-26T08:26:22+09:00",
   "totals": {
     "statutes": 59,
     "articles": 9599
@@ -217,11 +217,8 @@
     },
     {
       "law": "국민건강보험법",
-      "status": "ok",
-      "law_id": "001971",
-      "mst": "280447",
+      "status": "unchanged",
       "articles": 151,
-      "enforced": "20261224",
       "source": "legal"
     },
     {

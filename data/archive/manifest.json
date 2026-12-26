@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-25T08:31:12+09:00",
+ "generated_at": "2026-12-26T08:26:22+09:00",
  "totals": {
-  "prec": 176292,
+  "prec": 176293,
   "detc": 38795,
   "expc": 9010,
   "decc": 35449,
-  "bill": 966,
+  "bill": 1024,
   "statutes": 116,
   "articles": 17154
  },
- "sum_lawgo": 259546,
+ "sum_lawgo": 259547,
  "years": {
   "prec": {
    "2016": 4931,
@@ -27,7 +27,7 @@
    "2014": 4806,
    "2013": 5127,
    "2012": 4983,
-   "2011": 4585,
+   "2011": 4586,
    "2010": 4582,
    "2009": 4730,
    "2008": 4445,
@@ -195,7 +195,7 @@
   }
  },
  "categories": {
-  "민사·부동산": 104367,
+  "민사·부동산": 104368,
   "행정·조세": 94449,
   "헌법·선거": 28867,
   "형사·반부패": 11460,
@@ -214,17 +214,17 @@
     "prec": 948,
     "detc": 1,
     "expc": 19,
-    "decc": 17,
+    "decc": 19,
     "bill": 25
    },
    "loose": {
     "prec": 1000,
     "detc": 3,
     "expc": 29,
-    "decc": 27,
+    "decc": 29,
     "bill": 25
    },
-   "total": 1010
+   "total": 1012
   },
   {
    "id": "deposit",
@@ -234,17 +234,17 @@
     "prec": 1526,
     "detc": 43,
     "expc": 74,
-    "decc": 34,
-    "bill": 25
+    "decc": 36,
+    "bill": 26
    },
    "loose": {
     "prec": 1616,
     "detc": 45,
     "expc": 106,
-    "decc": 60,
-    "bill": 25
+    "decc": 65,
+    "bill": 26
    },
-   "total": 1702
+   "total": 1705
   },
   {
    "id": "wages",
@@ -254,17 +254,17 @@
     "prec": 2203,
     "detc": 11,
     "expc": 52,
-    "decc": 129,
+    "decc": 131,
     "bill": 3
    },
    "loose": {
     "prec": 2467,
     "detc": 109,
     "expc": 118,
-    "decc": 300,
+    "decc": 307,
     "bill": 29
    },
-   "total": 2398
+   "total": 2400
   },
   {
    "id": "divorce",
@@ -281,7 +281,7 @@
     "prec": 1570,
     "detc": 1,
     "expc": 7,
-    "decc": 36,
+    "decc": 38,
     "bill": 0
    },
    "total": 1434
@@ -294,17 +294,17 @@
     "prec": 709,
     "detc": 10,
     "expc": 13,
-    "decc": 1770,
+    "decc": 2026,
     "bill": 0
    },
    "loose": {
     "prec": 709,
     "detc": 10,
     "expc": 13,
-    "decc": 1770,
+    "decc": 2026,
     "bill": 0
    },
-   "total": 2502
+   "total": 2758
   },
   {
    "id": "traffic",
@@ -314,17 +314,17 @@
     "prec": 11453,
     "detc": 152,
     "expc": 330,
-    "decc": 3349,
-    "bill": 7
+    "decc": 3357,
+    "bill": 9
    },
    "loose": {
     "prec": 15724,
     "detc": 493,
     "expc": 492,
-    "decc": 6582,
-    "bill": 69
+    "decc": 6595,
+    "bill": 74
    },
-   "total": 15291
+   "total": 15301
   },
   {
    "id": "contract-fraud",
@@ -341,7 +341,7 @@
     "prec": 9733,
     "detc": 63,
     "expc": 523,
-    "decc": 431,
+    "decc": 462,
     "bill": 28
    },
    "total": 3554
@@ -354,17 +354,17 @@
     "prec": 2002,
     "detc": 1,
     "expc": 31,
-    "decc": 12,
+    "decc": 13,
     "bill": 0
    },
    "loose": {
     "prec": 2080,
     "detc": 1,
     "expc": 31,
-    "decc": 19,
+    "decc": 20,
     "bill": 0
    },
-   "total": 2046
+   "total": 2047
   },
   {
    "id": "inheritance",
@@ -394,17 +394,17 @@
     "prec": 1846,
     "detc": 43,
     "expc": 130,
-    "decc": 283,
+    "decc": 292,
     "bill": 6
    },
    "loose": {
     "prec": 2267,
     "detc": 89,
     "expc": 176,
-    "decc": 530,
+    "decc": 549,
     "bill": 6
    },
-   "total": 2308
+   "total": 2317
   },
   {
    "id": "phishing",
@@ -414,17 +414,17 @@
     "prec": 77,
     "detc": 4,
     "expc": 4,
-    "decc": 58,
+    "decc": 61,
     "bill": 1
    },
    "loose": {
     "prec": 77,
     "detc": 4,
     "expc": 4,
-    "decc": 58,
+    "decc": 61,
     "bill": 1
    },
-   "total": 144
+   "total": 147
   },
   {
    "id": "assault",
@@ -454,17 +454,17 @@
     "prec": 954,
     "detc": 21,
     "expc": 81,
-    "decc": 66,
+    "decc": 73,
     "bill": 7
    },
    "loose": {
     "prec": 1108,
     "detc": 26,
     "expc": 108,
-    "decc": 155,
+    "decc": 169,
     "bill": 7
    },
-   "total": 1129
+   "total": 1136
   },
   {
    "id": "noise",
@@ -474,17 +474,17 @@
     "prec": 747,
     "detc": 9,
     "expc": 418,
-    "decc": 251,
+    "decc": 256,
     "bill": 3
    },
    "loose": {
     "prec": 1008,
     "detc": 11,
     "expc": 451,
-    "decc": 4641,
+    "decc": 4654,
     "bill": 3
    },
-   "total": 1428
+   "total": 1433
   },
   {
    "id": "defamation",
@@ -501,7 +501,7 @@
     "prec": 909,
     "detc": 54,
     "expc": 24,
-    "decc": 20,
+    "decc": 21,
     "bill": 3
    },
    "total": 853
@@ -514,17 +514,17 @@
     "prec": 1402,
     "detc": 23,
     "expc": 67,
-    "decc": 99,
+    "decc": 100,
     "bill": 38
    },
    "loose": {
     "prec": 4363,
     "detc": 228,
     "expc": 137,
-    "decc": 2776,
-    "bill": 62
+    "decc": 2780,
+    "bill": 65
    },
-   "total": 1629
+   "total": 1630
   },
   {
    "id": "child-support",
@@ -641,7 +641,7 @@
     "prec": 622,
     "detc": 163,
     "expc": 5,
-    "decc": 45,
+    "decc": 46,
     "bill": 1
    },
    "total": 313
@@ -714,17 +714,17 @@
     "prec": 20075,
     "detc": 57,
     "expc": 27,
-    "decc": 1634,
+    "decc": 1635,
     "bill": 1
    },
    "loose": {
     "prec": 20075,
     "detc": 57,
     "expc": 27,
-    "decc": 1634,
+    "decc": 1635,
     "bill": 1
    },
-   "total": 21794
+   "total": 21795
   },
   {
    "id": "workplace-bullying",
@@ -774,17 +774,17 @@
     "prec": 153,
     "detc": 31,
     "expc": 61,
-    "decc": 46,
+    "decc": 51,
     "bill": 4
    },
    "loose": {
     "prec": 153,
     "detc": 31,
     "expc": 61,
-    "decc": 46,
+    "decc": 51,
     "bill": 4
    },
-   "total": 295
+   "total": 300
   },
   {
    "id": "admin-disposition",
@@ -794,17 +794,17 @@
     "prec": 859,
     "detc": 12,
     "expc": 56,
-    "decc": 3429,
+    "decc": 3432,
     "bill": 0
    },
    "loose": {
     "prec": 859,
     "detc": 12,
     "expc": 56,
-    "decc": 3429,
+    "decc": 3432,
     "bill": 0
    },
-   "total": 4356
+   "total": 4359
   },
   {
    "id": "tax-appeal",
@@ -814,22 +814,22 @@
     "prec": 8468,
     "detc": 49,
     "expc": 11,
-    "decc": 32,
+    "decc": 35,
     "bill": 0
    },
    "loose": {
     "prec": 9256,
     "detc": 49,
     "expc": 11,
-    "decc": 32,
+    "decc": 35,
     "bill": 0
    },
-   "total": 8560
+   "total": 8563
   }
  ],
  "cap": 600,
  "search": {
-  "total": 260512,
+  "total": 260571,
   "shards": 175,
   "index": "data/archive/search/index.json"
  },
