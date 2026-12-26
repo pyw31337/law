@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-26T19:48+09:00",
+  "updated": "2026-12-27T01:50+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -207,9 +207,9 @@
       "label": "자치법규 별표·서식",
       "current": 286096,
       "listed": 286096,
-      "official_catalog": 285875,
+      "official_catalog": 285560,
       "status": "collecting",
-      "coverage_pct": 100.08,
+      "coverage_pct": 100.19,
       "remaining": 0
     },
     "kmstSpecialDecc": {
