@@ -1,43 +1,44 @@
 {
   "schema": "letslaw.api_sync.v1",
-  "updated_at": "2026-12-26T08:16:16+09:00",
+  "updated_at": "2026-12-27T07:33:46+09:00",
   "last": {
-    "at": "2026-12-26T08:16:16+09:00",
+    "at": "2026-12-27T07:33:46+09:00",
     "targets": {
       "prec": {
-        "pages": 20,
-        "inserted": 1,
-        "refreshed": 2199,
+        "pages": 0,
+        "inserted": 0,
+        "refreshed": 0,
         "in_db": 176293,
         "catalog": 176417,
         "details": 0
       },
       "detc": {
-        "pages": 20,
+        "pages": 0,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 0,
         "in_db": 38795,
         "catalog": 38795,
-        "details": 10
+        "details": 0
       },
       "expc": {
-        "pages": 20,
+        "pages": 0,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 0,
         "in_db": 9010,
         "catalog": 9009,
-        "details": 10
+        "details": 0
       },
       "decc": {
-        "pages": 20,
+        "pages": 0,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 0,
         "in_db": 35449,
         "catalog": 35449,
-        "details": 9
+        "details": 0
       }
     },
-    "classified": 1,
+    "classified": 0,
+    "stopped": "circuit_breaker",
     "total_rows": 259547
   },
   "history": [
@@ -864,6 +865,46 @@
         }
       },
       "classified": 1,
+      "total_rows": 259547
+    },
+    {
+      "at": "2026-12-27T07:33:46+09:00",
+      "targets": {
+        "prec": {
+          "pages": 0,
+          "inserted": 0,
+          "refreshed": 0,
+          "in_db": 176293,
+          "catalog": 176417,
+          "details": 0
+        },
+        "detc": {
+          "pages": 0,
+          "inserted": 0,
+          "refreshed": 0,
+          "in_db": 38795,
+          "catalog": 38795,
+          "details": 0
+        },
+        "expc": {
+          "pages": 0,
+          "inserted": 0,
+          "refreshed": 0,
+          "in_db": 9010,
+          "catalog": 9009,
+          "details": 0
+        },
+        "decc": {
+          "pages": 0,
+          "inserted": 0,
+          "refreshed": 0,
+          "in_db": 35449,
+          "catalog": 35449,
+          "details": 0
+        }
+      },
+      "classified": 0,
+      "stopped": "circuit_breaker",
       "total_rows": 259547
     }
   ]

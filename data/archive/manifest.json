@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T08:26:22+09:00",
+ "generated_at": "2026-12-27T07:35:55+09:00",
  "totals": {
   "prec": 176293,
   "detc": 38795,
@@ -335,7 +335,7 @@
     "detc": 7,
     "expc": 66,
     "decc": 12,
-    "bill": 26
+    "bill": 0
    },
    "loose": {
     "prec": 9733,
@@ -344,7 +344,7 @@
     "decc": 462,
     "bill": 28
    },
-   "total": 3554
+   "total": 3528
   },
   {
    "id": "loan",
@@ -475,7 +475,7 @@
     "detc": 9,
     "expc": 418,
     "decc": 256,
-    "bill": 3
+    "bill": 2
    },
    "loose": {
     "prec": 1008,
@@ -484,7 +484,7 @@
     "decc": 4654,
     "bill": 3
    },
-   "total": 1433
+   "total": 1432
   },
   {
    "id": "defamation",
@@ -515,7 +515,7 @@
     "detc": 23,
     "expc": 67,
     "decc": 100,
-    "bill": 38
+    "bill": 37
    },
    "loose": {
     "prec": 4363,
@@ -524,7 +524,7 @@
     "decc": 2780,
     "bill": 65
    },
-   "total": 1630
+   "total": 1629
   },
   {
    "id": "child-support",
