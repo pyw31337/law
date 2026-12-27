@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-27T16:00+09:00",
+  "updated": "2026-12-27T20:43+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -180,9 +180,9 @@
       "label": "자치법규",
       "current": 164399,
       "listed": 164399,
-      "official_catalog": 162741,
+      "official_catalog": 162787,
       "status": "collecting",
-      "coverage_pct": 101.02,
+      "coverage_pct": 100.99,
       "remaining": 0
     },
     "licbyl": {
@@ -225,9 +225,9 @@
       "label": "조세심판 재결",
       "current": 142002,
       "listed": 142002,
-      "official_catalog": 142002,
+      "official_catalog": 141992,
       "status": "collecting",
-      "coverage_pct": 100.0,
+      "coverage_pct": 100.01,
       "remaining": 0
     }
   },
