@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.global_crimes.v1",
- "generated_at": "2026-12-26T08:41:10+09:00",
+ "generated_at": "2026-12-28T08:01:35+09:00",
  "source": "한국어·영어 위키백과 분류 + 위키데이터(국가·발생일·공용 이미지)",
  "license_note": "요약은 위키백과 CC BY-SA 4.0, 이미지는 위키미디어 공용 파일만 사용",
  "count": 179,
@@ -17,20 +17,6 @@
    "image": "",
    "image_credit": "",
    "wikipedia": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%82%B0_%EC%A4%91%EA%B5%AD%EC%9D%B8_%EC%9C%A0%ED%95%99%EC%83%9D_%EC%82%B4%EC%9D%B8%EC%82%AC%EA%B1%B4",
-   "license": "CC BY-SA 4.0 (위키백과)"
-  },
-  {
-   "id": "ko:시흥 흉기 사건",
-   "title": "시흥 흉기 사건",
-   "title_en": "",
-   "ko_label": "",
-   "lang": "ko",
-   "year": "2025",
-   "country": "",
-   "summary": "시흥 흉기 사건은 2025년 5월 19일 오전 9시 34분 경기도 시흥시 정왕동에서 일어난 사건이다. 50대 남성이 여주인에게 흉기를 휘두르고 1명이 사망했는데 인근에서도 유사한 사건이 발생했던 것으로 확인되어 경찰이 용의자를 추적했다. 용의자는 숨진 피해자 차량을 훔쳐 운전한 사실이 밝혀졌다. 오후 7시 25분 용의자가 경찰에 검거되었다.",
-   "image": "",
-   "image_credit": "",
-   "wikipedia": "https://ko.wikipedia.org/wiki/%EC%8B%9C%ED%9D%A5_%ED%9D%89%EA%B8%B0_%EC%82%AC%EA%B1%B4",
    "license": "CC BY-SA 4.0 (위키백과)"
   },
   {
@@ -1361,6 +1347,20 @@
    "image": "",
    "image_credit": "",
    "wikipedia": "https://ko.wikipedia.org/wiki/%EB%B3%B4%EC%84%B1_%EC%96%B4%EB%B6%80_%EC%97%B0%EC%87%84_%EC%82%B4%EC%9D%B8_%EC%82%AC%EA%B1%B4",
+   "license": "CC BY-SA 4.0 (위키백과)"
+  },
+  {
+   "id": "Q12602949",
+   "title": "제주 초등학생 성추행 살인 사건",
+   "title_en": "",
+   "ko_label": "",
+   "lang": "ko",
+   "year": "2007",
+   "country": "대한민국",
+   "summary": "제주 초등학생 성추행 살해 사건(濟州初等學生性醜行殺害事件)은 2007년 3월 16일에 대한민국 제주특별자치도 서귀포시 서홍동에서 일어난 초등학생 유괴 성추행 살해 사건이다. 피해자 양지승 학생은 당시 서귀북초등학교 3학년이었다. 사건 당일 2007년 3월 16일, 서귀포시 서홍동 피아노학원차에서 내린 후 실종됐다가 40여일 만인 2007년 4월 24일, 서귀포경찰서가 수색한 결과 불과 100여m 밖에 떨어지지 않은 한 길 옆 과수원의 허스름한 관리사 옆 돌담 밑에 버려진 채로 발견됐다. 그 날 밤, 서귀포경찰서는 유력 용의자 송영칠(당시 48세)로부터 범행 일체를 자백받았다고 밝혔다.",
+   "image": "",
+   "image_credit": "",
+   "wikipedia": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC_%EC%B4%88%EB%93%B1%ED%95%99%EC%83%9D_%EC%84%B1%EC%B6%94%ED%96%89_%EC%82%B4%EC%9D%B8_%EC%82%AC%EA%B1%B4",
    "license": "CC BY-SA 4.0 (위키백과)"
   },
   {

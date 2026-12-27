@@ -1,11 +1,11 @@
 {
   "schema": "letslaw.bills.v1",
-  "updated_at": "2026-12-26T08:16:02.802470+09:00",
+  "updated_at": "2026-12-28T07:43:40.111204+09:00",
   "source": "open.assembly.go.kr/nzmimeepazxkubdpn",
   "meta": {
     "total_catalog_count": 22237,
-    "archive": "https://raw.githubusercontent.com/pyw31337/news/a8666802a1230d6d46204e2146f1cc0703a2459e/bills_22.json",
-    "archive_sha": "a8666802a1230d6d46204e2146f1cc0703a2459e",
+    "archive": "https://raw.githubusercontent.com/pyw31337/news/7ef5403197b53c6809d8235e1febe48045909ec8/bills_22.json",
+    "archive_sha": "7ef5403197b53c6809d8235e1febe48045909ec8",
     "catalog_sha256": "31d1a2b9fd0b564639f526a796be11065454ea3a721d7e0acd72f61d4dbad600",
     "latest_propose_dt": "2026-12-24"
   },
@@ -16397,9 +16397,9 @@
     }
   ],
   "last_attempt": {
-    "observed_at": "2026-12-27T07:33:37.879714+09:00",
-    "status": "failed",
-    "received": 0,
-    "changed": 0
+    "observed_at": "2026-12-28T07:43:40.111204+09:00",
+    "status": "mirrored",
+    "received": 22237,
+    "changed": 502
   }
 }

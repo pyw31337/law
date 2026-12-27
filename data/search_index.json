@@ -1,6 +1,6 @@
 {
   "schema": "letslaw.search_index.v1",
-  "generated_at": "2026-12-27T07:36:06+09:00",
+  "generated_at": "2026-12-28T07:49:58+09:00",
   "categories": [
     "헌법·선거",
     "형사·반부패",
@@ -34,13 +34,13 @@
     }
   },
   "archive_totals": {
-    "court_precedent": 99139,
+    "court_precedent": 106535,
     "constitutional": 38795,
     "interpretation": 9010,
     "administrative_appeal": 35449,
-    "total": 182393
+    "total": 189789
   },
-  "archive_updated_at": "2026-12-27T02:57+09:00",
+  "archive_updated_at": "2026-12-28T05:12+09:00",
   "items": [
     {
       "t": "prec",

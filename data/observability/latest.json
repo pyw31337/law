@@ -1,12 +1,12 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "law-20261226T225349Z",
-  "observed_at": "2026-12-26T22:53:49.460907+00:00",
+  "run_id": "law-20261227T232150Z",
+  "observed_at": "2026-12-27T23:21:50.742943+00:00",
   "service_id": "law",
   "source": "open.assembly.go.kr(news:politicians) + law.go.kr(news:legal) + legislation.gov.uk",
   "stages": {
     "collect": {
-      "status": "partial",
+      "status": "success",
       "ok": 2711,
       "external_fetched": 2711,
       "ledger_verified": 6,
@@ -20,7 +20,7 @@
     "quality": {
       "status": "success",
       "quality_issue_count": 0,
-      "checked": 24208,
+      "checked": 24906,
       "issues": {
         "civil_with_crime_words": 0,
         "civil_with_sentence": 0,
@@ -40,22 +40,22 @@
     "records": 2711,
     "external_fetched": 2711,
     "assembly_bills_live": 0,
-    "assembly_archive_verified": 0,
-    "assembly_bills_changed": 0,
+    "assembly_archive_verified": 22237,
+    "assembly_bills_changed": 502,
     "assembly_latest_propose_dt": "2026-12-24",
     "assembly_bills_retained": 1024,
-    "assembly_attempt_status": "failed",
+    "assembly_attempt_status": "mirrored",
     "lawgo_recent_synced": 2691,
-    "lawgo_archive_total": 182393,
+    "lawgo_archive_total": 189789,
     "uk_feed_records": 20,
     "curated_seed": 6,
     "published_total": 1230,
     "increment": 0
   },
   "artifacts": {
-    "raw_uk": "eff26c2063b8df916d7d9a6bb660d2c83e44a7a4d725c82c91e4d4271401e08b",
-    "bills_live": "28739232dddabbb913f8632b8f3f2dbf05ce6fc78fee755459730ec7f8000ffc",
-    "lawgo_live": "02c6198ed053c78cc06446be274eb938da889512953d47dd4f8dd4c0a866d1b1"
+    "raw_uk": "aa1b72284b751969b8258ae73ede78aea6005b401e4e2692414b7b7d8e967a1f",
+    "bills_live": "6bd57767c34fd8da737fb8f77deec5bd380931c5512835ef3107336f924be294",
+    "lawgo_live": "45353b2e77c3338f89faa5428cb7654a88048b2fea056d8caa4b5204a745aa5e"
   },
   "note": "Korean National Assembly 22nd bills mirrored from NewsBoard & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference."
 }

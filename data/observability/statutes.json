@@ -2,7 +2,7 @@
   "schema": "letslaw.observability.statutes.v1",
   "published_laws": 116,
   "official": {
-    "scanned_at": "2026-12-27T02:57:20+09:00",
+    "scanned_at": "2026-12-28T05:11:51+09:00",
     "total": 5654,
     "by_type": {
       "대통령령": 1999,
@@ -82,14 +82,14 @@
       "014723": "조문 0개",
       "015137": "조문 0개"
     },
-    "updated": "2026-12-27T02:57:24+09:00"
+    "updated": "2026-12-28T05:12:05+09:00"
   },
   "citations": {
-    "cases": 24208,
-    "total": 94324,
-    "linked": 81720,
-    "linked_article": 77630,
+    "cases": 24906,
+    "total": 96641,
+    "linked": 83805,
+    "linked_article": 79560,
     "note": "linked=법령까지 확인, linked_article=현행 조문까지 연결",
-    "linked_pct": 86.6
+    "linked_pct": 86.7
   }
 }
