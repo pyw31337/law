@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-27T07:56+09:00",
+  "updated": "2026-12-27T11:28+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -171,18 +171,18 @@
       "label": "행정규칙",
       "current": 24607,
       "listed": 24607,
-      "official_catalog": 24491,
+      "official_catalog": 24488,
       "status": "collecting",
-      "coverage_pct": 100.47,
+      "coverage_pct": 100.49,
       "remaining": 0
     },
     "ordin": {
       "label": "자치법규",
-      "current": 164378,
-      "listed": 164378,
-      "official_catalog": 162777,
+      "current": 164399,
+      "listed": 164399,
+      "official_catalog": 162741,
       "status": "collecting",
-      "coverage_pct": 100.98,
+      "coverage_pct": 101.02,
       "remaining": 0
     },
     "licbyl": {
