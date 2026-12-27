@@ -115,12 +115,12 @@
   "listed": 142002,
   "checked": 142002,
   "with_text": 141941,
-  "official": 142002,
+  "official": 141992,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-27T11:27:29+09:00",
+  "at": "2026-12-27T20:42:35+09:00",
   "list": {
    "nlrc": 0,
    "ftc": 0,
@@ -136,7 +136,7 @@
    "oclt": 0,
    "licbyl": 0,
    "admbyl": 0,
-   "ordin": 21,
+   "ordin": 0,
    "ordinbyl": 0,
    "admrul": 0,
    "kmstSpecialDecc": 0,
@@ -164,7 +164,7 @@
    "ordinbyl": 0
   },
   "stopped": "",
-  "calls": 92
+  "calls": 76
  },
  "licbyl": {
   "official": 40155,
@@ -186,7 +186,7 @@
   "listed": 164399,
   "checked": 0,
   "with_text": 0,
-  "official": 162741,
+  "official": 162787,
   "page": 1633,
   "complete": "2026-12-22T14:42:22+09:00"
  },
