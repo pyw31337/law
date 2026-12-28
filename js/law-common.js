@@ -157,6 +157,43 @@ window.LAW = (() => {
     el.classList.add('is-mini');
     el.hidden = false;
   }
+  /* ---------------------------------------------------------------- 이 브라우저 기록
+     마이페이지(me.html)가 읽는 내 기록이다. 로그인하지 않아도 이 브라우저에서 연 판례·법령,
+     조문 화면, 검색어를 localStorage 에만 남긴다(서버로 보내지 않는다). 로그인하면 하트·화면 방문은
+     렛츠 통합 로그인(LetsAuth)이 따로 계정에 저장한다. */
+  const RECENT_ITEMS_KEY = 'law.recent.items.v1';
+  const RECENT_LAWS_KEY = 'law.recent.laws.v1';
+  const SEARCH_KEY = 'law.recent.search.v1';
+  const readList = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter(Boolean) : []; } catch { return []; } };
+  const writeList = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장할 수 없는 브라우저 */ } };
+  function recentItems() { return readList(RECENT_ITEMS_KEY); }
+  function recordRecentItem(it) {
+    if (!it || !it.t || it.seq == null) return;
+    const title = String(it.hl || listHeadline(it) || it.title || '').trim();
+    if (!title || title === '자료 보기') return;   // 주소만으로 열린 미리보기(제목 없음)는 남기지 않는다
+    const key = `${it.t}:${it.seq}`;
+    const row = { t: it.t, seq: String(it.seq), title: title.slice(0, 200), org: String(it.org || '').slice(0, 80),
+      date: String(it.date || ''), no: String(it.no || ''), at: Date.now() };
+    writeList(RECENT_ITEMS_KEY, [row, ...readList(RECENT_ITEMS_KEY).filter(x => `${x.t}:${x.seq}` !== key)].slice(0, 40));
+  }
+  function recentLaws() { return readList(RECENT_LAWS_KEY); }
+  function recordRecentLaw(law) {
+    if (!law || !law.id) return;
+    const row = { id: String(law.id), name: String(law.name || '').slice(0, 120), count: Number(law.count || 0), at: Date.now() };
+    writeList(RECENT_LAWS_KEY, [row, ...readList(RECENT_LAWS_KEY).filter(x => x.id !== row.id)].slice(0, 20));
+  }
+  function searchHistory() { return readList(SEARCH_KEY); }
+  function recordSearch(q) {
+    const t = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (t.length < 2) return;
+    writeList(SEARCH_KEY, [{ q: t, at: Date.now() }, ...readList(SEARCH_KEY).filter(x => x.q !== t)].slice(0, 15));
+  }
+  function clearLocalRecords(which) {
+    if (which === 'items' || which === 'all') writeList(RECENT_ITEMS_KEY, []);
+    if (which === 'laws' || which === 'all') writeList(RECENT_LAWS_KEY, []);
+    if (which === 'search' || which === 'all') writeList(SEARCH_KEY, []);
+  }
+
   const cache = new Map();
   async function json(path) {
     if (cache.has(path)) return cache.get(path);
@@ -366,7 +403,7 @@ window.LAW = (() => {
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다</p>
     </div>`;
   }
-  function openItem(it, srcEl) { return motionOpen(srcEl, () => { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); fillCase(it); }); }
+  function openItem(it, srcEl) { recordRecentItem(it); return motionOpen(srcEl, () => { openModal(itemBody(it), `#item=${it.t}:${it.seq}`); fillCase(it); }); }
 
   /* ------------------------------------------------------------------ 목록 렌더 */
   /* 원문 죄명 나열 → 사람이 읽는 제목 (분석 화면과 같은 규칙) */
@@ -683,6 +720,7 @@ window.LAW = (() => {
       return;
     }
     if (token !== searchToken) return;
+    if (r.total > 0 || (r.laws || []).length) recordSearch(q);
     const lawCards = r.laws.map(x => `<a class="search-row" href="${esc(x.href)}"><span class="st"><b>${esc(x.law)}${x.art ? ` ${esc(x.art)}` : ''}</b>${x.title ? ` ${esc(x.title)}` : ''}</span><span class="sd">조문 보기</span></a>`).join('');
     const topicCard = topicHit(r.topic, q.toLowerCase());
     const more = `<a href="https://www.law.go.kr/LSW/precSc.do?query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:var(--blue-d);text-decoration:underline">국가법령정보센터에서 이어서 찾기</a>`;
@@ -1040,6 +1078,7 @@ window.LAW = (() => {
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,
     brand, loadBrands, brandSrc,
     motion, motionOpen, rollNumbers, bindPull, skel, likeBtn,
+    recentItems, recordRecentItem, recentLaws, recordRecentLaw, searchHistory, recordSearch, clearLocalRecords,
   };
 })();
 
