@@ -1,9 +1,9 @@
 {
  "nlrc": {
-  "listed": 46693,
-  "checked": 46693,
-  "with_text": 46617,
-  "official": 46695,
+  "listed": 46698,
+  "checked": 46698,
+  "with_text": 46622,
+  "official": 46701,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
@@ -96,10 +96,10 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24607,
-  "checked": 24607,
-  "with_text": 23735,
-  "official": 24488,
+  "listed": 24695,
+  "checked": 24695,
+  "with_text": 23823,
+  "official": 24502,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
@@ -112,19 +112,59 @@
   "complete": "2026-12-22T15:21:39+09:00"
  },
  "ttSpecialDecc": {
-  "listed": 142002,
-  "checked": 142002,
-  "with_text": 141941,
-  "official": 141992,
+  "listed": 142021,
+  "checked": 142021,
+  "with_text": 141960,
+  "official": 142012,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-28T08:43:11+09:00",
-  "list": {},
-  "text": {},
-  "stopped": "시간 예산 소진",
-  "calls": 276
+  "at": "2026-12-28T18:40:31+09:00",
+  "list": {
+   "nlrc": 5,
+   "ftc": 0,
+   "ppc": 0,
+   "nhrck": 0,
+   "iaciac": 0,
+   "sfc": 0,
+   "kcc": 0,
+   "fsc": 0,
+   "acr": 0,
+   "ecc": 0,
+   "eiac": 0,
+   "oclt": 0,
+   "licbyl": 0,
+   "admbyl": 0,
+   "ordin": 67,
+   "ordinbyl": 0,
+   "admrul": 88,
+   "kmstSpecialDecc": 0,
+   "ttSpecialDecc": 19
+  },
+  "text": {
+   "oclt": 0,
+   "eiac": 0,
+   "ecc": 0,
+   "acr": 0,
+   "fsc": 0,
+   "kcc": 0,
+   "sfc": 0,
+   "iaciac": 0,
+   "nhrck": 0,
+   "ppc": 0,
+   "ftc": 0,
+   "kmstSpecialDecc": 0,
+   "admrul": 88,
+   "licbyl": 0,
+   "nlrc": 5,
+   "admbyl": 0,
+   "ttSpecialDecc": 19,
+   "ordin": 0,
+   "ordinbyl": 0
+  },
+  "stopped": "",
+  "calls": 242
  },
  "licbyl": {
   "official": 40155,
@@ -143,7 +183,7 @@
   "complete": "2026-12-22T14:28:39+09:00"
  },
  "ordin": {
-  "listed": 164399,
+  "listed": 164466,
   "checked": 0,
   "with_text": 0,
   "official": 162787,
