@@ -556,19 +556,19 @@
       <div class="mm">${court ? `<span>${esc(court)}</span>` : ''}${caseNo ? `<span class="num">${esc(caseNo)}</span>` : ''}${date ? `<span class="num">${esc(dotDate(date))}</span>` : ''}</div>
 
       ${civil ? `<div class="cf-big"><b>${esc(d.result || '결과는 주문에서 확인')}</b></div>` : `<div class="cf-big"><b>${years >= 99 ? '무기징역' : years ? fmtYears(years) : '주문에 형량 없음'}</b><span>${susp ? '집행유예' : years ? '실형' : ''}</span></div>`}
-      ${d.order ? `<p class="an-order">${esc(d.order)}</p>` : ''}
-      ${(d.appeal && d.appeal.case_no) ? `<p class="an-appeal">원심 ${esc(d.appeal.court || '')} ${esc(dotDate(d.appeal.date || ''))} <span class="num">${esc(d.appeal.case_no)}</span></p>` : ''}
+      ${L.caseDetailHTML ? L.caseDetailHTML(d) : ''}
 
-      ${places.length || targets.length ? `<div class="an-tags big">${places.map(p => `<span class="an-tag">${esc(p)}</span>`).join('')}${targets.map(t => `<span class="an-tag target">${esc(t)}</span>`).join('')}</div>` : ''}
 
-      ${(d.instance_sentences || []).length ? `<div class="an-block"><h4>판결문에 나온 다른 심급의 형량</h4><ul class="an-sents">${d.instance_sentences.map(x => `<li><span>${INST[x.instance] || ''}</span><b>${x.life ? '무기' : fmtYears(x.years)}</b><em>판결문 본문에 나온 언급</em></li>`).join('')}</ul></div>` : ''}
 
-      ${s.length ? `<div class="an-block"><h4>이 사건에 적용된 법조문</h4><div class="an-laws">${s.map(x => x.law_id ? `<a href="statutes.html?law=${encodeURIComponent(x.law_id)}&art=${x.article}${x.sub ? `-${x.sub}` : ''}" target="_blank" rel="noopener">${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</a>` : `<span>${esc(x.law)} 제${x.article}조${x.sub ? `의${x.sub}` : ''}</span>`).join('')}</div>${s.some(x => x.past) ? `<p class="an-note">${ic('info')} 링크는 현행 조문입니다. 판결 당시 조문과 다를 수 있습니다.</p>` : ''}</div>` : ''}
 
-      ${(persons.judges || []).length || (persons.prosecutors || []).length || (persons.counsel || []).length ? `<div class="an-block"><h4>이 사건을 맡은 사람들</h4><ul class="an-people">${roleNames(persons.judges, '재판부')}${roleNames(persons.prosecutors, '검사')}${roleNames(persons.counsel, '변호인')}</ul></div>` : ''}
 
-      <div class="an-block"><h4>뉴스 보도</h4>
-        ${news.length ? `<ul class="an-news">${news.map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener"><b>${esc(n.t)}</b><span>${esc(n.s || '')} ${esc(n.d || '')}</span></a></li>`).join('')}</ul>`
+
+
+
+
+
+      <div class="an-block">
+        ${news.length ? ''
           : `<p class="an-note">${ic('info')} 이 사건번호로 걸린 보도를 아직 찾지 못했습니다. 아래에서 직접 찾아볼 수 있습니다.</p>`}
         <div class="an-search"><a href="${esc(searchUrl('https://news.google.com/search?q='))}" target="_blank" rel="noopener">구글 뉴스에서 찾기</a><a href="${esc(searchUrl('https://search.naver.com/search.naver?where=news&query='))}" target="_blank" rel="noopener">네이버 뉴스에서 찾기</a></div>
       </div>
@@ -577,7 +577,7 @@
       <button class="btn line" type="button" data-copy="#item=prec:${esc(seq)}">${ic('link', 'sm')}링크 복사</button></div>
       ${nextActionsHTML(crime, topicOf(crime, `${title} ${d.hl || ''}`, s))}
       <p class="mfoot">${ic('info')}법률 자문이 아닙니다 ${tip('주문·인물·법조문은 판결문 전문에서 자동 추출했습니다', 'tip-d', '분석 방법')}</p>
-    </div>`);
+    </div>`); if (L.linkCasePeople) L.linkCasePeople(document, court);
   }
 
   /* ------------------------------------------------------------ 시작 */
