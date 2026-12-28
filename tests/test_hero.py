@@ -18,7 +18,8 @@ class Hero(unittest.TestCase):
 
     def test_feed_has_slidable_items_with_concepts(self):
         feed = json.loads((ROOT / "data/linked_feeds.json").read_text())
-        concepts = json.loads((ROOT / "data/legal_concepts.json").read_text())
+        raw = json.loads((ROOT / "data/legal_concepts.json").read_text())
+        concepts = {c["id"]: c for c in raw["concepts"]}
         items = [
             x for x in feed["news"]["items"]
             if x.get("title") and x.get("url") and x.get("image") and x.get("date")
