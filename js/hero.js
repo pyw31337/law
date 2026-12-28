@@ -100,6 +100,6 @@
   }
 
   Promise.all([json('data/linked_feeds.json'), json('data/legal_concepts.json')])
-    .then(([feed, concepts]) => render(feed, concepts))
+    .then(([feed, raw]) => render(feed, Object.fromEntries((raw.concepts || []).map(c => [c.id, c]))))
     .catch(() => {}); /* 실패하면 정적 히어로 유지 */
 })();
