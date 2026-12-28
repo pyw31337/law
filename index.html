@@ -39,27 +39,26 @@
 <!-- /brand:brand-2026-12-07 -->
   <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261224n">
   <link rel="stylesheet" href="css/renew.css?v=20261225b">
+<link rel="stylesheet" href="css/hero.css?v=20261228a">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
 
 <main id="main">
-  <section class="hh" id="top">
-    <img class="pic" src="img/ph/apt.webp" srcset="img/ph/s/apt.webp 520w, img/ph/apt.webp 1920w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+  <section class="hh" id="hero" aria-label="최신 사건·사고">
+    <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
     <div class="wrap">
-      <h1>오늘도 누군가는<br>법이 필요합니다</h1>
-      <form id="searchForm" role="search" class="qbox"><input id="q" type="search" autocomplete="off" placeholder="보증금을 못 받았어요" aria-label="판례·법령 검색" enterkeyhint="search"><button type="submit">찾기</button></form>
+      <p class="hero-badge">최신 사건·사고 <time id="heroDate"></time></p>
+      <h1 id="heroTitle">오늘도 누군가는<br>법이 필요합니다</h1>
+      <p class="hero-sub" id="heroSub">최신 사건·사고와 그 뒤의 법률 개념을 매일 새로 소개합니다.</p>
+      <a class="hero-cta" id="heroCta" href="cases.html">최신 판결 보기</a>
+      <div class="hero-tabs" id="heroTabs" role="tablist" aria-label="최신 사건·사고 고르기"></div>
+      <div class="hero-count" id="heroCount"><span></span><button type="button" id="heroPause" hidden>일시정지</button></div>
+      <details class="hero-src"><summary>출처</summary><ul id="heroSrc"></ul></details>
     </div>
   </section>
-  <ul class="cats" aria-label="어디서 생긴 일인가요">
-    <li><a href="topics.html?cat=home"><img class="pic" src="img/ph/apt2.webp" srcset="img/ph/s/apt2.webp 520w, img/ph/apt2.webp 1920w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>집에서</b><span>전세사기 · 보증금 · 층간소음</span></span></a></li>
-    <li><a href="topics.html?cat=work"><img class="pic" src="img/ph/desk.webp" srcset="img/ph/s/desk.webp 520w, img/ph/desk.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>일터에서</b><span>임금체불 · 해고 · 산재</span></span></a></li>
-    <li><a href="topics.html?cat=road"><img class="pic" src="img/ph/signal.webp" srcset="img/ph/s/signal.webp 520w, img/ph/signal.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>길에서</b><span>교통사고 · 음주운전</span></span></a></li>
-    <li><a href="topics.html?cat=family"><img class="pic" src="img/ph/father.webp" srcset="img/ph/s/father.webp 520w, img/ph/father.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>가족과</b><span>이혼 · 상속 · 양육비</span></span></a></li>
-    <li><a href="topics.html?cat=deal"><img class="pic" src="img/ph/market.webp" srcset="img/ph/s/market.webp 520w, img/ph/market.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>거래하다</b><span>계약사기 · 빌려준 돈 · 환불</span></span></a></li>
-    <li><a href="topics.html?cat=online"><img class="pic" src="img/ph/type.webp" srcset="img/ph/s/type.webp 520w, img/ph/type.webp 960w" sizes="(max-width:760px) 50vw, 17vw" alt="" decoding="async" loading="lazy"><span class="cap"><b>온라인에서</b><span>보이스피싱 · 악플 · 유출</span></span></a></li>
-  </ul>
+  <form id="searchForm" role="search" class="qbox hero-q"><input id="q" type="search" autocomplete="off" placeholder="보증금을 못 받았어요" aria-label="판례·법령 검색" enterkeyhint="search"><button type="submit">찾기</button></form>
   <div class="wrap"><div class="fresh-banner" id="freshBanner" hidden role="status"></div></div>
 
   <section class="wrap hsec"><h2>지금 어디쯤 와 있나요</h2><div id="tracks"></div></section>
@@ -98,6 +97,7 @@
 <script src="js/guide.js?v=20261225b"></script>
 <script src="js/laws-alert.js?v=20261225b"></script>
 <script src="js/law.js?v=20261225b"></script>
+<script src="js/hero.js?v=20261228a"></script>
 <script src="js/lds-tip.js?v=20261225b"></script>
 <script src="js/lds-controls.js"></script>
 </body>
