@@ -29,7 +29,7 @@
   --font: var(--lds-font-sans, "Pretendard Variable", Pretendard, sans-serif);
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } /* 사건 상세 팝업 */ .cf-sec { margin-top: 18px; } .cf-sec h4 { margin: 0 0 8px; font-size: 15px; } .cf-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; margin: 0; } .cf-dl > div { min-width: 0; } .cf-dl dt { color: var(--mute, #64748b); font-size: 12px; font-weight: 600; } .cf-dl dd { margin: 2px 0 0; overflow-wrap: anywhere; } .cf-dl .cf-dl { grid-template-columns: 1fr; } .cf-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; } .cf-list { margin: 0; padding-left: 18px; } .cf-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .cf-timeline li { display: flex; gap: 12px; align-items: baseline; } .cf-timeline span { flex: 0 0 92px; color: var(--mute, #64748b); font-size: 13px; font-weight: 600; } .cf-timeline b { font-weight: 600; overflow-wrap: anywhere; } .cf-person-link { color: var(--blue, #2563eb); text-decoration: underline; text-underline-offset: 3px; } .cf-rest { margin-top: 18px; } .cf-rest summary { cursor: pointer; color: var(--mute, #64748b); font-size: 13px; font-weight: 600; } .cf-rest .cf-dl { margin-top: 10px; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 body { font-family: var(--font); color: var(--ink); background: var(--bg-page, #fff); font-size: var(--lds-fs-body, 15px); line-height: 1.6; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
 img { display: block; max-width: 100%; }
