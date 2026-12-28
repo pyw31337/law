@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-28T21:39+09:00",
+  "updated": "2026-12-29T06:42+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -79,11 +79,11 @@
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 4374,
-      "listed": 4374,
-      "official_catalog": 4374,
+      "current": 4376,
+      "listed": 4376,
+      "official_catalog": 4372,
       "status": "collecting",
-      "coverage_pct": 100.0,
+      "coverage_pct": 100.09,
       "remaining": 0
     },
     "nhrck": {
@@ -133,9 +133,9 @@
     },
     "acr": {
       "label": "국민권익위원회 결정",
-      "current": 685,
-      "listed": 685,
-      "official_catalog": 685,
+      "current": 697,
+      "listed": 697,
+      "official_catalog": 697,
       "status": "collecting",
       "coverage_pct": 100.0,
       "remaining": 0
@@ -169,11 +169,11 @@
     },
     "admrul": {
       "label": "행정규칙",
-      "current": 24695,
-      "listed": 24695,
-      "official_catalog": 24502,
+      "current": 24716,
+      "listed": 24716,
+      "official_catalog": 24508,
       "status": "collecting",
-      "coverage_pct": 100.79,
+      "coverage_pct": 100.85,
       "remaining": 0
     },
     "ordin": {
@@ -187,29 +187,29 @@
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 40220,
-      "listed": 40220,
-      "official_catalog": 40155,
+      "current": 41508,
+      "listed": 41508,
+      "official_catalog": 40143,
       "status": "collecting",
-      "coverage_pct": 100.16,
+      "coverage_pct": 103.4,
       "remaining": 0
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 85090,
-      "listed": 85090,
-      "official_catalog": 85151,
+      "current": 85096,
+      "listed": 85096,
+      "official_catalog": 85167,
       "status": "collecting",
-      "coverage_pct": 99.93,
-      "remaining": 61
+      "coverage_pct": 99.92,
+      "remaining": 71
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
       "current": 286096,
       "listed": 286096,
-      "official_catalog": 285852,
+      "official_catalog": 285873,
       "status": "collecting",
-      "coverage_pct": 100.09,
+      "coverage_pct": 100.08,
       "remaining": 0
     },
     "kmstSpecialDecc": {
