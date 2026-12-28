@@ -302,6 +302,7 @@
       const others = Object.entries(r.counts).filter(([k, n]) => k !== kind && n)
         .map(([k, n]) => `<a href="cases.html?t=${k}&q=${encodeURIComponent(S.q)}">${esc(L.TYPE[k])} ${fmtN(n)}건</a>`).join(' · ');
       S.found = { r, kind }; S.searching = false; S.rows = rows;
+      if (r.total) L.recordSearch(S.q);   // 마이페이지 '검색 기록'(이 브라우저에만)
       S.seenNote = [r.relaxed ? '일부 단어만 맞는 자료' : '전체 연도', others].filter(Boolean).join(' · ');
     } catch (e) {
       if (token !== S.searchToken) return;

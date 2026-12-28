@@ -1,0 +1,153 @@
+/* 렛츠로 전용 마이페이지 — 흰 바탕 · 굵은 제목 · 사진 · 주황은 핵심 표시와 버튼에만.
+   공용 lets-mypage.js/.css 를 쓰지 않고 렛츠로 화면 규격(pg · wrap · btn · st-h) 위에 얹는다. */
+
+#meBody { padding-bottom: 88px; }
+.me-wrap { max-width: var(--max); }
+
+/* ---------- 게스트 첫 안내 (사진 띠) ---------- */
+.me-guest.band { margin-top: 0; }
+.me-guest.band::before { background: linear-gradient(180deg, rgba(11, 12, 14, .36) 0%, rgba(11, 12, 14, .8) 46%, rgba(11, 12, 14, .95) 100%); }
+.me-guest.band .wrap { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 460px; padding-top: 120px; padding-bottom: 46px; }
+.me-guest .me-kicker { font-size: 15px; font-weight: 700; color: #ffc4ae; margin-bottom: 8px; }
+
+/* 화면 머리 숫자 — 숫자와 이름 사이 띄움 */
+#meCounts b { margin-right: 5px; }
+.me-guest h2 { font-size: clamp(29px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.045em; line-height: 1.18; text-wrap: balance; }
+.me-guest .me-lede { font-size: 17px; line-height: 1.62; color: rgba(255, 255, 255, .84); margin-top: 14px; max-width: 36em; }
+.me-guest-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.me-big { height: 54px; padding: 0 26px; font-size: 17px; font-weight: 800; border-radius: 12px; }
+.me-guest .btn.pri { background: var(--or); color: var(--on-or); }
+.me-guest .btn.pri:hover { background: #ff6a36; }
+.me-guest .btn.ghost { border-color: rgba(255, 255, 255, .6); color: #fff; }
+.me-guest .btn.ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .12); }
+
+/* 로그인하면 생기는 일 — 세 칸 안내 */
+.me-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; margin-top: 44px; }
+.me-why li { border-top: 1px solid var(--ink); padding: 16px 0 4px; min-width: 0; }
+.me-why b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; color: var(--ink); }
+.me-why li:first-child b { color: var(--or-t); }
+.me-why strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.02em; margin-top: 8px; }
+.me-why span { display: block; font-size: 15px; line-height: 1.55; color: var(--mute); margin-top: 4px; }
+
+/* ---------- 로그인 상태: 내 계정 머리 ---------- */
+.me-profile { padding-top: 44px; }
+.me-who { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.me-av { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg-page); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.me-whotx { flex: 1 1 220px; min-width: 0; }
+.me-kicker { font-size: 14px; font-weight: 700; color: var(--or-t); }
+.me-name { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; margin-top: 2px; overflow-wrap: anywhere; }
+.me-mail { font-size: 15.5px; color: var(--mute); margin-top: 4px; overflow-wrap: anywhere; }
+.me-who > .btn { flex: none; }
+
+.me-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.me-lb { font-size: 15px; font-weight: 700; color: var(--ink-2); margin-right: 4px; }
+.me-prov { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 16px; border-radius: 10px; font-size: 15px; font-weight: 700; line-height: 1.3; text-align: left; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+button.me-prov { border: 1.5px solid var(--ink); background: var(--bg-page); color: var(--ink); }
+button.me-prov:hover { background: var(--ink); color: var(--bg-page); }
+span.me-prov.on { background: var(--soft); color: var(--ink-2); }
+span.me-prov.on::before { content: "✓"; color: var(--or-t); font-weight: 800; }
+span.me-prov.off { background: transparent; color: var(--mute); border: 1px dashed var(--line-2); }
+
+/* 한눈에 — 숫자 네 칸 */
+.me-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); margin-top: 34px; }
+.me-stat { display: block; padding: 20px 16px 18px 0; min-width: 0; border-bottom: 1px solid var(--line); }
+.me-stat + .me-stat { padding-left: 20px; border-left: 1px solid var(--line); }
+.me-stat b { display: block; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.me-stat span { display: block; font-size: 15px; font-weight: 700; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
+.me-stat:hover b { color: var(--or-t); }
+
+/* ---------- 구역 공통 ---------- */
+.me-sec { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 12px); }
+.me-wrap > .me-sec:first-child,
+.me-wrap > .me-why + .me-sec { margin-top: 40px; }
+.me-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.me-h h2 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; }
+.me-n { color: var(--or-t); font-size: .66em; font-weight: 800; margin-left: 7px; vertical-align: 2px; font-variant-numeric: tabular-nums; }
+.me-link { font-size: 15px; font-weight: 700; color: var(--mute); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; flex: none; }
+.me-link:hover { color: var(--or-t); }
+.me-desc { font-size: 15.5px; color: var(--mute); line-height: 1.6; margin-bottom: 14px; max-width: 46em; }
+.me-subh { font-size: 17px; font-weight: 800; letter-spacing: -.02em; margin: 26px 0 4px; }
+
+/* 목록 한 줄 */
+.me-list { border-top: 1px solid var(--ink); }
+.me-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.me-tag { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; padding: 4px 8px; border-radius: 6px; background: var(--soft); color: var(--ink-2); font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.me-open { flex: 1 1 auto; min-width: 0; display: block; text-align: left; }
+.me-open b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.42; overflow-wrap: anywhere; }
+.me-open:hover b { color: var(--or-t); }
+.me-meta { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; line-height: 1.45; overflow-wrap: anywhere; }
+.me-row > .lauth-like { flex: none; }
+.me-x { flex: none; width: 34px; height: 34px; display: grid; place-items: center; color: var(--mute); }
+.me-x .ic { width: 18px; height: 18px; }
+.me-empty { border-top: 1px solid var(--line); padding: 20px 0 4px; color: var(--mute); font-size: 15.5px; line-height: 1.65; }
+.me-empty b { color: var(--ink-2); }
+.me-empty .more2 { margin-top: 8px; margin-right: 20px; font-size: 15.5px; }
+
+/* ---------- 설정 · 알림 · 계정 ---------- */
+.me-set { border-top: 1px solid var(--ink); }
+.me-setrow { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.me-slb { flex: 1 1 230px; min-width: 0; }
+.me-setrow b { display: block; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+.me-setrow small { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; line-height: 1.5; }
+
+.me-seg { display: inline-flex; padding: 4px; gap: 2px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg-page); max-width: 100%; }
+.me-seg button { min-height: 36px; padding: 0 15px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.me-seg button:hover { color: var(--ink); }
+.me-seg button[aria-checked="true"] { background: var(--ink); color: var(--bg-page); }
+
+.me-sw { flex: none; position: relative; width: 52px; height: 30px; border-radius: 999px; background: var(--line-2); transition: background .18s; }
+.me-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-page); box-shadow: 0 1px 3px rgba(0, 0, 0, .28); transition: transform .18s; }
+.me-sw[aria-checked="true"] { background: var(--ink); }
+.me-sw[aria-checked="true"]::after { transform: translateX(22px); }
+.me-sw:disabled { opacity: .5; }
+
+.me-arow { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.me-alb { flex: none; width: 108px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.me-avl { flex: 1 1 200px; min-width: 0; font-size: 15.5px; color: var(--ink); overflow-wrap: anywhere; line-height: 1.5; }
+.me-arow > .btn { flex: none; }
+.me-rename-in { flex: 1 1 200px; min-width: 0; height: 40px; font-size: 15px; font-weight: 600; }
+
+/* ---------- 761px 이하 ---------- */
+@media (max-width: 760px) {
+  #meBody { padding-bottom: 56px; }
+  .me-guest.band .wrap { min-height: 0; padding-top: 150px; padding-bottom: 30px; align-items: flex-start; }
+  .me-guest .me-lede { font-size: 15.5px; }
+  .me-big { height: 50px; padding: 0 18px; font-size: 16px; }
+  .me-why { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 30px; }
+  .me-why li { padding: 12px 0 14px; }
+  .me-why b { font-size: 26px; }
+  .me-why strong { font-size: 17px; margin-top: 2px; }
+  .me-profile { padding-top: 30px; }
+  .me-av { width: 60px; height: 60px; font-size: 24px; }
+  .me-who { gap: 14px; }
+  .me-who > .btn { margin-left: 74px; }
+  .me-stats { grid-template-columns: 1fr 1fr; margin-top: 26px; }
+  .me-stat { padding: 16px 12px 14px 0; }
+  .me-stat + .me-stat { padding-left: 0; border-left: 0; }
+  .me-stat:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+  .me-stat b { font-size: 30px; }
+  .me-stat span { font-size: 14px; }
+  .me-sec { margin-top: 40px; padding-top: 28px; }
+  .me-h h2 { font-size: 24px; }
+  .me-desc { font-size: 15px; }
+  .me-row { gap: 10px; padding: 13px 0; }
+  .me-tag { min-width: 42px; font-size: 12px; padding: 3px 6px; }
+  .me-open b { font-size: 16.5px; }
+  .me-meta { font-size: 13px; }
+  .me-x { display: none; }
+  .me-setrow { padding: 14px 0; }
+  .me-slb { flex: 1 1 100%; }
+  .me-alb { width: 100%; font-size: 14px; }
+  .me-avl { flex: 1 1 100%; }
+  .me-arow > .btn { margin-left: 0; }
+}
+
+@media (max-width: 360px) {
+  .me-seg button { padding: 0 11px; font-size: 14px; }
+  .me-prov { padding: 4px 12px; font-size: 14px; }
+  .me-big { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-sw, .me-sw::after { transition: none; }
+}

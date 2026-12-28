@@ -98,6 +98,8 @@
         if (at >= S.artShown) S.artShown = at + 20;
       }
       drawLaw();
+      // 마이페이지 '최근 본 법령'에 남긴다(이 브라우저에만)
+      L.recordRecentLaw({ id: S.law.id, name: S.law.name, count: S.law.count || (S.law.articles || []).length });
       if (S.artFocus) {
         const el = document.getElementById(`art-${S.artFocus}`);
         if (el) { el.scrollIntoView({ block: 'center' }); }
