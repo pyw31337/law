@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T16:52+09:00",
+  "updated": "2026-12-29T23:05+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -180,9 +180,9 @@
       "label": "자치법규",
       "current": 165080,
       "listed": 165080,
-      "official_catalog": 162841,
+      "official_catalog": 162883,
       "status": "collecting",
-      "coverage_pct": 101.37,
+      "coverage_pct": 101.35,
       "remaining": 0
     },
     "licbyl": {
@@ -196,12 +196,12 @@
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 85096,
-      "listed": 85096,
+      "current": 85167,
+      "listed": 85167,
       "official_catalog": 85167,
       "status": "collecting",
-      "coverage_pct": 99.92,
-      "remaining": 71
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
