@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS bills (
   law_proc_dt TEXT,
   law_proc_result TEXT,
   cmt_proc_result TEXT,
-  pass_gubun TEXT,
+  pass_gubun TEXT, vote_total INTEGER, vote_yes INTEGER, vote_no INTEGER, vote_abs INTEGER, member_tcnt INTEGER,
   prom_dt TEXT,
   prom_no TEXT,
   prom_law_name TEXT,
@@ -138,7 +138,7 @@ def db() -> sqlite3.Connection:
             _sh.copyfileobj(src, dst)
     conn = sqlite3.connect(DB_PATH, timeout=60)
     conn.execute("PRAGMA temp_store=MEMORY")
-    conn.executescript(DDL)
+    conn.executescript(DDL); [conn.execute(f"ALTER TABLE bills ADD COLUMN {c} INTEGER") for c in ("vote_total", "vote_yes", "vote_no", "vote_abs", "member_tcnt") if c not in {r[1] for r in conn.execute("PRAGMA table_info(bills)")}]
     return conn
 
 
@@ -172,7 +172,7 @@ ROW_MAP = {
     "PROC_RESULT_CD": "proc_result", "PROC_DT": "proc_dt", "LAW_SUBMIT_DT": "law_submit_dt",
     "LAW_PRESENT_DT": "law_present_dt", "LAW_PROC_DT": "law_proc_dt",
     "LAW_PROC_RESULT_CD": "law_proc_result", "CMT_PROC_RESULT_CD": "cmt_proc_result",
-    "PASS_GUBUN": "pass_gubun", "LINK_URL": "link",
+    "PASS_GUBUN": "pass_gubun", "LINK_URL": "link", "VOTE_TCNT": "vote_total", "YES_TCNT": "vote_yes", "NO_TCNT": "vote_no", "BLANK_TCNT": "vote_abs", "MEMBER_TCNT": "member_tcnt",
 }
 
 
@@ -180,21 +180,21 @@ def bill_tuple(row: dict, now: str) -> tuple:
     out = {}
     for src, dst in ROW_MAP.items():
         val = row.get(src)
-        out[dst] = int(val) if dst == "age" and str(val).isdigit() else clean(val)
+        out[dst] = int(val) if dst in ("age", "vote_total", "vote_yes", "vote_no", "vote_abs", "member_tcnt") and str(val).isdigit() else clean(val)
     out["bill_id"] = clean(row.get("BILL_ID"))
     if out.get("link", "").startswith("http://"):
         out["link"] = out["link"].replace("http://", "https://", 1)
     cols = ["bill_id", "bill_no", "age", "bill_name", "bill_kind", "proposer", "proposer_kind",
             "rst_proposer", "committee", "committee_dt", "committee_proc_dt", "propose_dt",
             "proc_result", "proc_dt", "law_submit_dt", "law_present_dt", "law_proc_dt",
-            "law_proc_result", "cmt_proc_result", "pass_gubun"]
+            "law_proc_result", "cmt_proc_result", "pass_gubun", "vote_total", "vote_yes", "vote_no", "vote_abs", "member_tcnt"]
     return tuple(out.get(c) for c in cols) + (out.get("link"), now)
 
 
 UPSERT = """INSERT INTO bills (bill_id,bill_no,age,bill_name,bill_kind,proposer,proposer_kind,rst_proposer,
 committee,committee_dt,committee_proc_dt,propose_dt,proc_result,proc_dt,law_submit_dt,law_present_dt,
-law_proc_dt,law_proc_result,cmt_proc_result,pass_gubun,link,fetched_at)
-VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+law_proc_dt,law_proc_result,cmt_proc_result,pass_gubun,vote_total,vote_yes,vote_no,vote_abs,member_tcnt,link,fetched_at)
+VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 ON CONFLICT(bill_id) DO UPDATE SET
  bill_no=excluded.bill_no, age=excluded.age, bill_name=excluded.bill_name, bill_kind=excluded.bill_kind,
  proposer=excluded.proposer, proposer_kind=excluded.proposer_kind, rst_proposer=excluded.rst_proposer,
@@ -203,7 +203,7 @@ ON CONFLICT(bill_id) DO UPDATE SET
  proc_result=excluded.proc_result, proc_dt=excluded.proc_dt, law_submit_dt=excluded.law_submit_dt,
  law_present_dt=excluded.law_present_dt, law_proc_dt=excluded.law_proc_dt,
  law_proc_result=excluded.law_proc_result, cmt_proc_result=excluded.cmt_proc_result,
- pass_gubun=excluded.pass_gubun, link=excluded.link, fetched_at=excluded.fetched_at"""
+ pass_gubun=excluded.pass_gubun, vote_total=COALESCE(excluded.vote_total, bills.vote_total), vote_yes=COALESCE(excluded.vote_yes, bills.vote_yes), vote_no=COALESCE(excluded.vote_no, bills.vote_no), vote_abs=COALESCE(excluded.vote_abs, bills.vote_abs), member_tcnt=COALESCE(excluded.member_tcnt, bills.member_tcnt), link=excluded.link, fetched_at=excluded.fetched_at"""
 
 
 # 대수별 의안번호 범위 (실측: AGE별 최신 의안번호까지. 10~17대는 4자리, 18대~는 5자리 일련번호)
@@ -703,7 +703,7 @@ def stage_export() -> dict:
                 "proposer": r["proposer"], "proposer_kind": r["proposer_kind"],
                 "committee": r["committee"], "committee_dt": r["committee_dt"],
                 "committee_proc_dt": r["committee_proc_dt"], "propose_dt": r["propose_dt"],
-                "proc_result": r["proc_result"], "proc_dt": r["proc_dt"], "prom_dt": r["prom_dt"],
+                "proc_result": r["proc_result"], "proc_dt": r["proc_dt"], "prom_dt": r["prom_dt"], "vote_total": r["vote_total"], "vote_yes": r["vote_yes"], "vote_no": r["vote_no"], "vote_abs": r["vote_abs"], "member_tcnt": r["member_tcnt"],
                 "prom_no": r["prom_no"], "prom_law": r["prom_law_name"], "government": r["government"],
                 "government_after": r["government_after"], "ministry": r["ministry"],
                 "minister": r["minister"], "minister_note": r["minister_note"], "status": r["status"],
