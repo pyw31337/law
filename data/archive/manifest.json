@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-28T07:49:45+09:00",
+ "generated_at": "2026-12-29T11:17:51+09:00",
  "totals": {
-  "prec": 176379,
+  "prec": 176382,
   "detc": 38795,
-  "expc": 9010,
+  "expc": 9030,
   "decc": 35449,
-  "bill": 1024,
+  "bill": 1084,
   "statutes": 116,
   "articles": 17154
  },
- "sum_lawgo": 259633,
+ "sum_lawgo": 259656,
  "years": {
   "prec": {
    "2016": 4931,
@@ -28,7 +28,7 @@
    "2013": 5127,
    "2012": 4983,
    "2011": 4586,
-   "2010": 4583,
+   "2010": 4586,
    "2009": 4730,
    "2008": 4445,
    "2007": 4777,
@@ -136,7 +136,7 @@
    "0000": 1698
   },
   "expc": {
-   "2026": 420,
+   "2026": 440,
    "2025": 406,
    "2024": 415,
    "2023": 484,
@@ -195,13 +195,13 @@
   }
  },
  "categories": {
-  "민사·부동산": 104435,
-  "행정·조세": 94459,
+  "민사·부동산": 104444,
+  "행정·조세": 94460,
   "헌법·선거": 28867,
   "형사·반부패": 11460,
   "노동·산업안전": 7954,
-  "복지·보건": 4435,
-  "교통·손해배상": 3291,
+  "복지·보건": 4436,
+  "교통·손해배상": 3303,
   "가사·상속": 2729,
   "IT·지식재산": 2003
  },
@@ -235,16 +235,16 @@
     "detc": 43,
     "expc": 74,
     "decc": 36,
-    "bill": 26
+    "bill": 27
    },
    "loose": {
     "prec": 1618,
     "detc": 45,
     "expc": 106,
     "decc": 65,
-    "bill": 26
+    "bill": 27
    },
-   "total": 1707
+   "total": 1708
   },
   {
    "id": "wages",
@@ -313,18 +313,18 @@
    "counts": {
     "prec": 11453,
     "detc": 152,
-    "expc": 329,
+    "expc": 330,
     "decc": 3357,
-    "bill": 9
+    "bill": 11
    },
    "loose": {
     "prec": 15727,
     "detc": 493,
-    "expc": 491,
+    "expc": 492,
     "decc": 6595,
-    "bill": 74
+    "bill": 77
    },
-   "total": 15300
+   "total": 15303
   },
   {
    "id": "contract-fraud",
@@ -455,16 +455,16 @@
     "detc": 21,
     "expc": 81,
     "decc": 73,
-    "bill": 7
+    "bill": 8
    },
    "loose": {
     "prec": 1110,
     "detc": 26,
     "expc": 108,
     "decc": 169,
-    "bill": 7
+    "bill": 8
    },
-   "total": 1138
+   "total": 1139
   },
   {
    "id": "noise",
@@ -495,16 +495,16 @@
     "detc": 54,
     "expc": 23,
     "decc": 10,
-    "bill": 3
+    "bill": 4
    },
    "loose": {
     "prec": 909,
     "detc": 54,
     "expc": 24,
     "decc": 21,
-    "bill": 3
+    "bill": 4
    },
-   "total": 853
+   "total": 854
   },
   {
    "id": "insurance",
@@ -515,16 +515,16 @@
     "detc": 23,
     "expc": 67,
     "decc": 100,
-    "bill": 38
+    "bill": 39
    },
    "loose": {
     "prec": 4366,
     "detc": 228,
     "expc": 137,
     "decc": 2780,
-    "bill": 65
+    "bill": 66
    },
-   "total": 1630
+   "total": 1631
   },
   {
    "id": "child-support",
@@ -615,16 +615,16 @@
     "detc": 1,
     "expc": 7,
     "decc": 8,
-    "bill": 2
+    "bill": 3
    },
    "loose": {
     "prec": 1166,
     "detc": 144,
     "expc": 11,
     "decc": 11,
-    "bill": 2
+    "bill": 3
    },
-   "total": 904
+   "total": 905
   },
   {
    "id": "criminal-procedure",
@@ -775,16 +775,16 @@
     "detc": 31,
     "expc": 61,
     "decc": 51,
-    "bill": 4
+    "bill": 5
    },
    "loose": {
     "prec": 153,
     "detc": 31,
     "expc": 61,
     "decc": 51,
-    "bill": 4
+    "bill": 5
    },
-   "total": 300
+   "total": 301
   },
   {
    "id": "admin-disposition",
@@ -829,7 +829,7 @@
  ],
  "cap": 600,
  "search": {
-  "total": 260657,
+  "total": 260740,
   "shards": 175,
   "index": "data/archive/search/index.json"
  },

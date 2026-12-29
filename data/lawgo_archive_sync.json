@@ -1,10 +1,10 @@
 {
   "schema": "letslaw.archive_sync.v2",
-  "updated_at": "2026-12-28T07:43:49+09:00",
+  "updated_at": "2026-12-29T11:08:01+09:00",
   "decisions_in_db": {
     "prec": 0,
     "detc": 38795,
-    "expc": 9010,
+    "expc": 9030,
     "decc": 35449
   },
   "decc": {
