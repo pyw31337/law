@@ -477,7 +477,7 @@ i.k-prison { background: var(--ink) !important; } i.k-suspended { background: va
 /* 법령 */
 .law-v { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 60px; align-items: start; }
 .law-v .law-list { position: sticky; top: calc(var(--header-h) + 16px); max-height: calc(100vh - var(--header-h) - 40px); overflow: auto; border: 0; border-radius: 0; background: none; padding: 0; }
-.law-v .law-list button { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 16px; font-weight: 600; }
+.law-v .law-list button { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line);  font-size: 16px; font-weight: 600; }
 .law-v .law-list [aria-selected="true"], .law-v .law-list .on { background: none; box-shadow: inset 0 -3px 0 var(--or); color: var(--ink); font-weight: 800; }
 .law-h h2 { font-size: clamp(32px, 4.4vw, 58px); font-weight: 800; letter-spacing: -.055em; line-height: 1.14; overflow-wrap: anywhere; }
 .law-h p { font-size: 16px; color: var(--mute); margin-top: 10px; } .law-h .up { color: var(--or-t); font-weight: 700; } .law-h .btn { margin-top: 16px; }
