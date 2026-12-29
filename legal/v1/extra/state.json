@@ -1,9 +1,9 @@
 {
  "nlrc": {
-  "listed": 46698,
-  "checked": 46698,
-  "with_text": 46622,
-  "official": 46701,
+  "listed": 46741,
+  "checked": 46741,
+  "with_text": 46665,
+  "official": 46746,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
@@ -27,7 +27,7 @@
   "listed": 4094,
   "checked": 4094,
   "with_text": 4034,
-  "official": 4094,
+  "official": 4095,
   "page": 43,
   "complete": "2026-12-22T14:17:39+09:00"
  },
@@ -96,10 +96,10 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24716,
-  "checked": 24716,
-  "with_text": 23844,
-  "official": 24508,
+  "listed": 24722,
+  "checked": 24722,
+  "with_text": 23850,
+  "official": 24505,
   "page": 247,
   "complete": "2026-12-22T15:21:03+09:00"
  },
@@ -112,59 +112,59 @@
   "complete": "2026-12-22T15:21:39+09:00"
  },
  "ttSpecialDecc": {
-  "listed": 142021,
-  "checked": 142021,
-  "with_text": 141960,
-  "official": 142012,
+  "listed": 142039,
+  "checked": 142039,
+  "with_text": 141978,
+  "official": 142030,
   "page": 1423,
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-29T06:27:46+09:00",
+  "at": "2026-12-29T13:37:35+09:00",
   "list": {
-   "nlrc": 0,
+   "nlrc": 43,
    "ftc": 0,
-   "ppc": 2,
+   "ppc": 0,
    "nhrck": 0,
    "iaciac": 0,
    "sfc": 0,
    "kcc": 0,
    "fsc": 0,
-   "acr": 12,
+   "acr": 0,
    "ecc": 0,
    "eiac": 0,
    "oclt": 0,
-   "licbyl": 1288,
-   "admbyl": 6,
-   "ordin": 0,
+   "licbyl": 0,
+   "admbyl": 0,
+   "ordin": 614,
    "ordinbyl": 0,
-   "admrul": 21,
+   "admrul": 6,
    "kmstSpecialDecc": 0,
-   "ttSpecialDecc": 0
+   "ttSpecialDecc": 18
   },
   "text": {
    "oclt": 0,
    "eiac": 0,
    "ecc": 0,
-   "acr": 12,
+   "acr": 0,
    "fsc": 0,
    "kcc": 0,
    "sfc": 0,
    "iaciac": 0,
    "nhrck": 0,
-   "ppc": 2,
+   "ppc": 0,
    "ftc": 0,
    "kmstSpecialDecc": 0,
-   "admrul": 21,
+   "admrul": 6,
    "licbyl": 0,
-   "nlrc": 0,
+   "nlrc": 43,
    "admbyl": 0,
-   "ttSpecialDecc": 0,
+   "ttSpecialDecc": 18,
    "ordin": 0,
    "ordinbyl": 0
   },
   "stopped": "",
-  "calls": 546
+  "calls": 197
  },
  "licbyl": {
   "official": 40143,
@@ -183,10 +183,10 @@
   "complete": "2026-12-22T14:28:39+09:00"
  },
  "ordin": {
-  "listed": 164466,
+  "listed": 165080,
   "checked": 0,
   "with_text": 0,
-  "official": 162787,
+  "official": 162841,
   "page": 1633,
   "complete": "2026-12-22T14:42:22+09:00"
  },
