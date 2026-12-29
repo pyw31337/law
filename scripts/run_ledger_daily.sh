@@ -9,7 +9,7 @@ python3 scripts/collect_laws_ledger.py list --ages 22,21 --budget "${BUDGET:-150
 python3 scripts/collect_laws_ledger.py prom --budget 600 --workers 24
 python3 scripts/collect_laws_ledger.py enrich
 python3 scripts/collect_statute_digests.py --limit 200 --workers 8 --budget 600
-python3 scripts/collect_laws_ledger.py join
+python3 scripts/collect_bill_votes.py --ages 22,21 && python3 scripts/collect_laws_ledger.py join
 python3 scripts/collect_laws_ledger.py export
 gzip -9 -c data/laws_ledger.db > data/laws_ledger.db.gz
 rm -f data/laws_ledger.db data/laws_ledger_state.json
