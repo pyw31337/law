@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T08:36+09:00",
+  "updated": "2026-12-29T13:44+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -61,12 +61,12 @@
     },
     "nlrc": {
       "label": "노동위원회 결정",
-      "current": 46698,
-      "listed": 46698,
-      "official_catalog": 46701,
+      "current": 46741,
+      "listed": 46741,
+      "official_catalog": 46746,
       "status": "collecting",
       "coverage_pct": 99.99,
-      "remaining": 3
+      "remaining": 5
     },
     "ftc": {
       "label": "공정거래위원회 결정",
@@ -90,10 +90,10 @@
       "label": "국가인권위원회 결정",
       "current": 4094,
       "listed": 4094,
-      "official_catalog": 4094,
+      "official_catalog": 4095,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 0
+      "coverage_pct": 99.98,
+      "remaining": 1
     },
     "iaciac": {
       "label": "산재재심사위원회 재결",
@@ -169,20 +169,20 @@
     },
     "admrul": {
       "label": "행정규칙",
-      "current": 24716,
-      "listed": 24716,
-      "official_catalog": 24508,
+      "current": 24722,
+      "listed": 24722,
+      "official_catalog": 24505,
       "status": "collecting",
-      "coverage_pct": 100.85,
+      "coverage_pct": 100.89,
       "remaining": 0
     },
     "ordin": {
       "label": "자치법규",
-      "current": 164466,
-      "listed": 164466,
-      "official_catalog": 162787,
+      "current": 165080,
+      "listed": 165080,
+      "official_catalog": 162841,
       "status": "collecting",
-      "coverage_pct": 101.03,
+      "coverage_pct": 101.37,
       "remaining": 0
     },
     "licbyl": {
@@ -223,9 +223,9 @@
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
-      "current": 142021,
-      "listed": 142021,
-      "official_catalog": 142012,
+      "current": 142039,
+      "listed": 142039,
+      "official_catalog": 142030,
       "status": "collecting",
       "coverage_pct": 100.01,
       "remaining": 0
