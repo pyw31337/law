@@ -30,6 +30,27 @@
     return out;
   }
 
+  /* 포털 뉴스 이미지 CDN(네이버 imgnews)은 미리 만들어 둔 폭(w300·w480·w640·w800·w1200)만 축소본으로 준다.
+     만들어 두지 않은 폭은 원본을 그대로 돌려주므로 아는 폭만 쓴다. 다른 도메인(연합·매경·다음 등)은 손대지 않는다.
+     축소본 URL 이 열리지 않으면 onerror 에서 원본으로 한 번 되돌린다. */
+  const NAVER_IMG = /^https:\/\/imgnews\.pstatic\.net\//;
+  function sized(url, w) {
+    if (!NAVER_IMG.test(url)) return null;
+    try { const u = new URL(url); u.searchParams.set('type', 'w' + w); return u.href; } catch (e) { return null; }
+  }
+  function fallbackToOriginal(img, original) {
+    img.addEventListener('error', () => {
+      if (img.src !== original) { img.removeAttribute('srcset'); img.src = original; }
+      else img.remove();
+    });
+  }
+  /* 슬라이드와 탭 썸네일에 같은 후보(480/800/1200)를 주어 브라우저가 고른 바로 그 한 장을 둘 다 쓴다(요청 1번). */
+  function setSrc(img, image) {
+    const s480 = sized(image, 480), s800 = sized(image, 800), s1200 = sized(image, 1200);
+    if (s480 && s800 && s1200) { img.srcset = `${s480} 480w, ${s800} 800w, ${s1200} 1200w`; img.sizes = '100vw'; img.src = s800; }
+    else img.src = image;
+  }
+
   function render(feed, concepts) {
     const slides = pick(feed.news?.items || [], concepts);
     if (slides.length < 2) return; /* 데이터가 모자라면 정적 히어로를 그대로 둔다 */
@@ -41,15 +62,18 @@
 
     slides.forEach((x, i) => {
       const img = document.createElement('img');
-      img.src = x.image; img.alt = ''; img.decoding = 'async';
+      img.alt = ''; img.decoding = 'async';
+      /* 큰 슬라이드: 휴대폰(390px×2배)은 w800, 넓은 화면은 w1200 — 480/800/1200 중 화면 폭에 맞는 것 하나만 받는다. */
+      setSrc(img, x.image);
       if (i) img.loading = 'lazy';
-      img.addEventListener('error', () => img.remove());
+      fallbackToOriginal(img, x.image);
       box.append(img);
       const tab = document.createElement('button');
       tab.type = 'button'; tab.className = 'hero-tab'; tab.setAttribute('role', 'tab');
       const thumb = document.createElement('img');
-      thumb.src = x.image; thumb.alt = ''; thumb.loading = 'lazy';
-      thumb.addEventListener('error', () => thumb.remove());
+      /* 탭 썸네일은 슬라이드와 같은 후보 URL 을 쓴다 — 따로 받지 않고 캐시된 한 장을 줄인다. */
+      setSrc(thumb, x.image); thumb.alt = ''; thumb.loading = 'lazy'; thumb.decoding = 'async';
+      fallbackToOriginal(thumb, x.image);
       const label = document.createElement('span');
       label.textContent = concepts[x.concept].name;
       tab.append(thumb, label);
