@@ -17,11 +17,13 @@
       if (!date.value) { $('#dlOut').innerHTML = '<p class="empty">날짜를 고르면 마감일이 나옵니다.</p>'; return; }
       const { due, raw, moved } = G.dueDate(date.value, d.n, d.unit);
       const left = Math.round((due - new Date(`${today()}T00:00:00Z`)) / 864e5);
-      const f = x => `${x.getUTCFullYear()}년 ${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일`;
+      /* 날짜 표기 — LDS §27 · docs/DATE_FORMAT.md : 2026.12.30 (수) */
+      const p2 = n => (n < 10 ? '0' : '') + n;
+      const f = x => `${x.getUTCFullYear()}.${p2(x.getUTCMonth() + 1)}.${p2(x.getUTCDate())} (${DAY[x.getUTCDay()]})`;
       $('#dlOut').innerHTML = `<p class="k">${esc(d.name)} 마감일</p>
-        <p class="due">${f(due)} <small>${DAY[due.getUTCDay()]}요일</small></p>
+        <p class="due">${f(due)}</p>
         <p class="left${left < 0 ? ' over' : ''}">${left > 0 ? `${L.fmtN(left)}일 남았습니다` : left === 0 ? '오늘이 마감일입니다' : `${L.fmtN(-left)}일 지났습니다`}</p>
-        <p class="note">${moved ? `${f(raw)}이 ${DAY[raw.getUTCDay()]}요일이라 다음 평일로 넘겼습니다. ` : ''}첫날은 세지 않았습니다. 공휴일은 반영하지 않았고, 사정에 따라 시작일이나 기한이 달라질 수 있으니 실제로는 며칠 앞서 내세요.</p>
+        <p class="note">${moved ? `${f(raw)}이 주말이라 다음 평일로 넘겼습니다. ` : ''}첫날은 세지 않았습니다. 공휴일은 반영하지 않았고, 사정에 따라 시작일이나 기한이 달라질 수 있으니 실제로는 며칠 앞서 내세요.</p>
         <div class="tk-act"><button type="button" class="btn line" data-law="${esc(d.law)}" data-art="${esc(d.art)}">${esc(d.law)} ${esc(d.art)}</button><a class="btn line" href="${G.topicUrl(d.topic)}">관련 상황 안내</a></div>`;
     };
     sel.addEventListener('change', () => { history.replaceState(null, '', `guide.html?d=${sel.value}`); draw(); });
