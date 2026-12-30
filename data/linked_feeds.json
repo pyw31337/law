@@ -1,322 +1,45 @@
 {
  "schema": "letslaw.linked_feeds.v1",
- "generated_at": "2026-12-29T11:33:30+09:00",
+ "generated_at": "2026-12-30T09:32:52+09:00",
  "news": {
   "label": "뉴스보드",
   "site": "https://pyw31337.github.io/news/",
-  "updated_at": "2026-12-29T07:39:40.312561+09:00",
+  "updated_at": "2026-12-30T09:01:58.261644+09:00",
   "source_files": 21,
   "pool_size": 462,
-  "count": 45,
+  "count": 52,
   "items": [
    {
-    "id": "news:i520c178e",
-    "date": "2026-12-29",
+    "id": "news:i551ab82a",
+    "date": "2026-12-30",
     "time": "",
-    "title": "전북대 ‘조희대 탄핵 규탄’ 95% 찬성…경상도에 “징하게 좋다”",
-    "summary": "전북대학교 학생들이 국회의 조희대 대법원장 탄핵소추안 가결을 규탄하는 결의안을 채택했다.",
-    "url": "https://n.news.naver.com/article/081/0003712927",
-    "press": "서울신문",
-    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/11/4bc44bf27a090f43.webp",
-    "section": "issue",
-    "score": 363.6,
-    "mentions": 46,
-    "entities": [
-     "전북대",
-     "경북대",
-     "조희대",
-     "강원"
-    ],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": [],
-    "people": [
-     "wd-Q18733656"
-    ]
-   },
-   {
-    "id": "news:i106db531",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "'재판관 회피' 없이 조희대 탄핵심판...오늘 첫 변론준비기일",
+    "title": "제주대 총학생회장 사상 첫 탄핵…출석 579명 중 441명 찬성",
     "summary": "",
-    "url": "https://n.news.naver.com/article/052/0002453160",
-    "press": "YTN",
-    "image": "https://imgnews.pstatic.net/image/origin/052/2026/12/29/2453160.jpg?type=w1200",
-    "section": "more",
-    "score": 222.4,
-    "mentions": 24,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:iac82e363",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "커지는 '曺탄핵 책임론'에…유보 접고 선 그은 김민석",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/079/0004224672",
-    "press": "노컷뉴스",
-    "image": "https://imgnews.pstatic.net/image/origin/079/2026/12/29/4224672.jpg?type=w1200",
-    "section": "more",
-    "score": 85.2,
-    "mentions": 17,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i87d09fdf",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "'전 연인 스토킹·폭행 혐의' 남경필 전 지사 장남 구속기소",
-    "summary": "전 연인을 폭행하고 스토킹한 혐의 등을 받는 남경필 전 경기도지사의 장남(35)이 구속기소됐다.",
-    "url": "https://www.yna.co.kr/view/AKR20261228147400061",
+    "url": "https://n.news.naver.com/article/001/0016526697",
     "press": "연합뉴스",
-    "image": "https://imgnews.pstatic.net/image/016/2026/12/28/0002742496_001_20261228190408968.jpg?type=w1200",
-    "section": "issue",
-    "score": 54.5,
-    "mentions": 8,
-    "entities": [
-     "남경필",
-     "스토킹",
-     "경기지사"
-    ],
+    "image": "https://imgnews.pstatic.net/image/origin/001/2026/12/30/16526697.jpg?type=w1200",
+    "section": "more",
+    "score": 102.5,
+    "mentions": 19,
+    "entities": [],
     "concepts": [
-     "indictment",
-     "arrest"
+     "impeachment"
     ],
-    "topics": [
-     "assault",
-     "stalking"
-    ],
-    "related": [
-     "prec:626259",
-     "prec:630285",
-     "prec:626215",
-     "prec:625907"
-    ],
-    "people": [
-     "wd-Q12589755"
-    ]
+    "topics": [],
+    "related": []
    },
    {
-    "id": "news:icd99c5fe",
-    "date": "2026-12-29",
+    "id": "news:i2a966894",
+    "date": "2026-12-30",
     "time": "",
-    "title": "\"탄핵 먼저하고 설득은 나중?\" 민주당의 폐부를 찌른 대학생들... 국회 찾아 자성 촉구",
+    "title": "헌재, 국회에 ‘탄핵 소추 사유 6개’ 보완 요구…조희대엔 ‘계엄 당일 회의 목적’ 요구",
     "summary": "",
-    "url": "https://n.news.naver.com/article/469/0000974147",
-    "press": "한국일보",
-    "image": "https://imgnews.pstatic.net/image/origin/469/2026/12/29/974147.jpg?type=w1200",
+    "url": "https://n.news.naver.com/article/056/0012322241",
+    "press": "KBS",
+    "image": "https://imgnews.pstatic.net/image/origin/056/2026/12/29/12322241.jpg?type=w1200",
     "section": "more",
-    "score": 49.8,
+    "score": 79.4,
     "mentions": 14,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:ied00b514",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "조선대·목포대·광주교대, 탄핵 규탄 총회 잇따라",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/025/0003575669",
-    "press": "중앙일보",
-    "image": "https://imgnews.pstatic.net/image/origin/025/2026/12/28/3575669.jpg?type=w1200",
-    "section": "more",
-    "score": 49.5,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i68b1def0",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "중고생까지 조희대 탄핵 반대 집회… 언론, 대통령 침묵 비판",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/006/0000139490",
-    "press": "미디어오늘",
-    "image": "https://t1.daumcdn.net/news/202612/29/mediatoday/20261229000811873npza.jpg",
-    "section": "more",
-    "score": 34.7,
-    "mentions": 9,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i97ef3b0e",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "충북 대학생 넘어 고교생까지…“조희대 탄핵 반대” 확산",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/031/0001087613",
-    "press": "아이뉴스24",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/27/PYH2026122703400001300_P2.jpg",
-    "section": "more",
-    "score": 32.8,
-    "mentions": 8,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i6f858eae",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "카이스트, 15년 만에 학생총회…94.2% 찬성으로 대법원장 탄핵 규탄 결의안 가결",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/437/0000527754",
-    "press": "JTBC",
-    "image": "https://imgnews.pstatic.net/image/origin/437/2026/12/28/527754.jpg?type=w1200",
-    "section": "more",
-    "score": 31.3,
-    "mentions": 7,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i48a1d30f",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "KAIST 15년 만의 학생총회…대법원장 탄핵소추 규탄안 가결",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/656/0000196844",
-    "press": "대전일보",
-    "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/28/AKR20261228087900063_01_i_P2.jpg",
-    "section": "more",
-    "score": 30.8,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:id1e32476",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "영남대 학생총회 99%로 대법원장 탄핵 소추 규탄 결의안 통과",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/657/0000059139",
-    "press": "대구MBC",
-    "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/28/AKR20261228159300053_01_i_P2.jpg",
-    "section": "more",
-    "score": 24.7,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:ia1feb379",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "김민석 친형, 대학가 탄핵 반대 '배후설' 제기…재계 총수까지 거론",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/015/0005370313",
-    "press": "한국경제",
-    "image": "https://imgnews.pstatic.net/image/origin/015/2026/12/28/5370313.jpg?type=w1200",
-    "section": "more",
-    "score": 24.4,
-    "mentions": 6,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:i36ea6c09",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "주병기 \"과징금 비상식적으로 낮아\"…내년 기업 제재 강화 예고",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/448/0000660185",
-    "press": "TV조선",
-    "image": "https://imgnews.pstatic.net/image/origin/448/2026/12/28/660185.jpg?type=w1200",
-    "section": "more",
-    "score": 23.7,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "penalty-surcharge"
-    ],
-    "topics": [],
-    "related": [
-     "expc:344345"
-    ]
-   },
-   {
-    "id": "news:i790b26e4",
-    "date": "2026-12-29",
-    "time": "",
-    "title": "선관위 특검, 직원 2명 구속영장 청구…‘보안 부실 은폐’ 혐의",
-    "summary": "",
-    "url": "https://n.news.naver.com/article/025/0003575645",
-    "press": "중앙일보",
-    "image": "https://imgnews.pstatic.net/image/origin/025/2026/12/28/3575645.jpg?type=w1200",
-    "section": "more",
-    "score": 18.2,
-    "mentions": 5,
-    "entities": [],
-    "concepts": [
-     "arrest"
-    ],
-    "topics": [],
-    "related": [
-     "prec:626259",
-     "prec:630285",
-     "prec:626215"
-    ]
-   },
-   {
-    "id": "news:헌재조희대탄핵재판관회피없이진행키로",
-    "date": "2026-12-29",
-    "time": "2026-12-28T23:21:00+09:00",
-    "title": "헌재, ‘조희대 탄핵’ 재판관 회피없이 진행키로",
-    "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBjNlNBZGJlYXgzdGp4RGNxSWJDNFJhaE1RRzJsQXJlbWNHdkpPVDBxRDJid0xQTk93NmJlMEMtV1NNS01uU2NkaF9KRG9BRkNfaVh0RVZzb0x4cW1GT0JldjN2eHNGaFpoZzhWeXo1d0R0dw?oc=5",
-    "press": "한겨레",
-    "image": "https://imgnews.pstatic.net/image/origin/052/2026/12/29/2453160.jpg?type=w1200",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 5,
     "entities": [],
     "concepts": [
      "impeachment",
@@ -331,17 +54,17 @@
     ]
    },
    {
-    "id": "news:카이스트15년만에학생총회탄핵규탄9",
-    "date": "2026-12-29",
-    "time": "2026-12-28T22:42:04+09:00",
-    "title": "카이스트, 15년만에 학생총회... ‘탄핵 규탄’ 94% 찬성 가결",
+    "id": "news:i7c2a999c",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "명지대·홍익대도 '曺 탄핵 규탄' 가결…대학가 확산 계속",
     "summary": "",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUHltcmZNVHlOcS0yV3hURkQtRWpBMWR3Zm9qRFRjVklpUzBmY2R5cVZ1b2VLOEt3bFN2Q1pBQVFrRjR2R3hCMllxQUszOWFLcEVseE5lT0FuUlpPbHF5ZU5STGdzRFlQN0RFZlZrWkIzWi1jR2xlSHBpcEcwN1RPZTdGTm4tZw?oc=5",
-    "press": "조선일보",
-    "image": "https://imgnews.pstatic.net/image/origin/437/2026/12/28/527754.jpg?type=w1200",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 5,
+    "url": "https://n.news.naver.com/article/079/0004225045",
+    "press": "노컷뉴스",
+    "image": "https://imgnews.pstatic.net/image/origin/079/2026/12/29/4225045.jpg?type=w1200",
+    "section": "more",
+    "score": 70.7,
+    "mentions": 10,
     "entities": [],
     "concepts": [
      "impeachment"
@@ -350,17 +73,76 @@
     "related": []
    },
    {
-    "id": "news:반려견국립공원동반입장일단중단탐방로",
-    "date": "2026-12-29",
+    "id": "news:if6d2646f",
+    "date": "2026-12-30",
     "time": "",
-    "title": "[단독] 반려견 국립공원 동반입장 일단 중단… 탐방로 빼고 야영장 등만 허용하나",
+    "title": "탄핵 앞장서면 '공천 가점'·반대하면 '징계'… 김민석의 정면돌파",
     "summary": "",
-    "url": "https://v.daum.net/v/20261229070132130",
+    "url": "https://n.news.naver.com/article/469/0000974388",
     "press": "한국일보",
-    "image": "https://t1.daumcdn.net/news/202612/29/hankooki/20261229070133936oeoj.jpg",
-    "section": "주요",
-    "score": 0.0,
-    "mentions": 1,
+    "image": "https://imgnews.pstatic.net/image/origin/469/2026/12/30/974388.jpg?type=w1200",
+    "section": "more",
+    "score": 60.6,
+    "mentions": 12,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [
+     "dismissal"
+    ],
+    "related": []
+   },
+   {
+    "id": "news:i387cd8d4",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "충남대 23년만의 학생총회서 '대법원장 탄핵소추 규탄' 결의…95.4% 찬성",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/656/0000196984",
+    "press": "대전일보",
+    "image": "https://imgnews.pstatic.net/image/origin/656/2026/12/30/196984.jpg?type=w1200",
+    "section": "more",
+    "score": 52.3,
+    "mentions": 11,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i7dba9c74",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "계명대도 대법원장 탄핵 규탄 결의안 가결…‘반대 1표’",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/020/0003773264",
+    "press": "동아일보",
+    "image": "https://imgnews.pstatic.net/image/origin/020/2026/12/29/3773264.jpg?type=w1200",
+    "section": "more",
+    "score": 45.9,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i5a7d9650",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "다리 사이에 휴대폰 숨기고 커닝… 연세대 편입학 시험서 AI 쓰던 20대 구속영장",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/082/0001414082",
+    "press": "부산일보",
+    "image": "https://imgnews.pstatic.net/image/origin/082/2026/12/30/1414082.jpg?type=w1200",
+    "section": "more",
+    "score": 42.7,
+    "mentions": 9,
     "entities": [],
     "concepts": [
      "arrest"
@@ -373,61 +155,439 @@
     ]
    },
    {
-    "id": "news:조희대탄핵철회가사실상불가능한까닭",
+    "id": "news:id57941f4",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "임종석, “단추 잘못 꿰어졌으면 풀어야”...조희대 탄핵 재고 촉구",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/666/0000138622",
+    "press": "경기일보",
+    "image": "https://imgnews.pstatic.net/image/origin/666/2026/12/29/138622.jpg?type=w1200",
+    "section": "more",
+    "score": 29.7,
+    "mentions": 8,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ia6fa1743",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "계절노동자 담당 공무원 캄보디아서 구속, 도대체 무슨 일이?",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/002/0002472601",
+    "press": "프레시안",
+    "image": "https://imgnews.pstatic.net/image/origin/002/2026/12/30/2472601.jpg?type=w1200",
+    "section": "more",
+    "score": 23.0,
+    "mentions": 7,
+    "entities": [],
+    "concepts": [
+     "arrest"
+    ],
+    "topics": [],
+    "related": [
+     "prec:626259",
+     "prec:630285",
+     "prec:626215"
+    ]
+   },
+   {
+    "id": "news:i1c8c2a5f",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "충남대·울산대·울산과기원·계명대서 '대법원장 탄핵소추 규탄' 결의",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/214/0001545198",
+    "press": "MBC",
+    "image": "https://imgnews.pstatic.net/image/origin/214/2026/12/29/1545198.jpg?type=w1200",
+    "section": "more",
+    "score": 18.8,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i2935a5e5",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "국회 찾은 고등학생들 \"조희대 탄핵 반대…정치보복 중단하라\"",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/660/0000124709",
+    "press": "kbc광주방송",
+    "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/29/AKR20261229173600530_01_i_P2.jpg",
+    "section": "more",
+    "score": 16.9,
+    "mentions": 4,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i549dbc84",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "\"탄핵 반대 집회 나가는 학생 파악해달라\"…교사 단톡방서 '색출' 논란",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/088/0001048350",
+    "press": "매일신문",
+    "image": "https://imgnews.pstatic.net/image/origin/088/2026/12/29/1048350.jpg?type=w1200",
+    "section": "more",
+    "score": 15.7,
+    "mentions": 4,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i85b711f0",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "'조석래 사망' 경찰 수사, 동력 잃나…영장심의위 \"청구 부적정\" 결론",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/586/0000145318",
+    "press": "시사저널",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/29/PYH2026122907090001300_P2.jpg",
+    "section": "more",
+    "score": 15.6,
+    "mentions": 4,
+    "entities": [],
+    "concepts": [
+     "arrest"
+    ],
+    "topics": [],
+    "related": [
+     "prec:626259",
+     "prec:630285",
+     "prec:626215"
+    ]
+   },
+   {
+    "id": "news:i7f21d740",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "‘홈플러스 사태’ 1년 8개월 수사 마무리... MBK 김병주 회장만 빼고 경영진 7명 기소",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/023/0004018152",
+    "press": "조선일보",
+    "image": "https://imgnews.pstatic.net/image/origin/023/2026/12/29/4018152.jpg?type=w1200",
+    "section": "more",
+    "score": 14.2,
+    "mentions": 3,
+    "entities": [],
+    "concepts": [
+     "indictment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:625907",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ]
+   },
+   {
+    "id": "news:ic24edc71",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "가천대·한양대 ERICA 학생들, 조희대 탄핵 규탄 결의안 채택[초유의 대법원장 탄핵]",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/014/0005626386",
+    "press": "파이낸셜뉴스",
+    "image": "https://imgnews.pstatic.net/image/origin/014/2026/12/30/5626386.jpg?type=w1200",
+    "section": "more",
+    "score": 13.7,
+    "mentions": 4,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:ie673effc",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "“악귀 없애려면 소녀 죽여야”…성북구 15세 소녀 살해범 전 연인 송치",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/666/0000138740",
+    "press": "경기일보",
+    "image": "https://pimg.mk.co.kr/news/cms/202612/29/rcv.NEWS1.NEWS1.20261118.2026-11-18T094128_1008219436_SOCIETY_I_R.jpg",
+    "section": "more",
+    "score": 13.5,
+    "mentions": 4,
+    "entities": [],
+    "concepts": [
+     "homicide"
+    ],
+    "topics": [],
+    "related": [
+     "prec:625891"
+    ]
+   },
+   {
+    "id": "news:i89608e9e",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "'구속영장 기각률 88%' 선관위 특검…노태악에 총력전",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/079/0004225054",
+    "press": "노컷뉴스",
+    "image": "https://imgnews.pstatic.net/image/origin/079/2026/12/30/4225054.jpg?type=w1200",
+    "section": "more",
+    "score": 11.8,
+    "mentions": 3,
+    "entities": [],
+    "concepts": [
+     "arrest"
+    ],
+    "topics": [],
+    "related": [
+     "prec:626259",
+     "prec:630285",
+     "prec:626215"
+    ]
+   },
+   {
+    "id": "news:홍익대명지대인문캠이어국민대도조희대",
+    "date": "2026-12-30",
+    "time": "2026-12-30T06:58:41+09:00",
+    "title": "홍익대·명지대 인문캠 이어 국민대도 '조희대 탄핵 규탄' 결의(종합)",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261229183551004",
+    "press": "연합뉴스",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/29/PYH2026122918850001300_P2.jpg",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:성북구10대살인범아들고가시계절도혐",
+    "date": "2026-12-30",
+    "time": "2026-12-29T19:01:50+09:00",
+    "title": "'성북구 10대 살인범' 아들, 고가 시계 절도 혐의 무죄",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE11MmRzNnV6TlZqOThiem1RQWNrcWlkQjdzdUlVWGJlZThwb0xjRjhjNTRvdHAwaHB5Rzk2T3ZwTzA4aGFQVENlVjVfTHdWMmxrT281WG5HZDVBZDhZeDNGNzRfVUVZSkMtNmZrdF9lOEV1Z0VyT256RtIBeEFVX3lxTFB5LTVWWUFpUzhDQUZHanJpTzhCVW9hMXN2QjZOX2ZyTnZzNjVsUlBobXVqbHNjcTdQdk9ReWc1c3VsbDU5Mi1DZ1ZEczBNbm1UdjZyVy1WTjZLMkZDbWJvTXN2R0RmREZfRlBkMnBCRXFUZ2RPR1pkNA?oc=5",
+    "press": "MBC 뉴스",
+    "image": "https://newsboard-sync.pyw213.workers.dev/m/img/story/97/97542f3c1ebfa4b4134c1dd6d7e9ac90e7dda411daf9039c3b8e19d56dd77e3d.webp",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "homicide"
+    ],
+    "topics": [],
+    "related": [
+     "prec:625891"
+    ]
+   },
+   {
+    "id": "news:충남대954%찬성으로대법원장탄핵규",
+    "date": "2026-12-30",
+    "time": "2026-12-29T23:43:00+09:00",
+    "title": "충남대 95.4% 찬성으로 대법원장 탄핵 규탄… 충북대도 총회 소집",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYnhaVDR6MWFHYmFfYVhQRzRTbWpiVjU0UW9PTlFheUxaUEQ0MTcxV1ZMb0lpUzcyQVBkUDdVWU1uZkNFdUowZzV4VWZvNXFtdE9fTmt1NmpyemVTYjFiLS1HZ3NFZDdsZTRSdUptSlpXTXpfME9uNEdzbi1qTDd5eUxlMXVyUQ?oc=5",
+    "press": "조선일보",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/30/PYH2026123000060006400_P2.jpg",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:강원대강릉캠소집33시간만에학생총회",
+    "date": "2026-12-30",
+    "time": "2026-12-30T06:12:46+09:00",
+    "title": "강원대 강릉캠, 소집 33시간 만에 학생총회…탄핵소추 규탄 결의",
+    "summary": "",
+    "url": "https://www.yna.co.kr/view/AKR20261230009100062",
+    "press": "연합뉴스",
+    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/28/PYH2026122809060006200_P2.jpg",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 1,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:i58d32c25",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "179명 숨진 제주항공 참사, 기소 0명…이재명 대통령 “철저히 규명”",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/310/0000143069",
+    "press": "여성신문",
+    "image": "",
+    "section": "more",
+    "score": 21.3,
+    "mentions": 6,
+    "entities": [],
+    "concepts": [
+     "indictment"
+    ],
+    "topics": [],
+    "related": [
+     "prec:625907",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ]
+   },
+   {
+    "id": "news:i5577a844",
+    "date": "2026-12-30",
+    "time": "",
+    "title": "가족이 마련한 생일 파티서 참극…'술 그만 마시라'는 아내 살해한 60대 구속",
+    "summary": "",
+    "url": "https://n.news.naver.com/article/660/0000124662",
+    "press": "kbc광주방송",
+    "image": "",
+    "section": "more",
+    "score": 20.7,
+    "mentions": 3,
+    "entities": [],
+    "concepts": [
+     "arrest",
+     "homicide"
+    ],
+    "topics": [],
+    "related": [
+     "prec:626259",
+     "prec:625891",
+     "prec:630285",
+     "prec:626215"
+    ]
+   },
+   {
+    "id": "news:탄핵심판1회초소추권남용vs사법권일",
+    "date": "2026-12-30",
+    "time": "2026-12-30T00:44:00+09:00",
+    "title": "탄핵심판 1회초 ‘소추권 남용’ vs ‘사법권 일탈’…‘대법관 격려금’ 공방에 고성",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oVTZMclkwM0c3d1J5N0lLVzdESDZicGtfV3FFOEpaOGFiRlJGc1YtdTlIN2xldnRQTDVhZzBMcE5XUzVVZjhFNE5ET29jeFFBaExZYzhrRDN4UXJ5TmVpT0h1X0dxQU1CYTJnVlllYUxaZw?oc=5",
+    "press": "한겨레",
+    "image": "",
+    "section": "주요",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "impeachment"
+    ],
+    "topics": [],
+    "related": []
+   },
+   {
+    "id": "news:헌재이재명사건검토누가지시했나조희대",
+    "date": "2026-12-30",
+    "time": "2026-12-29T21:04:00+09:00",
+    "title": "헌재 “이재명 사건 검토 누가 지시했나”…조희대 측 “답변 불가”",
+    "summary": "",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9MczJpWF9udjZ3OXZvZm1KWElLejZlYzlnSHlxelI2bHZlamZOZ21ySldrTS01NnFVRUotakplMVJaaWY0TzBMeTJDekRxX0tSWGgteGczaC1WUdIBX0FVX3lxTE12QktVTndlQ3dLajdCSC1kOWVYYklFX21FZ2xxZHJYWFhUdXRWcDV3UDNBLTd6WGlpWWZKaENfcDFvS05FX3h5RzZvaldQbFlja1kxSnY1R3ByX1Z6ajZF?oc=5",
+    "press": "경향신문",
+    "image": "",
+    "section": "정치",
+    "score": 0.0,
+    "mentions": 5,
+    "entities": [],
+    "concepts": [
+     "constitutional"
+    ],
+    "topics": [],
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ]
+   },
+   {
+    "id": "news:i03c88fa4",
     "date": "2026-12-29",
     "time": "",
-    "title": "조희대 '탄핵 철회'가 사실상 불가능한 까닭",
-    "summary": "",
-    "url": "https://v.daum.net/v/20261229072237512",
-    "press": "오마이뉴스",
-    "image": "https://t1.daumcdn.net/news/202612/29/ohmynews/20261229072239450tkza.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
+    "title": "헌재 \"조희대 탄핵 사유 보완\", 양측은 팽팽…추가 기일 1월 12일",
+    "summary": "조희대 대법원장 탄핵심판의 첫 변론준비기일이 오늘(29일) 헌법재판소에서 열렸습니다.",
+    "url": "https://n.news.naver.com/article/437/0000527888",
+    "press": "JTBC",
+    "image": "https://imgnews.pstatic.net/image/437/2026/12/29/0000527888_001_20261229173107209.jpg?type=w1200",
+    "section": "issue",
+    "score": 308.5,
+    "mentions": 33,
+    "entities": [
+     "조희대",
+     "한덕수"
+    ],
     "concepts": [
-     "impeachment"
+     "impeachment",
+     "constitutional"
     ],
     "topics": [],
-    "related": []
+    "related": [
+     "detc:209461",
+     "detc:209459",
+     "detc:209397",
+     "detc:209377"
+    ],
+    "people": [
+     "wd-Q18733656",
+     "wd-Q356666"
+    ]
    },
    {
-    "id": "news:광주교대학생총회조희대탄핵소추규탄결",
+    "id": "news:i3ed1d619",
     "date": "2026-12-29",
-    "time": "2026-12-29T00:17:54+09:00",
-    "title": "광주교대 학생총회 '조희대 탄핵소추 규탄' 결의…찬성률 93.2％",
-    "summary": "",
-    "url": "https://www.yna.co.kr/view/AKR20261229000600054",
-    "press": "연합뉴스",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/28/PYH2026122818000005400_P2.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
+    "time": "",
+    "title": "'신생아 학대 혐의' 현직 경찰관 부부 송치",
+    "summary": "자신의 아이를 학대해 골절에 이르게 한 부부가 공소청에 넘겨졌습니다.",
+    "url": "https://v.daum.net/v/20261229230233786",
+    "press": "연합뉴스TV",
+    "image": "https://imgnews.pstatic.net/image/659/2026/12/29/0000049992_001_20261229175106804.jpg?type=w1200",
+    "section": "issue",
+    "score": 76.4,
+    "mentions": 10,
     "entities": [],
     "concepts": [
-     "impeachment"
+     "indictment"
     ],
     "topics": [],
-    "related": []
-   },
-   {
-    "id": "news:인천대학생총회대법원장탄핵소추규탄결",
-    "date": "2026-12-29",
-    "time": "2026-12-28T23:09:11+09:00",
-    "title": "인천대 학생총회 '대법원장 탄핵소추 규탄' 결의…찬성 94.5%(종합)",
-    "summary": "",
-    "url": "https://www.yna.co.kr/view/AKR20261228164551065",
-    "press": "연합뉴스",
-    "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/28/PYH2026122818080006500_P2.jpg",
-    "section": "정치",
-    "score": 0.0,
-    "mentions": 1,
-    "entities": [],
-    "concepts": [
-     "impeachment"
-    ],
-    "topics": [],
-    "related": []
+    "related": [
+     "prec:625907",
+     "detc:209433",
+     "detc:209435",
+     "detc:209443"
+    ]
    },
    {
     "id": "news:i0840e136",
@@ -1153,7 +1313,7 @@
   "label": "렛츠피플",
   "site": "https://pyw31337.github.io/people/",
   "source": "https://raw.githubusercontent.com/pyw31337/people/main/data/qid_labels.json",
-  "count": 9,
+  "count": 10,
   "items": [
    {
     "id": "wd-Q18733656",
@@ -1164,7 +1324,7 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q18733656",
     "news": [
-     "news:i520c178e",
+     "news:i03c88fa4",
      "news:i0840e136",
      "news:i4d6276e7",
      "news:i2fdac1b2",
@@ -1204,6 +1364,22 @@
     ]
    },
    {
+    "id": "wd-Q356666",
+    "name": "한덕수",
+    "role": "외교관, 정치인",
+    "org": "",
+    "category": "정치·행정",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Prime_Minister_of_South_Korea_HAN_Duck-soo_20240516.jpg?width=320",
+    "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q356666",
+    "news": [
+     "news:i03c88fa4"
+    ],
+    "concepts": [
+     "impeachment",
+     "constitutional"
+    ]
+   },
+   {
     "id": "wd-Q12589755",
     "name": "남경필",
     "role": "정치인",
@@ -1212,7 +1388,6 @@
     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nam_Kyung-pil_at_18th_Puchon_International_Fantastic_Film_Festival%2C_July_17%2C_2014.jpg?width=320",
     "profile_url": "https://pyw31337.github.io/people/person.html?id=wd-Q12589755",
     "news": [
-     "news:i87d09fdf",
      "news:ibfab473b"
     ],
     "concepts": [
@@ -1911,7 +2086,7 @@
    "detc": 1,
    "expc": 2,
    "bill": 6,
-   "news": 0
+   "news": 1
   },
   "phishing": {
    "prec": 0,
@@ -1925,7 +2100,7 @@
    "detc": 0,
    "expc": 0,
    "bill": 0,
-   "news": 3
+   "news": 2
   },
   "commercial-lease": {
    "prec": 3,
@@ -1967,7 +2142,7 @@
    "detc": 0,
    "expc": 0,
    "bill": 6,
-   "news": 2
+   "news": 1
   },
   "domestic-violence": {
    "prec": 0,
