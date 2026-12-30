@@ -1072,8 +1072,14 @@ window.LAW = (() => {
     return `<button class="lds-i${cls ? ' ' + cls : ''}" type="button" aria-label="${esc(label)}" aria-expanded="false" data-tip="${esc(text)}">${ic('info')}</button>`;
   }
 
+  /* 화면에 내보낼 값인가 — 결측 표기와 '소관부처 확인 불가'·'범위 밖 — 확인 불가' 같은 안내성 결측 문구는
+     값이 아니라 "확인하지 못했다"는 설명이므로 그 슬롯을 숨긴다(렛츠 데이터 표시 표준 §1 결측 숨김). 원본은 그대로 둔다. */
+  const MISSING_EXACT = new Set(['', '-', '–', '—', '−', '없음', '미상', '미확인', '정보없음', '정보 없음', 'n/a', 'na', 'null', 'undefined', 'none', '알 수 없음', 'unknown', '확인 불가', '확인 필요', '?']);
+  const MISSING_TAIL = /(?:확인\s*불가|확인\s*필요|범위\s*밖|미확인|미상|알\s*수\s*없음)\s*$/;
+  function hasText(v) { const s = String(v == null ? '' : v).trim(); return !!s && !MISSING_EXACT.has(s.toLowerCase()) && !MISSING_TAIL.test(s); }
+
   return {
-    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, pic, catPic, leadHTML, bigDate, EXTRA, yearList, TYPE, TYPE_SHORT, TYPE_IC,
+    $, $$, esc, ic, tip, fmtN, sampleGuard, dotDate, relTime, json, safeUrl, itemUrl, pic, catPic, leadHTML, bigDate, EXTRA, yearList, TYPE, TYPE_SHORT, TYPE_IC, hasText,
     mountChrome, openModal, closeModal, openItem, itemBody, toItem, rowHTML, openSearch, closeSearch, caseDetailHTML, linkCasePeople,
     showFreshness, inlineSoloTips, syncMobileFilterSheets,
     loadSearchIndex, searchAll, boot, reduced, cleanCaseTitle, shortCaseTitle,

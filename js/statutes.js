@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, tip, fmtN, dotDate, json } = L;
+  const { $, esc, ic, tip, fmtN, dotDate, json, hasText } = L;
 
   const S = {
     manifest: null, statutes: [], law: null, lawId: '', laws: {}, artShown: 20, lawShown: 14, lawKind: '', artQ: '', cites: null, lawCat: '',
@@ -71,7 +71,7 @@
     const am = (S.cites && S.cites.laws[law.id] || {}).a || {};
     const top = q ? [] : Object.entries(am).map(([k, n]) => [law.articles.find(a => artKey(a[0]) === k), k, n]).filter(x => x[0] && x[2] > 4).sort((x, y) => y[2] - x[2]).slice(0, 5);
     $('#lawBody').innerHTML = `
-      <div class="law-h"><h2>${esc(law.name)}</h2><p>${esc(law.type || '법률')}${law.ministry ? ` · ${esc(law.ministry)}` : ''} · ${esc(law.enforced ? dotDate(law.enforced) : '')} 시행 · ${fmtN(law.count)}조 ${S.cites && citedCases(law.id) ? tip(`인용 건수는 렛츠로가 전문을 분석한 판례 ${fmtN(S.cites.cases)}건에서 센 값입니다. 옛 판결은 당시 조문이 지금과 다를 수 있습니다.`, 'tip-d', '인용 건수 안내') : ''}</p>${(law.upcoming || []).length ? `<p class="up">${esc(dotDate(law.upcoming[0]))}에 바뀐 내용이 시행됩니다</p>` : ''}
+      <div class="law-h"><h2>${esc(law.name)}</h2><p>${esc(law.type || '법률')}${hasText(law.ministry) ? ` · ${esc(law.ministry)}` : ''} · ${esc(law.enforced ? dotDate(law.enforced) : '')} 시행 · ${fmtN(law.count)}조 ${S.cites && citedCases(law.id) ? tip(`인용 건수는 렛츠로가 전문을 분석한 판례 ${fmtN(S.cites.cases)}건에서 센 값입니다. 옛 판결은 당시 조문이 지금과 다를 수 있습니다.`, 'tip-d', '인용 건수 안내') : ''}</p>${(law.upcoming || []).length ? `<p class="up">${esc(dotDate(law.upcoming[0]))}에 바뀐 내용이 시행됩니다</p>` : ''}
         <a class="btn line" href="https://www.law.go.kr/법령/${encodeURIComponent(law.name)}" target="_blank" rel="noopener">공식 원문 ${ic('ext', 'sm')}</a></div>
       ${top.length > 2 ? `<h3 class="st-h">판결에 가장 많이 쓰인 조문</h3><ul class="bars tb">${top.map(([a, k, n]) => `<li><button type="button" data-goto-art="${esc(k)}"><span><b>${esc(a[0])}</b> ${esc(a[1])}</span><i style="width:${100 * n / top[0][2]}%"></i><b>${fmtN(n)}</b></button></li>`).join('')}</ul>` : ''}
       <input type="search" class="inp" id="artQ" placeholder="이 법에서 낱말 찾기" value="${esc(S.artQ)}" aria-label="조문 검색">

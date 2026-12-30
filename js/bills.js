@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const L = window.LAW;
-  const { $, esc, ic, tip, fmtN, dotDate, json } = L;
+  const { $, esc, ic, tip, fmtN, dotDate, json, hasText } = L;
 
   /* 개정이유 머리말(◇ 개정이유 …)을 걷고, 중간에 끊긴 글에는 말줄임을 붙인다 */
   const plainSum = t => { const x = String(t || '').replace(/^\[[^\]]*\]\s*/, '').replace(/^◇\s*[^가-힣]*(제정|개정)이유( 및 주요내용)?\s*/, '').trim(); return !x || /[.다]$/.test(x) ? x : `${x}…`; };
@@ -30,10 +30,12 @@
   }
   function chipHTML(r) {
     const [no, name, propose, , procDt, promDt, gov, ministry, reCat, special] = r;
+    /* '소관부처 확인 불가' 같은 안내성 결측 문구는 배지로 내보내지 않는다 — 부처를 모르면 정부 표시로 대신한다. */
+    const org = hasText(ministry) ? ministry : (hasText(gov) ? gov : '');
     return `<button class="row rw lrow" type="button" role="listitem" data-no="${esc(no)}">
       ${L.bigDate(promDt || procDt || propose)}
       <span class="rm"><span class="rt">${esc(name)}</span>
-        <span class="rs">${[reCat, special ? '특별법' : '', ministry || gov].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}<span class="num">${esc(no)}</span></span></span>
+        <span class="rs">${[reCat, special ? '특별법' : '', org].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}<span class="num">${esc(no)}</span></span></span>
       <span class="br-w">${routeHTML(r)}</span>
     </button>`;
   }
@@ -135,8 +137,10 @@
     const status = d ? d.status : (fallback ? rowStatus(fallback) : '');
     const billNo = d ? d.no : (fallback ? fallback[0] : '');
     const link = d && d.link ? d.link : '';
-    const gov = d ? d.government : (fallback ? fallback[6] : '');
-    const ministry = d ? d.ministry : (fallback ? fallback[7] : '');
+    const govRaw = d ? d.government : (fallback ? fallback[6] : '');
+    const ministryRaw = d ? d.ministry : (fallback ? fallback[7] : '');
+    const gov = hasText(govRaw) ? govRaw : '';
+    const ministry = hasText(ministryRaw) ? ministryRaw : '';
     const effective = d ? d.effective_dt : (fallback && fallback[12]);
     const promLaw = d ? d.prom_law : (fallback && fallback[11]);
     const reCat = d ? d.re_category : (fallback && fallback[8]);
@@ -163,7 +167,7 @@
       </section>` : `
       <section class="mb-sec">
         <h4>무엇이 바뀌나</h4>
-        <p class="mb-sum">${esc([gov, ministry, status].filter(Boolean).join(' · '))} · 제안 이유는 아직 모으지 못했습니다. 의안 원문에서 확인해 주세요.</p>
+        <p class="mb-sum">${esc([gov, ministry, status].filter(hasText).join(' · '))}${[gov, ministry, status].some(hasText) ? ' · ' : ''}제안 이유는 아직 모으지 못했습니다. 의안 원문에서 확인해 주세요.</p>
       </section>`;
 
     const penaltyBlock = d && d.penalty && d.penalty.length ? `
@@ -187,7 +191,7 @@
       ['맡은 위원회', d && d.committee], ['표결', /가결|부결/.test((d && d.proc_result) || '') ? voteText : ''],
       ['소관부처', ministry], ['당시 장관', d && d.minister], ['정부', gov],
       ['공포된 법', promLaw && `${promLaw}${d && d.prom_no ? ` (법률 제${d.prom_no}호)` : ''}`], ['의안번호', billNo],
-    ].filter(x => x[1]);
+    ].filter(x => hasText(x[1]));
     const people = `<section class="mb-sec"><h4>법안 정보</h4><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
 
     return `<div class="mb-in">
@@ -265,7 +269,7 @@
     const govs = (S.summary.governments || []).filter(g => g.g).map(g => g.g);
     $('#fGov').innerHTML = `<option value="all">정부 전체</option>` +
       govs.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
-    const mins = (S.summary.ministries || []).slice(0, 24).map(m => m.m).filter(Boolean);
+    const mins = (S.summary.ministries || []).map(m => m.m).filter(hasText).slice(0, 24);
     $('#fMinistry').innerHTML = `<option value="all">부처 전체</option>` +
       mins.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
     const cats = (S.summary.real_estate_categories || []).map(c => c.c).filter(Boolean);
