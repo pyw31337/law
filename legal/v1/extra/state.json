@@ -1,9 +1,9 @@
 {
  "nlrc": {
-  "listed": 46741,
-  "checked": 46741,
-  "with_text": 46665,
-  "official": 46746,
+  "listed": 46776,
+  "checked": 46776,
+  "with_text": 46700,
+  "official": 46783,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
@@ -96,10 +96,10 @@
   "complete": "2026-12-22T14:17:54+09:00"
  },
  "admrul": {
-  "listed": 24520,
-  "checked": 24843,
-  "with_text": 23971,
-  "official": 24520,
+  "listed": 24606,
+  "checked": 24929,
+  "with_text": 24047,
+  "official": 24545,
   "page": 249,
   "complete": "2026-12-30T12:56:53+09:00"
  },
@@ -120,56 +120,56 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2026-12-30T12:27:43+09:00",
+  "at": "2026-12-30T21:43:46+09:00",
   "list": {
-   "nlrc": 0,
+   "nlrc": 35,
    "ftc": 0,
-   "ppc": 1,
+   "ppc": 0,
    "nhrck": 0,
    "iaciac": 0,
    "sfc": 0,
    "kcc": 0,
    "fsc": 0,
-   "acr": 32,
+   "acr": 0,
    "ecc": 0,
    "eiac": 0,
    "oclt": 0,
-   "licbyl": 36158,
+   "licbyl": 138,
    "admbyl": 0,
-   "ordin": 97934,
+   "ordin": 299,
    "ordinbyl": 0,
-   "admrul": 24520,
+   "admrul": 86,
    "kmstSpecialDecc": 0,
-   "ttSpecialDecc": 13
+   "ttSpecialDecc": 0
   },
   "text": {
    "oclt": 0,
    "eiac": 0,
    "ecc": 0,
    "fsc": 0,
-   "acr": 32,
+   "acr": 0,
    "kcc": 0,
    "sfc": 0,
    "iaciac": 0,
    "nhrck": 0,
-   "ppc": 1,
+   "ppc": 0,
    "ftc": 0,
    "kmstSpecialDecc": 0,
-   "admrul": 121,
+   "admrul": 86,
    "licbyl": 0,
-   "nlrc": 0,
+   "nlrc": 35,
    "admbyl": 0,
-   "ttSpecialDecc": 13,
+   "ttSpecialDecc": 0,
    "ordin": 0,
    "ordinbyl": 0
   },
   "stopped": "",
-  "calls": 1855
+  "calls": 299
  },
  "licbyl": {
   "official": 40159,
   "page": 405,
-  "listed": 40158,
+  "listed": 40296,
   "checked": 0,
   "with_text": 0,
   "complete": "2026-12-30T12:36:48+09:00"
@@ -183,10 +183,10 @@
   "complete": "2026-12-29T22:50:18+09:00"
  },
  "ordin": {
-  "listed": 162734,
+  "listed": 163033,
   "checked": 0,
   "with_text": 0,
-  "official": 162883,
+  "official": 162903,
   "page": 1633,
   "complete": "2026-12-30T12:54:13+09:00"
  },
