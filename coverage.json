@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T09:06+09:00",
+  "updated": "2026-12-30T12:59+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -79,9 +79,9 @@
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 4376,
-      "listed": 4376,
-      "official_catalog": 4372,
+      "current": 4377,
+      "listed": 4377,
+      "official_catalog": 4373,
       "status": "collecting",
       "coverage_pct": 100.09,
       "remaining": 0
@@ -133,9 +133,9 @@
     },
     "acr": {
       "label": "국민권익위원회 결정",
-      "current": 697,
-      "listed": 697,
-      "official_catalog": 697,
+      "current": 729,
+      "listed": 729,
+      "official_catalog": 729,
       "status": "collecting",
       "coverage_pct": 100.0,
       "remaining": 0
@@ -169,47 +169,47 @@
     },
     "admrul": {
       "label": "행정규칙",
-      "current": 24722,
-      "listed": 24722,
-      "official_catalog": 24505,
+      "current": 24843,
+      "listed": 24520,
+      "official_catalog": 24520,
       "status": "collecting",
-      "coverage_pct": 100.89,
+      "coverage_pct": 101.32,
       "remaining": 0
     },
     "ordin": {
       "label": "자치법규",
-      "current": 165080,
-      "listed": 165080,
+      "current": 162734,
+      "listed": 162734,
       "official_catalog": 162883,
       "status": "collecting",
-      "coverage_pct": 101.35,
-      "remaining": 0
+      "coverage_pct": 99.91,
+      "remaining": 149
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 41508,
-      "listed": 41508,
-      "official_catalog": 40143,
+      "current": 40158,
+      "listed": 40158,
+      "official_catalog": 40159,
       "status": "collecting",
-      "coverage_pct": 103.4,
-      "remaining": 0
+      "coverage_pct": 100.0,
+      "remaining": 1
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
       "current": 85167,
       "listed": 85167,
-      "official_catalog": 85167,
+      "official_catalog": 85143,
       "status": "collecting",
-      "coverage_pct": 100.0,
+      "coverage_pct": 100.03,
       "remaining": 0
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
       "current": 286096,
       "listed": 286096,
-      "official_catalog": 285873,
+      "official_catalog": 285757,
       "status": "collecting",
-      "coverage_pct": 100.08,
+      "coverage_pct": 100.12,
       "remaining": 0
     },
     "kmstSpecialDecc": {
@@ -223,9 +223,9 @@
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
-      "current": 142039,
-      "listed": 142039,
-      "official_catalog": 142030,
+      "current": 142052,
+      "listed": 142052,
+      "official_catalog": 142043,
       "status": "collecting",
       "coverage_pct": 100.01,
       "remaining": 0
