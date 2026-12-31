@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T09:34+09:00",
+  "updated": "2026-12-31T12:42+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -61,27 +61,27 @@
     },
     "nlrc": {
       "label": "노동위원회 결정",
-      "current": 46776,
-      "listed": 46776,
-      "official_catalog": 46783,
+      "current": 46808,
+      "listed": 46808,
+      "official_catalog": 46807,
       "status": "collecting",
-      "coverage_pct": 99.99,
-      "remaining": 7
+      "coverage_pct": 100.0,
+      "remaining": 0
     },
     "ftc": {
       "label": "공정거래위원회 결정",
-      "current": 8351,
-      "listed": 8351,
-      "official_catalog": 8351,
+      "current": 8352,
+      "listed": 8352,
+      "official_catalog": 8352,
       "status": "collecting",
       "coverage_pct": 100.0,
       "remaining": 0
     },
     "ppc": {
       "label": "개인정보보호위원회 결정",
-      "current": 4377,
-      "listed": 4377,
-      "official_catalog": 4373,
+      "current": 4380,
+      "listed": 4380,
+      "official_catalog": 4376,
       "status": "collecting",
       "coverage_pct": 100.09,
       "remaining": 0
@@ -169,20 +169,20 @@
     },
     "admrul": {
       "label": "행정규칙",
-      "current": 24929,
-      "listed": 24606,
-      "official_catalog": 24545,
+      "current": 24972,
+      "listed": 24649,
+      "official_catalog": 24471,
       "status": "collecting",
-      "coverage_pct": 101.56,
+      "coverage_pct": 102.05,
       "remaining": 0
     },
     "ordin": {
       "label": "자치법규",
-      "current": 163033,
-      "listed": 163033,
-      "official_catalog": 162903,
+      "current": 163661,
+      "listed": 163661,
+      "official_catalog": 162945,
       "status": "collecting",
-      "coverage_pct": 100.08,
+      "coverage_pct": 100.44,
       "remaining": 0
     },
     "licbyl": {
@@ -223,9 +223,9 @@
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
-      "current": 142052,
-      "listed": 142052,
-      "official_catalog": 142043,
+      "current": 142067,
+      "listed": 142067,
+      "official_catalog": 142058,
       "status": "collecting",
       "coverage_pct": 100.01,
       "remaining": 0
