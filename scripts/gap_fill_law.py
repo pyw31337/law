@@ -26,7 +26,7 @@ from typing import Any
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-GAP_QUEUE_URL = "https://pyw31337.github.io/lets/data/gap-queue/by-owner/law.json"
+GAP_QUEUE_URL = "https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/law.json"
 ADDITIONS_PATH = DATA / "ledger_gap_additions.json"
 
 HEADERS = {

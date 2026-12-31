@@ -1,6 +1,6 @@
 // 평문 링크화: 정확 1건 상세, 동명 검색, 모호·미발행 평문(SDK 규칙)
 (function(){
- var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261231';
+ var SDK='https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261231';
  var RULES=[['[data-law],[data-statute],.law-name,.statute-name','statute'],['[data-case],.case-name,.precedent-name','precedent'],['[data-bill],.bill-name','bill'],['[data-person],.person-name,.author-name','person'],['[data-org],.org-name,.company-name','org'],['[data-insurer],.insurer-name','insu_insurer'],['[data-insu-scene],.insu-scene','insu_scene']];
  var NAMES={statute:['개인정보 보호법','민사소송법','형사소송법','근로기준법','상법','민법','형법','헌법']};
  var IS_CASE_OR_DISPUTE=/(?:cases|disputes)\.html(?:$|[?#])/i.test(location.pathname+location.search);
