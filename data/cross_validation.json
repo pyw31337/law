@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-30T09:33:01+09:00",
+ "generated_at": "2026-12-31T09:47:16+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
-  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,928건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 5486건"
+  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,969건 (2017~2026)",
+  "news_cases": "뉴스보드 언론 보도 판결 5554건"
  },
  "summary": {
   "checks": 13,
-  "records": 8899,
-  "passed": 4324,
-  "flagged": 35,
-  "unverified": 4540
+  "records": 8966,
+  "passed": 4319,
+  "flagged": 45,
+  "unverified": 4602
  },
  "corrections": [
   {
@@ -64,8 +64,8 @@
    ],
    "method": "상황 안내·법률 용어·계약서 규칙이 인용한 법령과 조문을 법제처 법령 원문 미러(legalize-kr)에서 찾아 조문 존재와 제목을 대조",
    "total": 201,
-   "passed": 201,
-   "flagged": 0,
+   "passed": 198,
+   "flagged": 3,
    "unverified": 0,
    "skipped": 0,
    "items": [
@@ -73,9 +73,10 @@
      "law": "가사소송법",
      "art": "제50조",
      "expect": "조정 전치주의",
-     "status": "ok",
-     "actual": "조정 전치주의",
-     "effective": "2026-01-01",
+     "status": "title_mismatch",
+     "actual": "비송능력",
+     "note": "원문 제목 ‘비송능력’",
+     "effective": "2028-03-01",
      "used_in": [
       "상황:이혼·재산분할"
      ]
@@ -84,9 +85,9 @@
      "law": "가사소송법",
      "art": "제63조의2",
      "expect": "양육비 직접지급명령",
-     "status": "ok",
-     "actual": "양육비 직접지급명령",
-     "effective": "2026-01-01",
+     "status": "article_missing",
+     "note": "조문 번호 없음",
+     "effective": "2028-03-01",
      "used_in": [
       "상황:양육비·양육권",
       "숫자:양육비·양육권"
@@ -96,9 +97,10 @@
      "law": "가사소송법",
      "art": "제64조",
      "expect": "이행 명령",
-     "status": "ok",
-     "actual": "이행 명령",
-     "effective": "2026-01-01",
+     "status": "title_mismatch",
+     "actual": "심문의 비공개",
+     "note": "원문 제목 ‘심문의 비공개’",
+     "effective": "2028-03-01",
      "used_in": [
       "상황:양육비·양육권"
      ]
@@ -108,8 +110,8 @@
      "art": "제67조",
      "expect": "",
      "status": "ok",
-     "actual": "의무 불이행에 대한 제재",
-     "effective": "2026-01-01",
+     "actual": "재판의 방식",
+     "effective": "2028-03-01",
      "used_in": [
       "숫자:양육비·양육권"
      ]
@@ -119,8 +121,8 @@
      "art": "제68조",
      "expect": "",
      "status": "ok",
-     "actual": "특별한 의무 불이행에 대한 제재",
-     "effective": "2026-01-01",
+     "actual": "결정의 고지 및 효력발생시기",
+     "effective": "2028-03-01",
      "used_in": [
       "숫자:양육비·양육권"
      ]
@@ -420,12 +422,47 @@
     "렛츠로"
    ],
    "method": "인용한 조문의 본문·제목 지문을 매일 저장해 두고, 원문이 바뀌면 개정 사실과 바뀐 문장을 기록해 편집자가 확인할 때까지 표시",
-   "total": 196,
-   "passed": 196,
-   "flagged": 0,
+   "total": 195,
+   "passed": 190,
+   "flagged": 5,
    "unverified": 0,
    "skipped": 0,
    "items": [
+    {
+     "law": "가사소송법",
+     "art": "제50조",
+     "status": "amended_unreviewed",
+     "url": "https://www.law.go.kr/법령/가사소송법/제50조",
+     "note": "2026-12-31 원문 변경 감지 — 인용한 콘텐츠(상황:이혼·재산분할) 확인 필요"
+    },
+    {
+     "law": "가사소송법",
+     "art": "제64조",
+     "status": "amended_unreviewed",
+     "url": "https://www.law.go.kr/법령/가사소송법/제64조",
+     "note": "2026-12-31 원문 변경 감지 — 인용한 콘텐츠(상황:양육비·양육권) 확인 필요"
+    },
+    {
+     "law": "가사소송법",
+     "art": "제67조",
+     "status": "amended_unreviewed",
+     "url": "https://www.law.go.kr/법령/가사소송법/제67조",
+     "note": "2026-12-31 원문 변경 감지 — 인용한 콘텐츠(숫자:양육비·양육권) 확인 필요"
+    },
+    {
+     "law": "가사소송법",
+     "art": "제68조",
+     "status": "amended_unreviewed",
+     "url": "https://www.law.go.kr/법령/가사소송법/제68조",
+     "note": "2026-12-31 원문 변경 감지 — 인용한 콘텐츠(숫자:양육비·양육권) 확인 필요"
+    },
+    {
+     "law": "민법",
+     "art": "제836조의2",
+     "status": "amended_unreviewed",
+     "url": "https://www.law.go.kr/법령/민법/제836조의2",
+     "note": "2026-12-31 원문 변경 감지 — 인용한 콘텐츠(상황:이혼·재산분할, 숫자:가정폭력, 숫자:이혼·재산분할) 확인 필요"
+    },
     {
      "law": "공동주택관리법",
      "art": "제20조",
@@ -575,36 +612,6 @@
      "art": "제1009조",
      "status": "ok",
      "note": "2026-12-06부터 변경 없음"
-    },
-    {
-     "law": "민법",
-     "art": "제1019조",
-     "status": "ok",
-     "note": "2026-12-06부터 변경 없음"
-    },
-    {
-     "law": "민법",
-     "art": "제110조",
-     "status": "ok",
-     "note": "2026-12-06부터 변경 없음"
-    },
-    {
-     "law": "민법",
-     "art": "제1112조",
-     "status": "ok",
-     "note": "2026-12-06부터 변경 없음"
-    },
-    {
-     "law": "민법",
-     "art": "제146조",
-     "status": "ok",
-     "note": "2026-12-06부터 변경 없음"
-    },
-    {
-     "law": "민법",
-     "art": "제217조",
-     "status": "ok",
-     "note": "2026-12-06부터 변경 없음"
     }
    ]
   },
@@ -616,11 +623,35 @@
    ],
    "method": "상황별 큰 숫자(기간·금액·횟수)가 근거로 적은 조문 본문에 실제로 나오는지 문자열로 대조",
    "total": 72,
-   "passed": 72,
-   "flagged": 0,
+   "passed": 70,
+   "flagged": 2,
    "unverified": 0,
    "skipped": 21,
    "items": [
+    {
+     "topic": "child-support",
+     "idx": 1,
+     "n": "30일",
+     "label": "감치 상한",
+     "basis": "가사소송법 제68조",
+     "status": "number_not_in_article",
+     "missing": [
+      "30일"
+     ],
+     "note": "조문 본문에서 30일 표현을 찾지 못함 (시행령 위임·다른 표현 가능성)"
+    },
+    {
+     "topic": "child-support",
+     "idx": 2,
+     "n": "1천만원",
+     "label": "명령 위반 과태료 상한",
+     "basis": "가사소송법 제67조",
+     "status": "number_not_in_article",
+     "missing": [
+      "1천만"
+     ],
+     "note": "조문 본문에서 1천만 표현을 찾지 못함 (시행령 위임·다른 표현 가능성)"
+    },
     {
      "topic": "jeonse-fraud",
      "idx": 0,
@@ -846,22 +877,6 @@
      "status": "ok",
      "scope": "fulltext",
      "note": "조문 번호 없이 법령 전문에서 대조"
-    },
-    {
-     "topic": "phishing",
-     "idx": 2,
-     "n": "2개월",
-     "label": "채권소멸 공고 기간",
-     "basis": "통신사기피해환급법 제9조",
-     "status": "ok"
-    },
-    {
-     "topic": "assault",
-     "idx": 0,
-     "n": "2년 이하",
-     "label": "폭행죄 징역 상한",
-     "basis": "형법 제260조",
-     "status": "ok"
     }
    ]
   },
@@ -1493,8 +1508,8 @@
     },
     {
      "type": "bill",
-     "index": 1084,
-     "source": 1084,
+     "index": 1167,
+     "source": 1167,
      "status": "ok"
     },
     {
@@ -1514,73 +1529,12 @@
     "뉴스보드"
    ],
    "method": "기사 속 인물의 렛츠피플 ID가 실제 프로필로 이어지고 이름이 같으며 연결한 기사에 실제로 등장하는지 확인",
-   "total": 10,
-   "passed": 10,
+   "total": 0,
+   "passed": 0,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
-   "items": [
-    {
-     "id": "wd-Q18733656",
-     "name": "조희대",
-     "status": "ok",
-     "role": "판사"
-    },
-    {
-     "id": "wd-Q12612463",
-     "name": "이재명",
-     "status": "ok",
-     "role": ""
-    },
-    {
-     "id": "wd-Q356666",
-     "name": "한덕수",
-     "status": "ok",
-     "role": "외교관, 정치인"
-    },
-    {
-     "id": "wd-Q12589755",
-     "name": "남경필",
-     "status": "ok",
-     "role": "정치인"
-    },
-    {
-     "id": "wd-Q97199071",
-     "name": "한동훈",
-     "status": "ok",
-     "role": "검사, 공무원"
-    },
-    {
-     "id": "wd-Q84040",
-     "name": "최태원",
-     "status": "ok",
-     "role": "business executive, 기업가"
-    },
-    {
-     "id": "wd-Q125449658",
-     "name": "곽상언",
-     "status": "ok",
-     "role": "정치인, 변호사"
-    },
-    {
-     "id": "wd-Q14345",
-     "name": "노무현",
-     "status": "ok",
-     "role": "판사, 정치인"
-    },
-    {
-     "id": "wd-Q16090635",
-     "name": "윤석열",
-     "status": "ok",
-     "role": ""
-    },
-    {
-     "id": "wd-Q12616720",
-     "name": "조석래",
-     "status": "ok",
-     "role": "기업가"
-    }
-   ]
+   "items": []
   },
   {
    "id": "news_links",
@@ -1590,184 +1544,170 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 52,
-   "passed": 52,
+   "total": 48,
+   "passed": 48,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:i551ab82a",
-     "title": "제주대 총학생회장 사상 첫 탄핵…출석 579명 중 441명 찬성",
-     "press": "연합뉴스",
+     "id": "news:i58c97542",
+     "title": "검찰총장 후보에 이정현…野 \"공소취소청장이라 불러야\"",
+     "press": "TV조선",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i2a966894",
-     "title": "헌재, 국회에 ‘탄핵 소추 사유 6개’ 보완 요구…조희대엔 ‘계엄 당일 회의 목적’ 요구",
+     "id": "news:i2ca8049c",
+     "title": "이제와서 \"탄핵 인용 자신 없다\"는 김의겸…논란일자 소추위원 '사임'",
+     "press": "TV조선",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i3d92ad1e",
+     "title": "김민석 “못 들은 척은 연말까지”… 친청 반발에 경고장 [대법원장 탄핵심판]",
+     "press": "세계일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i438272ef",
+     "title": "'구해줘 홈즈' 나온 집주인 믿었는데…52억대 전세사기 '발칵'",
+     "press": "한국경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i976e954f",
+     "title": "40년 만에, 35년 만에…'대법원장 탄핵'이 깨운 대학 학생총회",
+     "press": "뉴시스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ib48248e8",
+     "title": "한동훈 \"김의겸, 탄핵 인용 자신없다?…'청담동 확신범' 기준이면 가능성 제로\"",
+     "press": "데일리안",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i41491957",
+     "title": "‘탄핵 규탄’ 대학 80여곳 넘겨…헌재 앞에선 “조희대 파면”",
      "press": "KBS",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i7c2a999c",
-     "title": "명지대·홍익대도 '曺 탄핵 규탄' 가결…대학가 확산 계속",
-     "press": "노컷뉴스",
+     "id": "news:ia62f890c",
+     "title": "제주대 총학생회장 탄핵됐다···조희대 탄핵 규탄 결의안에 ‘규탄’ 표현 뺐다가 역풍",
+     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:if6d2646f",
-     "title": "탄핵 앞장서면 '공천 가점'·반대하면 '징계'… 김민석의 정면돌파",
-     "press": "한국일보",
+     "id": "news:i09f1c6ed",
+     "title": "국힘 \"曺 탄핵반대 집회 참여 '학생 사찰' 전모 밝혀야\"(종합)",
+     "press": "연합뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i387cd8d4",
-     "title": "충남대 23년만의 학생총회서 '대법원장 탄핵소추 규탄' 결의…95.4% 찬성",
-     "press": "대전일보",
+     "id": "news:i4fc556d6",
+     "title": "김어준, 대학생엔 “조희대 탄핵 사유 읽어라”…중고생 집회엔 “기획자 따로 있나”",
+     "press": "매일경제",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i7dba9c74",
-     "title": "계명대도 대법원장 탄핵 규탄 결의안 가결…‘반대 1표’",
+     "id": "news:i3656de8a",
+     "title": "영장 3연속 막힌 조석래 사망 의혹…경찰 \"수사 계속\"",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i8f1edebe",
+     "title": "'출근길 서강대교 고공시위' 50대 남성 구속 송치",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:첫준비기일마치자마자탄핵장외공방본격",
+     "title": "첫 준비기일 마치자마자...'탄핵' 장외 공방 본격화",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:대구가톨릭대구교대학생회대법원장탄핵",
+     "title": "대구가톨릭·대구교대 학생회, 대법원장 탄핵규탄 결의안 의결",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:한경국립대도曺탄핵규탄결의경기남부1",
+     "title": "한경국립대도 '曺탄핵 규탄' 결의…경기남부 12곳으로 늘어",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:국힘이정현검찰총장지명에공소취소청장",
+     "title": "국힘, 이정현 검찰총장 지명에 “’공소취소청장’이라 불러야“",
+     "press": "연합뉴스TV",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:국힘토론회참석대학생들曺탄핵은권력횡",
+     "title": "국힘 토론회 참석 대학생들 \"曺탄핵은 권력 횡포\"…野에도 쓴소리(종합)",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:박나래매니저갑질불기소미등록기획사운",
+     "title": "박나래 '매니저 갑질' 불기소…미등록 기획사 운영은 기소유예",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i84541c8c",
+     "title": "김민석 '탄핵 가점' MBC 앵커 \"책임론 불거져\" SBS 앵커 \"갈라치기 비판도\"",
+     "press": "미디어오늘",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:김민석탄핵당론위배땐적정조치본인징계",
+     "title": "김민석 “탄핵 당론 위배땐 적정 조치”… 본인 징계 기각 반발에도 대응 시사",
      "press": "동아일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i5a7d9650",
-     "title": "다리 사이에 휴대폰 숨기고 커닝… 연세대 편입학 시험서 AI 쓰던 20대 구속영장",
-     "press": "부산일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:id57941f4",
-     "title": "임종석, “단추 잘못 꿰어졌으면 풀어야”...조희대 탄핵 재고 촉구",
-     "press": "경기일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ia6fa1743",
-     "title": "계절노동자 담당 공무원 캄보디아서 구속, 도대체 무슨 일이?",
-     "press": "프레시안",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i1c8c2a5f",
-     "title": "충남대·울산대·울산과기원·계명대서 '대법원장 탄핵소추 규탄' 결의",
-     "press": "MBC",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i2935a5e5",
-     "title": "국회 찾은 고등학생들 \"조희대 탄핵 반대…정치보복 중단하라\"",
-     "press": "kbc광주방송",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i549dbc84",
-     "title": "\"탄핵 반대 집회 나가는 학생 파악해달라\"…교사 단톡방서 '색출' 논란",
-     "press": "매일신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i85b711f0",
-     "title": "'조석래 사망' 경찰 수사, 동력 잃나…영장심의위 \"청구 부적정\" 결론",
-     "press": "시사저널",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i7f21d740",
-     "title": "‘홈플러스 사태’ 1년 8개월 수사 마무리... MBK 김병주 회장만 빼고 경영진 7명 기소",
+     "id": "news:100개대학서탄핵규탄학생총회좌우도",
+     "title": "100개 대학서 ‘탄핵 규탄 학생총회’... 좌·우도 영·호남도 한목소리",
      "press": "조선일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ic24edc71",
-     "title": "가천대·한양대 ERICA 학생들, 조희대 탄핵 규탄 결의안 채택[초유의 대법원장 탄핵]",
-     "press": "파이낸셜뉴스",
+     "id": "news:순환경제조직격상발표하루만에환경단체",
+     "title": "순환경제 조직 격상 발표 하루 만에…환경단체, 기후부 장관·국장 고발",
+     "press": "기후에너지데이터뱅크",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:ie673effc",
-     "title": "“악귀 없애려면 소녀 죽여야”…성북구 15세 소녀 살해범 전 연인 송치",
-     "press": "경기일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i89608e9e",
-     "title": "'구속영장 기각률 88%' 선관위 특검…노태악에 총력전",
-     "press": "노컷뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:홍익대명지대인문캠이어국민대도조희대",
-     "title": "홍익대·명지대 인문캠 이어 국민대도 '조희대 탄핵 규탄' 결의(종합)",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:성북구10대살인범아들고가시계절도혐",
-     "title": "'성북구 10대 살인범' 아들, 고가 시계 절도 혐의 무죄",
-     "press": "MBC 뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:충남대954%찬성으로대법원장탄핵규",
-     "title": "충남대 95.4% 찬성으로 대법원장 탄핵 규탄… 충북대도 총회 소집",
+     "id": "news:ice3b8b20",
+     "title": "김의겸, 曺탄핵소추단 자진 사임... “헌재 인용 자신없다” 발언 사과",
      "press": "조선일보",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:강원대강릉캠소집33시간만에학생총회",
-     "title": "강원대 강릉캠, 소집 33시간 만에 학생총회…탄핵소추 규탄 결의",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i58d32c25",
-     "title": "179명 숨진 제주항공 참사, 기소 0명…이재명 대통령 “철저히 규명”",
-     "press": "여성신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i5577a844",
-     "title": "가족이 마련한 생일 파티서 참극…'술 그만 마시라'는 아내 살해한 60대 구속",
-     "press": "kbc광주방송",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:탄핵심판1회초소추권남용vs사법권일",
-     "title": "탄핵심판 1회초 ‘소추권 남용’ vs ‘사법권 일탈’…‘대법관 격려금’ 공방에 고성",
-     "press": "한겨레",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:헌재이재명사건검토누가지시했나조희대",
-     "title": "헌재 “이재명 사건 검토 누가 지시했나”…조희대 측 “답변 불가”",
-     "press": "경향신문",
      "status": "ok",
      "note": ""
     },
@@ -1805,6 +1745,20 @@
      "press": "채널A",
      "status": "ok",
      "note": ""
+    },
+    {
+     "id": "news:i2fdac1b2",
+     "title": "“이리 가면 끌려내려 올 것”…李대통령이 탄핵 취소 직접 말하라는 한동훈",
+     "press": "매일경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ic5c63de5",
+     "title": "이 대통령, 성탄절에도 \"성과로 보답\"...'탄핵 분리 대응' 가능할까",
+     "press": "YTN",
+     "status": "ok",
+     "note": ""
     }
    ]
   },
@@ -1815,10 +1769,10 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 5486,
-   "passed": 946,
+   "total": 5554,
+   "passed": 952,
    "flagged": 0,
-   "unverified": 4540,
+   "unverified": 4602,
    "skipped": 0,
    "items": [
     {
@@ -2071,8 +2025,8 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 2680,
-   "passed": 2645,
+   "total": 2694,
+   "passed": 2659,
    "flagged": 35,
    "unverified": 0,
    "skipped": 0,
@@ -2449,7 +2403,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q18733656",
-     "value": "조희대 152건",
+     "value": "조희대 133건",
      "status": "ok",
      "note": ""
     },
@@ -2458,7 +2412,7 @@
      "file": "spotlight.json",
      "field": "headlines·outlets",
      "id": "wd-Q22686",
-     "value": "도널드 트럼프 145건",
+     "value": "도널드 트럼프 153건",
      "status": "ok",
      "note": ""
     },
@@ -2466,8 +2420,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q16082706",
-     "value": "방시혁 13건",
+     "id": "wd-Q12587958",
+     "value": "김어준 8건",
      "status": "ok",
      "note": ""
     },
@@ -2475,7 +2429,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i551ab82a",
+     "id": "news:i58c97542",
+     "value": "43건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i2ca8049c",
      "value": "19건",
      "status": "ok",
      "note": ""
@@ -2484,34 +2447,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i2a966894",
-     "value": "14건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i7c2a999c",
-     "value": "10건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:if6d2646f",
-     "value": "12건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i387cd8d4",
+     "id": "news:i3d92ad1e",
      "value": "11건",
      "status": "ok",
      "note": ""
@@ -2520,16 +2456,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i7dba9c74",
-     "value": "8건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i5a7d9650",
+     "id": "news:i438272ef",
      "value": "9건",
      "status": "ok",
      "note": ""
@@ -2538,8 +2465,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:id57941f4",
-     "value": "8건",
+     "id": "news:i976e954f",
+     "value": "10건",
      "status": "ok",
      "note": ""
     },
@@ -2547,7 +2474,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ia6fa1743",
+     "id": "news:ib48248e8",
      "value": "7건",
      "status": "ok",
      "note": ""
@@ -2556,7 +2483,25 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i1c8c2a5f",
+     "id": "news:i41491957",
+     "value": "8건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ia62f890c",
+     "value": "9건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i09f1c6ed",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2565,7 +2510,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i2935a5e5",
+     "id": "news:i4fc556d6",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2574,7 +2519,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i549dbc84",
+     "id": "news:i3656de8a",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2583,7 +2528,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i85b711f0",
+     "id": "news:i8f1edebe",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2592,8 +2537,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i7f21d740",
-     "value": "3건",
+     "id": "news:첫준비기일마치자마자탄핵장외공방본격",
+     "value": "5건",
      "status": "ok",
      "note": ""
     },
@@ -2601,34 +2546,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ic24edc71",
-     "value": "4건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ie673effc",
-     "value": "4건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i89608e9e",
-     "value": "3건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:홍익대명지대인문캠이어국민대도조희대",
+     "id": "news:대구가톨릭대구교대학생회대법원장탄핵",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2637,25 +2555,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:성북구10대살인범아들고가시계절도혐",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:충남대954%찬성으로대법원장탄핵규",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:강원대강릉캠소집33시간만에학생총회",
+     "id": "news:한경국립대도曺탄핵규탄결의경기남부1",
      "value": "1건",
      "status": "ok",
      "note": ""
@@ -2664,25 +2564,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i58d32c25",
-     "value": "6건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i5577a844",
-     "value": "3건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:탄핵심판1회초소추권남용vs사법권일",
+     "id": "news:국힘이정현검찰총장지명에공소취소청장",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2691,8 +2573,62 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:헌재이재명사건검토누가지시했나조희대",
+     "id": "news:국힘토론회참석대학생들曺탄핵은권력횡",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:박나래매니저갑질불기소미등록기획사운",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i84541c8c",
+     "value": "4건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:김민석탄핵당론위배땐적정조치본인징계",
      "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:100개대학서탄핵규탄학생총회좌우도",
+     "value": "5건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:순환경제조직격상발표하루만에환경단체",
+     "value": "1건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ice3b8b20",
+     "value": "33건",
      "status": "ok",
      "note": ""
     },
@@ -2713,6 +2649,24 @@
      "value": "10건",
      "status": "ok",
      "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i0840e136",
+     "value": "47건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ibfab473b",
+     "value": "12건",
+     "status": "ok",
+     "note": ""
     }
    ]
   }
@@ -2720,29 +2674,29 @@
  "lookup": {
   "statutes": {
    "가사소송법|제50조": {
-    "s": "ok",
-    "t": "조정 전치주의",
-    "e": "2026-01-01"
+    "s": "title_mismatch",
+    "t": "비송능력",
+    "e": "2028-03-01"
    },
    "가사소송법|제63조의2": {
-    "s": "ok",
-    "t": "양육비 직접지급명령",
-    "e": "2026-01-01"
+    "s": "article_missing",
+    "t": "",
+    "e": "2028-03-01"
    },
    "가사소송법|제64조": {
-    "s": "ok",
-    "t": "이행 명령",
-    "e": "2026-01-01"
+    "s": "title_mismatch",
+    "t": "심문의 비공개",
+    "e": "2028-03-01"
    },
    "가사소송법|제67조": {
     "s": "ok",
-    "t": "의무 불이행에 대한 제재",
-    "e": "2026-01-01"
+    "t": "재판의 방식",
+    "e": "2028-03-01"
    },
    "가사소송법|제68조": {
     "s": "ok",
-    "t": "특별한 의무 불이행에 대한 제재",
-    "e": "2026-01-01"
+    "t": "결정의 고지 및 효력발생시기",
+    "e": "2028-03-01"
    },
    "가정폭력범죄의처벌등에관한특례법|제55조의2": {
     "s": "ok",
@@ -2977,127 +2931,127 @@
    "민법|제1000조": {
     "s": "ok",
     "t": "상속의 순위",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제1009조": {
     "s": "ok",
     "t": "법정상속분",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제1019조": {
     "s": "ok",
     "t": "승인, 포기의 기간",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제110조": {
     "s": "ok",
     "t": "사기, 강박에 의한 의사표시",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제1112조": {
     "s": "ok",
     "t": "유류분의 권리자와 유류분",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제146조": {
     "s": "ok",
     "t": "취소권의 소멸",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제162조": {
     "s": "ok",
     "t": "채권, 재산권의 소멸시효",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제217조": {
     "s": "ok",
     "t": "매연 등에 의한 인지에 대한 방해금지",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제398조": {
     "s": "ok",
     "t": "배상액의 예정",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제580조": {
     "s": "ok",
     "t": "매도인의 하자담보책임",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제582조": {
     "s": "ok",
     "t": "전2조의 권리행사기간",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제603조": {
     "s": "ok",
     "t": "반환시기",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제615조": {
     "s": "ok",
     "t": "차주의 원상회복의무와 철거권",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제750조": {
     "s": "ok",
     "t": "불법행위의 내용",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제751조": {
     "s": "ok",
     "t": "재산 이외의 손해의 배상",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제758조": {
     "s": "ok",
     "t": "공작물등의 점유자, 소유자의 책임",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제766조": {
     "s": "ok",
     "t": "손해배상청구권의 소멸시효",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제836조의2": {
     "s": "ok",
     "t": "이혼의 절차",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제837조": {
     "s": "ok",
     "t": "이혼과 자의 양육책임",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제837조의2": {
     "s": "ok",
     "t": "면접교섭권",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제839조의2": {
     "s": "ok",
     "t": "재산분할청구권",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제840조": {
     "s": "ok",
     "t": "재판상 이혼원인",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제841조": {
     "s": "ok",
     "t": "부정으로 인한 이혼청구권의 소멸",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제843조": {
     "s": "ok",
     "t": "준용규정",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민법|제909조": {
     "s": "ok",
     "t": "친권자",
-    "e": "2026-03-17"
+    "e": "2028-03-01"
    },
    "민사소송법|제396조": {
     "s": "ok",
@@ -3207,17 +3161,17 @@
    "상법|제64조": {
     "s": "ok",
     "t": "상사시효",
-    "e": "2026-03-06"
+    "e": "2028-03-01"
    },
    "상법|제651조": {
     "s": "ok",
     "t": "고지의무위반으로 인한 계약해지",
-    "e": "2026-03-06"
+    "e": "2028-03-01"
    },
    "상법|제662조": {
     "s": "ok",
     "t": "소멸시효",
-    "e": "2026-03-06"
+    "e": "2028-03-01"
    },
    "성폭력범죄의처벌등에관한특례법|제14조": {
     "s": "ok",
@@ -3402,32 +3356,32 @@
    "채무자회생및파산에관한법률|제556조": {
     "s": "ok",
     "t": "면책신청",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "채무자회생및파산에관한법률|제566조": {
     "s": "ok",
     "t": "면책의 효력",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "채무자회생및파산에관한법률|제579조": {
     "s": "ok",
     "t": "용어의 정의",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "채무자회생및파산에관한법률|제593조": {
     "s": "ok",
     "t": "중지명령",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "채무자회생및파산에관한법률|제611조": {
     "s": "ok",
     "t": "변제계획의 내용",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "채무자회생및파산에관한법률|제624조": {
     "s": "ok",
     "t": "면책결정",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "전기통신금융사기피해방지및피해자산환급에관한특별법|제9조": {
     "s": "ok",
@@ -3627,77 +3581,77 @@
    "형사소송법|제201조의2": {
     "s": "ok",
     "t": "구속영장 청구와 피의자 심문",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제215조": {
     "s": "ok",
     "t": "압수, 수색, 검증",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제223조": {
     "s": "ok",
     "t": "고소권자",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제230조": {
     "s": "ok",
     "t": "고소기간",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제234조": {
     "s": "ok",
     "t": "고발",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제237조": {
     "s": "ok",
     "t": "고소, 고발의 방식",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제243조의2": {
     "s": "ok",
     "t": "변호인의 참여 등",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제244조의3": {
     "s": "ok",
     "t": "진술거부권 등의 고지",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제245조의7": {
     "s": "ok",
     "t": "고소인등의 이의신청",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제246조": {
     "s": "ok",
     "t": "국가소추주의",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제260조": {
     "s": "ok",
     "t": "재정신청",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제358조": {
     "s": "ok",
     "t": "항소제기기간",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제371조": {
     "s": "ok",
     "t": "상고할 수 있는 판결",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제374조": {
     "s": "ok",
     "t": "상고기간",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    },
    "형사소송법|제70조": {
     "s": "ok",
     "t": "구속의 사유",
-    "e": "2026-10-02"
+    "e": "2027-06-30"
    }
   },
   "facts": {
@@ -3750,8 +3704,8 @@
    "insurance|1": "ok",
    "insurance|2": "n/a",
    "child-support|0": "n/a",
-   "child-support|1": "ok",
-   "child-support|2": "ok",
+   "child-support|1": "number_not_in_article",
+   "child-support|2": "number_not_in_article",
    "stalking|0": "n/a",
    "stalking|1": "ok",
    "stalking|2": "ok",
@@ -3987,6 +3941,13 @@
    "passed": 4324,
    "flagged": 35,
    "unverified": 4540
+  },
+  {
+   "date": "2026-12-31",
+   "records": 8966,
+   "passed": 4319,
+   "flagged": 45,
+   "unverified": 4602
   }
  ]
 }

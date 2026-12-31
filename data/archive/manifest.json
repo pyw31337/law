@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-30T09:15:05+09:00",
+ "generated_at": "2026-12-31T09:28:25+09:00",
  "totals": {
-  "prec": 176403,
+  "prec": 176418,
   "detc": 38795,
   "expc": 9030,
-  "decc": 35471,
-  "bill": 1084,
+  "decc": 35491,
+  "bill": 1167,
   "statutes": 116,
   "articles": 17154
  },
- "sum_lawgo": 259699,
+ "sum_lawgo": 259734,
  "years": {
   "prec": {
    "2016": 4931,
@@ -19,8 +19,8 @@
    "2020": 3723,
    "2021": 3660,
    "2022": 3779,
-   "2023": 3569,
-   "2024": 4140,
+   "2023": 3578,
+   "2024": 4146,
    "2025": 4085,
    "2026": 2714,
    "2015": 4969,
@@ -160,7 +160,7 @@
    "2005": 97
   },
   "decc": {
-   "2026": 407,
+   "2026": 427,
    "2025": 893,
    "2024": 303,
    "2023": 702,
@@ -195,15 +195,15 @@
   }
  },
  "categories": {
-  "민사·부동산": 104455,
-  "행정·조세": 94486,
+  "민사·부동산": 104465,
+  "행정·조세": 94508,
   "헌법·선거": 28867,
   "형사·반부패": 11461,
-  "노동·산업안전": 7958,
+  "노동·산업안전": 7960,
   "복지·보건": 4436,
   "교통·손해배상": 3304,
   "가사·상속": 2729,
-  "IT·지식재산": 2003
+  "IT·지식재산": 2004
  },
  "topics": [
   {
@@ -254,17 +254,17 @@
     "prec": 2206,
     "detc": 11,
     "expc": 52,
-    "decc": 131,
-    "bill": 3
+    "decc": 132,
+    "bill": 4
    },
    "loose": {
     "prec": 2470,
     "detc": 109,
     "expc": 118,
-    "decc": 307,
-    "bill": 29
+    "decc": 308,
+    "bill": 30
    },
-   "total": 2403
+   "total": 2405
   },
   {
    "id": "divorce",
@@ -311,40 +311,40 @@
    "name": "교통사고",
    "cat": "교통·손해배상",
    "counts": {
-    "prec": 11457,
+    "prec": 11460,
     "detc": 152,
-    "expc": 330,
-    "decc": 3370,
-    "bill": 11
+    "expc": 329,
+    "decc": 3375,
+    "bill": 12
    },
    "loose": {
-    "prec": 15731,
+    "prec": 15734,
     "detc": 493,
-    "expc": 492,
-    "decc": 6608,
-    "bill": 77
+    "expc": 491,
+    "decc": 6613,
+    "bill": 80
    },
-   "total": 15320
+   "total": 15328
   },
   {
    "id": "contract-fraud",
    "name": "계약사기",
    "cat": "형사·반부패",
    "counts": {
-    "prec": 3442,
+    "prec": 3443,
     "detc": 7,
     "expc": 66,
     "decc": 12,
     "bill": 26
    },
    "loose": {
-    "prec": 9738,
+    "prec": 9739,
     "detc": 63,
     "expc": 523,
     "decc": 463,
     "bill": 28
    },
-   "total": 3553
+   "total": 3554
   },
   {
    "id": "loan",
@@ -354,17 +354,17 @@
     "prec": 2006,
     "detc": 1,
     "expc": 31,
-    "decc": 13,
+    "decc": 14,
     "bill": 0
    },
    "loose": {
     "prec": 2084,
     "detc": 1,
     "expc": 31,
-    "decc": 20,
+    "decc": 21,
     "bill": 0
    },
-   "total": 2051
+   "total": 2052
   },
   {
    "id": "inheritance",
@@ -394,17 +394,17 @@
     "prec": 1848,
     "detc": 43,
     "expc": 130,
-    "decc": 293,
-    "bill": 6
+    "decc": 294,
+    "bill": 10
    },
    "loose": {
     "prec": 2269,
     "detc": 89,
     "expc": 176,
-    "decc": 550,
-    "bill": 6
+    "decc": 551,
+    "bill": 10
    },
-   "total": 2320
+   "total": 2325
   },
   {
    "id": "phishing",
@@ -475,16 +475,16 @@
     "detc": 9,
     "expc": 418,
     "decc": 256,
-    "bill": 3
+    "bill": 4
    },
    "loose": {
     "prec": 1008,
     "detc": 11,
     "expc": 451,
     "decc": 4654,
-    "bill": 3
+    "bill": 4
    },
-   "total": 1433
+   "total": 1434
   },
   {
    "id": "defamation",
@@ -495,16 +495,16 @@
     "detc": 54,
     "expc": 23,
     "decc": 10,
-    "bill": 4
+    "bill": 5
    },
    "loose": {
     "prec": 909,
     "detc": 54,
     "expc": 24,
     "decc": 21,
-    "bill": 4
+    "bill": 5
    },
-   "total": 854
+   "total": 855
   },
   {
    "id": "insurance",
@@ -522,7 +522,7 @@
     "detc": 228,
     "expc": 137,
     "decc": 2780,
-    "bill": 66
+    "bill": 68
    },
    "total": 1631
   },
@@ -538,7 +538,7 @@
     "bill": 0
    },
    "loose": {
-    "prec": 183,
+    "prec": 185,
     "detc": 1,
     "expc": 0,
     "decc": 6,
@@ -595,16 +595,16 @@
     "detc": 7,
     "expc": 7,
     "decc": 133,
-    "bill": 2
+    "bill": 3
    },
    "loose": {
     "prec": 28,
     "detc": 7,
     "expc": 7,
     "decc": 133,
-    "bill": 2
+    "bill": 3
    },
-   "total": 177
+   "total": 178
   },
   {
    "id": "sex-crime",
@@ -615,16 +615,16 @@
     "detc": 1,
     "expc": 7,
     "decc": 8,
-    "bill": 3
+    "bill": 4
    },
    "loose": {
     "prec": 1166,
     "detc": 144,
     "expc": 11,
     "decc": 11,
-    "bill": 3
+    "bill": 4
    },
-   "total": 905
+   "total": 906
   },
   {
    "id": "criminal-procedure",
@@ -715,16 +715,16 @@
     "detc": 57,
     "expc": 27,
     "decc": 1635,
-    "bill": 1
+    "bill": 2
    },
    "loose": {
     "prec": 20075,
     "detc": 57,
     "expc": 27,
     "decc": 1635,
-    "bill": 1
+    "bill": 2
    },
-   "total": 21795
+   "total": 21796
   },
   {
    "id": "workplace-bullying",
@@ -753,18 +753,18 @@
    "counts": {
     "prec": 113,
     "detc": 6,
-    "expc": 9,
+    "expc": 11,
     "decc": 33,
     "bill": 1
    },
    "loose": {
     "prec": 181,
     "detc": 6,
-    "expc": 9,
+    "expc": 11,
     "decc": 55,
     "bill": 1
    },
-   "total": 162
+   "total": 164
   },
   {
    "id": "privacy",
@@ -829,7 +829,7 @@
  ],
  "cap": 600,
  "search": {
-  "total": 260783,
+  "total": 260901,
   "shards": 175,
   "index": "data/archive/search/index.json"
  },

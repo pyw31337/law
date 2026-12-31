@@ -1,16 +1,16 @@
 {
   "schema": "letslaw.analysis.meta.v1",
-  "generated_at": "2026-12-30T09:53:45+09:00",
+  "generated_at": "2026-12-31T09:47:22+09:00",
   "source": "법제처 국가법령정보센터 OPEN API 판례 전문(lawService.do)",
-  "total_precedents": 176403,
-  "analysed": 26074,
-  "criminal": 20278,
-  "with_order": 26047,
-  "with_sentence": 4954,
-  "with_statutes": 22552,
-  "with_persons": 25281,
-  "chains": 3878,
-  "chain_nodes": 8934,
+  "total_precedents": 176418,
+  "analysed": 26454,
+  "criminal": 20282,
+  "with_order": 26419,
+  "with_sentence": 4956,
+  "with_statutes": 22882,
+  "with_persons": 25611,
+  "chains": 3951,
+  "chain_nodes": 9080,
   "appeal": {
     "down": 241,
     "same": 232,
@@ -21,9 +21,9 @@
   "year_max": 2026,
   "by_crime": {
     "사기·횡령·배임": 4190,
-    "기타": 3369,
+    "기타": 3371,
     "조세·경제": 2322,
-    "상해·폭행": 2270,
+    "상해·폭행": 2272,
     "뇌물·공직": 1674,
     "절도·강도": 1364,
     "성폭력": 1143,
@@ -35,5 +35,5 @@
     "마약": 414
   },
   "note": "건수는 렛츠로가 실제로 받아 구조화한 판례 전문 기준입니다. 판결문에 형량(주문)이 없는 사건(상고기각·파기환송 등)은 형량 통계에서 빠집니다.",
-  "with_headline": 26074
+  "with_headline": 26454
 }

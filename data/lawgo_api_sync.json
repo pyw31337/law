@@ -1,21 +1,21 @@
 {
   "schema": "letslaw.api_sync.v1",
-  "updated_at": "2026-12-30T09:01:15+09:00",
+  "updated_at": "2026-12-31T09:14:32+09:00",
   "last": {
-    "at": "2026-12-30T09:01:15+09:00",
+    "at": "2026-12-31T09:14:32+09:00",
     "targets": {
       "prec": {
-        "pages": 13,
+        "pages": 20,
         "inserted": 0,
-        "refreshed": 1500,
-        "in_db": 176403,
+        "refreshed": 2200,
+        "in_db": 176418,
         "catalog": 176587,
         "details": 0
       },
       "detc": {
-        "pages": 20,
+        "pages": 7,
         "inserted": 0,
-        "refreshed": 2200,
+        "refreshed": 900,
         "in_db": 38795,
         "catalog": 38795,
         "details": 10
@@ -23,22 +23,22 @@
       "expc": {
         "pages": 20,
         "inserted": 0,
-        "refreshed": 2000,
+        "refreshed": 2200,
         "in_db": 9030,
         "catalog": 9029,
         "details": 10
       },
       "decc": {
         "pages": 20,
-        "inserted": 0,
-        "refreshed": 2200,
-        "in_db": 35471,
-        "catalog": 35489,
-        "details": 0
+        "inserted": 2,
+        "refreshed": 2198,
+        "in_db": 35491,
+        "catalog": 35509,
+        "details": 2
       }
     },
-    "classified": 21,
-    "total_rows": 259699
+    "classified": 17,
+    "total_rows": 259734
   },
   "history": [
     {
@@ -1022,6 +1022,45 @@
       },
       "classified": 21,
       "total_rows": 259699
+    },
+    {
+      "at": "2026-12-31T09:14:32+09:00",
+      "targets": {
+        "prec": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 176418,
+          "catalog": 176587,
+          "details": 0
+        },
+        "detc": {
+          "pages": 7,
+          "inserted": 0,
+          "refreshed": 900,
+          "in_db": 38795,
+          "catalog": 38795,
+          "details": 10
+        },
+        "expc": {
+          "pages": 20,
+          "inserted": 0,
+          "refreshed": 2200,
+          "in_db": 9030,
+          "catalog": 9029,
+          "details": 10
+        },
+        "decc": {
+          "pages": 20,
+          "inserted": 2,
+          "refreshed": 2198,
+          "in_db": 35491,
+          "catalog": 35509,
+          "details": 2
+        }
+      },
+      "classified": 17,
+      "total_rows": 259734
     }
   ]
 }

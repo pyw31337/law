@@ -83,8 +83,12 @@
   "2026-12-30": {
    "id": "prec:236933",
    "topic": "domestic-violence"
+  },
+  "2026-12-31": {
+   "id": "prec:609519",
+   "topic": "school-violence"
   }
  },
  "notice": "하루 한 건 판례 수업으로 소개한 판례 기록. 지난 날짜는 바꾸지 않는다.",
- "count": 21
+ "count": 22
 }
