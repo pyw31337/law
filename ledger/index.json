@@ -1,0 +1,29 @@
+{
+  "schema": "lets.ledger_index.v1",
+  "owner": "law",
+  "updated_at": "2026-12-31T10:34:03+09:00",
+  "hash_rule": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex",
+  "kinds": {
+    "statute": {
+      "count": 116,
+      "indexed_keys": 160,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/statute/{shard}.json",
+      "landing_template": "law/statutes.html?law={id}"
+    },
+    "precedent": {
+      "count": 168074,
+      "indexed_keys": 165343,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/precedent/{shard}.json",
+      "landing_template": "law/cases.html?t={t}&id={id}&y={y}"
+    },
+    "bill": {
+      "count": 15963,
+      "indexed_keys": 19903,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/bill/{shard}.json",
+      "landing_template": "law/bills.html?no={id}"
+    }
+  }
+}
