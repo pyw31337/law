@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T03:11+09:00",
+  "updated": "2027-01-01T05:57+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -189,27 +189,27 @@
       "label": "법령 별표·서식",
       "current": 40310,
       "listed": 40310,
-      "official_catalog": 40161,
+      "official_catalog": 40199,
       "status": "collecting",
-      "coverage_pct": 100.37,
+      "coverage_pct": 100.28,
       "remaining": 0
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 85168,
-      "listed": 85168,
-      "official_catalog": 85126,
+      "current": 85180,
+      "listed": 85180,
+      "official_catalog": 85181,
       "status": "collecting",
-      "coverage_pct": 100.05,
-      "remaining": 0
+      "coverage_pct": 100.0,
+      "remaining": 1
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
-      "current": 286280,
-      "listed": 286280,
-      "official_catalog": 285974,
+      "current": 286293,
+      "listed": 286293,
+      "official_catalog": 286004,
       "status": "collecting",
-      "coverage_pct": 100.11,
+      "coverage_pct": 100.1,
       "remaining": 0
     },
     "kmstSpecialDecc": {
