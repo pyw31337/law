@@ -1,0 +1,40 @@
+name: 원장 갭 일일 보강 (매일 04:00 KST)
+
+# lets/data/gap-queue/by-owner/law.json 의 미해결 법령·판례를 법제처 API(LAW_OC)로 보강하고
+# ledger/index.json · name-shards · data/missing-queue.json 을 갱신한다.
+on:
+  schedule:
+    - cron: '0 19 * * *'   # 매일 04:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: law-gap-fill
+  cancel-in-progress: false
+
+jobs:
+  gap-fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 미해결 법령·판례 법제처 API 보강
+        env:
+          LAW_OC: ${{ secrets.LAW_OC }}
+        run: python3 scripts/gap_fill_law.py --limit 30
+      - name: 정적 원장 인덱스 및 보험약관 갭 큐 갱신
+        run: python3 scripts/build_law_ledger.py
+      - name: 변경 사항 커밋
+        run: |
+          git config user.name "LetsLaw Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ledger data/missing-queue.json data/ledger_gap_additions.json 2>/dev/null || git add ledger data/missing-queue.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore(ledger): 렛츠로 원장 인덱스·갭 보강 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
