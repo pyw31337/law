@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T17:09+09:00",
+  "updated": "2027-01-01T22:33+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -61,12 +61,12 @@
     },
     "nlrc": {
       "label": "노동위원회 결정",
-      "current": 46808,
-      "listed": 46808,
-      "official_catalog": 46807,
+      "current": 46835,
+      "listed": 46835,
+      "official_catalog": 46843,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 0
+      "coverage_pct": 99.98,
+      "remaining": 8
     },
     "ftc": {
       "label": "공정거래위원회 결정",
@@ -180,9 +180,9 @@
       "label": "자치법규",
       "current": 164858,
       "listed": 164858,
-      "official_catalog": 162842,
+      "official_catalog": 162792,
       "status": "collecting",
-      "coverage_pct": 101.24,
+      "coverage_pct": 101.27,
       "remaining": 0
     },
     "licbyl": {
@@ -216,10 +216,10 @@
       "label": "해양안전심판 재결",
       "current": 13966,
       "listed": 13966,
-      "official_catalog": 13966,
+      "official_catalog": 13967,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 0
+      "coverage_pct": 99.99,
+      "remaining": 1
     },
     "ttSpecialDecc": {
       "label": "조세심판 재결",
