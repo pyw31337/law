@@ -1,7 +1,7 @@
 {
   "schema": "lets.ledger_index.v1",
   "owner": "law",
-  "updated_at": "2026-12-31T10:34:03+09:00",
+  "updated_at": "2027-01-01T09:04:03+09:00",
   "hash_rule": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex",
   "kinds": {
     "statute": {
