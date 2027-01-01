@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T03:29+09:00",
+  "updated": "2027-01-02T06:29+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
       "label": "현행 법령 조문",
-      "current": 5640,
-      "official_catalog": 5662,
+      "current": 5649,
+      "official_catalog": 5668,
       "status": "collecting",
-      "coverage_pct": 99.61,
-      "remaining": 22
+      "coverage_pct": 99.66,
+      "remaining": 19
     },
     "court_precedent": {
       "label": "법원 판례",
@@ -187,29 +187,29 @@
     },
     "licbyl": {
       "label": "법령 별표·서식",
-      "current": 40310,
-      "listed": 40310,
-      "official_catalog": 40199,
+      "current": 46161,
+      "listed": 46161,
+      "official_catalog": 40154,
       "status": "collecting",
-      "coverage_pct": 100.28,
+      "coverage_pct": 114.96,
       "remaining": 0
     },
     "admbyl": {
       "label": "행정규칙 별표·서식",
-      "current": 85180,
-      "listed": 85180,
-      "official_catalog": 85181,
+      "current": 85224,
+      "listed": 85224,
+      "official_catalog": 85112,
       "status": "collecting",
-      "coverage_pct": 100.0,
-      "remaining": 1
+      "coverage_pct": 100.13,
+      "remaining": 0
     },
     "ordinbyl": {
       "label": "자치법규 별표·서식",
-      "current": 286293,
-      "listed": 286293,
-      "official_catalog": 286004,
+      "current": 286294,
+      "listed": 286294,
+      "official_catalog": 285902,
       "status": "collecting",
-      "coverage_pct": 100.1,
+      "coverage_pct": 100.14,
       "remaining": 0
     },
     "kmstSpecialDecc": {
