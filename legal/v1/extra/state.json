@@ -1,9 +1,9 @@
 {
  "nlrc": {
-  "listed": 46808,
-  "checked": 46808,
-  "with_text": 46732,
-  "official": 46807,
+  "listed": 46835,
+  "checked": 46835,
+  "with_text": 46759,
+  "official": 46843,
   "page": 469,
   "complete": "2026-12-22T14:17:00+09:00"
  },
@@ -107,7 +107,7 @@
   "listed": 13966,
   "checked": 13966,
   "with_text": 13964,
-  "official": 13966,
+  "official": 13967,
   "page": 145,
   "complete": "2026-12-22T15:21:39+09:00"
  },
@@ -120,12 +120,12 @@
   "complete": "2026-12-22T15:33:46+09:00"
  },
  "last_run": {
-  "at": "2027-01-01T12:44:54+09:00",
+  "at": "2027-01-01T22:32:35+09:00",
   "list": {
-   "nlrc": 0,
+   "nlrc": 27,
    "ftc": 0,
    "ppc": 0,
-   "nhrck": 1,
+   "nhrck": 0,
    "iaciac": 0,
    "sfc": 0,
    "kcc": 0,
@@ -136,9 +136,9 @@
    "oclt": 0,
    "licbyl": 0,
    "admbyl": 0,
-   "ordin": 841,
+   "ordin": 0,
    "ordinbyl": 0,
-   "admrul": 74,
+   "admrul": 0,
    "kmstSpecialDecc": 0,
    "ttSpecialDecc": 0
   },
@@ -151,20 +151,20 @@
    "kcc": 0,
    "sfc": 0,
    "iaciac": 0,
-   "nhrck": 1,
+   "nhrck": 0,
    "ppc": 0,
    "ftc": 0,
    "kmstSpecialDecc": 0,
-   "admrul": 71,
+   "admrul": 0,
    "licbyl": 0,
-   "nlrc": 0,
+   "nlrc": 27,
    "admbyl": 0,
    "ttSpecialDecc": 0,
    "ordin": 0,
    "ordinbyl": 0
   },
   "stopped": "",
-  "calls": 228
+  "calls": 115
  },
  "licbyl": {
   "official": 40199,
@@ -186,7 +186,7 @@
   "listed": 164858,
   "checked": 0,
   "with_text": 0,
-  "official": 162842,
+  "official": 162792,
   "page": 1633,
   "complete": "2026-12-30T12:54:13+09:00"
  },
