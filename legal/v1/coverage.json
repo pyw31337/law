@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T09:16+09:00",
+  "updated": "2027-01-01T12:48+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -88,9 +88,9 @@
     },
     "nhrck": {
       "label": "국가인권위원회 결정",
-      "current": 4094,
-      "listed": 4094,
-      "official_catalog": 4095,
+      "current": 4095,
+      "listed": 4095,
+      "official_catalog": 4096,
       "status": "collecting",
       "coverage_pct": 99.98,
       "remaining": 1
@@ -169,20 +169,20 @@
     },
     "admrul": {
       "label": "행정규칙",
-      "current": 25122,
-      "listed": 24799,
-      "official_catalog": 24530,
+      "current": 25193,
+      "listed": 24871,
+      "official_catalog": 24291,
       "status": "collecting",
-      "coverage_pct": 102.41,
+      "coverage_pct": 103.71,
       "remaining": 0
     },
     "ordin": {
       "label": "자치법규",
-      "current": 164017,
-      "listed": 164017,
-      "official_catalog": 162989,
+      "current": 164858,
+      "listed": 164858,
+      "official_catalog": 162842,
       "status": "collecting",
-      "coverage_pct": 100.63,
+      "coverage_pct": 101.24,
       "remaining": 0
     },
     "licbyl": {
