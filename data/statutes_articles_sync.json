@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-31T09:28:25+09:00",
+  "at": "2027-01-02T09:30:59+09:00",
   "totals": {
     "statutes": 59,
-    "articles": 9599
+    "articles": 9605
   },
   "results": [
     {
@@ -91,8 +91,11 @@
     },
     {
       "law": "근로기준법",
-      "status": "unchanged",
-      "articles": 132,
+      "status": "ok",
+      "law_id": "001872",
+      "mst": "285279",
+      "articles": 133,
+      "enforced": "20270101",
       "source": "legal"
     },
     {
@@ -115,8 +118,11 @@
     },
     {
       "law": "산업안전보건법",
-      "status": "unchanged",
+      "status": "ok",
+      "law_id": "001766",
+      "mst": "283449",
       "articles": 184,
+      "enforced": "20270101",
       "source": "legal"
     },
     {
@@ -169,8 +175,11 @@
     },
     {
       "law": "상법",
-      "status": "unchanged",
-      "articles": 1186,
+      "status": "ok",
+      "law_id": "001702",
+      "mst": "284143",
+      "articles": 1188,
+      "enforced": "20270101",
       "source": "legal"
     },
     {
@@ -217,14 +226,20 @@
     },
     {
       "law": "국민건강보험법",
-      "status": "unchanged",
-      "articles": 151,
+      "status": "ok",
+      "law_id": "001971",
+      "mst": "286213",
+      "articles": 152,
+      "enforced": "20270101",
       "source": "legal"
     },
     {
       "law": "국민연금법",
-      "status": "unchanged",
-      "articles": 163,
+      "status": "ok",
+      "law_id": "001781",
+      "mst": "291347",
+      "articles": 164,
+      "enforced": "20270101",
       "source": "legal"
     },
     {
@@ -241,8 +256,11 @@
     },
     {
       "law": "아동복지법",
-      "status": "unchanged",
+      "status": "ok",
+      "law_id": "000190",
+      "mst": "283201",
       "articles": 111,
+      "enforced": "20270101",
       "source": "legal"
     },
     {
@@ -289,8 +307,11 @@
     },
     {
       "law": "저작권법",
-      "status": "unchanged",
-      "articles": 201,
+      "status": "ok",
+      "law_id": "000798",
+      "mst": "285693",
+      "articles": 202,
+      "enforced": "20270101",
       "source": "legal"
     },
     {

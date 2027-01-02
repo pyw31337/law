@@ -1,6 +1,6 @@
 {
  "schema": "letslaw.global_crimes.v1",
- "generated_at": "2026-12-30T09:33:15+09:00",
+ "generated_at": "2027-01-02T09:43:07+09:00",
  "source": "한국어·영어 위키백과 분류 + 위키데이터(국가·발생일·공용 이미지)",
  "license_note": "요약은 위키백과 CC BY-SA 4.0, 이미지는 위키미디어 공용 파일만 사용",
  "count": 179,
@@ -1651,7 +1651,7 @@
    "lang": "en",
    "year": "2001",
    "country": "인도",
-   "summary": "The 2001 Indian Parliament attack was a terrorist attack on the Parliament of India in New Delhi, India, on 13 December 2001. The attack was carried out by five Jaish-e-Mohammed terrorists and resulted in the deaths of six Delhi Police personnel, two Parliament Security Service personnel, and a gardener. All five terrorists were killed by Indian security forces. Indian authorities accused Lashkar-e-Taiba (LeT) and Jaish-e-Mohammed (JeM), two militant groups operating from Pakistan, of perpetrating the attack; however, LeT denied involvement.",
+   "summary": "The 2001 Indian Parliament attack was a terrorist attack on the Parliament of India in New Delhi, India, on 13 December 2001. The attack was carried out by five Jaish-e-Mohammed terrorists and resulted in the deaths of six Delhi Police personnel, two Parliament Security Service personnel, and a gardener. All five terrorists were killed by Indian security forces. Indian authorities accused Lashkar-e-Taiba (LeT) and Jaish-e-Mohammed (JeM), two terrorist organisations operating from Pakistan, of perpetrating the attack; however, LeT denied involvement.",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sansad_Bhavan-2.jpg?width=640",
    "image_credit": "위키미디어 공용",
    "wikipedia": "https://en.wikipedia.org/wiki/2001_Indian_Parliament_attack",

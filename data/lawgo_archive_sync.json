@@ -1,16 +1,16 @@
 {
   "schema": "letslaw.archive_sync.v2",
-  "updated_at": "2026-12-31T09:14:32+09:00",
+  "updated_at": "2027-01-02T09:24:25+09:00",
   "decisions_in_db": {
     "prec": 0,
     "detc": 38795,
     "expc": 9030,
-    "decc": 35489
+    "decc": 35533
   },
   "decc": {
-    "inserted": 18,
-    "updated": 35471,
-    "in_db": 35489,
-    "archive_rows": 35489
+    "inserted": 42,
+    "updated": 35491,
+    "in_db": 35533,
+    "archive_rows": 35533
   }
 }

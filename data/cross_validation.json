@@ -1,17 +1,17 @@
 {
  "schema": "letslaw.cross_validation.v1",
- "generated_at": "2026-12-31T09:47:16+09:00",
+ "generated_at": "2027-01-02T09:42:42+09:00",
  "sources": {
   "statutes": "legalize-kr (법제처 국가법령정보센터 법령 미러)",
-  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 14,969건 (2017~2026)",
-  "news_cases": "뉴스보드 언론 보도 판결 5554건"
+  "precedent_archive": "뉴스보드 legal 브랜치 · 법제처 판례 15,089건 (2017~2026)",
+  "news_cases": "뉴스보드 언론 보도 판결 2887건"
  },
  "summary": {
   "checks": 13,
-  "records": 8966,
-  "passed": 4319,
-  "flagged": 45,
-  "unverified": 4602
+  "records": 5002,
+  "passed": 2600,
+  "flagged": 18,
+  "unverified": 2384
  },
  "corrections": [
   {
@@ -1508,8 +1508,8 @@
     },
     {
      "type": "bill",
-     "index": 1167,
-     "source": 1167,
+     "index": 1267,
+     "source": 1267,
      "status": "ok"
     },
     {
@@ -1544,163 +1544,86 @@
     "렛츠로"
    ],
    "method": "원문 링크·중복·쟁점 연결 여부 확인",
-   "total": 48,
-   "passed": 48,
+   "total": 33,
+   "passed": 33,
    "flagged": 0,
    "unverified": 0,
    "skipped": 0,
    "items": [
     {
-     "id": "news:i58c97542",
-     "title": "검찰총장 후보에 이정현…野 \"공소취소청장이라 불러야\"",
-     "press": "TV조선",
+     "id": "news:id0860b3f",
+     "title": "김민석 “조희대 대법원장 탄핵으로 헌정 질서 바로 세울 것”",
+     "press": "조선비즈",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i2ca8049c",
-     "title": "이제와서 \"탄핵 인용 자신 없다\"는 김의겸…논란일자 소추위원 '사임'",
-     "press": "TV조선",
+     "id": "news:i091d6ddd",
+     "title": "‘탄핵 논리’ AI 검색한 김민석에…주진우 “논리 없는 與 현주소”",
+     "press": "중앙일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i3d92ad1e",
-     "title": "김민석 “못 들은 척은 연말까지”… 친청 반발에 경고장 [대법원장 탄핵심판]",
-     "press": "세계일보",
+     "id": "news:i83016b76",
+     "title": "탄핵소추단 \"조희대측 '격려금 무관' 주장은 궤변\"",
+     "press": "조세일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i438272ef",
-     "title": "'구해줘 홈즈' 나온 집주인 믿었는데…52억대 전세사기 '발칵'",
-     "press": "한국경제",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i976e954f",
-     "title": "40년 만에, 35년 만에…'대법원장 탄핵'이 깨운 대학 학생총회",
-     "press": "뉴시스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ib48248e8",
-     "title": "한동훈 \"김의겸, 탄핵 인용 자신없다?…'청담동 확신범' 기준이면 가능성 제로\"",
-     "press": "데일리안",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i41491957",
-     "title": "‘탄핵 규탄’ 대학 80여곳 넘겨…헌재 앞에선 “조희대 파면”",
-     "press": "KBS",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:ia62f890c",
-     "title": "제주대 총학생회장 탄핵됐다···조희대 탄핵 규탄 결의안에 ‘규탄’ 표현 뺐다가 역풍",
-     "press": "경향신문",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i09f1c6ed",
-     "title": "국힘 \"曺 탄핵반대 집회 참여 '학생 사찰' 전모 밝혀야\"(종합)",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i4fc556d6",
-     "title": "김어준, 대학생엔 “조희대 탄핵 사유 읽어라”…중고생 집회엔 “기획자 따로 있나”",
+     "id": "news:ibb8e139b",
+     "title": "김어준, 대학생들에 “언론이 잘한다니 정말 잘하는 줄…국회 말고 헌재 가라”",
      "press": "매일경제",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i3656de8a",
-     "title": "영장 3연속 막힌 조석래 사망 의혹…경찰 \"수사 계속\"",
-     "press": "연합뉴스",
+     "id": "news:ia3b90fbf",
+     "title": "김민석, AI에 \"탄핵 철회 vs 헌재 승복\" 묻다 포착",
+     "press": "시대신문",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:i8f1edebe",
-     "title": "'출근길 서강대교 고공시위' 50대 남성 구속 송치",
-     "press": "연합뉴스",
+     "id": "news:i7d194577",
+     "title": "“헤어지자” 말에 동거녀 흉기 살해…30대 긴급 체포",
+     "press": "KBS",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:첫준비기일마치자마자탄핵장외공방본격",
-     "title": "첫 준비기일 마치자마자...'탄핵' 장외 공방 본격화",
-     "press": "YTN",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:대구가톨릭대구교대학생회대법원장탄핵",
-     "title": "대구가톨릭·대구교대 학생회, 대법원장 탄핵규탄 결의안 의결",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:한경국립대도曺탄핵규탄결의경기남부1",
-     "title": "한경국립대도 '曺탄핵 규탄' 결의…경기남부 12곳으로 늘어",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:국힘이정현검찰총장지명에공소취소청장",
-     "title": "국힘, 이정현 검찰총장 지명에 “’공소취소청장’이라 불러야“",
-     "press": "연합뉴스TV",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:국힘토론회참석대학생들曺탄핵은권력횡",
-     "title": "국힘 토론회 참석 대학생들 \"曺탄핵은 권력 횡포\"…野에도 쓴소리(종합)",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:박나래매니저갑질불기소미등록기획사운",
-     "title": "박나래 '매니저 갑질' 불기소…미등록 기획사 운영은 기소유예",
-     "press": "연합뉴스",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:i84541c8c",
-     "title": "김민석 '탄핵 가점' MBC 앵커 \"책임론 불거져\" SBS 앵커 \"갈라치기 비판도\"",
-     "press": "미디어오늘",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "news:김민석탄핵당론위배땐적정조치본인징계",
-     "title": "김민석 “탄핵 당론 위배땐 적정 조치”… 본인 징계 기각 반발에도 대응 시사",
+     "id": "news:i08ecdc2b",
+     "title": "曺측 ‘직무정지 가처분’ 신청 준비… 헌재서 받아들일지 관심",
      "press": "동아일보",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:100개대학서탄핵규탄학생총회좌우도",
-     "title": "100개 대학서 ‘탄핵 규탄 학생총회’... 좌·우도 영·호남도 한목소리",
-     "press": "조선일보",
+     "id": "news:ibed3ed55",
+     "title": "'부실 보안관리 은폐' 현직 선관위 직원 2명 구속영장 기각",
+     "press": "연합뉴스",
      "status": "ok",
      "note": ""
     },
     {
-     "id": "news:순환경제조직격상발표하루만에환경단체",
-     "title": "순환경제 조직 격상 발표 하루 만에…환경단체, 기후부 장관·국장 고발",
-     "press": "기후에너지데이터뱅크",
+     "id": "news:i4a1433c2",
+     "title": "국힘, 배현진 징계무효 판결에 항소…\"사법부 과도한 개입\"(종합)",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:與대학생아니라국민과더많은소통탄핵찬",
+     "title": "與 “대학생 아니라 국민과 더많은 소통”… 탄핵 찬성 여론전 나서",
+     "press": "동아일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i0998a92c",
+     "title": "대학생들 \"조희대 탄핵 철회 없으면, 1월 8일 여의도 2차 총궐기\"",
+     "press": "조세일보",
      "status": "ok",
      "note": ""
     },
@@ -1759,6 +1682,83 @@
      "press": "YTN",
      "status": "ok",
      "note": ""
+    },
+    {
+     "id": "news:i7912b224",
+     "title": "최태원, 선고 직후 노소영에 ‘9440억 완납’…‘세기의 재산분할’ 9년 법정 다툼 마무리",
+     "press": "서울신문",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i33b23477",
+     "title": "효성 조석래 회장 살해 의혹…서울대병원 압수수색",
+     "press": "SBS",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie4e1b929",
+     "title": "[속보] ‘대법원장 탄핵규탄’ 국회 앞에 8500명 모였다",
+     "press": "국민일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i2794e204",
+     "title": "\"대법원은 다시 재판해야 한다\"…헌재, 재판소원 첫 인용",
+     "press": "시사저널",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i99f529ab",
+     "title": "제주대 학생들, 총회서 대법원장 탄핵소추 규탄 입장 정해",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i5a6e13b8",
+     "title": "[속보] 서강대 학생총회 개의…조희대 탄핵소추 규탄 논의",
+     "press": "아이뉴스24",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ib78c8750",
+     "title": "“결혼 3개월 남편이 성범죄로 구속됐습니다”",
+     "press": "문화일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ibe8be4d5",
+     "title": "‘이 대통령 모교’ 중앙대 학생총회 개의…조희대 탄핵 논의",
+     "press": "한겨레",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:iecda05ce",
+     "title": "'200억 횡령' 홍원식 전 남양유업 회장 법정구속",
+     "press": "한스경제",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:i62ccebe0",
+     "title": "술 취해 선배 성추행·폭행한 30대 경찰, 항소심도 징역 3년",
+     "press": "부산일보",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "news:ie57a9810",
+     "title": "양산서 술취해 산후조리원 들어가 산모들 추행한 30대 입건",
+     "press": "연합뉴스",
+     "status": "ok",
+     "note": ""
     }
    ]
   },
@@ -1769,171 +1769,219 @@
     "뉴스보드"
    ],
    "method": "뉴스보드가 기사에서 뽑은 선고 결과가 두 곳 이상의 언론사 보도로 확인되는지 점검",
-   "total": 5554,
-   "passed": 952,
+   "total": 2887,
+   "passed": 503,
    "flagged": 0,
-   "unverified": 4602,
+   "unverified": 2384,
    "skipped": 0,
    "items": [
     {
-     "id": "ne558171943b7",
-     "charge": "사기",
+     "id": "n06c18f6540f7",
+     "charge": "내란",
      "reports": 1,
-     "date": "2026-11-30",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "n95191e9a650c",
-     "charge": "기타",
+     "id": "naae378061102",
+     "charge": "성범죄",
+     "reports": 1,
+     "date": "2026-12-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "ne8a6bde0c67c",
+     "charge": "상해",
+     "reports": 1,
+     "date": "2026-12-31",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n6a99e64e9877",
+     "charge": "공무집행방해",
+     "reports": 1,
+     "date": "2026-12-31",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "nb2199baf480a",
+     "charge": "교통(위험운전·사망)",
+     "reports": 1,
+     "date": "2026-12-31",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n4062f2b0a959",
+     "charge": "스토킹",
+     "reports": 1,
+     "date": "2026-12-30",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n7b37090308f7",
+     "charge": "교통(위험운전·사망)",
      "reports": 2,
-     "date": "2026-12-01",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": ""
     },
     {
-     "id": "n70ea67fb74dd",
-     "charge": "기타",
-     "reports": 1,
-     "date": "2026-11-30",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "n4ac194da2365",
-     "charge": "성범죄",
-     "reports": 1,
-     "date": "2026-12-01",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "nd36c09b88d7f",
-     "charge": "기타",
-     "reports": 1,
-     "date": "2026-11-30",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "n4c5c368abce5",
-     "charge": "기타",
-     "reports": 1,
-     "date": "2026-12-01",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "n6f6ae50744cd",
-     "charge": "공무집행방해",
-     "reports": 1,
-     "date": "2026-12-01",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "n84aae05960c6",
+     "id": "n6317543ef5af",
      "charge": "상해",
-     "reports": 1,
-     "date": "2026-12-01",
+     "reports": 2,
+     "date": "2026-12-31",
      "status": "single_source",
-     "note": "한 언론사 보도만 있음"
+     "note": ""
     },
     {
-     "id": "n4c496cd6d715",
-     "charge": "선거·정치자금",
-     "reports": 1,
-     "date": "2026-12-01",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "nb08a7d789f99",
-     "charge": "교통(위험운전·사망)",
-     "reports": 1,
-     "date": "2026-11-30",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "n763884afb0a6",
+     "id": "n46e9d09a7b84",
      "charge": "사기",
      "reports": 1,
-     "date": "2026-12-01",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "n83d391f2e82c",
-     "charge": "마약",
-     "reports": 1,
-     "date": "2026-12-01",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "ne3190051ed30",
+     "id": "na5171757b213",
      "charge": "기타",
      "reports": 1,
-     "date": "2026-12-01",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "n01ee5fa3bae1",
-     "charge": "성범죄",
+     "id": "naf647b3e0134",
+     "charge": "내란",
      "reports": 1,
-     "date": "2026-12-01",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "ndf345b51cbb5",
-     "charge": "횡령·배임",
+     "id": "nc9030be5fa02",
+     "charge": "내란",
      "reports": 1,
-     "date": "2026-11-30",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "ndc543bed4d62",
-     "charge": "기타",
-     "reports": 1,
-     "date": "2026-12-01",
-     "status": "single_source",
-     "note": "한 언론사 보도만 있음"
-    },
-    {
-     "id": "n6f88962077e7",
+     "id": "nb23502e06f43",
      "charge": "상해",
      "reports": 1,
-     "date": "2026-12-01",
+     "date": null,
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "n364b4ac114e3",
+     "id": "n3e33b89eaa46",
+     "charge": "교통(위험운전·사망)",
+     "reports": 2,
+     "date": null,
+     "status": "single_source",
+     "note": ""
+    },
+    {
+     "id": "nb144ea271028",
      "charge": "기타",
      "reports": 1,
-     "date": "2026-11-30",
+     "date": null,
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "n5a0ba0adb97d",
-     "charge": "내란",
+     "id": "n879e41c88797",
+     "charge": "교통(위험운전·사망)",
      "reports": 1,
-     "date": "2026-11-30",
+     "date": null,
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
     },
     {
-     "id": "n462916969b57",
-     "charge": "내란",
+     "id": "n37d9d2ab62be",
+     "charge": "살인",
      "reports": 1,
-     "date": "2026-11-30",
+     "date": "2026-12-31",
      "status": "single_source",
      "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n9bf728090f06",
+     "charge": "교통(위험운전·사망)",
+     "reports": 1,
+     "date": null,
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n445f0ee9bf85",
+     "charge": "내란",
+     "reports": 1,
+     "date": null,
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n339ca285c9b4",
+     "charge": "상해",
+     "reports": 1,
+     "date": "2026-12-31",
+     "status": "single_source",
+     "note": "한 언론사 보도만 있음"
+    },
+    {
+     "id": "n9ba425cf3d5d",
+     "charge": "교통(위험운전·사망)",
+     "reports": 6,
+     "date": "2026-12-31",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n14ed49b0c6e8",
+     "charge": "교통(위험운전·사망)",
+     "reports": 3,
+     "date": "2026-12-31",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n5cdf208f4bb0",
+     "charge": "교통(위험운전·사망)",
+     "reports": 2,
+     "date": "2027-01-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n89ac382ff9d1",
+     "charge": "살인",
+     "reports": 2,
+     "date": "2027-01-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n306a824b6de5",
+     "charge": "기타",
+     "reports": 3,
+     "date": "2027-01-01",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "id": "n318f4c2d243e",
+     "charge": "교통(위험운전·사망)",
+     "reports": 2,
+     "date": "2027-01-01",
+     "status": "ok",
+     "note": ""
     },
     {
      "id": "nf0918a43d9b7",
@@ -1966,54 +2014,6 @@
      "date": "2026-12-01",
      "status": "ok",
      "note": ""
-    },
-    {
-     "id": "nf624068e6414",
-     "charge": "내란",
-     "reports": 13,
-     "date": "2026-11-30",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "nc49fd6b76447",
-     "charge": "기타",
-     "reports": 2,
-     "date": "2026-11-30",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "n1984756c47e0",
-     "charge": "아동학대",
-     "reports": 2,
-     "date": "2026-12-01",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "n3bbd36fde798",
-     "charge": "교통(위험운전·사망)",
-     "reports": 2,
-     "date": "2026-12-01",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "nd08269b854a2",
-     "charge": "내란",
-     "reports": 2,
-     "date": "2026-11-30",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "id": "n63f0415b2d2f",
-     "charge": "내란",
-     "reports": 3,
-     "date": "2026-11-30",
-     "status": "ok",
-     "note": ""
     }
    ]
   },
@@ -2025,9 +2025,9 @@
     "렛츠로"
    ],
    "method": "뉴스보드가 기사에서 읽은 실형 개월 수가 그 죄명의 법정형 상한(특수·경합 가중 포함, 유기징역 최대 50년)을 넘는지 대조",
-   "total": 2694,
-   "passed": 2659,
-   "flagged": 35,
+   "total": 1412,
+   "passed": 1404,
+   "flagged": 8,
    "unverified": 0,
    "skipped": 0,
    "items": [
@@ -2112,274 +2112,202 @@
      "note": "보도 형량 720개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
     },
     {
-     "id": "n66897f69554f",
-     "charge": "명예훼손",
-     "months": 456,
-     "cap": 126,
-     "date": "2026-11-01",
-     "url": "http://www.bubb.co.kr/news/articleViewAmp.html?idxno=6015",
-     "status": "exceeds_statutory_max",
-     "note": "명예훼손 보도 형량 456개월 > 법정형 기준 상한 126개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "n0eb381615e9b",
-     "charge": "선거·정치자금",
-     "months": 240,
-     "cap": 180,
-     "date": null,
-     "url": "https://n.news.naver.com/article/417/0001163294",
-     "status": "exceeds_statutory_max",
-     "note": "선거·정치자금 보도 형량 240개월 > 법정형 기준 상한 180개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "n7b75a49bce1f",
-     "charge": "선거·정치자금",
-     "months": 204,
-     "cap": 180,
-     "date": "2026-11-05",
-     "url": "https://www.munhwa.com/article/11629118",
-     "status": "exceeds_statutory_max",
-     "note": "선거·정치자금 보도 형량 204개월 > 법정형 기준 상한 180개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "nbd6a8841ba80",
-     "charge": "선거·정치자금",
-     "months": 240,
-     "cap": 180,
-     "date": "2026-11-04",
-     "url": "https://www.sidae.com/article/2026110414341163775",
-     "status": "exceeds_statutory_max",
-     "note": "선거·정치자금 보도 형량 240개월 > 법정형 기준 상한 180개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "n18eaa559f0fe",
-     "charge": "명예훼손",
-     "months": 276,
-     "cap": 126,
-     "date": "2026-11-06",
-     "url": "https://www.yna.co.kr/amp/view/AKR20261106140200004",
-     "status": "exceeds_statutory_max",
-     "note": "명예훼손 보도 형량 276개월 > 법정형 기준 상한 126개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "n2ae50f090ac5",
-     "charge": "살인",
-     "months": 2400,
+     "id": "n9ba425cf3d5d",
+     "charge": "교통(위험운전·사망)",
+     "months": 90,
      "cap": 600,
-     "date": "2026-11-06",
-     "url": "https://www.yna.co.kr/view/AKR20261106186451099",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
+     "date": "2026-12-31",
+     "url": "https://www.yna.co.kr/view/AKR20261231166100083",
+     "status": "ok"
     },
     {
-     "id": "n3f3e5e2fdef1",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-06",
-     "url": "https://www.yna.co.kr/amp/view/AKR20261106075200053",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "ne8ffb5870bd3",
-     "charge": "공무집행방해",
-     "months": 2400,
-     "cap": 135,
-     "date": null,
-     "url": "https://n.news.naver.com/article/088/0001038899",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n1b63ac4c19b7",
-     "charge": "공무집행방해",
-     "months": 2400,
-     "cap": 135,
-     "date": null,
-     "url": "https://n.news.naver.com/article/658/0000160602",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n059488104831",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-06",
-     "url": "https://www.donga.com/news/Inter/article/all/20261106/134982392/1",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n2975e1beb6db",
+     "id": "n06c18f6540f7",
      "charge": "내란",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-05",
-     "url": "https://www.yna.co.kr/amp/view/AKR20261105087400004",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "nd562b3cc6875",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": null,
-     "url": "https://n.news.naver.com/article/421/0009275554",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n7de06b490d9d",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-07",
-     "url": "https://www.christiandaily.co.kr/news/166836",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n22708a29873e",
-     "charge": "공무집행방해",
-     "months": 2400,
-     "cap": 135,
-     "date": null,
-     "url": "https://n.news.naver.com/article/023/0004008323",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "nc32e360e43eb",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": null,
-     "url": "https://v.daum.net/v/20261107110741183",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n241cc1bd3a27",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-07",
-     "url": "https://www.yna.co.kr/view/AKR20261107029900005",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "ndf5ede7c4654",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-07",
-     "url": "https://www.yna.co.kr/view/AKR20261107039951007",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n24e352be8056",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": null,
-     "url": "https://v.daum.net/v/20261107113834501",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n32d0e8c50959",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-07",
-     "url": "https://www.yna.co.kr/view/AKR20261107028300083",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n9999ff35a418",
-     "charge": "공무집행방해",
-     "months": 2400,
-     "cap": 135,
-     "date": "2026-11-06",
-     "url": "https://www.ytn.co.kr/_ln/0104_202611070635430539",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n93bb5d24aace",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-07",
-     "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000080421",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n0c71b39da3a6",
-     "charge": "공무집행방해",
-     "months": 2400,
-     "cap": 135,
-     "date": "2026-11-09",
-     "url": "https://www.logosian.com/news/articleView.html?idxno=14134",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "n4abe9185ca8e",
-     "charge": "살인",
-     "months": 2400,
-     "cap": 600,
-     "date": "2026-11-09",
-     "url": "https://www.christiantoday.co.kr/news/378482",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
-    },
-    {
-     "id": "ncbf0872b3a70",
-     "charge": "선거·정치자금",
      "months": 276,
-     "cap": 180,
-     "date": "2026-11-16",
-     "url": "https://www.gokorea.kr/news/articleView.html?idxno=885856",
-     "status": "exceeds_statutory_max",
-     "note": "선거·정치자금 보도 형량 276개월 > 법정형 기준 상한 180개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "n92c4b5c4bfcf",
-     "charge": "선거·정치자금",
-     "months": 276,
-     "cap": 180,
-     "date": null,
-     "url": "https://n.news.naver.com/article/016/0002723938",
-     "status": "exceeds_statutory_max",
-     "note": "선거·정치자금 보도 형량 276개월 > 법정형 기준 상한 180개월 — 여러 죄명 기사의 대표 죄명 오분류 가능 (통계에서 제외)"
-    },
-    {
-     "id": "nc13f44894ab4",
-     "charge": "살인",
-     "months": 2400,
      "cap": 600,
-     "date": "2026-11-28",
-     "url": "https://www.etnews.com/20261128000020",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
+     "date": "2026-12-31",
+     "url": "https://www.yna.co.kr/view/AKR20261231127300004",
+     "status": "ok"
     },
     {
-     "id": "n6090ffd459ed",
-     "charge": "살인",
-     "months": 2400,
+     "id": "n6317543ef5af",
+     "charge": "상해",
+     "months": 90,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.hankyung.com/article/2026123144027",
+     "status": "ok"
+    },
+    {
+     "id": "naf647b3e0134",
+     "charge": "내란",
+     "months": 84,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.khan.co.kr/article/202612312015005/amp",
+     "status": "ok"
+    },
+    {
+     "id": "nc9030be5fa02",
+     "charge": "내란",
+     "months": 84,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.ilyosisa.co.kr/mobile/article_comment.html?no=247420&comment_mode=write",
+     "status": "ok"
+    },
+    {
+     "id": "nb23502e06f43",
+     "charge": "상해",
+     "months": 90,
      "cap": 600,
      "date": null,
-     "url": "https://n.news.naver.com/article/030/0003490892",
-     "status": "exceeds_statutory_max",
-     "note": "보도 형량 2400개월(50년 초과) — 외국 법원 판결이거나 판독 오류 (통계에서 제외)"
+     "url": "https://n.news.naver.com/article/052/0002454652",
+     "status": "ok"
+    },
+    {
+     "id": "n3e33b89eaa46",
+     "charge": "교통(위험운전·사망)",
+     "months": 90,
+     "cap": 600,
+     "date": null,
+     "url": "https://n.news.naver.com/article/081/0003713965",
+     "status": "ok"
+    },
+    {
+     "id": "n37d9d2ab62be",
+     "charge": "살인",
+     "months": 36,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.newsis.com/view/NISX20261231_0003931952",
+     "status": "ok"
+    },
+    {
+     "id": "n9bf728090f06",
+     "charge": "교통(위험운전·사망)",
+     "months": 36,
+     "cap": 600,
+     "date": null,
+     "url": "https://www.khan.co.kr/article/202612312023045/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
+     "status": "ok"
+    },
+    {
+     "id": "n445f0ee9bf85",
+     "charge": "내란",
+     "months": 84,
+     "cap": 600,
+     "date": null,
+     "url": "https://www.khan.co.kr/article/202612312015005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
+     "status": "ok"
+    },
+    {
+     "id": "n339ca285c9b4",
+     "charge": "상해",
+     "months": 36,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.koreadaily.com/article/20261231144648625",
+     "status": "ok"
+    },
+    {
+     "id": "neda3a26eaedf",
+     "charge": "상해",
+     "months": 8,
+     "cap": 600,
+     "date": "2027-01-01",
+     "url": "https://mobile.busan.com/view/busan/view.php?code=2027010109385518428",
+     "status": "ok"
+    },
+    {
+     "id": "n8e58e20b036e",
+     "charge": "살인",
+     "months": 90,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://news.nate.com/view/20270101n00483",
+     "status": "ok"
+    },
+    {
+     "id": "nc684f791b448",
+     "charge": "상해",
+     "months": 90,
+     "cap": 600,
+     "date": "2027-01-01",
+     "url": "https://www.mt.co.kr/world/2027/01/01/2027010110574285151",
+     "status": "ok"
+    },
+    {
+     "id": "n986807dbb75b",
+     "charge": "내란",
+     "months": 108,
+     "cap": 600,
+     "date": "2027-01-01",
+     "url": "https://www.ntoday.co.kr/news/articleView.html?idxno=132110",
+     "status": "ok"
+    },
+    {
+     "id": "n1fbf3ebfee71",
+     "charge": "내란",
+     "months": 84,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.khan.co.kr/article/202612312015005",
+     "status": "ok"
+    },
+    {
+     "id": "n623fdeb0ee21",
+     "charge": "교통(위험운전·사망)",
+     "months": 6,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.dt.co.kr/article/12103389",
+     "status": "ok"
+    },
+    {
+     "id": "n0336d7434f90",
+     "charge": "마약",
+     "months": 3,
+     "cap": 600,
+     "date": "2026-12-31",
+     "url": "https://www.ilyosisa.co.kr/mobile/article_comment.html?no=242882&comment_mode=write",
+     "status": "ok"
+    },
+    {
+     "id": "nc054bf11012d",
+     "charge": "교통(위험운전·사망)",
+     "months": 16,
+     "cap": 600,
+     "date": "2027-01-01",
+     "url": "https://biz.heraldcorp.com/article/10985907",
+     "status": "ok"
+    },
+    {
+     "id": "n152e1ac39434",
+     "charge": "사기",
+     "months": 12,
+     "cap": 600,
+     "date": null,
+     "url": "https://v.daum.net/v/20270101060718554",
+     "status": "ok"
+    },
+    {
+     "id": "n89ac382ff9d1",
+     "charge": "살인",
+     "months": 36,
+     "cap": 600,
+     "date": "2027-01-01",
+     "url": "https://www.yna.co.kr/view/AKR20261231128100004",
+     "status": "ok"
+    },
+    {
+     "id": "neccf7ec8af82",
+     "charge": "상해",
+     "months": 8,
+     "cap": 600,
+     "date": null,
+     "url": "https://n.news.naver.com/article/082/0001414491",
+     "status": "ok"
     }
    ]
   },
@@ -2402,17 +2330,8 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q18733656",
-     "value": "조희대 133건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "렛츠피플",
-     "file": "spotlight.json",
-     "field": "headlines·outlets",
      "id": "wd-Q22686",
-     "value": "도널드 트럼프 153건",
+     "value": "도널드 트럼프 195건",
      "status": "ok",
      "note": ""
     },
@@ -2420,8 +2339,17 @@
      "service": "렛츠피플",
      "file": "spotlight.json",
      "field": "headlines·outlets",
-     "id": "wd-Q12587958",
-     "value": "김어준 8건",
+     "id": "wd-Q18733656",
+     "value": "조희대 84건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "렛츠피플",
+     "file": "spotlight.json",
+     "field": "headlines·outlets",
+     "id": "wd-Q305177",
+     "value": "젠슨 황 37건",
      "status": "ok",
      "note": ""
     },
@@ -2429,8 +2357,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i58c97542",
-     "value": "43건",
+     "id": "news:id0860b3f",
+     "value": "24건",
      "status": "ok",
      "note": ""
     },
@@ -2438,8 +2366,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i2ca8049c",
-     "value": "19건",
+     "id": "news:i091d6ddd",
+     "value": "20건",
      "status": "ok",
      "note": ""
     },
@@ -2447,43 +2375,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i3d92ad1e",
-     "value": "11건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i438272ef",
-     "value": "9건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i976e954f",
-     "value": "10건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:ib48248e8",
-     "value": "7건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i41491957",
+     "id": "news:i83016b76",
      "value": "8건",
      "status": "ok",
      "note": ""
@@ -2492,8 +2384,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:ia62f890c",
-     "value": "9건",
+     "id": "news:ibb8e139b",
+     "value": "12건",
      "status": "ok",
      "note": ""
     },
@@ -2501,7 +2393,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i09f1c6ed",
+     "id": "news:ia3b90fbf",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i7d194577",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2510,7 +2411,16 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i4fc556d6",
+     "id": "news:i08ecdc2b",
+     "value": "7건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ibed3ed55",
      "value": "4건",
      "status": "ok",
      "note": ""
@@ -2519,25 +2429,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:i3656de8a",
-     "value": "4건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i8f1edebe",
-     "value": "4건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:첫준비기일마치자마자탄핵장외공방본격",
+     "id": "news:i4a1433c2",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2546,25 +2438,7 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:대구가톨릭대구교대학생회대법원장탄핵",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:한경국립대도曺탄핵규탄결의경기남부1",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:국힘이정현검찰총장지명에공소취소청장",
+     "id": "news:與대학생아니라국민과더많은소통탄핵찬",
      "value": "5건",
      "status": "ok",
      "note": ""
@@ -2573,53 +2447,8 @@
      "service": "뉴스보드",
      "file": "today/archive",
      "field": "mentions",
-     "id": "news:국힘토론회참석대학생들曺탄핵은권력횡",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:박나래매니저갑질불기소미등록기획사운",
-     "value": "1건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:i84541c8c",
-     "value": "4건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:김민석탄핵당론위배땐적정조치본인징계",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:100개대학서탄핵규탄학생총회좌우도",
-     "value": "5건",
-     "status": "ok",
-     "note": ""
-    },
-    {
-     "service": "뉴스보드",
-     "file": "today/archive",
-     "field": "mentions",
-     "id": "news:순환경제조직격상발표하루만에환경단체",
-     "value": "1건",
+     "id": "news:i0998a92c",
+     "value": "3건",
      "status": "ok",
      "note": ""
     },
@@ -2665,6 +2494,105 @@
      "field": "mentions",
      "id": "news:ibfab473b",
      "value": "12건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i4d6276e7",
+     "value": "44건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i2fdac1b2",
+     "value": "55건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ic5c63de5",
+     "value": "25건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i7912b224",
+     "value": "29건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i33b23477",
+     "value": "22건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ie4e1b929",
+     "value": "59건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i2794e204",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i99f529ab",
+     "value": "11건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:i5a6e13b8",
+     "value": "74건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ib78c8750",
+     "value": "9건",
+     "status": "ok",
+     "note": ""
+    },
+    {
+     "service": "뉴스보드",
+     "file": "today/archive",
+     "field": "mentions",
+     "id": "news:ibe8be4d5",
+     "value": "91건",
      "status": "ok",
      "note": ""
     }
@@ -3948,6 +3876,13 @@
    "passed": 4319,
    "flagged": 45,
    "unverified": 4602
+  },
+  {
+   "date": "2027-01-02",
+   "records": 5002,
+   "passed": 2600,
+   "flagged": 18,
+   "unverified": 2384
   }
  ]
 }
