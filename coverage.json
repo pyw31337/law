@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T16:24+09:00",
+  "updated": "2027-01-02T21:06+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "statute": {
@@ -178,11 +178,11 @@
     },
     "ordin": {
       "label": "자치법규",
-      "current": 165547,
-      "listed": 165547,
-      "official_catalog": 162855,
+      "current": 165822,
+      "listed": 165822,
+      "official_catalog": 162862,
       "status": "collecting",
-      "coverage_pct": 101.65,
+      "coverage_pct": 101.82,
       "remaining": 0
     },
     "licbyl": {
