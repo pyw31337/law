@@ -1,12 +1,12 @@
 {
   "schema": "lets.ledger_index.v1",
   "owner": "law",
-  "updated_at": "2027-01-01T09:04:03+09:00",
+  "updated_at": "2027-01-02T09:31:42+09:00",
   "hash_rule": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex",
   "kinds": {
     "statute": {
-      "count": 116,
-      "indexed_keys": 160,
+      "count": 135,
+      "indexed_keys": 196,
       "buckets": 256,
       "shard_template": "ledger/name-shards/statute/{shard}.json",
       "landing_template": "law/statutes.html?law={id}"

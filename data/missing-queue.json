@@ -1,7 +1,7 @@
 {
   "schema": "lets.missing_queue.v1",
   "service": "law",
-  "updated_at": "2027-01-01T09:04:03+09:00",
+  "updated_at": "2027-01-02T09:31:42+09:00",
   "insu_ledger_reachable": true,
   "items": [
     {
@@ -15,8 +15,8 @@
       "count": 68,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -30,8 +30,8 @@
       "count": 51,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -45,8 +45,8 @@
       "count": 24,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -60,8 +60,8 @@
       "count": 5,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -75,8 +75,8 @@
       "count": 4,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -90,8 +90,8 @@
       "count": 4,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -105,8 +105,8 @@
       "count": 3,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -120,8 +120,8 @@
       "count": 3,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -135,8 +135,8 @@
       "count": 2,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -150,8 +150,8 @@
       "count": 2,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -165,8 +165,8 @@
       "count": 2,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     },
     {
@@ -180,8 +180,8 @@
       "count": 2,
       "reason": "not_found",
       "ext": {},
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "status": "open"
     }
   ]
